@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2·eng · How Can One Part Do Two Jobs?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r02inde.html">← 2·inde how do you strip a job down to what matters?</a><a href="r02concl.html">next: 2·∎ a collection is nothing but its members →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">2·eng · engineering</span></div>
+  <h1>How Can One Part Do Two Jobs?</h1>
+  <p data-pid="37d222">How can one part do two jobs? A gate needs a hinge, a spring and a latch; an engine needs a piston and valves; a tanker needs a hull and tanks. Each job seems to call for its own part, and every part must then be made, fitted, carried and kept from failing. Sort two centuries of patents by why each change works, and one move recurs from the 1830s to the 1980s: before adding a part, ask whether a part already there can do the job too. A piston can be its own valve, a hull can be the tank, a frame can carry the wires, and a wall between two equal pressures can be left out. This page works the move with rung 2’s sets: the jobs and the parts as listed sets (2e3), the link between them as a relation of pairs (2i11), and the parts that must stay separate as a sift (2f5). It goes with <a href="r01eng.html">1·eng</a>’s rule that any one condition can be enough.</p>
+  <p class="gesture" data-pid="60e52f">Write down every job the thing must do, and every part it has. Pair each part with the jobs it does. Then ask of each part whether it must be separate; where it need not, merge it into a neighbour, and check that every job still has a part to do it.</p>
+</header>
+
+<section class="class step" data-step="2eng1">
+  <h2 class="sthead"><span class="stno">2eng1</span>List the Jobs, List the Parts</h2>
+  <p data-pid="0dd2a4">Claire hangs a garden gate so that Gomez cannot get out. The gate must hang from its post, swing open, pull itself shut and stay shut. She buys a hinge, a closing spring and a latch. From here on, the <i>jobs</i> are the things the design must do, and the <i>parts</i> are the pieces it is made of; a pair (part, job) says that part does that job.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s gate">
+J = \{\text{hang},\ \text{swing},\ \text{shut},\ \text{hold}\} @@ the jobs (2e3)
+P = \{\text{hinge},\ \text{spring},\ \text{latch}\} @@ the parts
+D \subseteq P \times J @@ does, a relation (2i11)
+D = \{(\text{hinge},\text{hang}),\ (\text{hinge},\text{swing}), @@ 
+\quad (\text{spring},\text{shut}),\ (\text{latch},\text{hold})\} @@ 
+  </pre>
+  <p data-pid="d12357">Now ask three questions of each part. Does it move against the part next to it? Must it be of a different stuff? Must it come apart from it, to be fitted or mended? Any one yes is enough to keep it separate, the “any one enough” of <a href="r01eng.html">1·eng</a>. A part with three noes need not be its own piece. The parts that must stay separate are a sift of P (2f5); the rest are the members left over (2g8), and they are the ones to merge.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sifting Claire’s parts">
+S = \{p \in P : p \text{ moves, differs or comes apart}\} @@ a sift (2f5)
+S = \{\text{hinge},\ \text{latch}\} @@ the spring moves with the leaf
+\htmlClass{new}{P \setminus S = \{\text{spring}\}} @@ merge it (2g8)
+  </pre>
+  <p data-pid="902dec">The spring turns with the hinge leaf, is steel like the hinge, and never needs to come off alone. So Claire buys a spring hinge, one part that hangs, swings and shuts the gate. The check after any merge: every job must still have some part that does it, an every and a some of 2c.</p>
+<div class="eqline c6" data-tex="\forall j \in J\ \exists p \in P\ \ (p, j) \in D"></div>
+  <p data-pid="cae92a">Parts-and-jobs technique: <b>list the jobs as one set and the parts as another, and write which part does which job as a relation of pairs; sift out the parts that must stay separate because they move against a neighbour, must be of another stuff, or must come apart; merge the parts left over into a neighbour, and check that every job still has a part that does it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·eng.1.1</span><span class="ph understand">understand</span>What three questions decide whether a part must stay separate, and what must still hold for the jobs after parts are merged?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2eng2">
+  <h2 class="sthead"><span class="stno">2eng2</span>One Part, Two Jobs</h2>
+  <p data-pid="356a50">Terry’s lawn mower has a small engine with no valves. Its piston slides up and down a cylinder with holes in the wall. As the piston passes a hole it uncovers it, and as it comes back it covers it again. So the piston takes the push of the burning fuel and also opens and shuts the way in and the way out. From here on, a <i>shared part</i> is a part that is the first entry of two or more pairs in the does relation.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s engine">
+(\text{piston},\ \text{take the push}) \in D @@ 
+(\text{piston},\ \text{open the way in}) \in D @@ 
+(\text{piston},\ \text{open the way out}) \in D @@ 
+\htmlClass{new}{\text{no part with first entry “valve”}} @@ the valves are gone
+  </pre>
+  <p data-pid="0217d3">Inventors have used the same move for two centuries. A vessel for carrying liquid cargoes, patented in 1837, let the walls that carry the goods also hold them, so no casks were needed. An insulator-pin and insulator of 1895 made one piece both fasten a telegraph wire and keep it from the pole. A dry battery of the same year made a solid part hollow, so it was also the duct for topping up the cell from the bottom. A power table for sewing machines of 1928 ran the wiring through the frame that all the stations already shared.</p>
+  <p data-pid="7f13ab">Later cases go the same way. A two-temperature refrigerator of 1953 let the drip pan also be the wall between the freezer and the fresh food. A wire printing device of 1986 set its many small magnets in one metal body that also led away their heat. A cross member structure for an automobile of 1989 made a beam hollow and used it as an air duct.</p>
+  <p data-pid="38c580">The question to ask of an existing part is the same as before: can it take the new job without moving against anything new, without a different stuff, and without having to come apart? The piston already moved past the cylinder wall, so opening a hole on the way cost nothing.</p>
+  <p data-pid="9a5e4e">Shared-part technique: <b>before adding a part for a new job, look through the parts already there for one that can take the job without moving against anything new, changing its stuff or needing to come apart; give it the job, so that it is the first entry of one more pair, and leave out the part that would have done it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·eng.2.1</span><span class="ph understand">understand</span>Before a new part is added for a new job, what should be asked of each part already there?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2eng3">
+  <h2 class="sthead"><span class="stno">2eng3</span>Two Units in One Shell</h2>
+  <p data-pid="83e0d9">A chemical plant makes a product by a reaction in a vessel. The reaction slows and stops once its products pile up beside what is left to react. So the mix goes on to a column, a tall shell where it is boiled and the parts come apart by how easily they boil. From here on, a <i>unit</i> is a whole piece of plant with its own shell and its own job.</p>
+  <p data-pid="6b1fae">Run the reaction inside the column. On each tray the stuff reacts, and as each product forms the boiling carries it up or down and away from the rest, so the reaction never stops for want of room. One shell, one heat supply, and one set of pipes now do what two units did. The jobs are the same set; the units are fewer.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two units become one">
+J = \{\text{react},\ \text{separate}\} @@ unchanged
+U = \{\text{vessel},\ \text{column}\} @@ before
+U^{\prime} = \{\text{reacting column}\} @@ after
+\htmlClass{new}{(\text{reacting column}, j) \in D \text{ for every } j \in J} @@ 
+  </pre>
+  <p data-pid="095c62">Machines did it earlier. A machine for sawing and planing all lumber by one operation, patented in Canada in 1853, carried both cutters on one carriage, so a board was handled and set once for both cuts. A process of heating column stills of 1916 ran one still at a higher pressure, so its hot vapour boiled the other: one heat input served both. A column can also hold two separations side by side, with a wall down its middle, and a reacting vessel can have a wall that lets one product through and keeps the rest, so the product leaves as it forms.</p>
+  <p data-pid="bf659b">Two-in-one technique: <b>where two units do jobs that need the same shell, the same heat or the same handling, put both jobs in one unit; check that the set of jobs is unchanged and that every job still has a doer, and look for a gain one unit alone could not have, such as a product taken away as it forms.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·eng.3.1</span><span class="ph understand">understand</span>When can two whole units be put into one shell, and what extra gain can the merged unit sometimes give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2eng4">
+  <h2 class="sthead"><span class="stno">2eng4</span>The Price, the Opposite Move, and Where It Lives</h2>
+  <p data-pid="dcab94">Joy’s wristwatch has one knob. Pushed in and turned, it winds the spring; pulled out and turned, it sets the hands. A stem winding and setting watch of 1886 did this with a rocker that a pull tips, so the knob drives one job or the other, never both at once. That shows the price of a shared part: change it, and every job it does changes with it. Two jobs that want it at the same moment, set two ways, fight.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s watch knob">
+\text{knob in} \Rightarrow \text{knob winds} @@ (1d)
+\text{knob out} \Rightarrow \text{knob sets the hands} @@ 
+\htmlClass{new}{\text{never both at once}} @@ the jobs take turns
+  </pre>
+  <p data-pid="a2e5ba">So the opposite move is sometimes right. Where two jobs need a part set two ways at once, give each job its own part on purpose. A plant that makes crystals does better to start them in one chamber and grow them in another, since starting wants one condition and growing another. From here on, two jobs are <i>tied</i> when one part does both, so that neither can be changed alone.</p>
+  <p data-pid="4386d9">A part can also be found doing no job at all. A wall between two equal pressures carries nothing. A deep-diving craft lets one shell hold the sea’s pressure and keeps its tanks outside, open to the sea, so their thin walls hold nothing back. A box of gear can be filled with a liquid that hardly squeezes, with a soft wall to let the sea press on it, so its wall needs no strength. The walls that must be strong are a sift: those across which the pressure differs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: which walls must be strong">
+W_{\text{strong}} = \{w \in W : \text{the pressures across } w \text{ differ}\} @@ (2f5)
+\htmlClass{new}{W \setminus W_{\text{strong}}: \text{ thin, or none}} @@ (2g8)
+  </pre>
+  <p data-pid="e70857">Shared-part price technique: <b>a shared part ties its jobs, so give one part two jobs only when they can take turns or want the same setting; where they need it set two ways at once, give each its own part; and find the parts that do no job, such as a wall between equal pressures, and leave them out or make them thin.</b></p>
+  <p data-pid="0b650b">Where it lives: the move runs through the subject annexes. 5·chme21 reacts inside a column and puts two splits in one shell; 6·eng2 asks of every part whether it must be separate; 8·chme18 takes a product out through a wall that passes it alone; 9·chme9 splits two jobs on purpose; 9·marine4, 12·marine6 and 14·marine4 let the sea’s pressure in so that only one wall holds it, and 12·cvl holds a bucket down with the sea’s own pressure. 12·auto2 lets one sun gear serve two gearsets; 12·rail2 lets one lever set both direction and cut-off; 16·auto makes the piston the valve; 16·marine2 lets the same bars stiffen the plating and carry the hull’s bending; 16·space lets the fuel cool the walls and then drive the pump’s turbine; 21·aero lets two tilted tail surfaces do the work of tailplane and fin; 26·elec4 lets one coil start a lamp and limit its current; 26·elec10 lets one transistor amplify, swing and detect; and 40·inde counts the parts saved. 5·eng14, a kilogram of structure, weighs what each part saved is worth.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·eng.4.1</span><span class="ph understand">understand</span>What is the price of letting one part do two jobs, and when should two jobs be given separate parts on purpose?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2eng5">
+  <h2 class="sthead"><span class="stno">2eng5</span>Moves to Watch Out For</h2>
+  <p data-pid="9081a3">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{merge a part that moves against its neighbour}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; any one yes keeps a part separate (2eng1)
+\text{drop a part, and not check the jobs}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; every job must still have a part that does it (2eng1)
+\text{add a new part, then look at the old}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; look through the parts already there first (2eng2)
+\text{one shell for two jobs that want opposite heats}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; merge units only where they share shell, heat or handling (2eng3)
+\text{one part set two ways at once}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; tied jobs must take turns or want the same setting (2eng4)
+\text{a thick wall between equal pressures}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it holds nothing back; make it thin or leave it out (2eng4)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·eng.5.1</span><span class="ph understand">understand</span>Which move above leaves a job with no part to do it, and which check catches it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">2·eng.6.1</span><span class="tagq">do</span>Pick a simple thing with a handful of parts. List its jobs and its parts, write the does relation, and sift out the parts that must stay separate.</div>
+  <div class="chq"><span class="chid">2·eng.6.2</span><span class="tagq">make</span>Make up a small design in which one part could take a second job, and show the does relation before and after the merge.</div>
+  <div class="chq"><span class="chid">2·eng.6.3</span><span class="tagq">converse</span>A design has fewer parts than another that does the same jobs. Decide whether it must be the better design, and give a reason.</div>
+  <div class="chq"><span class="chid">2·eng.6.4</span><span class="tagq">edge</span>Say what happens as more and more jobs are given to one part: what is gained, and what becomes hard to change.</div>
+  <div class="chq"><span class="chid">2·eng.6.5</span><span class="tagq">open</span>Find a part at home or school that does two jobs. Say whether the two jobs take turns or happen at once, and whether they ever fight.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r02inde.html">← 2·inde · how do you strip a job down to what matters?</a><a href="r02concl.html">2·∎ · a collection is nothing but its members →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="7294c3">Letting one part do several jobs is <b>function sharing</b>, <b>part integration</b> or a <b>multifunctional component</b>; cutting the parts by asking of each whether it must be separate is <b>part count reduction</b> in <b>design for assembly</b>, and its three questions are the <b>minimum part criteria</b>. Two jobs tied by one part are <b>coupled</b> functional requirements in <b>axiomatic design</b>, whose <b>independence axiom</b> prefers them uncoupled. A piston that uncovers holes in the cylinder wall makes a <b>piston-ported</b> or <b>valveless two-stroke engine</b>. One lever setting direction and cut-off is a <b>reversing valve gear</b> such as <b>Stephenson valve gear</b>; one coil that starts a lamp and limits its current is an <b>inductive ballast</b>; two tilted tail surfaces make a <b>V-tail</b>; fuel led round a hot wall is <b>regenerative cooling</b>, and its warmed fuel driving the pump’s turbine is the <b>expander cycle</b>. A reaction inside a separating column is <b>reactive distillation</b>; two splits in one shell a <b>dividing wall column</b>; a vessel with a wall that passes one product a <b>membrane reactor</b>; all three belong to <b>process intensification</b>. A wall left with the sea on both sides is the outer hull of a <b>double hull</b> around a <b>pressure hull</b>; a box filled with liquid is <b>pressure compensation</b>; a bucket held down by the sea is a <b>suction caisson</b> or <b>suction anchor</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f2b8f7">The worked cases come from a sweep of patents read by grant year from the patent offices’ own gazettes; each rests on that one record, and the sweep’s case lines do not carry the inventors’ names, so each is not yet revisited: vessel for carrying liquid cargoes (United States, 1837); machine for sawing and planing all lumber by one operation (Canada, 1853); stem winding and setting watch (1886); insulator-pin and insulator (1895); dry battery (1895); process of heating column stills (1916); power table for sewing machines (1928); two-temperature refrigerator (1953); wire printing device with internal supports for thermal conduction (1986); cross member structure for an automobile (1989). Older roots: Joseph Day built a two-stroke engine with piston ports around 1889 (not yet revisited); the reversing link gear called Stephenson’s was worked out by William Williams and William Howe in 1842 (not yet revisited); Jerzy Rudlicki proposed the V-tail in 1930 (not yet revisited); Geoffrey Boothroyd and Peter Dewhurst set out design for assembly and its part count questions from the late 1970s (not yet revisited); Nam Suh published axiomatic design in 1990 (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

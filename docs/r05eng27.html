@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·eng27 · Why Divide a Thing Into Parts?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05eng26.html">← 5·eng26 why spread a load over more area and time?</a><a href="r05eng28.html">next: 5·eng28 why move more mass more slowly? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">5·eng27 · engineering</span></div>
+  <h1>Why Divide a Thing Into Parts?</h1>
+  <p data-pid="05eb78">Why divide a thing into parts? A tank of loose liquid rolls a vehicle when it sloshes to one side, a hull with one hole fills from end to end, one thick sheet lets more heat through than the same metal in many thin ones, and a solid iron core warms with stray currents. In each, one large whole does more harm, or less good, than the same thing divided. Sort two centuries of patents by why each change works, and one move recurs from the 1840s to the 1970s: split a volume into compartments so each part moves less and a breach floods only one, and split a barrier into thin layers with gaps so each layer takes its own share. This page uses 4g’s powers and 5j’s ratios, and goes with <a href="r05eng16.html">5·eng16</a>’s many small drops and <a href="r05eng9.html">5·eng9</a>’s shares that get through.</p>
+  <p class="gesture" data-pid="f8c981">Ask what in the thing can move, leak or pass all at once, and how the harm grows with the size of one undivided part. Then ask how many parts to divide it into, whether each part then does its own share, and what the extra walls, joins and gaps cost.</p>
+</header>
+
+<section class="class step" data-step="5eng271">
+  <h2 class="sthead"><span class="stno">5eng271</span>Compartments: Each Part Moves Less</h2>
+  <p data-pid="4d8524">Terry drives a truck with a tank half full of water. On a bend the water runs to one side, its weight shifts outward, and the truck leans further than its load alone would make it. From here on, a <i>loose pool</i> is a liquid with a free surface that can run from side to side.</p>
+  <p data-pid="60a899">For a tank of a given length, the upset a loose pool causes grows with the cube of the tank’s width: twice as wide, eight times the upset; why it is the cube comes in 12·marine2. Split the tank by walls along its length into n narrower tanks, each a share 1/n of the width, and each pool upsets by a share (1/n) cubed (4g13). There are n of them, so the total upset falls to a share 1/n squared.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s tank, made-up teaching values">
+\text{one pool}: b^3 @@ width b
+\text{each of } n: \left(\tfrac{b}{n}\right)^3 = \tfrac{b^3}{n^3} @@ power of a fraction (4g13)
+n \times \tfrac{b^3}{n^3} = \tfrac{b^3}{n^2} @@ all of them
+\htmlClass{new}{n = 2:\ \tfrac{1}{4} \text{ of the upset}} @@ one wall, a quarter
+  </pre>
+  <p data-pid="753391">Walls across the tank, with holes in them, do a second job: they slow the surge of liquid from end to end when the truck brakes, because the liquid must pass the holes. From here on, a <i>baffle</i> is a wall with openings that divides a pool into parts which still share their liquid slowly. A carburetor of 1932 split its float bowl into two linked vessels with a slow connection, so the level held steady when the bowl tilted. A floating dock of 1847 divided its tank into end compartments filled and emptied separately, so the operator balanced an off-centre load by moving water between them.</p>
+  <p data-pid="04c6f3">The same split guards against a breach. A hull divided by tight walls into n equal compartments, holed in one, floods only that one, a share 1/n of its volume, and floats on the rest. From here on, a <i>tight compartment</i> is a part with walls that pass nothing to its neighbours.</p>
+  <p data-pid="e099cb">Compartment technique: <b>a loose pool upsets in proportion to the cube of its width, so walls that split it into n parts across its width cut the total upset to a share 1/n squared; baffles with openings slow a surge while the parts still share their liquid; tight compartments keep a breach to a share 1/n of the whole.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng27.1.1</span><span class="ph understand">understand</span>Why does splitting a pool across its width cut the upset by more than the number of parts, and how does a baffle differ from a tight wall?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng272">
+  <h2 class="sthead"><span class="stno">5eng272</span>Layers in a Row</h2>
+  <p data-pid="65dc1e">Sarah shades a greenhouse with cloth that lets through half of the sunlight and soaks up the rest. A second cloth under the first gets only the half that passed, and passes half of that. Each layer takes its share of what reaches it, so the shares multiply. From here on, a <i>passing share</i> is the fraction of what reaches a layer that gets through it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s shade cloths, made-up teaching values">
+\tfrac{1}{2} \times \tfrac{1}{2} = \tfrac{1}{4} @@ two layers
+\htmlClass{new}{\left(\tfrac{1}{2}\right)^n = \tfrac{1}{2^n}} @@ n layers (4g4)
+n = 5:\ \tfrac{1}{32} @@ five cloths
+  </pre>
+  <p data-pid="7a307d">Heat that shines across empty space behaves differently, because a sheet it warms shines again from its far face. Claire puts thin shiny sheets with gaps between a hot wall and a cold one. The same heat must cross every gap in turn, so each gap takes an equal share of the whole push that drives it; with n sheets there are n plus 1 gaps, and for sheets as shiny as the walls the heat that crosses falls to a share 1 over n plus 1. Shinier sheets do better still.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s sheets, made-up teaching values">
+n = 1:\ \tfrac{1}{1 + 1} = \tfrac{1}{2} @@ one thick sheet
+\htmlClass{new}{n = 9:\ \tfrac{1}{9 + 1} = \tfrac{1}{10}} @@ the same metal as nine foils
+  </pre>
+  <p data-pid="9f8a73">So the same weight of metal stops far more as many thin sheets with gaps than as one thick sheet, which is only one layer however thick it is. The gap is the point: sheets pressed together pass heat by touch and act as one. A pressurised aircraft of 1971 used the same sharing for pressure: two walls with a space between at a pressure in between, so each wall carried only part of the whole difference and could be lighter.</p>
+  <p data-pid="d2d185">Layers-in-a-row technique: <b>where each layer soaks up its share, n layers each passing a share s pass s to the n; where each layer passes on what it takes, as a warmed sheet shines again or a wall holds back part of a pressure, n layers with gaps make n plus 1 steps in a row, each taking an equal share of the whole, so the flow falls to one over n plus 1; either way many thin layers with gaps beat one thick one of the same material.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng27.2.1</span><span class="ph understand">understand</span>Why do many thin layers with gaps stop more than one thick layer of the same material, and how does the rule differ for layers that soak up and layers that pass on?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng273">
+  <h2 class="sthead"><span class="stno">5eng273</span>Thin Insulated Sheets: Laminations</h2>
+  <p data-pid="a659a7">Jean winds a coil round an iron core to step a voltage, as in <a href="r05eng18.html">5·eng18</a>. The changing field drives stray currents round loops inside the solid iron, and they warm it, wasting power. Build the core instead from thin iron sheets, each coated so current cannot cross from one to the next. The stray loops must stay inside one thin sheet, so they are small. From here on, a <i>laminated core</i> is a core built of thin sheets insulated from each other.</p>
+  <p data-pid="4d5168">For a given field, the power lost in each kilogram of iron goes with the square of a sheet’s thickness, a rule this page takes as measured; why comes with the electrical annexes at a later rung. So cut a solid core into n sheets, each a share 1/n of the thickness, and the loss falls to a share 1/n squared.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s core, made-up teaching values">
+\text{loss per kg}: \propto t^2 @@ t the thickness
+\left(\tfrac{t}{n}\right)^2 = \tfrac{t^2}{n^2} @@ each sheet (4g13)
+\htmlClass{new}{n = 10:\ \tfrac{1}{100} \text{ of the loss}} @@ ten sheets
+  </pre>
+  <p data-pid="888717">The coat between sheets does the work: thin sheets that touch freely let the currents cross and act as one block again. The same move splits any solid that carries a stray flow, as a heat break of <a href="r05eng9.html">5·eng9</a> breaks a path.</p>
+  <p data-pid="b2b272">Lamination technique: <b>a stray flow that runs in loops inside a solid part grows with the size of the loops, so build the part from thin sheets with an insulating break between each; each loop must stay inside one sheet, and for stray currents in iron the loss per kilogram falls with the square of the sheet’s thickness.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng27.3.1</span><span class="ph understand">understand</span>Why does building a part from thin sheets with breaks between them cut a stray flow inside it, and what must the breaks do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng274">
+  <h2 class="sthead"><span class="stno">5eng274</span>The Price of Parts, and Where It Climbs</h2>
+  <p data-pid="19f2ce">Mike wraps a cold store in shiny sheets. Every sheet adds cost and weight, every wall in a tank takes room and must be cleaned round, and every coat between core sheets takes space that iron would have used. And the gains fall away: from one sheet to two, the heat falls from a half to a third; from nine to ten, only from a tenth to an eleventh.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what each extra sheet buys">
+\tfrac{1}{2} - \tfrac{1}{3} = \tfrac{1}{6} @@ the second sheet
+\htmlClass{new}{\tfrac{1}{10} - \tfrac{1}{11} = \tfrac{1}{110}} @@ the tenth sheet
+  </pre>
+  <p data-pid="6bcfda">Each join is also a new place to fail: a wall with a leak joins two compartments into one again, layers crushed together touch and pass heat as one, and a scratch through a coat joins two sheets. So a designer stops dividing where the next part buys less than it costs, and guards the joins. The same split of a whole into many small steps is how <a href="r05eng16.html">5·eng16</a> drops a pressure.</p>
+  <p data-pid="bda43e">Price-of-parts technique: <b>every division adds parts, weight, room and joins, and each extra part buys less than the one before; divide until the next part buys less than it costs, and keep the walls tight, the gaps open and the breaks unbroken, or the parts act as one whole again.</b> Where it climbs: layers whose shares multiply look evenly spaced on the scale of logarithms, which comes with rung 17; 12·auto8, 12·marine2 and 21·mech2 baffle tanks and decks, and 13·mech2, 17·space5 and 28·mech2 stack shiny sheets against heat.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng27.4.1</span><span class="ph understand">understand</span>Why does each extra part of a divided thing buy less than the one before, and what makes the parts act as one whole again?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng275">
+  <h2 class="sthead"><span class="stno">5eng275</span>Moves to Watch Out For</h2>
+  <p data-pid="b6581f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one wall across the width halves the upset}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the upset goes with the cube of the width, so two parts give a quarter (5eng271)
+\text{baffles with holes keep a breach out}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; holes slow a surge but pass a flood; a breach needs tight walls (5eng271)
+\text{double the sheet’s thickness, half the heat}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a thick sheet is still one layer; split it into thin ones with gaps (5eng272)
+\text{press the layers together to save room}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; touching layers pass heat as one; keep the gaps (5eng272)
+\text{thin iron sheets, no coat between}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the currents cross and the core acts as one block (5eng273)
+\text{keep adding layers}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; each buys less than the last; stop where it costs more than it saves (5eng274)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng27.5.1</span><span class="ph understand">understand</span>Which move above forgets that the parts of a divided thing must stay separate to work, and what happens when they touch or leak?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·eng27.6.1</span><span class="tagq">do</span>Choose a number of thin sheets between a hot wall and a cold one, find the share of heat that still crosses, and find how many sheets bring it below a share you choose.</div>
+  <div class="chq"><span class="chid">5·eng27.6.2</span><span class="tagq">make</span>Make up a tank for a vehicle: choose how many walls along it and across it, say which are tight and which are baffles, and find the share of the upset left.</div>
+  <div class="chq"><span class="chid">5·eng27.6.3</span><span class="tagq">converse</span>A divided tank sloshed less than an undivided one in a test. Decide whether that shows each wall was worth its weight, and give a reason.</div>
+  <div class="chq"><span class="chid">5·eng27.6.4</span><span class="tagq">edge</span>Say what happens to the share of heat that crosses as the number of thin sheets grows very large, and what then limits it in practice.</div>
+  <div class="chq"><span class="chid">5·eng27.6.5</span><span class="tagq">open</span>Pick a coat, a window, a lunch box or a cupboard. Say where it divides a volume or a barrier into parts, and whether more parts would help.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05eng26.html">← 5·eng26 · why spread a load over more area and time?</a><a href="r05eng28.html">5·eng28 · why move more mass more slowly? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="aecf8b">The upset from a loose pool is the <b>free surface effect</b>, and the slosh of liquid in a moving tank <b>slosh dynamics</b>; walls that divide it are <b>baffles</b> or <b>wash plates</b>, and tight walls are <b>bulkheads</b>, a hull divided by them having <b>watertight compartments</b>. A passing share is a <b>transmittance</b>, and layers whose shares multiply obey <b>attenuation</b> in series; thin shiny sheets with gaps are <b>thermal radiation shields</b> or <b>reflective insulation</b>, and many of them in a vacuum <b>multi-layer insulation</b>, as in a <b>vacuum flask</b>. Two walls with a pressure between are a <b>double hull</b> or <b>staged pressure</b>. Stray currents in a solid are <b>eddy currents</b>, and a core of thin insulated sheets a <b>laminated core</b> of <b>electrical steel</b>, its waste heat <b>core loss</b>. Gains that fall away with each extra part are <b>diminishing returns</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="cdb57f">The worked cases come from a sweep of patents by grant year; each rests on one record, so each is not yet revisited: improvements in a lifting and floating marine dock, Canada 234 (1847); carburetor, United States 1,872,291 (1932); process of pressurization of aircraft with different pressure values in its various compartments, United States 3,592,120 (1971) (not yet revisited). Older roots: Chinese shipbuilders divided hulls with watertight bulkheads many centuries ago, and Benjamin Franklin urged the practice for packet ships in 1787; Léon Foucault studied stray currents in moving metal in 1855; transformers of the 1880s were built with cores of thin iron, and James Dewar’s silvered double-walled flask of 1892 cut shining heat across a vacuum (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

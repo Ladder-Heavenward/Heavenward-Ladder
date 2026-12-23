@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8·eng7 · Why Does the Slowest Step Set the Pace?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r08eng6.html">← 8·eng6 how does a weak link set the limit?</a><a href="r08eng8.html">next: 8·eng8 why run two streams against each other? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">8·eng7 · engineering</span></div>
+  <h1>Why Does the Slowest Step Set the Pace?</h1>
+  <p data-pid="58efe4">Why does the slowest step set the pace? A bakery mixes, shapes, bakes and wraps; a print shop prints and then binds; a factory passes each part from station to station. Speed up any step but one, and nothing more comes out at the end: the work only piles up somewhere. Sort a century of patents and factory practice by why each change works, and one move recurs from the 1910s to the 1990s: find the slowest step, feed it, give it help or split it, and let every other step make only what the next will take. This page builds the move with 8b’s least and greatest and 8g’s inequalities, and goes with <a href="r08eng6.html">8·eng6</a>’s least of strengths, <a href="r04eng8.html">4·eng8</a>’s stages and <a href="r04eng3.html">4·eng3</a>’s turns.</p>
+  <p class="gesture" data-pid="da7f57">List the steps the work passes through and the rate of each, or the jobs and which must wait for which. Find the least rate, or the longest chain of waits: that is the pace. Then ask what keeps the slow step busy, what would share its work, and which other steps are making more than it can take.</p>
+</header>
+
+<section class="class step" data-step="8eng71">
+  <h2 class="sthead"><span class="stno">8eng71</span>The Slowest Step Sets the Pace</h2>
+  <p data-pid="145da7">Terry’s bakery passes every loaf through four steps in a row: mixing, shaping, baking and wrapping. Each step can handle so many loaves an hour, and no loaf can leave a step faster than it arrived from the one before. So the line’s rate r is at most every step’s rate, which is the same as at most the least of them, as with <a href="r08eng6.html">8·eng6</a>’s chain. From here on, the <i>slow step</i> is the step with the least rate.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s bakery, made-up teaching values">
+r \le 60,\ r \le 40,\ r \le 50,\ r \le 80 @@ loaves an hour
+\iff r \le \min(60, 40, 50, 80) = 40 @@ the least (8b)
+\htmlClass{new}{\text{shaping sets the pace}} @@ wrapping at 80 changes nothing
+  </pre>
+  <p data-pid="dc7bf5">If the mixer runs flat out anyway, loaves pile up in front of the shapers by the gap between the rates, 60 less 40, which is 20 every hour; a faster mixer makes the pile grow faster and the line no faster. Only a faster shaping step raises r, and only until the next least, baking at 50, takes over.</p>
+  <p data-pid="a5a55f">Jobs that wait on each other have the same shape. Claire cooks a dinner: the oven heats for 20 minutes and then the bread bakes for 40; the vegetables are chopped in 15 and then cooked in 25; the table is set in 10. Each chain of waits must finish before dinner, so the finish is at least the longest chain. From here on, the <i>longest chain</i> is the chain of waits with the largest total; shortening any job off it moves nothing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s dinner, minutes">
+T \ge 20 + 40,\ T \ge 15 + 25,\ T \ge 10 @@ each chain
+\iff T \ge \max(60, 40, 10) = 60 @@ the greatest (8b)
+\htmlClass{new}{\text{oven then bread sets the finish}} @@ the vegetables may start 20 late
+  </pre>
+  <p data-pid="ee6d68">A system for capturing telephonic mass responses of 1990 met a burst of one-way replies, too many for operators to take, by answering each call automatically and recording only who called: the operator had been the slow step, and the move took it out of the line.</p>
+  <p data-pid="c0ca59">Slowest-step technique: <b>work that passes through steps in a row comes out at most as fast as every step, so its rate is the least of the step rates, and speeding any other step only builds a pile in front of the slow one at the gap between the rates; jobs that wait on one another finish no sooner than their longest chain of waits, and shortening a job off that chain moves nothing.</b> 17·space follows the longest chain of a spacecraft’s turnaround (17space105).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng7.1.1</span><span class="ph understand">understand</span>Why is a line’s rate the least of its step rates, and why does shortening a job off the longest chain leave the finish where it was?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng72">
+  <h2 class="sthead"><span class="stno">8eng72</span>Balance the Line</h2>
+  <p data-pid="3f2549">Randy builds birdhouses on a line of four stations, and the boxes move on together, one station each beat. Every station must finish before any box moves, so the beat is the longest station time. From here on, the <i>beat</i> is the time between boxes leaving the line, and a station’s <i>idle time</i> is the beat less its own time: it waits that long each beat.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s line, minutes, made-up values">
+\max(3, 5, 2, 4) = 5 @@ the beat
+2 + 0 + 3 + 1 = 6 @@ idle, each beat
+\text{move a 1 min task: } 3, 4, 3, 4 @@ from station 2 to 3
+\htmlClass{new}{\max = 4,\ \text{idle } 1 + 0 + 1 + 0 = 2} @@ faster, less waiting
+  </pre>
+  <p data-pid="df1963">How far can sharing go? The four stations together must do all 14 minutes of work in four beats’ worth of time, and no task can be cut smaller than it is, so the beat is held up by two floors at once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two floors for Randy’s beat">
+4 b \ge 14 \iff b \ge 3.5 @@ all the work (8g)
+b \ge \text{the longest single task} @@ it cannot be split
+\htmlClass{new}{\text{two stations share one slow task}} @@ each box, half the beat
+  </pre>
+  <p data-pid="45674d">When the slow task cannot be split, put two stations side by side on it, taking the boxes in turns. An electronic component mounting apparatus of 1991 found its one head, picking and placing each part, was the slow step, and split picking from placing with small buffer stations between, so the stages overlapped and the rate rose. A solid state imager of 1993 split the picture into blocks, each with its own output path, because one path was the slow step. An apparatus for loading spare wheels on vehicle bodies of 1988 gave a heavy fitting on a moving line to a machine, so that one station kept the beat.</p>
+  <p data-pid="5ed406">Balance technique: <b>where the work moves on together, the beat is the longest station time and every other station idles by the gap; share the tasks so every station’s time is near the total over the number of stations, which is a floor no sharing can beat, and where one task is longer than that, split it, overlap it, or give it stations in parallel that take turns.</b> <a href="r05inde10.html">5·inde10</a> gives the slowest step more places; 14·inde splits the long job, 17·inde puts chambers in parallel, and 30·inde finds the step the line waits on.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng7.2.1</span><span class="ph understand">understand</span>Why is the beat of a line that moves on together its longest station time, and what floors limit how far sharing the tasks can lower it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng73">
+  <h2 class="sthead"><span class="stno">8eng73</span>Pull, Not Push</h2>
+  <p data-pid="f84029">Sarah’s café makes sandwiches at 30 an hour and sells them at 20. Made as fast as they can be, they pile up by 10 an hour, and by the end of an eight-hour day 80 are waiting. From here on, to <i>push</i> is to make as fast as you can and send the work on, and to <i>pull</i> is to make only into an empty place on a shelf of fixed size, which the next step empties when it takes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s café, made-up values">
+p = (30 - 20) \times t = 10 t @@ push: the pile after t hours
+10 \times 8 = 80 @@ by closing
+p \le 4 @@ pull: a shelf of 4 places
+\htmlClass{new}{\text{the pile can never pass the shelf}} @@ whatever the rates
+  </pre>
+  <p data-pid="32800d">A pile also costs time. A sandwich waits about as long as the pile ahead of it takes to sell: the pile over the rate it is sold (5j). Under push, near closing, that is 80 over 20, four hours; under pull, at most 4 over 20 of an hour, twelve minutes. The pull rule is an inequality: make one only while the pile is less than the shelf.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s waits">
+\tfrac{80}{20} = 4 \text{ h} @@ push, at closing
+\tfrac{4}{20} \text{ h} = 12 \text{ min} @@ pull, at most
+\htmlClass{new}{\text{make while } p < 4} @@ the pull rule (8g)
+  </pre>
+  <p data-pid="da2db0">Pull reaches back along the whole line: each step makes only what the step after it takes from its shelf, so the slow step’s pace runs back up to the first, and no pile anywhere grows past its shelf. The same idea caps the whole floor: let a new order in only when the queues on its route are short.</p>
+  <p data-pid="b2995f">Pull technique: <b>make only into an empty place on a shelf of fixed size that the next step empties, so the pile between two steps never passes the shelf and a piece waits at most the shelf over the rate it is taken; under push the pile grows by the gap between the rates every hour, without limit.</b> <a href="r04inde2.html">4·inde2</a> runs a factory by its shelves, and <a href="r05inde6.html">5·inde6</a> releases work only when the queues are short and moves it on in small lots; 9·inde decides when to pull and when to push, and 42·inde follows how orders swing along a chain of firms.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng7.3.1</span><span class="ph understand">understand</span>Why can a pile under pull never grow past its shelf, while under push it grows without limit, and how long does a piece wait in each?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng74">
+  <h2 class="sthead"><span class="stno">8eng74</span>Order, Grouping and Where It Climbs</h2>
+  <p data-pid="541b09">Jean’s print shop prints each job on one machine and then binds it on another. Three jobs wait, in hours: A prints in 1 and binds in 4, B in 3 and 2, C in 2 and 3. The binder must do all 9 hours of binding, and cannot start until the first print is done, so the finish is at least the shortest print time plus all the binding.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s jobs, made-up values">
+T \ge 1 + (4 + 2 + 3) = 10 @@ the floor
+\text{A, C, B: binder ends at } 10 @@ meets the floor
+\text{B, C, A: binder ends at } 12 @@ it waits early on
+\htmlClass{new}{\text{short print first, short binding last}} @@ keep the slow machine busy
+  </pre>
+  <p data-pid="9086b1">The rule that wins: jobs quicker to print than to bind go first, the quickest print first; the others go last, the quickest binding last. That starts the binder soon and leaves it little to do once printing ends.</p>
+  <p data-pid="05e298">Grouping saves the time between jobs. From here on, a <i>changeover</i> is the time a machine stands while it is set up for a different kind of job. Jean has three red jobs and three blue, and the ink change takes half an hour: alternating red and blue costs five changes, grouping all the reds and then all the blues costs one. A heel-seat-nailing machine of 1917 stored several sets of tools beside the machine and swapped one in by a transfer, so a changeover became a move instead of a rebuild. An apparatus for producing composite filaments of 1966 changed the width of a continuous line by swappable spacers, and a sheet-fed rotary printing press of 1984 reset its timing after a change of mode by a loose adjustable gear: quick changeovers both. A warehouse groups the same way, sharing one walk among several orders, or giving each picker a zone.</p>
+  <p data-pid="fc33cc">Order technique: <b>on two machines in a row the finish is at least the shortest first step plus all the work of the second; order the jobs so the slow machine starts soon and is never left waiting, short first steps first and short last steps last; group alike jobs and make each changeover short, since the time a machine stands idle comes off the pace.</b> Where it climbs: 18·chme orders its batches by this rule, 18·inde shares walks and zones among pickers, and taking turns at one scarce machine by a fixed rule, <a href="r04eng3.html">4·eng3</a>’s move, returns with waits that vary in 30·eng7.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng7.4.1</span><span class="ph understand">understand</span>On two machines in a row, what floor holds up the finish, and how does the order of the jobs and the grouping of alike jobs bring the finish down to it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng75">
+  <h2 class="sthead"><span class="stno">8eng75</span>Moves to Watch Out For</h2>
+  <p data-pid="895092">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{speed up the fastest step}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the line’s rate is the least of the step rates (8eng71)
+\text{shorten a job off the longest chain}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the finish does not move (8eng71)
+\text{the same number of tasks at each station}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; share the time, not the count; the beat is the longest time (8eng72)
+\text{run every step flat out}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the pile grows by the gap between the rates every hour (8eng73)
+\text{the longest first job first}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the slow machine waits; short first steps go first (8eng74)
+\text{alternate the kinds of job}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; each switch adds a changeover; group alike jobs (8eng74)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng7.5.1</span><span class="ph understand">understand</span>Which move above leaves the slow step where it was while spending effort elsewhere, and what does that effort turn into?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">8·eng7.6.1</span><span class="tagq">do</span>Choose the rates of the steps of a line, find the line’s rate and the step that sets it, and say how fast the pile in front of that step grows if every step runs flat out.</div>
+  <div class="chq"><span class="chid">8·eng7.6.2</span><span class="tagq">make</span>Make up a set of jobs with waits between them, find the longest chain, and say which jobs could run late without moving the finish, and by how much.</div>
+  <div class="chq"><span class="chid">8·eng7.6.3</span><span class="tagq">converse</span>One step of a line is never seen idle. Decide whether that proves it is the slow step, and give a reason.</div>
+  <div class="chq"><span class="chid">8·eng7.6.4</span><span class="tagq">edge</span>Say what happens to a line’s rate and its idle time as the slow step is sped up past the next slowest, and when two steps are equally slow.</div>
+  <div class="chq"><span class="chid">8·eng7.6.5</span><span class="tagq">open</span>Pick a line of steps from daily life, such as a kitchen, a queue or a washing day. Find its slow step and say how you would feed it or share its work.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r08eng6.html">← 8·eng6 · how does a weak link set the limit?</a><a href="r08eng8.html">8·eng8 · why run two streams against each other? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b8eea4">The slow step is the <b>bottleneck</b> or <b>constraint</b>, and the line’s rate its <b>throughput</b>; managing a line by its bottleneck is the <b>theory of constraints</b>, and a line whose rate is its least step rate obeys the same rule as a <b>weakest link</b>. The longest chain of waits is the <b>critical path</b>, found by the <b>critical path method</b>, and the time a job off it may run late is its <b>float</b> or <b>slack</b>. The beat is the <b>cycle time</b>, and the beat set by the sales rate the <b>takt time</b>; sharing tasks among stations is <b>assembly line balancing</b>, and the share of time stations stand idle is the <b>balance delay</b>. The pile between steps is <b>work in progress</b>; making only into an emptied place is a <b>pull system</b>, run with <b>kanban</b> cards in <b>just-in-time</b> production, and capping all the work on the floor is <b>CONWIP</b>. That a piece waits the pile over the rate is <b>Little’s law</b>. Two machines in a row are a two-machine <b>flow shop</b>, the finish its <b>makespan</b>, and the ordering rule <b>Johnson’s rule</b>. Shortening changeovers is <b>setup reduction</b> or <b>single-minute exchange of die</b> (SMED); grouping alike parts is <b>group technology</b>, and sharing walks in a warehouse is <b>batch picking</b> and <b>zone picking</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ce96c7">The worked cases come from a sweep of United States patents read by grant year from the patent office’s own <i>Official Gazette</i>; each rests on that one record, and the sweep’s case lines do not carry the inventors’ names, so each is not yet revisited: heel-seat-nailing machine (1917); apparatus for producing composite filaments (1966); phase adjusting apparatus of a sheet-fed rotary printing press (1984); apparatus for loading spare wheels on vehicle bodies (1988); systems for capturing telephonic mass responses (1990); electronic component mounting apparatus (1991); solid state imager with a matrix of arrays (1993). Older roots: Henry Ford’s company ran a moving assembly line from 1913 (not yet revisited). S. M. Johnson published the two-machine ordering rule in 1954 (not yet revisited). James Kelley and Morgan Walker set out the critical path method in 1957 to 1959 (not yet revisited). John Little proved the pile over the rate rule in 1961 (not yet revisited). Taiichi Ohno built the kanban pull system at Toyota from the late 1940s to the 1960s (not yet revisited), and Shigeo Shingo the quick changeover (not yet revisited). Eliyahu Goldratt named the theory of constraints in 1984 (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

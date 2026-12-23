@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13·eng8 · How Smooth Is Smooth?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r13eng7.html">← 13·eng7 how are two machines kept in step?</a><a href="r13eng9.html">next: 13·eng9 how is a release held back? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">13·eng8 · engineering</span></div>
+  <h1>How Smooth Is Smooth?</h1>
+  <p data-pid="fb2c0f">How smooth is smooth? A lift that starts without a knock, a plate so flat that another slides on it on a film of air, a clock whose ticks fall evenly: each is called smooth, and each is smooth to a different degree. Inventors met smoothness with one move again and again: name what may change, and put a limit on how fast it may change, up to the order the job can feel. In motion it is position, speed, the push and the rate of the push; on a surface it is height over a length; in time it is the spacing of ticks. This page follows the move through patents from the 1870s to the 1990s, using 13a’s slope, 13b’s rule that a slope means no gap, and 13n’s units of a rate.</p>
+  <p class="gesture" data-pid="65f6f2">Ask what the job feels: a jump in place, a jump in speed, a jump in the push, or only a jump in the push’s rate. Each is the slope of the one before. Then name the degree of smoothness the job needs, and write it as a limit: how far a quantity may change over a step of time or length, and nothing jumps below that order.</p>
+</header>
+
+<section class="class step" data-step="13eng81">
+  <h2 class="sthead"><span class="stno">13eng81</span>Smooth Motion Has Degrees: Place, Speed, Push and Jerk</h2>
+  <p data-pid="32371b">Randy rides a lift that speeds up from rest. Its place is a function of time; the speed is the slope of the place (13a), the acceleration is the slope of the speed, and the rate at which the acceleration changes is the slope of that. If the acceleration leaps at once from nothing to its full value, the acceleration has a gap at that instant, so it has no slope there (13b), and Randy feels a knock in the knees. If it climbs to full over half a second, the knock becomes a gentle lean.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s lift">
+v = s^{\prime},\ a = v^{\prime},\ j = a^{\prime} @@ each the slope of the one before
+\text{m},\ \tfrac{\text{m}}{\text{s}},\ \tfrac{\text{m}}{\text{s}^2},\ \tfrac{\text{m}}{\text{s}^3} @@ units (13n1)
+a: 0 \to 1 \tfrac{\text{m}}{\text{s}^2} \text{ in } \tfrac{1}{2} \text{ s} @@ a ramp, not a step
+\htmlClass{new}{j = \tfrac{1}{1/2} = 2 \tfrac{\text{m}}{\text{s}^3}} @@ the ramp’s slope
+  </pre>
+  <p data-pid="9d8a43">From here on, the <i>jerk</i> is the rate of change of acceleration, and a motion is <i>smooth to the push</i> when its place, its speed and its acceleration all go without gaps. A gap in place is a teleport and cannot happen; a gap in speed is a blow, a hammer on an anvil; a gap in acceleration is a knock, felt in a lift and heard in a cam; a gap in jerk is felt only by fine work. Each step down the chain is a finer degree of smooth.</p>
+  <p data-pid="6a89d3">A printing press of 1871 made its heavy bed compress trapped air at the end of each stroke, so it reversed without a blow. An apparatus for tilting coal wagons of 1874 let a counterweight’s rope pay off before the load grounded, so the stop was eased, not struck. A rotary saw on a travelling carriage of 1952 let a powered drive own the swing at each reversal, so the cut was set by control, not by jerks. An engine timing control of 1989 shaped its push in time as the driver pressed the pedal, to suppress the jerking of the car. A machine axis that rounds every corner of its acceleration into a ramp does the same (<a href="r13inde2.html">13·inde2</a>, 13inde22).</p>
+  <p data-pid="8a14ac">Degree-of-motion technique: <b>place, speed, acceleration and jerk are each the slope of the one before; name the highest of these the job can feel, keep every one below it free of gaps, and put a limit on the size of that one, so a blow becomes a push and a knock becomes a lean.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng8.1.1</span><span class="ph understand">understand</span>Why is a motion whose acceleration leaps felt as a knock, and how does naming the highest rate a job can feel set the degree of smooth it needs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng82">
+  <h2 class="sthead"><span class="stno">13eng82</span>Never Start, Never Stop</h2>
+  <p data-pid="f81dd6">Claire’s packing line once stopped each carton at every station, filled it and sent it on. Every stop and start was a speed changed, so every station gave the carton and its contents a push and a knock. Claire rebuilt the line so the cartons never stop: they move at one steady speed, and each tool rides beside a carton while it works, then springs back for the next.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a carton at one steady speed">
+s = 0.5\,t \text{ m} @@ place against time
+v = 0.5 \tfrac{\text{m}}{\text{s}} @@ the slope: the same everywhere
+\htmlClass{new}{a = 0,\ j = 0} @@ the slope of a constant (13d)
+  </pre>
+  <p data-pid="a727cc">From here on, <i>steady running</i> means every heavy part moves at one speed and each job is done on the move. A steady speed has no acceleration at all, so it is the smoothest motion there is; only the light tools start and stop. An apparatus for raising and moving earth of 1890 kept one rope always moving and let each carrier grip or let go, so only the grips started and stopped. Apparatus for making semiconductor devices of 1963 fed stackable jigs from a magazine, so the work ran without a halt per piece. A continuous still of 1985 squeezed its solids into a moving plug that kept the vessel closed while they passed through.</p>
+  <p data-pid="40122c">Steady-running technique: <b>the smoothest motion has no change of speed at all; keep the heavy parts at one steady speed and do each job on the move, so only light parts start and stop and their knocks stay small.</b> Packing lines whose cartons never stop are <a href="r13inde4.html">13·inde4</a>’s (13inde42).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng8.2.1</span><span class="ph understand">understand</span>Why is a motion at one steady speed the smoothest there is, and what does a line gain by letting only its light parts start and stop?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng83">
+  <h2 class="sthead"><span class="stno">13eng83</span>A Smooth Surface Is a Band</h2>
+  <p data-pid="ecb3c8">Evita needs a flat plate to check parts on. No face is perfectly flat, so Evita asks how flat: whether the whole face fits between two parallel planes a set distance apart. That distance is the band of flatness. Separately, over a short length, small bumps left by the tool make the face rough or fine; their size is the finish.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s plate, height h along it">
+\text{flatness: all of } h \text{ in a band of } 5\ \mu\text{m} @@ over the whole face
+\text{finish: bumps under } 0.4\ \mu\text{m} @@ over a short length
+\htmlClass{new}{\tfrac{5\ \mu\text{m}}{500 \text{ mm}} = 0.01 \tfrac{\mu\text{m}}{\text{mm}}} @@ a limit on the slope of h
+  </pre>
+  <p data-pid="f7b4b8">From here on, a <i>flatness band</i> is the gap between the two closest parallel planes that hold a whole face, and the <i>finish</i> is the size of the small bumps over a short length. Both are limits on how fast height may change along the face: a band over a long length, and a band over a short one. A wavy face can pass on finish and fail on flatness, and a rough face the other way.</p>
+  <p data-pid="c5cba8">Flat is made by rubbing. Two plates rubbed together can wear into a dome and a hollow that fit each other; with three plates rubbed in pairs in turn, the only shape that fits all three ways is flat. Lapping rubs a part on a flat plate with a fine grit until the high spots are gone. Paint makers set finish by recipe: a paint of 1938 put wax in a flat paint so rubbing would raise a sheen, and a coating of 1965 dissolved a polymer that roughened the film as it dried, so the dullness was set by the amount.</p>
+  <p data-pid="d618ce">Surface-band technique: <b>name a surface’s smoothness as two bands: flatness, the gap between the closest parallel planes that hold the whole face, and finish, the size of the bumps over a short length; check both against a reference made flat by rubbing three in turn.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng8.3.1</span><span class="ph understand">understand</span>Why is the smoothness of a surface named by two bands, one over the whole face and one over a short length, and how can three plates make each other flat?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng84">
+  <h2 class="sthead"><span class="stno">13eng84</span>Smooth Time: Even Ticks, One Measure, and Where It Climbs</h2>
+  <p data-pid="ac385f">Joy’s practice clock should tick once a second. Each tick lands a little early or late. The wobble of each tick about where an even beat would put it is its jitter; a steady gain or loss is drift, which is 13·eng7’s (13eng71).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>tick</th><th>when it came</th><th>off the even beat</th></tr>
+    <tr><th>first</th><td>1.002 s</td><td>2 ms late</td></tr>
+    <tr><th>second</th><td>1.998 s</td><td>2 ms early</td></tr>
+    <tr><th>third</th><td>3.001 s</td><td>1 ms late</td></tr>
+    <tr><th>fourth</th><td>4.000 s</td><td>on the beat</td></tr>
+  </table></div>
+  <p data-pid="adb3c9">From here on, <i>jitter</i> is the band within which each tick falls about the even beat; here 4 ms from earliest to latest. An oscillator system of 1971 measured its own phase wobble and corrected it, so the loop that held its pace did not add jitter of its own. A steady beat that paces work is <a href="r05eng21.html">5·eng21</a>’s, and keeping two beats together is <a href="r13eng7.html">13·eng7</a>’s.</p>
+  <p data-pid="901c5b">One measure fits all three: the most a quantity may change over a step. In motion the step is time and the quantity is place, speed, push or jerk; on a surface the step is length and the quantity is height; in time the step is one tick and the quantity is its spacing. A design names the quantity, the step and the band, and smooth means inside it.</p>
+  <p data-pid="d401fb">Even-beat technique: <b>name the smoothness of a beat by its jitter, the band within which each tick falls about an even beat, apart from its drift; and for every kind of smooth, write the limit as the most a named quantity may change over a named step.</b></p>
+  <p data-pid="215cd7">Where it climbs: rung 32 reads smoothness as how fast a shape’s wiggles turn, so a limit on fast wiggles is a limit on roughness. Cams whose push has no gaps are 15·mech’s (15mech5); a road or track that eases into a bend with a curve whose bend grows steadily is 21·cvl’s (21cvl9); never stopping the part and letting the tools ride beside it is 25·inde’s (25inde3), and once a part’s facing is won, a shaped nest keeps it (25inde7).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng8.4.1</span><span class="ph understand">understand</span>How can the smoothness of a motion, a surface and a beat all be written as one kind of limit, and why is jitter told apart from drift?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng85">
+  <h2 class="sthead"><span class="stno">13eng85</span>Moves to Watch Out For</h2>
+  <p data-pid="2e2a94">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{smooth means no limit needed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; smooth has degrees; name the quantity and its band (13eng84)
+\text{speed has no gaps, so no knock}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a leap in acceleration still knocks; check each slope in turn (13eng81)
+\text{stop each part at every station}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; every stop is a knock; keep heavy parts steady, work on the move (13eng82)
+\text{a fine finish means a flat face}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; finish is the short band, flatness the long one; check both (13eng83)
+\text{rub two plates to make one flat}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; two can wear to a dome and a hollow; rub three in turn (13eng83)
+\text{jitter and drift are one number}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; drift is a steady slope; jitter is the wobble about it (13eng84)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng8.5.1</span><span class="ph understand">understand</span>Which move above can leave a part wavy though it passes one check, and what second check finds it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">13·eng8.6.1</span><span class="tagq">do</span>Ride a lift or a bus and notice when the start knocks and when it leans. Say which rate jumped in each case.</div>
+  <div class="chq"><span class="chid">13·eng8.6.2</span><span class="tagq">make</span>Make up a ramp of acceleration: choose its top value and how long it takes to reach it, and find the jerk with its units.</div>
+  <div class="chq"><span class="chid">13·eng8.6.3</span><span class="tagq">converse</span>A plate fits a second plate with no gap anywhere. Decide whether that shows the plate is flat, and give a reason.</div>
+  <div class="chq"><span class="chid">13·eng8.6.4</span><span class="tagq">edge</span>Say what happens to the jerk as a ramp of acceleration is made shorter and shorter, and what the rider feels at the end of that.</div>
+  <div class="chq"><span class="chid">13·eng8.6.5</span><span class="tagq">open</span>A tighter band of smoothness costs time and money. Say how you would choose the band a job truly needs.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r13eng7.html">← 13·eng7 · how are two machines kept in step?</a><a href="r13eng9.html">13·eng9 · how is a release held back? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="dd4977">The rate of change of acceleration is <b>jerk</b>; a motion whose place has as many slopes without gaps as needed is called smooth of that <b>class</b>, its <b>continuity</b> or <b>order of smoothness</b>. A move whose acceleration is ramped is an <b>S-curve</b> or <b>jerk-limited motion profile</b>; a cam with no gaps in its push uses a <b>cycloidal</b> or <b>polynomial</b> rise. A curve that eases a road or track into a bend is a <b>transition curve</b> or <b>easement</b>, often an <b>Euler spiral</b> or <b>clothoid</b>. Steady running is <b>continuous motion</b>, as against <b>intermittent motion</b>, and the tools that ride beside the work are a <b>flying</b> station. Flatness is a <b>flatness tolerance</b> in <b>geometric dimensioning and tolerancing</b>; finish is <b>surface roughness</b>, given as <b>Ra</b>; the reference is a <b>surface plate</b>, made by the <b>three-plate method</b> and by <b>lapping</b> and <b>scraping</b>. The wobble of ticks is <b>jitter</b>, the steady gain <b>drift</b>, and a slow wander between them <b>wander</b> or <b>phase noise</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="5950b0">The worked cases come from a sweep of patent records sorted by why each change works; the year is the grant year as read in the sweep, most from the United States patent office’s own <i>Official Gazette</i>, the 1874 one from the British record, and the sweep gives no inventors for them, so each rests on that one record and is not yet revisited. Printing-press, 1871; apparatus for tilting coal wagons, 1874; apparatus for raising and moving earth, 1890; paint, 1938; rotary saw on a travelling carriage, 1952; apparatus for manufacture of semiconductor devices, 1963; pigmented coating composition, 1965; oscillator system, 1971; continuous still, 1985; spark ignition timing control with suppression of jerking, 1989 (not yet revisited). The three-plate method for making flat surfaces is credited to Joseph Whitworth, who described it in 1840 (not yet revisited). Transition curves for railways were laid out in the nineteenth century, the clothoid form described by Arthur Talbot in 1890 (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

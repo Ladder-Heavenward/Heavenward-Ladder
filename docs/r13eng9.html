@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13·eng9 · How Is a Release Held Back?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r13eng8.html">← 13·eng8 how smooth is smooth?</a><a href="r13concl.html">next: 13·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">13·eng9 · engineering</span></div>
+  <h1>How Is a Release Held Back?</h1>
+  <p data-pid="a8e871">How is a release held back? A tank that must not empty in a rush, a pipe that must not run backwards, a boiler that must not hold more pressure than its shell can bear, a storm that must not reach the town all at once: each holds something that will leave as fast as the way out allows. Inventors met this with one move again and again: limit the way out. A small hole or nozzle sets the most that can pass, a valve shuts on the wrong flow or lets only the excess go, and a catch basin holds what does escape and lets it go slowly. This page follows the move through patents from the 1870s to the 1990s, using 13a’s slope as a rate and 13n’s units of a rate.</p>
+  <p class="gesture" data-pid="ae9981">Ask what is held, and every way it can leave. The level changes at the rate in less the rate out. Then limit each way out: set the most it can pass, shut it on the wrong flow, or catch what passes and let it go at a rate the next thing can take.</p>
+</header>
+
+<section class="class step" data-step="13eng91">
+  <h2 class="sthead"><span class="stno">13eng91</span>A Level Changes at In Minus Out</h2>
+  <p data-pid="7ac51d">Terry fills a water tank from a hose while a tap below draws from it. The amount in the tank is a function of time, and its slope (13a) is the rate it changes: the rate in less the rate out. While the hose beats the tap, the tank fills; when the tap beats the hose, it drains, however full it is.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s tank">
+V^{\prime} = \text{in} - \text{out} @@ the slope of the amount
+30 - 10 = 20 \tfrac{\text{L}}{\text{min}} @@ hose beats tap: filling
+\htmlClass{new}{10 - 30 = -20 \tfrac{\text{L}}{\text{min}}} @@ tap beats hose: draining
+  </pre>
+  <p data-pid="da8731">From here on, a <i>store</i> is anything that holds an amount, a tank, a pipe full of oil, a boiler of steam, a valley in a storm, and its <i>way out</i> is every path by which the amount can leave. Water in, water out is <a href="r08cvl3.html">8·cvl3</a>’s budget (8cvl31), and a store that fills slowly and empties fast is <a href="r05eng6.html">5·eng6</a>’s. Here the question turns round: how to make it empty slowly.</p>
+  <p data-pid="7b550f">In-minus-out technique: <b>a store’s amount changes at the rate in less the rate out, in units of amount over time; so to hold a release back, look at every way out and limit the rate it can pass.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng9.1.1</span><span class="ph understand">understand</span>Why does a store’s amount change at the rate in less the rate out, and why does limiting the way out slow its release?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng92">
+  <h2 class="sthead"><span class="stno">13eng92</span>Limit the Way Out: Holes, Limiters and Weirs</h2>
+  <p data-pid="2c72e9">Jean keeps 600 litres of rainwater for the garden and wants it to last through a dry spell, not run off in an afternoon. A plain tap lets it out as fast as the pressure of the water above drives it. A flow limiter in the line, a small sleeve that narrows as the push grows, holds the flow near one rate whatever the level.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s tank and limiter">
+\text{time to empty} = \tfrac{\text{amount}}{\text{rate}} @@ when the rate is held
+\tfrac{600 \text{ L}}{20 \text{ L a min}} = 30 \text{ min} @@ units check (13n1)
+\htmlClass{new}{\tfrac{600 \text{ L}}{2 \text{ L a min}} = 300 \text{ min}} @@ a tenth of the rate
+  </pre>
+  <p data-pid="aef6ad">From here on, a <i>limiting outlet</i> is a narrowing that sets the most that can pass: an orifice, a small hole; a nozzle, a shaped narrowing; a flow limiter, which holds one rate whatever the push; or a weir, a low wall the flow must spill over, whose height sets the level behind it. Through a plain hole the flow falls as the level falls, so the store empties ever more slowly; a store that drains by its own level is rung 24’s.</p>
+  <p data-pid="3e775d">A counterpressure cylinder for lowering ice of 1893 tied a heavy load to a piston that had to push air out through a small opening, so the escaping air set the lowering speed with no brake to wear. A humidifying apparatus of 1933 stepped its trays with overflow weirs, so each tray spilled into the next from one inlet. A refrigerant flow control of 1950 dropped pressure with a long narrow tube and no moving part. A brake pressure modulator of 1973 passed the pressure through a small hole so it rose gently after a release. A drive for a food slicer of 1981 used a flow limit in its oil to set the conveyor’s speed. Many small narrowings in turn are <a href="r05eng16.html">5·eng16</a>’s, and a delay made by a rate through a hole is <a href="r13eng6.html">13·eng6</a>’s.</p>
+  <p data-pid="662adc">Limiting-outlet technique: <b>put a narrowing in the way out that sets the most that can pass: a hole or nozzle for a rate that falls with the push, a flow limiter for a rate held whatever the push, a weir for a level held behind a wall; when the rate is held, the time to empty is the amount over the rate.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng9.2.1</span><span class="ph understand">understand</span>Why does a held rate make the time to empty the amount over the rate, and how does a plain hole differ from a flow limiter as the store runs low?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng93">
+  <h2 class="sthead"><span class="stno">13eng93</span>Shut the Wrong Flow, Let Only the Excess Go</h2>
+  <p data-pid="352d4a">Claire’s workshop air line runs from a compressor tank to the tools. Three things can go wrong: air can run back into the compressor when it stops, a hose can split and empty the tank in a rush, and the tank can be pumped past what its shell can bear. Claire fits a valve for each.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>what goes wrong</th><th>the valve</th><th>what it does</th></tr>
+    <tr><th>flow runs backwards</th><td>one-way valve</td><td>shuts on back flow</td></tr>
+    <tr><th>a hose splits</th><td>surge valve</td><td>shuts when flow leaps</td></tr>
+    <tr><th>pressure climbs</th><td>relief valve</td><td>lets only the excess go</td></tr>
+  </table></div>
+  <p data-pid="5e4918">From here on, a <i>one-way valve</i> lets flow pass forward and shuts on any back flow; a <i>surge valve</i> stays open at a normal draw and slams shut when the flow leaps past a set rate, as it does when a line breaks; a <i>relief valve</i> stays shut until the pressure passes a set value and then lets out only what is above it. Each is held by the flow or the pressure it limits, which is <a href="r13eng3.html">13·eng3</a>’s move.</p>
+  <p data-pid="68be97">A pump of 1874 arranged its parts so the pressure they already made prevented back flow. A boiler pressure indicator of 1878 drove its dial and its safety valve from one sensing piston. An oil stove of 1880 pressed air into its tank by hand through a one-way valve, so the trapped pressure lifted the oil to the burner. A steam engine of 1911 put an adjustable spring valve in the bypass of a closed outlet, so it vented only above the set pressure. A snow plough cylinder of 1975 held its blade by oil that escaped above a set pressure, so a hard blow tripped it instead of breaking it. A hot water circulating system of 1991 let heating push water out through one-way valves, so the heat itself drove the circulation.</p>
+  <p data-pid="3ab2f1">Wrong-flow technique: <b>shut the way out against the flow that should never pass: a one-way valve against back flow, a surge valve against a flow that leaps past its normal rate, and a relief valve that opens above a set pressure and lets out only the excess.</b> A relief valve is a weak link that resets, <a href="r08eng6.html">8·eng6</a>’s (8eng64); one-way valves in a plant drawing are <a href="r05chme3.html">5·chme3</a>’s (5chme32), and valves chosen by their job in house water are <a href="r09cvl2.html">9·cvl2</a>’s (9cvl24).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng9.3.1</span><span class="ph understand">understand</span>Why does each of the three valves shut or open on a different sign, and why does a relief valve let out only the excess?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng94">
+  <h2 class="sthead"><span class="stno">13eng94</span>Catch What Escapes, and Where It Climbs</h2>
+  <p data-pid="51ef1f">A storm falls on Sarah’s town. The roofs and roads shed water at 300 litres a second for 20 minutes, and the stream below can take only 100. Sarah’s town digs a pond that fills during the storm and drains through a small outlet that passes 100 litres a second at most.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s pond">
+V^{\prime} = 300 - 100 = 200 \tfrac{\text{L}}{\text{s}} @@ while the storm lasts
+200 \times 1200 \text{ s} = 240\,000 \text{ L} @@ held at the peak: 240 m³
+\tfrac{240\,000 \text{ L}}{100 \text{ L a s}} = 2400 \text{ s} @@ forty minutes to drain
+\htmlClass{new}{\text{stream: } 100 \text{ not } 300 \tfrac{\text{L}}{\text{s}}} @@ the peak is cut
+  </pre>
+  <p data-pid="9394f1">From here on, a <i>catch</i> is a store placed after a way out, to hold what escapes and let it go at a rate the next thing can take: a drip pan under a machine, a bund, a low wall round an oil tank sized to hold all the largest tank holds and a margin more, a catch basin at a drain, a detention pond after a town. A catch does not stop the release; it changes its rate, spreading the same amount over a longer time.</p>
+  <p data-pid="ffe4b2">Catch technique: <b>where a release cannot be stopped, place a store after it, sized to hold the most that can escape, and empty it through a limiting outlet; the outflow is held to the outlet’s rate, and the store holds the rest until the peak has passed.</b> How much rain a catchment gives is <a href="r09cvl.html">9·cvl</a>’s, and a soakaway sized to fill and drain is <a href="r13cvl.html">13·cvl</a>’s (13cvl7).</p>
+  <p data-pid="07392a">Where it climbs: a pond whose outflow grows with its own level, and a flood wave led through such a pond, are rung 24’s, where the rate depends on the amount. Relief valves in oil drives are <a href="r08auto2.html">8·auto2</a>’s and <a href="r09mech.html">9·mech</a>’s; a weir that parts oil from water is <a href="r08chme15.html">8·chme15</a>’s; a dose held to the flow by a relief valve is <a href="r05chme25.html">5·chme25</a>’s; a relief valve that caps a pump’s push is <a href="r13auto4.html">13·auto4</a>’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng9.4.1</span><span class="ph understand">understand</span>Why does a store placed after a release cut the peak downstream without stopping the release, and what sets how large it must be?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng95">
+  <h2 class="sthead"><span class="stno">13eng95</span>Moves to Watch Out For</h2>
+  <p data-pid="37c34d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a full store cannot drain fast}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it drains at the rate out less the rate in, however full (13eng91)
+\text{time to empty, rate over amount}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the units fail; it is the amount over the held rate (13eng92)
+\text{a plain hole holds one rate}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; its flow falls as the level falls; a limiter holds the rate (13eng92)
+\text{a relief valve that lets all out}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it should open above a set pressure and let only the excess go (13eng93)
+\text{one valve against back flow and burst}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a one-way valve does not shut on a leap forward; fit a surge valve (13eng93)
+\text{a pond the size of one hour’s rain}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; size it for the most held: in less out over the whole peak (13eng94)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng9.5.1</span><span class="ph understand">understand</span>Which move above lets a broken line empty its store, and which valve should have been fitted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">13·eng9.6.1</span><span class="tagq">do</span>Find a store at home that is kept from releasing too fast, a cistern, a kettle or a bottle. Name its way out and what limits it.</div>
+  <div class="chq"><span class="chid">13·eng9.6.2</span><span class="tagq">make</span>Make up a storm and a pond: choose the rate in, the outlet’s rate and how long the storm lasts, and find how much the pond must hold.</div>
+  <div class="chq"><span class="chid">13·eng9.6.3</span><span class="tagq">converse</span>A store took exactly the amount over the rate to empty. Decide whether that shows its outlet held one rate, and give a reason.</div>
+  <div class="chq"><span class="chid">13·eng9.6.4</span><span class="tagq">edge</span>Say what happens to a catch when the rate in falls to the outlet’s rate, and when the storm lasts far longer than planned.</div>
+  <div class="chq"><span class="chid">13·eng9.6.5</span><span class="tagq">open</span>A smaller outlet cuts the peak downstream but needs a larger store. Say how you would choose between them for a place you know.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r13eng8.html">← 13·eng8 · how smooth is smooth?</a><a href="r13concl.html">13·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="720198">A store’s rate rule is a <b>mass balance</b> or <b>continuity equation</b>. A hole that sets a flow is an <b>orifice</b>, and a flow set by a hole an <b>orifice flow</b>; a part that holds one rate is a <b>flow limiter</b>, <b>flow restrictor</b> or <b>flow regulator</b>; a wall spilled over is a <b>weir</b>; a long narrow tube for a pressure drop is a <b>capillary tube</b>. A one-way valve is a <b>check valve</b> or <b>non-return valve</b>; a surge valve is an <b>excess flow valve</b>; a relief valve, on a boiler a <b>safety valve</b>, is a <b>pressure relief valve</b>. A drip pan is a <b>drip tray</b>; a wall round a tank is a <b>bund</b> or <b>secondary containment</b>; a store after a town is a <b>detention basin</b> or <b>attenuation pond</b>, a <b>retention basin</b> when it keeps water for good, and a drain’s pit is a <b>catch basin</b>. Cutting a flood peak by a store is <b>peak attenuation</b>, and following it through is <b>flood routing</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="2cfc82">The worked cases come from a sweep of patent records sorted by why each change works; the year is the grant year as read in the sweep, most from the United States patent office’s own <i>Official Gazette</i>, and the sweep gives no inventors for them, so each rests on that one record and is not yet revisited. Pump, 1874; boiler pressure indicator with safety valve, 1878; oil-stove, 1880; counterpressure cylinder for ice-lowering, 1893; steam-engine, 1911; humidifying apparatus, 1933; refrigerant flow control, 1950; brake pressure modulator, 1973; shock absorbing hydraulic cylinder for snow plows, 1975; food slicers, 1981; hot water circulating system, 1991 (not yet revisited). The weighted safety valve on a steam vessel is credited to Denis Papin for the steam digester of 1679 (not yet revisited). Bunds are commonly sized to hold a tenth more than the largest tank inside them (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·eng12 · How Is a Fault Traced to Its Cause?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04eng11.html">← 4·eng11 how do a few switches pick one of many?</a><a href="r04concl.html">next: 4·∎ counting is an object, so induction works →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">4·eng12 · engineering</span></div>
+  <h1>How Is a Fault Traced to Its Cause?</h1>
+  <p data-pid="7a0757">How is a fault traced to its cause? A string of lamps goes dark, a radio link goes quiet, a brake pipe loses pressure, a machine stops. The sign shows up in one place and the cause sits in another, among many parts that could each be to blame. Testing them one by one works, and takes as many tests as there are parts. Sort two centuries of patents by why each change works, and one move recurs from the 1950s to the 1990s: test so that each answer throws away as many suspects as it can. Test at the middle of a chain and keep only the bad half; look first where the fault is likely or the test is cheap; and pin the answer from both sides before trusting it. This page counts the suspects with 4k’s counts and the tests with 4g’s powers. It goes with <a href="r04eng10.html">4·eng10</a>, where copies vote to blame one, <a href="r04eng5.html">4·eng5</a>, where a machine catches its own slips, and <a href="r01eng2.html">1·eng2</a>, where a flag stays up to say which part failed.</p>
+  <p class="gesture" data-pid="ec76ca">First list every part that could cause the sign you see. Then, before each test, ask how many suspects each answer would leave, and choose the test whose worse answer leaves the fewest. When one suspect is left, check it from both sides before you replace anything.</p>
+</header>
+
+<section class="class step" data-step="4eng121">
+  <h2 class="sthead"><span class="stno">4eng121</span>The Sign Is Far From the Cause</h2>
+  <p data-pid="373253">Mike’s string of garden lamps goes dark, all of it at once. The lamps are joined one after another, so the current passes through every lamp and every joint in turn; one broken lamp or loose joint stops it for all. The sign is the same everywhere along the string, so it says nothing about where the break is. From here on, the <i>suspects</i> are the parts whose failure could give the sign you see.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s lamps, made-up teaching values">
+\text{lamps } \{L_1, \dots, L_{16}\} @@ 16 members (4k2)
+\text{joints } \{J_1, \dots, J_{16}\} @@ 16 members
+16 + 16 = 32 \text{ suspects} @@ separate piles add (4k5)
+\htmlClass{new}{\text{one by one: up to } 32 \text{ tests}} @@ too many
+  </pre>
+  <p data-pid="efbff3">The patents show the same gap between sign and cause. Fault locating for radio relay systems, patented in 1950, faced a long chain of stations where a fault anywhere silenced the far end; each station tagged a test signal with its own mark, so the bad link could be named from one place. An apparatus for detecting emergency venting of a brake pipe, of 1973, could see only the flow at the locomotive, and read a far-off opening from a flow too fast for ordinary use.</p>
+  <p data-pid="837b8e">Listing the suspects is the first step and is easy to skip. A list that leaves out the true cause sends every later test the wrong way; a list that names parts that could not give this sign wastes tests on them. Write down only the parts that could give the sign, and all of them.</p>
+  <p data-pid="177fa8">Suspect technique: <b>a sign can show far from its cause, so before testing, list as suspects every part whose failure could give the sign you see, and only those; the count of suspects is what each later test must cut down.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng12.1.1</span><span class="ph understand">understand</span>Why must the list of suspects be made before any test, and what goes wrong if it leaves out a part or adds one that could not give the sign?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng122">
+  <h2 class="sthead"><span class="stno">4eng122</span>Halve the Chain</h2>
+  <p data-pid="6318cd">Mike takes a lamp tester and checks whether current reaches the middle of the string, after the eighth lamp. If it does, the break lies in the second half; if not, in the first. Either answer throws away half the string. He tests the middle of the half that is left, and again, and again. From here on, a <i>middle test</i> is a test at the middle of the suspects still left, which keeps only the half that holds the fault.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s lamps, one middle test each line">
+16 = 2 \times 8 @@ test after the eighth
+8 = 2 \times 4 @@ keep the bad half
+4 = 2 \times 2 @@ 
+2 = 2 \times 1 @@ 
+\htmlClass{new}{2^4 = 16 \text{ lamps in } 4 \text{ tests}} @@ powers (4g4)
+  </pre>
+  <p data-pid="f06b23">Each test doubles the number of suspects the tests together can search. One test settles two, two tests settle four, and n tests settle 2 to the n. So a string of 1024 lamps, which could take over a thousand tests one by one, takes ten middle tests. If the count is not a power of two, take n with 2 to the n at least the count (4h), and that many tests will do.</p>
+  <pre class="lines" data-k="ember" data-label="this page: tests needed">
+2^{10} = 1024 @@ 10 middle tests
+16 < 20 \le 32 = 2^5 @@ a string of 20
+\htmlClass{new}{n \text{ tests reach } 2^n \text{ suspects}} @@ 
+  </pre>
+  <p data-pid="d028ad">A long chain is easier to halve if a test point is built in at every link. A pulse regenerator system with fault location facilities, of 1963, rebuilt the signal at each link of a long line and let each link be tested from the end, so the search could jump straight to any middle.</p>
+  <p data-pid="0eb7be">Middle-test technique: <b>along a chain whose fault shows at the end, test at the middle of the suspects left and keep only the half that holds the fault; each test doubles the reach, so n tests search 2 to the n suspects, and building a test point into every link lets any middle be tested.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng12.2.1</span><span class="ph understand">understand</span>Why does testing at the middle of a chain reach so many more suspects than testing one by one, and how does the reach grow with each test?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng123">
+  <h2 class="sthead"><span class="stno">4eng123</span>Likely and Cheap First, or Split by a Property</h2>
+  <p data-pid="4f4bc5">Jean’s bicycle lamp will not light. It could be the bulb, the battery, the switch or the wire, but in her past rides the battery ran flat far more often than anything else broke, and it takes a moment to swap. She tries a fresh battery first. From here on, the <i>order of tests</i> is the list of which suspect to test first, second and so on.</p>
+  <p data-pid="d37fb4">Halving is best when every suspect is as likely as every other and every test costs the same. When they are not, put first the suspect most likely to be guilty, and among those alike, the one cheapest to test. A tally of past faults, sorted from most to least, says which are likely: a few causes usually give most of the faults.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s lamp, past faults, made-up teaching values">
+\text{battery } 12,\ \text{bulb } 5,\ \text{wire } 2,\ \text{switch } 1 @@ tally, sorted (4h)
+12 + 5 = 17 \text{ of } 20 @@ the first two
+\htmlClass{new}{\text{test battery, then bulb}} @@ the order of tests
+  </pre>
+  <p data-pid="c0c3d8">A test need not cut by place. It can ask of every suspect at once whether it has some property, such as whether it fails only when warm, and split them by the yes and the no. A question that splits the suspects in half is as good as a middle test, and n such questions settle 2 to the n, the same doubling as <a href="r04eng11.html">4·eng11</a>’s switches. A computer sewing machine of 1985 asked its user yes or no questions aloud, and took the next question from each answer.</p>
+  <p data-pid="685be7">Other patents split by a property. A Hall effect tester for heated window grids, of 1983, found breaks in fine heating lines by the field the current makes, with no touch. A self-testing device for integrated circuits, of 1992, tested all the parts together instead of one by one.</p>
+  <p data-pid="f84711">Order technique: <b>when suspects are not alike, test first the one most likely to be guilty and, among those alike, the one cheapest to test; a tally of past faults says which are likely; and a yes or no question about a property can split the suspects as well as a middle test, so n such questions settle 2 to the n.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng12.3.1</span><span class="ph understand">understand</span>When is halving the chain not the best first test, and how can a question about a property do the work of a test at a place?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng124">
+  <h2 class="sthead"><span class="stno">4eng124</span>Pin It From Both Sides, and Where It Climbs</h2>
+  <p data-pid="1f9463">Sarah’s garden hose is buried along a path, with a tap at every joint. Water flows at the third tap and not at the seventh. So the leak lies after the third joint and at or before the seventh. From here on, the <i>good bound</i> is the last place a test came out good, and the <i>bad bound</i> is the first place a test came out bad; the fault lies between them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s hose">
+3 < \text{fault} \le 7 @@ good bound, bad bound (4h)
+\text{test at } 5:\ \text{good} @@ the good bound moves up
+\htmlClass{new}{5 < \text{fault} \le 7} @@ two suspects left
+  </pre>
+  <p data-pid="2f8c33">Every test moves one bound, and the search ends when the bounds meet. A bound from one side only proves nothing: knowing only that the fault is before the seventh joint still leaves seven suspects. The same holds for a guess. Before replacing a lamp found by halving, put it in a good string and see that string fail, and put a good lamp in its place and see the first string work. When both come out, the guess is pinned from both sides.</p>
+  <p data-pid="e73236">Asking why a part failed goes a step further than which. A worn joint may have worn because the hose bends there; replacing it without moving the bend brings the fault back. Ask why again until the answer is a cause that can be changed.</p>
+  <p data-pid="ad268b">Both-sides technique: <b>keep a good bound and a bad bound and let each test move one of them, so the fault is always pinned between the last good place and the first bad one; and check a guess from both sides, the suspect failing where all else is good and the fault gone when it is replaced, before trusting it.</b></p>
+  <p data-pid="b5d59c">Where it climbs: <a href="r04eng10.html">4·eng10</a> lets copies vote so that the odd one is blamed, and <a href="r04eng5.html">4·eng5</a> lets a machine catch a slip by a count it kept. In the subject annexes, 5·chme12 finds a hidden flow from two balances alone, 8·eng2 tallies faults to work on the vital few and asks why again and again, 9·inde8 finds two roots, why the fault was made and why it escaped the checks, 12·eng halves a chain and keeps a ledger of what goes in and out of each part, 18·inde5 tightens first the link with the largest share for the least cost, 31·mech bounds an answer from both sides, and 37·inde ranks the sources of a spread by their share.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng12.4.1</span><span class="ph understand">understand</span>Why is a bound from one side not enough, and how is a guessed cause checked from both sides before it is trusted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng125">
+  <h2 class="sthead"><span class="stno">4eng125</span>Moves to Watch Out For</h2>
+  <p data-pid="79393a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{test before listing the suspects}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; list every part that could give the sign first (4eng121)
+\text{test one by one along a long chain}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but n middle tests reach 2 to the n (4eng122)
+\text{test near one end, not the middle}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the worse answer leaves almost all the suspects (4eng122)
+\text{halve, when one suspect is far likelier}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; test the likely and cheap suspect first (4eng123)
+\text{replace a part known only from one side}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; pin the guess from both sides before trusting it (4eng124)
+\text{replace the part, not ask why it failed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the cause comes back unless it is changed (4eng124)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng12.5.1</span><span class="ph understand">understand</span>Which move above can leave almost every suspect after a test, and what test should be chosen instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·eng12.6.1</span><span class="tagq">do</span>Choose a chain of parts with one fault hidden in it, and write out the middle tests that find it, keeping the good and bad bounds at each step.</div>
+  <div class="chq"><span class="chid">4·eng12.6.2</span><span class="tagq">make</span>Make up a list of faults for some machine with a tally of how often each happened, and choose an order of tests from it.</div>
+  <div class="chq"><span class="chid">4·eng12.6.3</span><span class="tagq">converse</span>A search found a faulty part and replacing it cured the sign. Decide whether that proves the part was the cause, and give a reason.</div>
+  <div class="chq"><span class="chid">4·eng12.6.4</span><span class="tagq">edge</span>Say how many tests halving needs when there is only one suspect, and when there are no suspects at all, and what each case means.</div>
+  <div class="chq"><span class="chid">4·eng12.6.5</span><span class="tagq">open</span>Think of a time something at home stopped working. Say what the suspects were, which you tested first, and whether halving would have been quicker.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04eng11.html">← 4·eng11 · how do a few switches pick one of many?</a><a href="r04concl.html">4·∎ · counting is an object, so induction works →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e061f3">Testing the middle and keeping the bad half is the <b>half-split method</b> of <b>troubleshooting</b>; in mathematics and computing it is the <b>bisection method</b> and <b>binary search</b>. Choosing the test whose worse answer leaves the fewest suspects is <b>adaptive</b> or <b>sequential testing</b>, and a set of yes or no questions branching on each answer is a <b>decision tree</b> or <b>troubleshooting tree</b>, the game of <b>twenty questions</b>. Testing the likely and cheap first is the <b>probability-cost</b> rule of <b>fault diagnosis</b>; a sorted tally of causes is a <b>Pareto chart</b>, and the few causes behind most faults the <b>Pareto principle</b> or <b>80/20 rule</b>. A test point built into every link is <b>design for testability</b>, and a part that tests itself <b>built-in self-test</b>. Asking why again and again is the <b>five whys</b> of <b>root cause analysis</b>; checking a suspect by swapping it into a good unit is <b>swap testing</b> or <b>substitution</b>. A string of lamps that fails as one is wired in <b>series</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="225f56">The worked cases come from a sweep of United States patents read by grant year from the patent office’s own <i>Official Gazette</i>; each rests on that one record, and the sweep’s case lines do not carry the inventors’ names, so each is not yet revisited: fault locating for radio relay systems (1950); pulse regenerator system with fault location facilities (1963); apparatus for detecting emergency venting of brake pipe (1973); Hall effect tester for heated window grids (1983); computer sewing machine with response function as to the usage thereof (1985); integrated circuit self-testing device and method (1992). Older roots: halving an interval to trap a root is old, and Bernard Bolzano used it in a proof of 1817 (not yet revisited); John Mauchly described binary search in 1946 (not yet revisited); Joseph Juran named the vital few after Vilfredo Pareto in the 1940s (not yet revisited); the five whys come from Sakichi Toyoda and were spread by Taiichi Ohno (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

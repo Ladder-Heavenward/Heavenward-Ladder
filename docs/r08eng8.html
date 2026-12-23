@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8·eng8 · Why Run Two Streams Against Each Other?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r08eng7.html">← 8·eng7 why does the slowest step set the pace?</a><a href="r08eng9.html">next: 8·eng9 where should the damage go? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">8·eng8 · engineering</span></div>
+  <h1>Why Run Two Streams Against Each Other?</h1>
+  <p data-pid="e4d818">Why run two streams against each other? Milk must be cooled by water, bricks baked and cooled by air, sugar drawn out of beet by water, and gas sent through a reactor that uses only part of it each time. Each job hands something, heat or a dissolved stuff, from one stream to another, and how the two streams meet decides how much can pass. Sort two centuries of patents by why each change works, and one move recurs from the 1850s to the 1980s: run the two streams opposite ways, so the freshest of one meets the most spent of the other; send round again what one pass leaves; and, to move heat the hard way, uphill, boil a liquid where it is cold and condense it where it is warm. This page builds the move with 8g’s inequalities and 5g’s balanced equations, and goes further than <a href="r05eng3.html">5·eng3</a>, which first ran a waste stream back against the feed, and <a href="r05eng6.html">5·eng6</a>’s stores.</p>
+  <p class="gesture" data-pid="07186f">Name what passes from one stream to the other and the direction it can pass. Write, at each end of the meeting, the rule that the giver must stay ahead of the taker, and see which way of running the streams lets the most pass. Then ask what one pass leaves unused, whether it can be sent round again, and what would build up in the loop if it were.</p>
+</header>
+
+<section class="class step" data-step="8eng81">
+  <h2 class="sthead"><span class="stno">8eng81</span>Opposite Ways Let the Outlets Cross</h2>
+  <p data-pid="b0e969">Mike cools milk from the dairy by running it past well water through a long metal cooler, milk on one side of a thin wall, water on the other. The flows are equal, so what the milk loses the water gains, degree for degree, as in 5·eng3’s books. Milk comes in at 35 °C and water at 10 °C. Heat passes only from the hotter side, so at every point the milk is at least as warm as the water beside it. From here on, the <i>gap</i> at a point of the wall is the hot side’s temperature less the cold side’s, and it is never below zero.</p>
+  <p data-pid="d75b0a">Let d be the degrees the milk falls, so the water rises d. Flowing the same way, both leave at the same end, side by side, so there the milk is still at least as warm as the water.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s cooler, same way, made-up values">
+35 - d \ge 10 + d @@ outlets side by side
+\iff 25 \ge 2d \iff d \le 12.5 @@ (8g)
+\htmlClass{new}{\text{the milk never goes below } 22.5\ ^\circ\text{C}} @@ however long the cooler
+  </pre>
+  <p data-pid="ae8ba1">Flowing opposite ways, the milk leaves beside the water that is just coming in, and the water leaves beside the milk that is just coming in. Each end gives its own rule.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s cooler, opposite ways">
+35 \ge 10 + d @@ milk in beside water out
+35 - d \ge 10 @@ milk out beside water in
+\iff d \le 25 @@ both at once (8g)
+\htmlClass{new}{\text{water may leave warmer than milk leaves}} @@ the outlets cross
+  </pre>
+  <p data-pid="0a5dc7">With equal flows, opposite ways also keep the gap the same all along the wall, so every part of it works alike. A kiln for burning bricks by a continuous process, patented in 1859, kept the goods still and moved the fire round a ring of chambers, with air drawn in through the cooling bricks and out through the cold ones, so each stream warmed or cooled the other. A process and apparatus for cooling air of 1880 ran the two streams opposite ways over the same length, so the gap stayed nearly even and no one spot did all the work and gathered all the frost. A brick-kiln of 1888 moved the load on cars through fixed hot zones against the air, so the outgoing hot bricks and gases warmed the incoming cold ones.</p>
+  <p data-pid="27b19c">Counterflow technique: <b>heat passes through a wall only from the hotter side, so the gap is never below zero anywhere; flowing the same way, the outlets leave side by side, so the cold stream leaves no warmer than the hot one leaves; flowing opposite ways, each outlet leaves beside the other stream’s inlet, so the cold stream may leave warmer than the hot one leaves, and with equal flows the gap is even all along.</b> <a href="r05chme5.html">5·chme5</a> runs a brewery’s hot and cold streams this way, and 19·mech passes heat at a small even gap (19mech22).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng8.1.1</span><span class="ph understand">understand</span>Why can the cold stream leave warmer than the hot stream leaves only when the two flow opposite ways?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng82">
+  <h2 class="sthead"><span class="stno">8eng82</span>Wash Against the Flow, Stage by Stage</h2>
+  <p data-pid="5a5dc4">Joy draws sugar out of beet slices with water, in pots. In each pot the slices soak until the sugar is shared evenly between the juice in the slices and the water round them; then they are lifted out. Say the slices bring in 1 kilogram of juice holding 1 part of sugar, each kilogram of water meets them, and the slices always carry 1 kilogram of liquid out. From here on, a <i>stage</i> is one pot where the two streams meet, share, and part, and <i>washing against the flow</i> means fresh water enters at the last stage, where the slices leave, and runs back stage by stage toward the first, where fresh slices come in.</p>
+  <p data-pid="a3827e">Joy has 1 kilogram of water and two pots, worked against the flow. Let the liquid in pot 1 hold c₁ of sugar per kilogram, and pot 2 hold c₂. Each pot, in steady work, lets out as much sugar as comes in (5g).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s two pots against the flow, made-up values">
+c_1 = 2 c_2 @@ pot 2: slices bring c₁, two kg leave at c₂
+1 + c_2 = 2 c_1 = 4 c_2 @@ pot 1: slices bring 1, liquid brings c₂
+\iff c_2 = \tfrac13 @@ (5g)
+\htmlClass{new}{\tfrac13 \text{ of the sugar left in the spent slices}} @@ from 1 kg of water
+  </pre>
+  <p data-pid="18a4f4">Against the same kilogram of water used other ways: all in one pot leaves a half; half a kilogram fresh in each of two pots leaves two thirds of two thirds, four ninths. Washing against the flow beats both, and each further stage helps: with equal flows, n stages against the flow leave one part in n + 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one kilogram of water, three ways">
+\tfrac13 < \tfrac49 < \tfrac12 @@ against, fresh split, one pot
+\htmlClass{new}{\tfrac{1}{n + 1}} @@ n stages against the flow
+  </pre>
+  <p data-pid="11f1af">A process of 1895 for the distillation of liquid hydrocarbons spread the liquid thin and swept it with a heated carrier gas running the other way, which brought the heat and took the vapour. An apparatus for extracting sugar from raw materials of 1925 ran the solid and the water through one long bent tube in opposite directions, so the freshest water met the most spent slices without any pots at all. A scrubber does the same with gas, trickling water down against a rising stream.</p>
+  <p data-pid="bef4f0">Counter-wash technique: <b>when something is washed or drawn out of a solid, a gas or a liquid in stages, feed the fresh washing stream where the cleanest material leaves and run it back against the material, so the freshest wash meets the most spent material and the richest meets the freshest; with equal flows, n stages against the flow leave one part in n + 1, and from two stages on that is less than any way of sharing the same wash out fresh to each.</b> <a href="r05chme8.html">5·chme8</a> runs hot water against beet slices; <a href="r05chme6.html">5·chme6</a>, <a href="r05chme7.html">5·chme7</a> and <a href="r08chme14.html">8·chme14</a> wash against the solid; <a href="r05chme22.html">5·chme22</a> trickles water against rising air, and <a href="r05chme15.html">5·chme15</a> lets ore sink against a rising gas.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng8.2.1</span><span class="ph understand">understand</span>Why does washing against the flow leave less behind than using the same wash fresh in each stage, and what does each further stage add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng83">
+  <h2 class="sthead"><span class="stno">8eng83</span>Send It Round Again, and Purge</h2>
+  <p data-pid="59efab">Evita runs a reactor in which only a quarter of the gas passing through reacts each time. The product is taken out, and the gas that did not react is sent round to pass again, joined by fresh gas. In steady work all the fresh gas must leave as product, so the gas passing the reactor is the fresh feed over the share used each pass. From here on, the <i>loop</i> is the path the unused gas takes back to the inlet, and the <i>purge</i> is a small stream bled out of it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s loop, units an hour, made-up values">
+\tfrac14 F = 100 \iff F = 400 @@ gas passing the reactor
+400 - 100 = 300 @@ sent round the loop
+\htmlClass{new}{\text{one pass alone would use } 25} @@ the loop uses all 100
+  </pre>
+  <p data-pid="e2add8">The fresh gas carries 1 part in 100 of an idle gas that never reacts and never leaves with the product. With no purge, it gathers by 1 unit every hour with no limit, until the loop is full of it. With a purge of P units an hour, the idle gas settles where what comes in equals what goes out: its share s of the loop times P equals 1. If the reactor slows once the idle share passes a tenth, the purge has a floor.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the purge’s floor">
+s \times P = 1 @@ idle in equals idle out
+s = \tfrac{1}{P} \le \tfrac{1}{10} \iff P \ge 10 @@ (8g)
+\htmlClass{new}{\text{a bigger purge throws out more good gas}} @@ keep it near the floor
+  </pre>
+  <p data-pid="c6d546">An air conditioning system for railway cars of 1939 sent a fixed share of the car’s air round again and conditioned the mix, so only the fresh share had to be brought to comfort, while the fresh air let stale air out as a purge does. A process of 1959, reforming employing refrigerated recycle gas, chilled the gas sent round so that its impurities condensed out: it cleaned the loop instead of bleeding it.</p>
+  <p data-pid="85b02b">Recycle technique: <b>send round again what one pass leaves unused, so in steady work all the fresh feed leaves as product and the stream through the reactor is the feed over the share used each pass; anything that enters and never leaves builds up without limit, so bleed a purge at least as large as the rate it enters over the largest share the loop can stand, or clean it out of the loop.</b> <a href="r05chme20.html">5·chme20</a> loops and purges a gas, <a href="r05chme16.html">5·chme16</a> and <a href="r05chme17.html">5·chme17</a> send what a pass leaves back to the feed, <a href="r08chme7.html">8·chme7</a> sends a mill’s coarse output back to the mill, <a href="r08chme4.html">8·chme4</a> crushes off-size and returns it, and <a href="r05inde12.html">5·inde12</a> sends a foundry’s sand round, bleeding some off.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng8.3.1</span><span class="ph understand">understand</span>Why does a loop that sends unused feed round again need a purge, and what sets the least purge?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng84">
+  <h2 class="sthead"><span class="stno">8eng84</span>Move Heat Uphill, and Where It Climbs</h2>
+  <p data-pid="a188bc">Randy wants to warm a workshop from the air outside on a cold day. Heat flows only from warmer to cooler, so the cold air will not warm the room by itself. But a liquid boils cooler where its pressure is lower. A heat pump runs a liquid through a coil outdoors at a pressure so low that it boils colder than the cold air, so it takes in heat as it boils; a compressor squeezes the vapour until it condenses warmer than the room, in a coil indoors, giving up that heat and the work of squeezing; a valve lets the liquid back down. From here on, the <i>heat ratio</i> is the heat delivered over the work spent.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s heat pump, made-up values">
+Q_{\text{out}} = Q_{\text{in}} + W @@ the books (5·eng3)
+2 + 1 = 3 \text{ kJ} @@ taken in, work, delivered
+Q_{\text{in}} > 0 \Rightarrow Q_{\text{out}} > W @@ (8g)
+\htmlClass{new}{\text{heat ratio } \tfrac31 = 3 > 1} @@ more heat than work
+  </pre>
+  <p data-pid="1de75a">The further uphill the heat is lifted, the harder the squeezing and the lower the heat ratio; a fridge is the same machine facing the other way. An absorption refrigeration system of 1961 made the cold with heat in place of a compressor, drawing the vapour into a liquid and driving it out again with steam. A hermetically circulating absorption type refrigerator of 1981 closed that loop with no moving compressor. A drive unit for the compressor of a heat pump of 1982 drove it by an engine and took the engine’s own waste heat into the house too. A rotary magnetic refrigerator of 1986 pumped heat with no liquid at all, by turning a solid into and out of a magnetic field.</p>
+  <p data-pid="4dac96">Lowering the pressure so a liquid boils cooler works on its own as well: <a href="r05chme7.html">5·chme7</a> strips a solvent under low pressure, <a href="r08chme8.html">8·chme8</a> lets water under pressure flash to puff food, and <a href="r08chme9.html">8·chme9</a> turns ice straight to vapour to dry it.</p>
+  <p data-pid="fe1f64">Heat-uphill technique: <b>a liquid boils where its pressure is low, taking in heat even from a cold place, and its vapour condenses where its pressure is high, giving up that heat and the work of squeezing in a warm place; so the heat delivered is the heat taken in plus the work, more than the work alone, and the further uphill it is lifted the less heat each unit of work brings.</b> Where it climbs: 13·auto warms a car this way (13auto24), and how fast heat crosses a wall at each gap, which sets how long a cooler or an exchanger must be, is rung 33’s heat flow.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng8.4.1</span><span class="ph understand">understand</span>How does boiling and condensing a liquid move heat from a cold place to a warm one, and why does a heat pump deliver more heat than the work it spends?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng85">
+  <h2 class="sthead"><span class="stno">8eng85</span>Moves to Watch Out For</h2>
+  <p data-pid="e6e02e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{same-way flow, to cool the hot side most}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the outlets meet side by side, so the cold side never passes the hot outlet (8eng81)
+\text{all the wash in one big stage}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; stages against the flow leave less from the same wash (8eng82)
+\text{fresh wash fed where fresh solid enters}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; feed it where the most spent material leaves (8eng82)
+\text{a recycle loop with no purge}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; what never reacts builds up without limit (8eng83)
+\text{as big a purge as possible}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it throws out good feed; keep it near its floor (8eng83)
+\text{a heat pump gives only the work back}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it delivers the heat taken in plus the work (8eng84)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng8.5.1</span><span class="ph understand">understand</span>Which move above lets the freshest of one stream meet the freshest of the other, and what does that cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">8·eng8.6.1</span><span class="tagq">do</span>Choose inlet temperatures for two equal streams, and find the most the hot one can be cooled flowing the same way and flowing opposite ways.</div>
+  <div class="chq"><span class="chid">8·eng8.6.2</span><span class="tagq">make</span>Make up a recycle loop with a share used each pass and an idle part in the fresh feed, and find the stream round the loop and the least purge.</div>
+  <div class="chq"><span class="chid">8·eng8.6.3</span><span class="tagq">converse</span>The cold stream of a cooler leaves warmer than its hot stream leaves. Decide what that tells you about how the two streams flow, and give a reason.</div>
+  <div class="chq"><span class="chid">8·eng8.6.4</span><span class="tagq">edge</span>Say what happens to the heat a heat pump delivers for each unit of work as the warm side is brought down to the cold side’s temperature, and as it is raised far above it.</div>
+  <div class="chq"><span class="chid">8·eng8.6.5</span><span class="tagq">open</span>Pick a place where something is warmed, washed or cooled. Say whether two streams there could be run against each other, and what would be gained.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r08eng7.html">← 8·eng7 · why does the slowest step set the pace?</a><a href="r08eng9.html">8·eng9 · where should the damage go? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="16e943">Two streams passing heat opposite ways are in <b>counterflow</b> or <b>countercurrent</b> flow, and the same way in <b>parallel flow</b> or <b>cocurrent</b> flow; a device for it is a <b>heat exchanger</b>, or a <b>recuperator</b> when it recovers waste heat. The gap is the <b>temperature difference</b>, its least value the <b>approach temperature</b>, a cold outlet warmer than the hot outlet a <b>temperature cross</b>, and the right average gap the <b>log mean temperature difference</b>. The ring kiln is the <b>Hoffmann kiln</b> and the kiln with cars a <b>tunnel kiln</b>. Washing against the flow is <b>countercurrent extraction</b> or <b>leaching</b>, in <b>stages</b> or a <b>battery</b>; beet’s is a <b>diffuser</b>, and the stage count is found by the <b>Kremser equation</b>. Gas washed by a falling liquid passes through a <b>scrubber</b> or <b>stripping column</b>. A recycle loop has a <b>recycle stream</b> and a <b>purge stream</b>; the share used each pass is the <b>single-pass conversion</b>, and a gas that never reacts is an <b>inert</b>. Sending a mill’s coarse output back is <b>closed-circuit grinding</b>. A heat pump works on the <b>vapour-compression cycle</b>, with an <b>evaporator</b>, a <b>compressor</b>, a <b>condenser</b>, an <b>expansion valve</b> and a <b>refrigerant</b>; the heat ratio is its <b>coefficient of performance</b>. One driven by heat is an <b>absorption refrigerator</b>, and one using a solid in a magnetic field uses the <b>magnetocaloric effect</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="aa471d">The worked cases come from a sweep of British and United States patents read by grant year from the patent offices’ own records; each rests on that one record, and the sweep’s case lines mostly do not carry the inventors’ names, so each is not yet revisited: kiln for burning bricks by a continuous process, a communication from Friedrich Hoffmann and Albert Licht (1859); process of and apparatus for cooling air (1880); brick-kiln (1888); distillation and breaking up of liquid hydrocarbons (1895); apparatus for extracting sugar from raw materials (1925); air conditioning system for railway cars (1939); reforming employing refrigerated recycle gas (1959); absorption refrigeration system (1961); hermetically circulating absorption type refrigerator (1981); drive unit for a compressor of a heat pump (1982); rotary magnetic refrigerator (1986). Older roots: Jacob Perkins patented a vapour-compression cooling machine in 1834 (not yet revisited). William Thomson, later Lord Kelvin, described the heat pump in 1852 (not yet revisited), and Peter von Rittinger built one for a salt works in 1855 to 1857 (not yet revisited). Ferdinand Carré built an absorption machine in 1858 to 1859 (not yet revisited). Julius Robert brought the diffusion battery to beet sugar in the 1860s (not yet revisited). Alfred Kremser published his stage equation in 1930 (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

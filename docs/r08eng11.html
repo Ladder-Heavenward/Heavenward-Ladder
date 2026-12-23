@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8·eng11 · How Is Harm Made Hard to Happen?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r08eng10.html">← 8·eng10 how much margin should a design keep?</a><a href="r08logi.html">next: 8·logi how full can the lorries be? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">8·eng11 · engineering</span></div>
+  <h1>How Is Harm Made Hard to Happen?</h1>
+  <p data-pid="b143f6">How is harm made hard to happen? A tank of fuel breathes vapour into the air above it, a hose can be coupled to the wrong line, a tool can be left inside a machine. Each can be met by asking people to take care, and on a tired day care slips. Sort the last century’s patents by why each change works, and one move recurs from the 1930s to the 1990s: build the thing so the harm cannot easily happen. Keep a hazard outside the band where it can do harm, take away one thing it needs, leave it no space to gather, and make a wrong step hard to take and quick to see. This page uses 8g’s inequalities and 8h’s bands. It goes with <a href="r01eng.html">1·eng</a>, where a machine rests in its safe state, and <a href="r01eng2.html">1·eng2</a>, where a quiet failure is made to show.</p>
+  <p class="gesture" data-pid="e4dd4d">Name the harm and ask what it needs to happen: a mix in a certain band, a space to gather, a wrong step someone could take. Then take one of those needs away by design, so that the harm cannot start even when someone forgets, and make anything out of place show at a glance.</p>
+</header>
+
+<section class="class step" data-step="8eng111">
+  <h2 class="sthead"><span class="stno">8eng111</span>A Band Where Harm Can Happen</h2>
+  <p data-pid="411b28">Jean’s workshop uses a paint thinner whose vapour mixes with the air. A mix of vapour and air burns only when the vapour’s share lies inside a band: too little and a flame cannot spread, too much and there is not enough air. Say, as made-up teaching values, it burns only between 2 and 10 parts of vapour in 100. From here on, the <i>burning band</i> is the range of shares in which a vapour can burn.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s thinner, made-up teaching values">
+2 \le c \le 10 @@ parts in 100: it can burn
+|c - 6| \le 4 @@ middle 6, half-width 4 (8h)
+\htmlClass{new}{c < 2 \ \text{or}\ c > 10} @@ safe: outside the band
+  </pre>
+  <p data-pid="ef552c">Jean keeps the room on the low side: a fan blows enough fresh air through that the share stays well below the band’s low end, with room to spare for a spill. The share is the vapour given off over the air blown through.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s fan, made-up teaching values">
+c = \tfrac{v}{a} \times 100 @@ vapour over air, per 100
+\tfrac{0.4}{100} \times 100 = 0.4 @@ parts in 100
+\htmlClass{new}{0.4 \le \tfrac{2}{4} = 0.5} @@ below a quarter of the low end
+  </pre>
+  <p data-pid="605bde">A space can be kept safe on the high side too: the air above fuel in a small closed can is too rich to burn, which is why such a can must stay closed. A gas detector placed in a room sounds at a fraction of the low end, and its alarm should switch on at one share and off at a lower one, <a href="r08eng3.html">8·eng3</a>’s two set points, so it does not chatter.</p>
+  <p data-pid="3a87ee">Band technique: <b>a vapour mixed with air burns only while its share lies between a low and a high limit; keep every space that could hold it outside that band, below the low end with a wide margin by blowing enough air through, or above the high end in a closed space, and set any warning at a fraction of the low end.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng11.1.1</span><span class="ph understand">understand</span>What band must the share of a vapour lie in for it to burn, and on which side is a ventilated room kept, and with what margin?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng112">
+  <h2 class="sthead"><span class="stno">8eng112</span>Take Away What the Hazard Needs</h2>
+  <p data-pid="bdefb1">A fire needs fuel, air and something to light it; take any one away and it cannot start. Claire’s tank holds a liquid whose vapour fills the space above it. She cannot remove the fuel, but she can remove the air: fill the space with nitrogen, which does not burn, so the share of oxygen stays below what a flame needs. From here on, <i>inerting</i> is filling a space with a gas that does not burn so the oxygen in it stays below that need.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s tank, made-up teaching values">
+21 \times x < 10 @@ x the share that is air
+x < \tfrac{10}{21} @@ divide by 21, a positive (8g)
+\htmlClass{new}{\text{at most about half air}} @@ the rest nitrogen
+  </pre>
+  <p data-pid="7857d7">Better still, leave no space at all. A roof that floats on the liquid and rises and falls with it leaves no vapour space to breathe out or to fill with a burning mix. Liquid seal for floating roofs, of 1950, filled the gap round the moving roof with a flexible seal so vapour stayed in as the roof rode. A seal hanger of 1954 hung that seal from the roof so it moved with it; a floating roof tank seal of 1966 spanned the gap with a flexible sheet held by straps; a secondary seal for floating roof storage tanks, of 1982, bridged the rim with a second seal above the first.</p>
+  <p data-pid="8a48f5">The same move serves where a fire is not the harm. A method of printing with carbonated ink, of 1973, dissolved a gas that does not burn in a flammable ink, so the ink gave off its own cover as it was worked near sparks. An apparatus for liquefying a thermoplastic adhesive, of 1989, melted glue under a gas that keeps air off, so the glue did not spoil. A narrow gap or a fine screen can also stop a flame from passing; why a winding path stops it is 21·eng10’s.</p>
+  <p data-pid="72a70d">Remove-a-need technique: <b>find what the hazard needs, fuel, air, a space or a source, and design one of them away: fill the space with a gas that does not burn so the oxygen stays below a flame’s need, let a roof float on the liquid so no vapour space exists, or put a gap or screen a flame cannot cross.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng11.2.1</span><span class="ph understand">understand</span>Why does taking away any one thing a hazard needs stop it, and why is leaving no space at all better than making a space safe?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng113">
+  <h2 class="sthead"><span class="stno">8eng113</span>Make the Wrong Step Hard to Take</h2>
+  <p data-pid="f98eea">Randy couples two hoses from a tractor to a trailer, one for the brakes and one for another job. Coupled the wrong way round, the brakes fail. A notice asks him to take care; better, make the wrong coupling refuse to go together. Give hose A a wide, short plug and hose B a narrow, long one; give each socket a matching width and depth. A plug seats only if it is no wider than the socket’s mouth and no longer than its depth.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s couplings, made-up teaching values">
+\text{plugs A: } 20 \times 30,\ \text{B: } 12 \times 45 @@ mm, wide by long
+\text{sockets A: } 20 \times 32,\ \text{B: } 12 \times 47 @@ mm, wide by deep
+\text{A in B’s socket: } 20 > 12 @@ too wide, refused
+\text{B in A’s socket: } 45 > 32 @@ too long, refused
+\htmlClass{new}{\text{one feature refuses each wrong way}} @@ 
+  </pre>
+  <p data-pid="52f04d">One feature alone would refuse only one wrong way: a plug too long for the other socket might still fit if it were thinner. From here on, a <i>refusing shape</i> is a shape that lets parts go together only the right way. An air coupling arrangement for trailer trains, of 1970, gave the ends unlike lengths so they paired only correctly; a part that finds its own place by shape is 21·eng14’s move.</p>
+  <p data-pid="b0f2f4">A step can also be refused until a condition holds, an and of <a href="r01eng.html">1·eng</a>. A calculating machine of 1932 covered keys a job never used, so they could not be struck by mistake. A teletypewriter system of 1940 gave the hang-up signal its own path that ordinary sending could not open. A starting-stopping device for a small jet boat, of 1990, put the two opposite commands on different faces with different motions. A brake/shift interlock of 1991 blocked a car’s gear lever until the brake was pressed.</p>
+  <p data-pid="4bdd90">Refuse technique: <b>where a wrong step would cause harm, shape or arrange the parts so the wrong step will not go: give each wrong pairing a feature that refuses it, cover what is not to be touched, give opposite commands different places and motions, and block a dangerous action until the safe condition holds.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng11.3.1</span><span class="ph understand">understand</span>Why may one feature not be enough to stop every wrong pairing, and how is a dangerous step refused until it is safe?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng114">
+  <h2 class="sthead"><span class="stno">8eng114</span>Make What Is Wrong Show at Once, and Where It Climbs</h2>
+  <p data-pid="45472a">Terry’s workshop has a board with the outline of each tool painted where it hangs. A tool left inside a machine shows at once as an empty outline. From here on, a <i>place for everything</i> is a layout where each item has one marked home, so anything missing or out of place shows at a glance. The same works by count: a tray with one hollow for each part of a job; if any hollow is still full when the job is done, a step was skipped.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s tray, made-up teaching values">
+\text{parts left} = 8 - \text{parts fitted} @@ 8 hollows
+\text{parts left} > 0 @@ a step was skipped
+\htmlClass{new}{\text{refuse to close the job}} @@ until parts left is 0
+  </pre>
+  <p data-pid="3bc785">A fault can be made to show before it does harm. A method and apparatus for generating and superheating vapor, of 1962, gave its exchanger a double wall, so a leak in either wall showed in the gap between them before the two fluids could ever mix. A cord along a line lets anyone stop it and light a board that shows where help is needed. A quiet failure made to signal is <a href="r01eng2.html">1·eng2</a>’s move.</p>
+  <p data-pid="1a7c06">See-it technique: <b>give each item one marked home and each job one hollow per part, so anything missing, extra or out of place shows at a glance, and refuse to close a job while any remains; put a gap or a witness where a fault will show before it can do harm, and give anyone a way to call attention at once.</b> Where it climbs: how often a checker misses a flaw, and slipping known flaws in to keep checking sharp, is a matter of chance at rung 30 (30·inde2).</p>
+  <p data-pid="ad655a">The move at work in the subject annexes: a place for everything in <a href="r02inde.html">2·inde</a> (2inde4); a cord to call help in <a href="r04inde2.html">4·inde2</a> (4inde24); controls told apart by shape, colour, place and feel in <a href="r05inde5.html">5·inde5</a> (5inde53); a roof that floats on its liquid in <a href="r08chme2.html">8·chme2</a> (8chme26); nitrogen in place of air in <a href="r08chme16.html">8·chme16</a> (8chme161); tanks drawn below the air’s pressure in 9·chme10; a clear drop of air and a water seal in 9·cvl2; stored energy kept below what can light a gas in 16·elec; a robot’s force kept below what a hand can bear in 16·inde; a wall that holds more than the largest tank in 17·eng2; a unit that carries its own type in 46·inde.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng11.4.1</span><span class="ph understand">understand</span>How does giving every item one marked home make a mistake show, and why should a fault be made to show before it can do harm?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng115">
+  <h2 class="sthead"><span class="stno">8eng115</span>Moves to Watch Out For</h2>
+  <p data-pid="57c8ef">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{keep the vapour just under the low end}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a spill pushes it into the band; keep a wide margin below (8eng111)
+\text{open a rich fuel can to air it}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it passes down through the burning band on the way (8eng111)
+\text{fill a tank with any share of nitrogen}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the oxygen must stay below a flame’s need, so the air share is capped (8eng112)
+\text{one feature against every wrong pairing}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each wrong way needs a feature that refuses it (8eng113)
+\text{a notice in place of a refusing shape}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; care slips; make the wrong step refuse to go (8eng113)
+\text{a tool board with no marked homes}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a missing tool shows only against its own marked home (8eng114)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng11.5.1</span><span class="ph understand">understand</span>Which move above trusts care where the design could have refused the harm, and what should the design have done?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">8·eng11.6.1</span><span class="tagq">do</span>Choose a low and a high limit for a vapour, a rate it is given off and a rate of fresh air, and decide whether the room is outside the band with a wide margin.</div>
+  <div class="chq"><span class="chid">8·eng11.6.2</span><span class="tagq">make</span>Make up two connections that must never be swapped, and give each a feature so that each wrong pairing is refused.</div>
+  <div class="chq"><span class="chid">8·eng11.6.3</span><span class="tagq">converse</span>A plant has never had a fire. Decide whether that shows its hazards are kept outside their bands by design, and give a reason.</div>
+  <div class="chq"><span class="chid">8·eng11.6.4</span><span class="tagq">edge</span>Say what happens to the safe share of air in a space filled with a gas that does not burn as a flame’s oxygen need falls toward nothing.</div>
+  <div class="chq"><span class="chid">8·eng11.6.5</span><span class="tagq">open</span>Pick a task at home or at work where a wrong step is easy. Say how the things involved could be shaped or arranged so the wrong step will not go.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r08eng10.html">← 8·eng10 · how much margin should a design keep?</a><a href="r08logi.html">8·logi · how full can the lorries be? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c522c2">The band in which a vapour can burn lies between its <b>lower flammability limit</b> and <b>upper flammability limit</b>, together its <b>flammability limits</b>; air blown through to stay below the lower is <b>dilution ventilation</b>, and a warning set at a fraction of the lower limit is a <b>gas detector</b> alarm level. The things a fire needs are the <b>fire triangle</b>; filling a space with a gas that does not burn is <b>inerting</b> or <b>blanketing</b>, often with nitrogen, and the oxygen share below which a flame cannot spread is the <b>limiting oxygen concentration</b>. A roof that rides on the liquid is a <b>floating roof</b> in a <b>floating-roof tank</b>, with its <b>rim seal</b>, primary and secondary; a screen a flame cannot cross is a <b>flame arrester</b>. Designing the hazard away is <b>inherent safety</b>. A refusing shape is <b>mistake-proofing</b>, <b>poka-yoke</b> or a <b>keyed connector</b>; refusing a step until a condition holds is an <b>interlock</b>, as in a <b>brake-shift interlock</b>. Controls told apart several ways is <b>redundant coding</b>. A place for everything is <b>5S</b>, a painted tool board a <b>shadow board</b>, a tray with one hollow per part a <b>kitting tray</b>, and a cord to stop the line and light a board an <b>andon</b>. A double wall whose gap shows a leak is a <b>double-wall heat exchanger</b> with <b>leak detection</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="5e112b">The worked cases come from a sweep of United States patents read by grant year from the patent office’s own <i>Official Gazette</i>; each rests on that one record, and the sweep’s case lines do not carry the inventors’ names, so each is not yet revisited: calculating machine (1932); teletypewriter system (1940); liquid seal for floating roofs (1950); seal hanger (1954); method and apparatus for generating and superheating vapor (1962); floating roof tank seal (1966); air coupling arrangement for trailer trains (1970); method of printing with carbonated ink (1973); secondary seal for floating roof storage tanks (1982); apparatus for liquefying a thermoplastic adhesive (1989); starting-stopping device for small sized jet propulsion boat (1990); brake/shift interlock for an automatic transmission shift control (1991). Older roots: Shigeo Shingo named mistake-proofing poka-yoke at Toyota in the 1960s (not yet revisited); Trevor Kletz argued in 1978 that what you do not have cannot leak, the root of inherent safety (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·eng25 · How Does a Small Test Predict a Large Machine?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05eng24.html">← 5·eng24 how does reversing cancel an error?</a><a href="r05eng26.html">next: 5·eng26 why spread a load over more area and time? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">5·eng25 · engineering</span></div>
+  <h1>How Does a Small Test Predict a Large Machine?</h1>
+  <p data-pid="709a23">How does a small test predict a large machine? A ship, a dam, a tank of brew or a gearbox is too costly to build twice. So a maker builds a small copy, tries it, and scales the answer up. But the big one is not just the small one bigger: grow every length and the areas and weights grow faster, so a test must be read through the right ratio. Sort two centuries of patents by why each change works, and one move recurs from the 1800s to the 1960s: test small, then carry the answer up by ratios, matching the one ratio with no units that rules the job, folding many conditions into one number, and spacing a range of sizes by one even ratio. This page uses 4g’s powers and 5j’s ratios and units, and goes on from <a href="r05eng5.html">5·eng5</a>, where the square and the cube first appear (5eng54).</p>
+  <p class="gesture" data-pid="68d3b6">Before trusting a small test, list what the job depends on: lengths, areas, weights, speeds, gravity. Ask how each grows when every length grows by the same factor. Then find the one ratio whose units cancel that rules the job, run the test at the same value of it, and scale every answer by its own power of the size.</p>
+</header>
+
+<section class="class step" data-step="5eng251">
+  <h2 class="sthead"><span class="stno">5eng251</span>Lengths, Areas and Weights Grow Differently</h2>
+  <p data-pid="2e4a56">Claire brews in a pot and wants to brew in a vat of the same shape, every length 4 times longer. The pot loses heat through its walls, and the brew’s heat is held in its volume. Make every length k times longer, and every area grows k times k, and every volume and weight k times k times k (4g4, 5eng54). From here on, the <i>size factor</i> is the number k that every length is multiplied by.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s pot to vat, made-up teaching values">
+k = 4 @@ every length
+\text{wall}: \times 4^2 = \times 16 @@ area
+\text{brew}: \times 4^3 = \times 64 @@ volume
+\htmlClass{new}{\tfrac{16}{64} = \tfrac{1}{4} \text{ the wall per litre}} @@ wall per litre: one k-th
+  </pre>
+  <p data-pid="10b416">So the vat keeps its heat four times better for each litre: good for a hot store, bad for a brew that must be cooled, whose cooling falls behind as it grows. The same sum works against a beam: its weight grows as k cubed but the area of its cross section only as k squared, so the push on each square centimetre from its own weight grows k times, and a large beam sags under itself where a small model stands firm.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a beam grown in the same shape">
+\tfrac{\text{weight}}{\text{section}} : \tfrac{k^3}{k^2} = k @@ powers add their counts (4g12)
+\htmlClass{new}{k = 10:\ 10 \text{ times the load per cm}^2} @@ the model hid it
+  </pre>
+  <p data-pid="5428c3">The patents use the rule both ways. A steam power unit of 1802 nested its parts one inside another, so their heat warmed each other and only one outer skin faced the cold, cutting the outer surface for each unit of work. An ice-making machine of 1913 made its cooler a thin flat blade working on both faces, so nearly all its metal was surface. And where the shape is kept, every length ratio is kept too: an instrument for surveying and calculating areas of 1857 built a small figure like the field, so that its lengths gave the field’s answers, scaled by one factor.</p>
+  <p data-pid="f79a75">Size-factor technique: <b>grow every length of a design by a factor k and its areas grow by k squared and its volumes and weights by k cubed; so a test on a small copy is scaled by the power that belongs to each quantity, surface per volume falls to one k-th, and the load from a part’s own weight on each unit of its section grows k times.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng25.1.1</span><span class="ph understand">understand</span>When every length of a design grows by the same factor, by what power does each of length, area and weight grow, and what happens to surface per volume?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng252">
+  <h2 class="sthead"><span class="stno">5eng252</span>Match the One Ratio That Has No Units</h2>
+  <p data-pid="73f560">Jean wants to know how a ship 100 m long, at 10 m/s, will push up waves. She tows a model 4 m long in a tank. Towed at full speed, its waves are all wrong: waves are ruled by speed against gravity and length together. Speed squared over gravity times length has no units left (5j6), and if the model has the same value of it, its waves have the same shape. From here on, a <i>unit-free number</i> is a ratio of the quantities of a job whose units all cancel.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s ship, made-up teaching values">
+\tfrac{v^2}{g L}:\ \tfrac{\text{m}^2/\text{s}^2}{\text{m}/\text{s}^2 \times \text{m}} @@ units cancel (5j6)
+\text{ship}: \tfrac{10^2}{10 \times 100} = \tfrac{1}{10} @@ g about 10 m/s²
+\text{model}: \tfrac{v^2}{10 \times 4} = \tfrac{1}{10} @@ the same value
+\htmlClass{new}{v^2 = 4,\ v = 2 \text{ m/s}} @@ since 2 times 2 is 4 (5f5)
+  </pre>
+  <p data-pid="1c2986">The model, 25 times smaller, runs 5 times slower. Its wave push, measured on the towing line, is then scaled up by the weight’s power, 25 cubed. One ratio cannot match everything: the rub of water on the hull follows a different unit-free number, so the test splits the drag in two, works out the rubbing part for each size separately, and scales only the wave part by the matched ratio.</p>
+  <p data-pid="c1b9d8">Where gravity itself is the problem, change gravity. Terry must know whether a bank of earth 20 m high will stand. A model 1/50 the size, spun in a whirling arm so it feels 50 times gravity, carries at every depth the same push as the full bank, because the push is weight per area: density times gravity times depth.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s spun model">
+\rho \times (50\,g) \times \tfrac{d}{50} = \rho\, g\, d @@ the 50s cancel
+\htmlClass{new}{\text{same push at every depth}} @@ a small bank tells the truth
+  </pre>
+  <p data-pid="9691b8">Unit-free technique: <b>find a ratio of the job’s quantities whose units all cancel and that rules what you want to see; run the small test at the same value of that ratio, changing speed or even gravity to get it, and scale each measured answer by its own power of the size; when two such ratios matter and cannot both be matched, split the effect and scale each part by its own.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng25.2.1</span><span class="ph understand">understand</span>Why must a small test be run at the same value of a ratio with no units, and what is done when two such ratios cannot both be matched?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng253">
+  <h2 class="sthead"><span class="stno">5eng253</span>Fold Many Conditions Into One Number</h2>
+  <p data-pid="b9098e">Randy flies from a field on a hot day when the air pressure is low. Air’s thinness depends on pressure and on temperature together: its density is in proportion to pressure, and in inverse proportion to temperature counted from absolute zero, in kelvin (5j3). Each enters as a share of its standard value, and the two shares multiply into one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s field, made-up teaching values">
+\tfrac{p}{p_0} = \tfrac{9}{10} @@ pressure, share of standard
+\tfrac{T_0}{T} = \tfrac{288}{320} = \tfrac{9}{10} @@ kelvin over kelvin
+\htmlClass{new}{\tfrac{\rho}{\rho_0} = \tfrac{9}{10} \times \tfrac{9}{10} = \tfrac{81}{100}} @@ one number for both
+  </pre>
+  <p data-pid="54085c">In the standard sky, air that thin lies a little over 2 km up, so the aircraft takes off as if from a field 2 km high, and one table, made for that one height, serves every mix of heat and pressure. From here on, an <i>equivalent number</i> is one number that stands for several conditions because it is all the job feels of them.</p>
+  <p data-pid="fe6e28">Two more ways write a job so the scale drops out. Give each quantity as a share of its normal value: a load at 3/4 of its rating is 3/4 on any size of machine, and every size reads alike. Or work a balance on a round batch of 100 kg of the best-known stream and scale every answer at the end, as <a href="r05chme.html">5·chme</a> does (5chme2). A milk measuring and sampling device of 1962 split off a fixed small share of the flow, measured that, and scaled it up, instead of holding the whole.</p>
+  <p data-pid="a82504">Equivalent-number technique: <b>when several conditions act on a job only through one quantity, fold them into that one number, as shares of their standard values that multiply, and make one table for it; give quantities as shares of their normal values, or work on a round batch and scale at the end, so the size drops out of the working.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng25.3.1</span><span class="ph understand">understand</span>When is it safe to fold several conditions into one equivalent number, and what does writing each quantity as a share of its normal value gain?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng254">
+  <h2 class="sthead"><span class="stno">5eng254</span>Steps by One Ratio, and Where It Climbs</h2>
+  <p data-pid="b57789">Sarah sells sanding papers from coarse to fine and wants a range where each step feels as big as the last. Steps that add the same amount do not: from 1 to 3 is three times, from 7 to 9 barely more. Steps that multiply by the same ratio do: each is the last times r, so every step is the same share. From here on, a <i>ratio range</i> is a range of sizes in which each is the one before times the same ratio.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two ranges of five, made-up teaching values">
+1,\ 3,\ 5,\ 7,\ 9 @@ add 2: shares 3, then 9/7
+1,\ 2,\ 4,\ 8,\ 16 @@ times 2: powers of 2 (4g4)
+r^4 = 16,\ r = 2 @@ four steps span sixteenfold
+\htmlClass{new}{1,\ 1.6,\ 2.5,\ 4,\ 6.3,\ 10} @@ about ×1.6 each, tenfold in five
+  </pre>
+  <p data-pid="b1dc67">The last row is a standard set of preferred sizes, each about 1.6 times the one before, so five steps span ten times. Gear steps in a gearbox, sizes of wire, grits of sanding paper and levels of lighting are laid out this way: <a href="r05inde3.html">5·inde3</a> steps light levels each about a half more than the last (5inde31). A valve can be shaped so that each equal turn changes the flow by the same share, small flow or large.</p>
+  <p data-pid="36f818">Ratio-range technique: <b>to cover a range of sizes with a few steps that feel even, make each step the one before times the same ratio; then every gap is the same share, n steps of ratio r span r to the n, and a set made to one ratio stays even whichever part of the range is used.</b> Where it climbs: on a scale where each step of a ratio range is the same distance apart, the scale of logarithms, it becomes evenly spaced, and that comes with rung 17; 17·auto lays out a gearbox’s steps this way, and 17·marine carries the unit-free test further.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng25.4.1</span><span class="ph understand">understand</span>Why does a range whose steps multiply by one ratio feel even when a range whose steps add the same amount does not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng255">
+  <h2 class="sthead"><span class="stno">5eng255</span>Moves to Watch Out For</h2>
+  <p data-pid="868f5e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{double every length, double the weight}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; weight grows with the cube of the size factor, eight times (5eng251)
+\text{the model stands, so the copy will}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the load from its own weight on each cm² grows k times (5eng251)
+\text{tow the model at full speed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; match the unit-free number, so a smaller model runs slower (5eng252)
+\text{scale all the drag by one ratio}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the rub of water follows another ratio; split the drag (5eng252)
+\text{one table per heat and per pressure}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; both act only through density, so one equivalent number serves (5eng253)
+\text{sizes 1, 2, 3, 4 feel even}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the shares shrink; multiply by one ratio instead (5eng254)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng25.5.1</span><span class="ph understand">understand</span>Which move above forgets that weight grows faster than area when every length grows, and what does that do to a copy that stood firm as a model?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·eng25.6.1</span><span class="tagq">do</span>Choose a size factor and find how a design’s surface, its weight and its surface per volume each change, and say which of its jobs get easier and which harder.</div>
+  <div class="chq"><span class="chid">5·eng25.6.2</span><span class="tagq">make</span>Make up a small test for a large thing that moves through water or air: name the ratio with no units you would match, check that its units cancel, and find how fast the model must go.</div>
+  <div class="chq"><span class="chid">5·eng25.6.3</span><span class="tagq">converse</span>A scale model behaved exactly like the full thing in one test. Decide whether it will behave the same in every test, and give a reason.</div>
+  <div class="chq"><span class="chid">5·eng25.6.4</span><span class="tagq">edge</span>Say what happens to surface per volume as the size factor grows very large, and as it shrinks toward nothing, and name a job that each end suits.</div>
+  <div class="chq"><span class="chid">5·eng25.6.5</span><span class="tagq">open</span>Pick a range of sizes on sale, such as screws, pans or bottles. Say whether its steps add or multiply, and whether they feel even across the range.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05eng24.html">← 5·eng24 · how does reversing cancel an error?</a><a href="r05eng26.html">5·eng26 · why spread a load over more area and time? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d0d880">The growth of area by the square and volume by the cube of the size factor is the <b>square-cube law</b>, and surface per volume the <b>surface-area-to-volume ratio</b>; testing a small copy is <b>scale modelling</b> or <b>similitude</b>, and the size factor the <b>scale factor</b>. A unit-free number is a <b>dimensionless number</b>, found by <b>dimensional analysis</b>; speed squared over gravity times length is the square of the <b>Froude number</b>, and the ratio that rules the rub of a fluid is the <b>Reynolds number</b>; testing at matched values is <b>Froude scaling</b> or <b>dynamic similarity</b>, and a model spun to many times gravity is <b>centrifuge modelling</b>. An equivalent number for air is <b>density altitude</b>, read against the <b>International Standard Atmosphere</b>; quantities as shares of normal values are the <b>per-unit system</b>, and a round batch is a <b>basis of calculation</b>, with a stream that passes unchanged a <b>tie component</b>. A ratio range is a <b>geometric progression</b> or <b>geometric series of sizes</b>; the standard sets are <b>preferred numbers</b> or <b>Renard series</b> (R5 has five steps a decade), a valve shaped for equal shares has an <b>equal-percentage characteristic</b>, and wire sizes follow the <b>American wire gauge</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="aa2da4">The worked cases come from a sweep of patents by grant year; each rests on one record, so each is not yet revisited: methods for improving the construction of steam engines, Great Britain 2599 (1802); improved instrument for surveying and calculating areas, United States 18,608 (1857); ice-making machine, United States 1,077,916 (1913); milk measuring and sampling device for milking machines, United States 3,045,493 (1962) (not yet revisited). Older roots: Galileo Galilei set out that a larger animal or beam of the same shape is weaker for its weight, in his <i>Two New Sciences</i> of 1638; William Froude towed ship models in a tank at Torquay from 1872 and scaled their wave drag by the ratio later named for him; Charles Renard proposed his preferred numbers in the 1870s, and they became a standard in 1952; Philip Bucky described spinning small earth models to raise their gravity in 1931 (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

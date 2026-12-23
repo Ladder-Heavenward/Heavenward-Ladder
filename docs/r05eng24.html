@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·eng24 · How Does Reversing Cancel an Error?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05eng23.html">← 5·eng23 how is room left for heat to grow?</a><a href="r05eng25.html">next: 5·eng25 how does a small test predict a large machine? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">5·eng24 · engineering</span></div>
+  <h1>How Does Reversing Cancel an Error?</h1>
+  <p data-pid="0d6d1a">How does reversing cancel an error? A level whose bubble tube is set a little off, a balance with one pan a little heavy, a clock whose pendulum grows in summer, a gauge whose stand grows in a warm room: each adds its own error to every reading, the same way each time. No amount of care in reading removes it. Sort two centuries of patents by why each change works, and one move recurs from the 1820s to the 1990s: make the error cancel itself. Turn the instrument round so its own error changes sign and take the middle; pair the part with a twin that suffers the same and read only the difference; set two growths against each other; and blend many readings so the slips shrink. This page writes a reading as the true value plus an error, and works with 5g’s equations and 5j’s ratios. It goes with <a href="r05eng12.html">5·eng12</a>, where small errors add along a chain, and <a href="r04eng10.html">4·eng10</a>, where copies vote.</p>
+  <p class="gesture" data-pid="05ee02">Write each reading as the true value plus an error, and ask which part of the error stays the same and which comes and goes. For the part that stays, look for a second reading in which it changes sign or appears again unchanged, and combine the two so it drops out; for the part that comes and goes, take many readings and blend them.</p>
+</header>
+
+<section class="class step" data-step="5eng241">
+  <h2 class="sthead"><span class="stno">5eng241</span>A Steady Error and a Passing Slip</h2>
+  <p data-pid="c6e280">Joy’s kitchen scale shows 30 g with nothing on it. She pours in flour until it shows 530 g. Every reading it gives is 30 g too high, whatever is weighed. From here on, a reading r is the <i>true value</i> t plus an <i>error</i>, and a <i>steady error</i> e is a part of the error that is the same, in size and sign, every time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s scale">
+r = t + e @@ a reading
+530 = t + 30 @@ 
+\htmlClass{new}{t = 530 - 30 = 500 \text{ g}} @@ take e from both sides (5g)
+  </pre>
+  <p data-pid="0a9df9">The scale also flickers: weigh the same bag three times and it shows 529, 531 and 530. That part of the error changes from one reading to the next, up as often as down. From here on, a <i>slip</i> s is the part of the error that comes and goes.</p>
+<div class="eqline c6" data-tex="r = t + e + s"></div>
+  <p data-pid="a057f0">The two need different cures. A steady error known in advance is taken off, which is what the scale’s zero button does. A steady error not known can still be made to cancel, by a second reading in which it changes sign or comes again unchanged; footings 2 to 4 do this. A slip cannot be taken off, since it is different each time; it can only be made small by blending many readings, footing 5.</p>
+  <p data-pid="a45986">Error-split technique: <b>write each reading as the true value plus an error, and split the error into a steady part, the same in size and sign every time, and a slip that comes and goes; take a known steady error off, cancel an unknown one by a second reading in which it changes sign or repeats, and shrink the slips by blending many readings.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng24.1.1</span><span class="ph understand">understand</span>How does a steady error differ from a slip, and why does each need a different cure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng242">
+  <h2 class="sthead"><span class="stno">5eng242</span>Turn It Round and Take the Middle</h2>
+  <p data-pid="501aef">Claire sets a spirit level on a shelf, and the bubble sits three marks toward the left end of the room. But her level’s tube may be set a little off. She turns the level end for end in the same spot and reads again: now the bubble sits one mark toward the right. The shelf’s tilt points the same way in the room both times; the level’s own error turned with the level, so it now points the other way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s shelf, marks toward the left">
+r_1 = t + e = 3 @@ first way round
+r_2 = t - e = -1 @@ turned end for end
+r_1 + r_2 = 2t = 2 @@ e cancels (5g)
+\htmlClass{new}{t = 1,\quad e = 3 - 1 = 2} @@ the shelf, then the level
+  </pre>
+  <p data-pid="6940c8">From here on, a <i>reversal</i> is a second reading taken with the instrument turned so that its own error changes sign while the thing measured does not. The middle of the two readings is the true value, and half their difference is the error, found without knowing either in advance. A balance whose left pan is a little heavy works the same way: weigh a thing on the left pan and then on the right, and take the middle of the two weights.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a pair of readings, in general">
+\tfrac{r_1 + r_2}{2} = t @@ the middle
+\tfrac{r_1 - r_2}{2} = e @@ half the difference
+  </pre>
+  <p data-pid="d67402">Surveyors level across a river by sighting from both banks in turn, so the instrument’s own tilt cancels, as in <a href="r04cvl.html">4·cvl</a>’s footing on sighting from both banks (4cvl6). A French patent for improvements to the compass, of 1845, read the needle, turned the instrument over and read again, so a fixed offset changed sign and the middle had none. A way of finding a position from satellites’ timed signals, patented in 1979, took one reading out and back, so the error of a cheap local clock added on the way out and came off on the way back.</p>
+  <p data-pid="3bf213">Reversal technique: <b>take a reading, then turn the instrument so that its own steady error changes sign while the measured thing does not, and read again; the middle of the two readings is the true value and half their difference is the error, so neither needs to be known in advance.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng24.2.1</span><span class="ph understand">understand</span>What must change sign, and what must stay the same, when an instrument is turned round, and what do the middle and half the difference of the two readings give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng243">
+  <h2 class="sthead"><span class="stno">5eng243</span>Read Only the Difference</h2>
+  <p data-pid="48304a">Terry checks the thickness of steel plates with a dial gauge on a stand. As the shop warms during the day the stand grows, and every reading creeps. So he keeps a master block of known thickness beside the gauge, of the same steel, and reads the master and then each plate. The stand’s growth is in both readings, so it drops out of their difference. From here on, a <i>twin</i> is a second part that suffers the same steady error as the first.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s gauge, millimetres, made-up teaching values">
+r_{\text{plate}} = t_{\text{plate}} + d @@ d: the stand’s growth
+r_{\text{master}} = t_{\text{master}} + d @@ the same d
+r_{\text{plate}} - r_{\text{master}} = t_{\text{plate}} - t_{\text{master}} @@ d cancels
+\htmlClass{new}{t_{\text{plate}} = 20.00 + (12.37 - 12.31)} @@ = 20.06 mm
+  </pre>
+  <p data-pid="48e86f">The same move reads a difference of two motions. A self-recording surveying machine of 1870 ran two wheels a fixed distance apart, each recording its own travel; their sum gave the distance gone, and their difference gave the turning, since on a curve the outer wheel goes further. An amplifier of 1921 put the changing part in a balanced bridge of matched arms, so the large steady value cancelled and only the change reached the meter.</p>
+  <p data-pid="aa067c">Later circuits did the same with matched pairs. Differentially coupled memory arrays, of 1974, sensed each small signal as the difference of a pair, so the large noise that reached both alike cancelled. A voltage comparator of 1982 made a twin that drifted just as the working part did, and compared the two, so the point where it switched held still.</p>
+  <p data-pid="10318a">Twin technique: <b>pair the part with a twin that suffers the same steady error, from heat, wear, noise or drift, and read only the difference of the two; the shared error appears in both and cancels, and a sum and a difference of the same pair can carry two different readings at once.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng24.3.1</span><span class="ph understand">understand</span>Why does a shared error drop out when only the difference of a part and its twin is read, and what must be true of the twin for this to work?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng244">
+  <h2 class="sthead"><span class="stno">5eng244</span>Set Two Errors Against Each Other</h2>
+  <p data-pid="cec9e3">A clock’s pendulum keeps time by its length, and a steel rod grows in summer, so the clock loses. A gridiron pendulum hangs the bob from steel rods that grow downward and brass rods that push it back up as they grow. Brass grows more per degree than steel, so less of it is needed. Each grows by its length times its own share per degree; the bob stays put when the two growths are equal (5j).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a gridiron, made-up teaching values">
+\text{steel } 12,\ \text{brass } 19 @@ parts per million per degree
+12 \times L_{\text{steel}} = 19 \times L_{\text{brass}} @@ equal growths
+\tfrac{L_{\text{brass}}}{L_{\text{steel}}} = \tfrac{12}{19} @@ inverse proportion (5j3)
+\htmlClass{new}{L_{\text{steel}} = 1.9 \text{ m} \Rightarrow L_{\text{brass}} = 1.2 \text{ m}} @@ 
+  </pre>
+  <p data-pid="00d92c">From here on, <i>compensation</i> is setting a second part whose error is equal and opposite to the first, so the two sum to nothing. A screw propeller with blades on two shafts turning opposite ways, patented in England in 1824, set two twists against each other so the craft felt neither. A lift-bridge of 1893 hung a chain that moved from one side to the other as the bridge rose, so it cancelled the changing weight of the ropes. A scale of 1918 built one part of two metals so its change with heat cancelled the drift of the rest.</p>
+  <p data-pid="809a04">Where the error is known in advance, aim off by it. If a press always makes a bent part spring back by a known share, bend past the angle wanted by that share; if a process always adds e, aim at t minus e. A differential phase distortion compensator for colour television, of 1971, added at each level the opposite of the error that level would suffer. A reference voltage circuit of 1989 added two drifts that run opposite ways, in the ratio that makes them cancel.</p>
+  <p data-pid="70e988">Compensation technique: <b>set beside an error a second part whose error is equal and opposite, in the ratio that makes the two sum to nothing, as two metals whose growths times their lengths are equal; and where an error is known in advance, aim at the true value less the error, so the error brings the result back.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng24.4.1</span><span class="ph understand">understand</span>How is the size of a compensating part chosen so that two opposite errors cancel, and what is done when an error is known before it happens?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng245">
+  <h2 class="sthead"><span class="stno">5eng245</span>Blend Many Readings, and Where It Climbs</h2>
+  <p data-pid="7e99ed">Sarah measures her room with a tape five times and gets 4.02, 3.98, 4.01, 3.99 and 4.00 metres. Each reading has a slip, some up and some down. Their average lets the ups and downs meet and partly cancel. From here on, the <i>average</i> of n readings is their sum divided by n.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s room, metres">
+4.02 + 3.98 + 4.01 + 3.99 + 4.00 = 20.00 @@ 
+\tfrac{20.00}{5} = 4.00 @@ the average
+\bar r = t + e + \tfrac{s_1 + \dots + s_n}{n} @@ in general
+\htmlClass{new}{\text{the slips shrink; e stays}} @@ 
+  </pre>
+  <p data-pid="1b04f8">Averaging shrinks slips but does nothing to a steady error: if the tape’s hook is bent, every reading and so the average is off by the same amount. So cancel the steady error first by reversal, a twin or compensation, then average. The slips shrink by the square root of the number of readings, not by the number itself; 30·eng5 carries why. A flow that varies can be averaged by drawing a little of it at a steady rate into one bag, so the bag holds the average without any arithmetic.</p>
+  <p data-pid="e4e01e">Blend technique: <b>take many readings and average them, so slips of both signs meet and partly cancel while the true value and any steady error remain; cancel the steady error first, then average, and blend a fast reading that drifts with a slow one that does not, so each covers the other’s fault.</b></p>
+  <p data-pid="8c080d">Where it climbs: <a href="r04eng10.html">4·eng10</a> lets copies vote, and <a href="r05eng12.html">5·eng12</a> lets errors add along a chain and gives the sum to one part. In the subject annexes, <a href="r04cvl.html">4·cvl</a> sights from both banks; 7·auto shares one drive between two wheels by a differential, and 12·auto steers by a difference of speeds; 12·strc rounds every number the way that makes a check harder to pass, and 12·strc2 takes a helping load low and a harmful one high, for errors that cannot be cancelled; 15·auto2 averages a flow into a bag; 17·aero3 and 21·space5 blend a drifting sensor with a steady one; 18·auto works only on the difference of two motions; 21·cvl shares a loop’s closing gap among its legs; 21·mech8 bends past by the springback; 27·mech2 drives by sum and difference belts; 30·eng3 makes spare channels differ so one fault cannot strike all; 32·elec7 takes the running middle value; and 42·eng lays each twist against the one inside.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng24.5.1</span><span class="ph understand">understand</span>Why does averaging many readings shrink the slips but leave a steady error, and in what order should the two be dealt with?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng246">
+  <h2 class="sthead"><span class="stno">5eng246</span>Moves to Watch Out For</h2>
+  <p data-pid="1e43e4">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{average away a steady error}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; averaging shrinks slips only; the steady error stays (5eng241)
+\text{turn the thing measured with the instrument}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; only the instrument’s own error may change sign (5eng242)
+\text{a twin kept somewhere cooler}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a twin must suffer the same error to cancel it (5eng243)
+\text{equal lengths of two different metals}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; growths cancel when length times share per degree are equal (5eng244)
+\text{average first, cancel the steady error later}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; cancel the steady error first, then blend (5eng245)
+\text{ten readings for a tenfold shrink}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; slips shrink by the square root of the count; a tenfold shrink takes a hundred (5eng245)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng24.6.1</span><span class="ph understand">understand</span>Which move above leaves a steady error in the answer, and which footing’s method removes it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·eng24.7.1</span><span class="tagq">do</span>Choose a true value and a steady error, write the two readings an instrument would give before and after reversal, and recover both from the readings alone.</div>
+  <div class="chq"><span class="chid">5·eng24.7.2</span><span class="tagq">make</span>Make up two materials that grow by different shares per degree, and find the ratio of their lengths that makes their growths cancel.</div>
+  <div class="chq"><span class="chid">5·eng24.7.3</span><span class="tagq">converse</span>Two readings taken before and after turning an instrument agree exactly. Decide what that says about the instrument’s steady error, and give a reason.</div>
+  <div class="chq"><span class="chid">5·eng24.7.4</span><span class="tagq">edge</span>Say what reversal gives when the instrument’s error does not change sign when it is turned, and what a twin gives when it suffers no error at all.</div>
+  <div class="chq"><span class="chid">5·eng24.7.5</span><span class="tagq">open</span>Pick a measuring tool at home. Say what steady error it might have, and how you could turn it round or pair it to make that error cancel.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05eng23.html">← 5·eng23 · how is room left for heat to grow?</a><a href="r05eng25.html">5·eng25 · how does a small test predict a large machine? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a3d32b">A steady error is a <b>systematic error</b> or <b>bias</b>, a known one taken off a <b>zero offset</b> or <b>tare</b>; a slip is a <b>random error</b>. Reading again with the instrument turned is the <b>reversal method</b> or <b>reversal technique</b>; on a balance, weighing on both pans is <b>double weighing</b> or <b>transposition weighing</b>, and across a river, <b>reciprocal levelling</b>; a reading out and back that cancels a clock is <b>two-way ranging</b>. Reading the difference from a twin is <b>differential measurement</b> or <b>comparison measurement</b>, with a master block a <b>gauge block</b> or <b>reference standard</b>; a balanced set of matched arms is a <b>bridge circuit</b>, the best known the <b>Wheatstone bridge</b>; a matched pair read by its difference is a <b>differential pair</b>, and what it rejects is <b>common-mode</b> noise. Setting an equal and opposite error is <b>compensation</b>, as in the <b>gridiron pendulum</b>, a <b>bimetallic</b> part, <b>contra-rotating propellers</b> and a <b>bandgap voltage reference</b>; aiming off by a known error is <b>pre-compensation</b> or <b>springback compensation</b>. Averaging is taking the <b>arithmetic mean</b>, and the shrink by the square root is the <b>standard error of the mean</b>; a bag filled at a steady rate is <b>proportional sampling</b>, and blending a fast drifting sensor with a slow steady one is a <b>complementary filter</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ef9059">The worked cases come from a sweep of patents read by grant year from the patent offices’ own records; each rests on that one record, and the sweep’s case lines do not carry the inventors’ names, so each is not yet revisited: a screw propeller with blades on two concentric shafts (England, 1824); improvements to the compass, turned over and read again (France, 1845); self-recording surveying machine (United States, 1870); lift-bridge with a travelling chain (1893); scale with a part of two metals (1918); amplifier with a balanced bridge (1921); differential phase distortion compensator for colour television (1971); differentially coupled memory arrays (1974); radio determination using satellites, with correction by active range measurement (1979); voltage comparator circuit (1982); band-gap reference voltage circuit (1989). Older roots: George Graham made a mercury pendulum in 1721 and John Harrison the gridiron pendulum around 1726 (not yet revisited); Carl Friedrich Gauss and Jean-Charles de Borda each gave methods of weighing that cancel a balance’s faults (not yet revisited); Samuel Hunter Christie described the bridge in 1833 and Charles Wheatstone made it known in 1843.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

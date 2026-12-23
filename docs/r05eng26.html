@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·eng26 · Why Spread a Load Over More Area and Time?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05eng25.html">← 5·eng25 how does a small test predict a large machine?</a><a href="r05eng27.html">next: 5·eng27 why divide a thing into parts? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">5·eng26 · engineering</span></div>
+  <h1>Why Spread a Load Over More Area and Time?</h1>
+  <p data-pid="571acd">Why spread a load over more area and time? A boot sinks in snow, a rail sinks into soft ground, a wheel lifts off a rock and leaves its neighbours to carry it all, a gear tooth takes a blow, a wall cracks along a line of joints. In each, the load is not too large; it is too concentrated. Sort two centuries of patents by why each change works, and one move recurs from the 1820s to the 1970s: spread the load over more area, share it equally among several supports, bring it on a little at a time, and stagger the joints so no one line carries it all. This page uses 5j’s ratios and 5g’s simple equations, and goes with <a href="r05eng2.html">5·eng2</a>’s levers and <a href="r05eng9.html">5·eng9</a>’s soft mounts.</p>
+  <p class="gesture" data-pid="8cfaf2">Ask where the load touches, and over how much area. Ask how many supports carry it, and whether each carries its share whatever the ground does. Ask whether it comes on all at once or a little at a time, and whether any line of joints or seams lets it gather in one place. Then widen, share, slant or stagger.</p>
+</header>
+
+<section class="class step" data-step="5eng261">
+  <h2 class="sthead"><span class="stno">5eng261</span>Pressure Is Force Over Area</h2>
+  <p data-pid="ff2585">Mike weighs 800 N with his pack. In boots, 400 cm² of sole touch the snow, and he sinks. On snowshoes, 4000 cm² touch it, and he stays on top. The snow does not feel his weight; it feels his weight on each square centimetre. From here on, <i>pressure</i> is a force divided by the area it is spread over.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike on snow, made-up teaching values">
+\tfrac{800 \text{ N}}{400 \text{ cm}^2} = 2 \text{ N/cm}^2 @@ in boots (5j4)
+\tfrac{800 \text{ N}}{4000 \text{ cm}^2} = 0.2 \text{ N/cm}^2 @@ on snowshoes
+\htmlClass{new}{\text{area} \times 10 \Rightarrow \text{pressure} \div 10} @@ inverse proportion (5j3)
+  </pre>
+  <p data-pid="4882b2">A rail does the same in steps. The wheel presses on a small patch of rail, the rail spreads it along its length to a sleeper, the sleeper spreads it to a wider bed of stones, and the stones spread it wider still to the ground, so each layer down sees a lower pressure than the one above. Wooden railroads of 1824 already faced timber with a hard strip to take the wheel’s small patch. A permanent way of 1868 used a rolled plate shaped to spread the load in place of timber. A snow track for motor vehicles of 1953 laid a track under the wheels so the vehicle floats on snow, and a runner of 1970 clamped to a wheel did the same for one season.</p>
+  <p data-pid="d524b0">Spread-area technique: <b>a surface gives way under pressure, the force divided by the area it bears on, not under the force itself; so the same load bears more lightly on a wider shoe, a track, a pad or a saddle, and a stack of layers each wider than the one above lowers the pressure step by step down to the ground.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng26.1.1</span><span class="ph understand">understand</span>Why does a surface that fails under a load bear the same load when it is spread wider, and what does a stack of ever wider layers do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng262">
+  <h2 class="sthead"><span class="stno">5eng262</span>Share One Load Among Several Supports</h2>
+  <p data-pid="05bd9f">Joy’s cart has two wheels on each side, fixed to a stiff frame. On a stone, one wheel rides up and lifts its neighbour clear, and the whole side’s load lands on one wheel. Put the two wheels on the ends of a beam that rocks on a pin at its middle, and the beam tilts over the stone while both wheels keep pressing. From here on, a <i>sharing beam</i> is a beam on a free pin that carries one load to two supports.</p>
+  <p data-pid="e592aa">The beam can turn freely, so the turning effects of the two wheels about the pin must balance, as in 5·eng2’s lever: force times distance on one side equals force times distance on the other. With equal arms, the shares are equal however the beam tilts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s sharing beam, made-up teaching values">
+F_1 + F_2 = 1200 \text{ N} @@ the side’s load
+F_1 \times 30 = F_2 \times 30 @@ turns balance, arms in cm
+\htmlClass{new}{F_1 = F_2 = 600 \text{ N}} @@ on a stone or on flat ground
+F_1 \times 20 = F_2 \times 40:\ F_1 = 800 @@ unequal arms: a chosen share (5g)
+  </pre>
+  <p data-pid="e8da71">Moving the pin sets any share wanted: the support nearer the pin takes more. A railway locomotive of 1938 shared its load within groups of wheels and added one direct path, so each support took its intended share. A dual wheel running gear of 1950 and tandem spring suspensions of 1965 joined two supports through a pivoted beam for equal shares, and a railway truck of 1956 joined one support to its neighbour by a beam under the spring, so a bump on one was shared and its jolt halved. A bulldozer’s bar of 1974 linked its two sides through a centre pin, so the body saw half of each rise. A beam can share a pull as well: a hand brake cable of 1958 passed one pull through a pivoted bar so both sides got the same.</p>
+  <p data-pid="d8df71">Sharing-beam technique: <b>join several supports by a beam on a free pin; the turning effects about the pin must balance, so the supports share the load in the inverse ratio of their distances from the pin, equally for equal arms, however the ground rises under any one of them; beams on beams share among four, eight or more.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng26.2.1</span><span class="ph understand">understand</span>How does a beam on a free pin keep each support’s share fixed on uneven ground, and what sets those shares?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng263">
+  <h2 class="sthead"><span class="stno">5eng263</span>Bring the Load On Gradually</h2>
+  <p data-pid="417648">Evita cuts sheet metal with a long blade. Brought down flat, the whole edge meets the whole width at once, and she must push hard for an instant. Tilt the blade, and it cuts only a short length at any moment, a little more along the stroke. The work is the same, force times distance (5·eng2), but it is spread over a longer stroke, so the force at any moment is smaller. From here on, a <i>gradual entry</i> is a shape that lets a load come on a little at a time instead of all at once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s shear, made-up teaching values">
+\text{flat}: 600 \text{ N over } 1 \text{ cm} @@ work 600 N cm
+\text{slanted}: F \times 6 \text{ cm} = 600 \text{ N cm} @@ same work, longer stroke
+\htmlClass{new}{F = 100 \text{ N}} @@ a sixth of the peak
+  </pre>
+  <p data-pid="2bca02">Gears meet the same problem as each pair of teeth takes over from the last. If one pair lets go before the next has fully met, the load is handed over with a knock. So gears are shaped so that more than one pair is always in contact, and the next pair is already carrying some load when the last pair leaves. Slant the teeth across the wheel, and each tooth enters along its length a little at a time, so the load rises and falls smoothly; 21·mech4 works this out.</p>
+  <p data-pid="6b2299">Gradual-entry technique: <b>shape the parts so a load never arrives all at once: slant an edge so it meets the work a little at a time, overlap the parts that carry it so more than one is always in contact, and the same work is done with a lower peak force over a longer stroke.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng26.3.1</span><span class="ph understand">understand</span>Why does a slanted edge or an overlap of parts lower the peak force without changing the work done?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng264">
+  <h2 class="sthead"><span class="stno">5eng264</span>Stagger and Interlock, and Where It Climbs</h2>
+  <p data-pid="66b996">Randy lays a brick wall. If every upright joint sits over the one below, the wall has a line of mortar from top to bottom, and a load or a settling ground opens it like a seam. Lay each row half a brick along, and every joint is bridged by a whole brick above and below, which spreads the load across two bricks under it. From here on, a <i>staggered joint</i> is a joint placed so that none lines up with its neighbour in the next layer.</p>
+  <p data-pid="b91bed"><a href="r05strc2.html">5·strc2</a> lays bricks so no joint runs through (5strc25). Wooden railroads of 1824 staggered the joints of their timbers to avoid a weak line, and compound rails of 1875 built a rail of two layers with staggered joints, so every joint of one layer was bridged by whole metal in the other. A stack of boxes on a pallet locks the same way when some boxes in each layer are turned across the ones below (13·inde4).</p>
+  <p data-pid="90e6f1">Stagger technique: <b>a chain of short pieces is weakest at its joints, so never let the joints of one layer line up with those of the next; each joint is then bridged by whole material that spreads its load to two pieces below, and turning some pieces across the layer below locks the layers together.</b> Where it climbs: how a part’s shape carries a load that is spread along it is 16·eng2’s move at rung 16, and how a ring of a vault leans back on the one before is 25·strc2.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng26.4.1</span><span class="ph understand">understand</span>Why is a wall of short pieces stronger when no joint lines up with the one in the next layer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng265">
+  <h2 class="sthead"><span class="stno">5eng265</span>Moves to Watch Out For</h2>
+  <p data-pid="5b0276">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a heavier load needs a stronger ground}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; widen the area and the pressure falls (5eng261)
+\text{more wheels on a stiff frame share evenly}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; on uneven ground one wheel lifts its neighbour; join them by a beam on a pin (5eng262)
+\text{the pin nearer one wheel, equal shares}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; shares go inversely with the arms; the nearer wheel takes more (5eng262)
+\text{a slanted blade does less work}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the work is the same; the peak force is lower over a longer stroke (5eng263)
+\text{one pair of teeth in contact at a time}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the load is handed over with a knock; overlap the pairs (5eng263)
+\text{joints over joints, extra mortar}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; stagger them and whole bricks bridge every joint (5eng264)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng26.5.1</span><span class="ph understand">understand</span>Which move above forgets that a surface fails under force per area, and what would spreading the load do instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·eng26.6.1</span><span class="tagq">do</span>Choose a load and two areas it could bear on, find the pressure on each, and say how much wider the area must be to bring the pressure below a limit you choose.</div>
+  <div class="chq"><span class="chid">5·eng26.6.2</span><span class="tagq">make</span>Make up a sharing beam for two supports that must carry unequal shares: choose the shares and place the pin to give them.</div>
+  <div class="chq"><span class="chid">5·eng26.6.3</span><span class="tagq">converse</span>A support did not fail when one wheel rode over a stone. Decide whether that shows the load was shared, and give a reason.</div>
+  <div class="chq"><span class="chid">5·eng26.6.4</span><span class="tagq">edge</span>Say what happens to the peak force on a slanted blade as its slant is made steeper and steeper, and what the cut then needs instead.</div>
+  <div class="chq"><span class="chid">5·eng26.6.5</span><span class="tagq">open</span>Pick a floor, a path or a shelf near you. Say where a load on it is concentrated, and which of widening, sharing, gradual entry or staggering would help most.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05eng25.html">← 5·eng25 · how does a small test predict a large machine?</a><a href="r05eng27.html">5·eng27 · why divide a thing into parts? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="1468ca">Force over area is <b>pressure</b>, and the pressure a ground can bear its <b>bearing capacity</b>; spreading it is done by a <b>footing</b>, a <b>bearing plate</b>, a <b>snowshoe</b> or a <b>continuous track</b>, and in track by the <b>rail</b>, <b>railroad tie</b> or <b>sleeper</b> and <b>track ballast</b>. A sharing beam is an <b>equalizer</b>, <b>equalising beam</b> or <b>whiffletree</b>, and pairs of them on wheels a <b>bogie</b>, <b>walking beam</b> or <b>rocker-bogie</b> suspension; for a pull it is a <b>brake equalizer</b>. More than one pair of teeth in contact is a <b>contact ratio</b> above one, and slanted teeth are <b>helical gears</b>; a slanted shear blade has a <b>shear angle</b> or <b>rake</b>. Staggered joints are <b>breaking joint</b> or a <b>bond</b> in brickwork, such as <b>running bond</b>, <b>English bond</b> and <b>Flemish bond</b>, and boxes turned across the layer below make an <b>interlocking pallet pattern</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="38d57b">The worked cases come from a sweep of patents by grant year; each rests on one record, so each is not yet revisited: improvement in the construction of wooden railroads, Canada 3 (1824); permanent way of railways and tramways, Great Britain 457 (1868); compound rails, Great Britain 802 (1875); railway locomotive, United States 2,128,066 (1938); dual wheel running gear and equalizer support, United States 2,517,359 (1950); snow track for motor vehicles, United States 2,644,539 (1953); railway truck, United States 2,752,863 (1956); hand brake cable assembly, United States 2,845,812 (1958); tandem spring suspensions, United States 3,195,916 (1965); runner for a vehicle wheel, United States 3,521,897 (1970); bulldozer stabilizer and equalizer bar, United States 3,825,074 (1974) (not yet revisited). Older roots: snowshoes are thousands of years old; Joseph Harrison Jr. patented an equalizing lever for locomotive wheels in 1839 (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

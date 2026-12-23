@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·eng5 · How Does a Machine Act Before the Error Comes?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09eng4.html">← 9·eng4 how does a machine hold a function as a table?</a><a href="r09logi.html">next: 9·logi is the project on budget and on time? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">9·eng5 · engineering</span></div>
+  <h1>How Does a Machine Act Before the Error Comes?</h1>
+  <p data-pid="656d2b">How does a machine act before the error comes? A heater that waits for the room to cool, a boiler feed that waits for the water level to fall, a filler that waits for the sack to read full: each acts only once something has already gone wrong, and then it is late. Inventors met this with one move again and again: measure what is coming, know what it will do, and set the correction from it at once, so the error is cancelled before it shows; a small correcting loop then cleans up only what the knowing missed. This page follows the move through patents from the 1910s to the 1990s, using 9a’s functions as pairs and 9·eng4’s tables.</p>
+  <p class="gesture" data-pid="cf517c">Ask what pushes the machine off its mark, and whether that push can be measured before it acts. If it can, write down a function from the push to the correction, as a table or a straight line, and let the measured push set the correction. Then ask what the function gets wrong, and leave that small remainder to a loop that watches the result.</p>
+</header>
+
+<section class="class step" data-step="9eng51">
+  <h2 class="sthead"><span class="stno">9eng51</span>A Loop That Waits for the Error Is Late</h2>
+  <p data-pid="ee253d">Terry’s workshop has a heater worked by a thermostat on the wall. When a cold wind comes up outside, the room loses heat faster. Nothing happens at first: the thermostat cannot act until the room has cooled below its mark. The heater comes on only after Terry already feels the chill, and the room takes a while to climb back.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>hour</th><th>outside</th><th>room</th><th>heater</th></tr>
+    <tr><th>first</th><td>mild</td><td>on the mark</td><td>low</td></tr>
+    <tr><th>second</th><td>cold wind</td><td>on the mark</td><td>low</td></tr>
+    <tr><th>third</th><td>cold wind</td><td>a little cold</td><td>still low</td></tr>
+    <tr><th>fourth</th><td>cold wind</td><td>colder</td><td>turned up</td></tr>
+    <tr><th>fifth</th><td>cold wind</td><td>climbing back</td><td>high</td></tr>
+  </table></div>
+  <p data-pid="d53d7c">From here on, a <i>disturbance</i> is anything outside the machine that pushes it off its mark: a cold wind, a draw of steam, a heavy load on a shaft. A loop that measures the result and corrects by the gap, 13·eng’s feedback, can only answer a disturbance after the disturbance has made a gap. The gap is the price of the correction.</p>
+  <p data-pid="6c230f">Inventors first shaved the lateness inside the loop itself. A thermostat of 1954 carried a small heater, an <i>anticipator</i>, that warmed the sensing part while the room heater ran, with its strength made adjustable so one part fitted many systems. An electrical heating apparatus of 1958 warmed its sensor a little too, so it switched off early and the swing past the mark was smaller. Both still wait for the room; they only guess a little sooner.</p>
+  <p data-pid="06b14d">Late-loop technique: <b>a correction set by the gap between result and mark cannot start until the gap exists, so every disturbance first makes an error and only then is answered; tricks inside the loop can shorten the wait but not remove it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·eng5.1.1</span><span class="ph understand">understand</span>Why must a correction that is set by the gap between the result and the mark always let some error appear first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9eng52">
+  <h2 class="sthead"><span class="stno">9eng52</span>Set the Correction From the Disturbance</h2>
+  <p data-pid="b1f6ef">Sarah’s hall loses heat faster the colder it is outside. Sarah measures it once: the hall loses half a kilowatt for each degree the outside is below the 20 degrees wanted inside. So Sarah sets the heater from a thermometer outdoors, not from one in the hall. The colder the outside, the harder the heater runs, at once, before the hall has cooled at all.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s hall, outside at t degrees">
+f(t) = \tfrac{1}{2}\,(20 - t) \text{ kW} @@ heat to put in
+f(10) = 5,\quad f(0) = 10 @@ mild, then cold
+\htmlClass{new}{f(-4) = 12 \text{ kW}} @@ a frost: set at once
+  </pre>
+  <p data-pid="7a180d">From here on, <i>acting ahead</i> means measuring a disturbance and setting the correction by a function of it, found beforehand: each reading of the disturbance has exactly one correction, so the rule is a function in 9a’s sense, held as a straight line, a cam or a table like 9·eng4’s (9eng41). The machine does not wait for the result; it trusts the function.</p>
+  <p data-pid="6de31e">A steam-boiler control of 1915 measured the steam drawn off and set the feed water from it, so the supply followed the demand before the water level moved. An automatic feed water regulator of 1941 added a signal from the flow itself to the level signal, so the valve moved before the level drifted. A load sensing engine governor of 1954 shifted its setting by the load, so the speed did not sag first. An anticipatory thermostat of 1986 for a home boiler sensed the hot water being drawn and started the burner before the store ran down. A waterworks paces its chemical dose to the flow it treats in the same way (<a href="r05chme25.html">5·chme25</a>, 5chme253).</p>
+  <p data-pid="c2d088">Acting-ahead technique: <b>when a disturbance can be measured before it acts and its effect is known, set the correction as a function of the measured disturbance, chosen so that the correction’s effect cancels the disturbance’s; then the error is cancelled before it appears, and the result never had to move.</b> If the function is wrong, the result is wrong by the same amount and nothing notices: acting ahead alone has no way to see its own mistake.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·eng5.2.1</span><span class="ph understand">understand</span>Why can a correction set from a measured disturbance cancel the error before it appears, and what happens when the function it uses is wrong?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9eng53">
+  <h2 class="sthead"><span class="stno">9eng53</span>Decide With Only What You Will Have</h2>
+  <p data-pid="d29e08">Mike drives a train whose computer hears about the line ahead only at beacons laid between the rails. At a beacon it learns how far the line is clear. Between beacons it hears nothing, even if a signal ahead clears a moment later. So the speed the computer allows must be one it could stop from within the clear stretch it knows, whatever it fails to learn before the next beacon.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>clear stretch known</th><th>highest speed allowed</th></tr>
+    <tr><th>long</th><td>line speed</td></tr>
+    <tr><th>shorter</th><td>lower</td></tr>
+    <tr><th>very short</th><td>a slow creep</td></tr>
+    <tr><th>none</th><td>stop</td></tr>
+  </table></div>
+  <p data-pid="2c5259">The table is a function from what the train knows now to what it may do now: one speed for each known stretch, worked out before the journey. Near a red signal that may soon clear, the computer allows a slow <i>release speed</i>, low enough to stop in the short safe space beyond the signal, so the train can still creep to the next beacon and learn more. The braking sums that fill such a table belong to 14·rail (14rail5).</p>
+  <p data-pid="f0f366">A machine in space does the same when it starts a turn at a set angle along its path, not by the clock, because the angle is what it will surely have at that moment (21·space3). The rule is chosen ahead from the measurement the machine is sure to hold, not from news it may never get.</p>
+  <p data-pid="6ad8b0">Known-now technique: <b>when a machine learns only at certain points, set its action as a function of what it knows at that point, chosen so the action stays safe whatever it may learn, or fail to learn, before the next point; the worst that can come before the next news sets the rule.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·eng5.3.1</span><span class="ph understand">understand</span>When a machine learns about its surroundings only at certain points, how should the action it takes between those points be chosen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9eng54">
+  <h2 class="sthead"><span class="stno">9eng54</span>Act Ahead, Then Trim by the Result, and Where It Climbs</h2>
+  <p data-pid="2eaf05">Jean runs a machine that fills sacks from a hopper. When the scale reads full and the gate shuts, the grain already falling in the air still lands, so every sack comes out heavy. Jean’s fix is to shut the gate early, by the amount still in the air. Then Jean weighs each finished sack and nudges that amount for the next one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s sacks, 25 kg wanted">
+\text{shut at } 25 - 0.4 = 24.6 \text{ kg} @@ grain in the air: 0.4
+\text{sack weighs } 25.1 \text{ kg} @@ in the air was 0.5
+\htmlClass{new}{\text{next: shut at } 24.5 \text{ kg}} @@ trim the guess
+  </pre>
+  <p data-pid="af3518">The early shut does most of the work and the weighing trims what the guess missed (30·inde4, 30inde45). A control device for an engine of 1989 did the same: a fixed estimate set the fuel, and the measured result trimmed the estimate so it stayed right as the engine aged. A method of 1991 for an engraving system looked ahead at the command and pre-corrected the drive, so the cutter did not overshoot at speed. A trajectory control for robot arms of 1992 supplied in advance the effort the planned path was known to need, and let a gentle loop trim the rest. A positioning unit in a motor vehicle of 1992 closed a loop on its error and fed in the known demand ahead.</p>
+  <p data-pid="b092ff">A glue nozzle on a robot arm is a plain case: the flow is set from the arm’s speed, so every length of seam gets the same bead (13·inde, 13inde5). From here on, <i>act ahead and trim</i> is the pair: the function handles the disturbance it knows, and a loop on the result handles whatever is left.</p>
+  <p data-pid="964ded">Act-ahead-and-trim technique: <b>let a function of the measured disturbance or of the planned command set most of the correction ahead of time, and let a loop on the result correct only the small remainder; the loop also shows when the function has drifted, so the function can be nudged.</b></p>
+  <p data-pid="97124a">Where it climbs: the correcting loop on the result is 13·eng’s, read with rates, and a loop that corrects too hard swings about its mark, which is 24·eng3’s hunting. A table held in metal, the usual home of the function, is <a href="r09eng4.html">9·eng4</a>’s; a machine that acts only past a set value is <a href="r01eng.html">1·eng</a>’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·eng5.4.1</span><span class="ph understand">understand</span>Why does a machine that sets most of its correction ahead still need a loop that watches the result, and what does that loop correct?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9eng55">
+  <h2 class="sthead"><span class="stno">9eng55</span>Moves to Watch Out For</h2>
+  <p data-pid="cd6ac3">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{wait for the error, then act}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the error appears first; measure the disturbance and act ahead (9eng51)
+\text{a stronger anticipator removes the lag}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it only guesses sooner; the loop still waits for the room (9eng51)
+\text{act ahead with no check on the result}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a wrong function leaves a lasting error nothing sees (9eng52)
+\text{speed set by what the next beacon may say}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the train must act on what it knows now, safe for the worst (9eng53)
+\text{shut the gate when the scale reads full}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; what is still in the air lands after; shut early by it (9eng54)
+\text{feedback alone, made very strong}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it can swing; let the known part act ahead and the loop trim (9eng54)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·eng5.5.1</span><span class="ph understand">understand</span>Which move above lets a lasting error stand unseen, and what should be added to catch it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·eng5.6.1</span><span class="tagq">do</span>Find a machine at home or school that waits for an error before it acts. Name a disturbance it could measure instead, and say what it would set from it.</div>
+  <div class="chq"><span class="chid">9·eng5.6.2</span><span class="tagq">make</span>Make up a table that sets a correction from a disturbance: choose four readings of the disturbance and the correction for each, and say how you chose them.</div>
+  <div class="chq"><span class="chid">9·eng5.6.3</span><span class="tagq">converse</span>A machine’s result stayed on its mark through a change outside. Decide whether that shows it acted ahead, and give a reason.</div>
+  <div class="chq"><span class="chid">9·eng5.6.4</span><span class="tagq">edge</span>Say what acting ahead does when the disturbance cannot be measured at all, and when its effect is known only roughly.</div>
+  <div class="chq"><span class="chid">9·eng5.6.5</span><span class="tagq">open</span>A function learned from past results may be wrong for something never seen before. Say how a machine could tell when to stop trusting it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09eng4.html">← 9·eng4 · how does a machine hold a function as a table?</a><a href="r09logi.html">9·logi · is the project on budget and on time? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="750e6a">Acting ahead is <b>feedforward control</b>, also <b>open-loop compensation</b> or <b>disturbance feedforward</b>; acting on the gap is <b>feedback</b> or <b>closed-loop control</b>, and the two together are <b>feedforward plus feedback</b>. The small heater in a thermostat is a <b>heat anticipator</b>. Setting heat from the outdoor temperature is <b>weather compensation</b> or <b>outdoor reset</b>, and its line is the <b>heating curve</b>. A boiler feed set by steam flow, water flow and level together is <b>three-element drum level control</b>. Shutting a filler early by what is still falling is <b>in-flight compensation</b>, and the amount is the <b>in-flight</b> or <b>preact</b>. A train’s low speed near a stop signal is the <b>release speed</b> of a train protection system working by <b>balises</b>. Supplying a robot the effort its path needs is <b>computed torque</b> or <b>model-based feedforward</b>; trimming the estimate by results is <b>adaptive</b> or <b>learning</b> correction.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="23115b">The worked cases come from a sweep of patent records sorted by why each change works; the year is the grant year as read in the sweep, most from the United States patent office’s own <i>Official Gazette</i>, and the sweep gives no inventors for them, so each rests on that one record and is not yet revisited. Steam-boiler control, 1915 (number unclear in the record); automatic feed water regulator for steam boilers, 1941; thermostat, 1954; load sensing engine governor, 1954; electrical heating apparatus, 1958; anticipatory thermostat with reset for domestic hydronic boiler control, 1986; control device for an internal combustion engine, 1989; method of improving bounce behaviour of an engraving system, 1991; trajectory control of robot manipulators, 1992; closed-loop control of a positioning unit in a motor vehicle, 1992 (not yet revisited). Three-element boiler level control was common in power stations by the middle of the twentieth century (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

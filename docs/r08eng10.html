@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8·eng10 · How Much Margin Should a Design Keep?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r08eng9.html">← 8·eng9 where should the damage go?</a><a href="r08eng11.html">next: 8·eng11 how is harm made hard to happen? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">8·eng10 · engineering</span></div>
+  <h1>How Much Margin Should a Design Keep?</h1>
+  <p data-pid="dbd544">How much margin should a design keep? A shelf is loaded more than its owner planned, a bridge meets a load no one listed, a rope is a little weaker than its label, a battery is older than when it was new. A part built to bear exactly the load expected fails on the first day that anything differs. Sort two centuries of patents by why each change works, and one move recurs from the 1850s to the 1980s: design for more than you expect. Make the strength exceed the largest load by a chosen factor, judge the load by its worst case and not its average, keep a reserve that a peak or a delay cannot empty, and set the size of the margin by what is unknown and what a failure would cost. This page uses 8g’s inequalities and 8h’s bands. It goes with <a href="r08eng6.html">8·eng6</a>, whose weak link sits between the working load and every other strength.</p>
+  <p class="gesture" data-pid="d01fd2">Write down the largest load you expect, and then ask three things. How far could the real load, the material and the wear be from what you wrote? What is the worst stretch the part could meet, not the usual one? What does a failure cost? Then choose a factor, design to the worst case times that factor, and keep a reserve for what no list foresaw.</p>
+</header>
+
+<section class="class step" data-step="8eng101">
+  <h2 class="sthead"><span class="stno">8eng101</span>Strength Above the Load by a Factor</h2>
+  <p data-pid="9d2999">Joy fixes a shelf bracket that must carry books of at most 200 N. The bracket’s screws, the wall and the metal all vary, and someday someone will lean on it. So she wants the bracket to bear twice the largest load before it fails. From here on, the <i>factor of margin</i> is the number the largest expected load is multiplied by to give the strength the part must have.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s bracket, made-up teaching values">
+s \ge f \times L @@ strength, factor, largest load
+s \ge 2 \times 200 = 400 @@ N
+\htmlClass{new}{\text{a bracket of } 350:\ 350 < 400} @@ too weak, though it holds today
+  </pre>
+  <p data-pid="9bbe44">The same inequality read the other way gives a working rating. A part that fails at s is rated for use up to s divided by the factor, and no more. Since f is positive, 8g lets both sides be divided by it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a rope’s working rating">
+L \le \tfrac{s}{f} @@ divide by f, a positive (8g)
+\tfrac{6000}{5} = 1200 @@ N, rope fails at 6000
+\htmlClass{new}{\text{label: use up to } 1200 \text{ N}} @@ the user never sees the factor
+  </pre>
+  <p data-pid="1646bd">A spaceometer of 1958 showed a driver the gap needed to stop at the present speed, so the margin of road ahead could be read directly instead of guessed. A protective circuit for a field effect transistor amplifier, of 1976, arranged the control so the worst input it could ever give equalled a state the part already survived.</p>
+  <p data-pid="cb3600">Factor technique: <b>make the strength at least the largest expected load times a chosen factor, s ≥ f × L; read the other way, a part that fails at s is rated for use up to s ÷ f; the factor covers loads, materials and wear that differ from what was written down.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng10.1.1</span><span class="ph understand">understand</span>What does a factor of margin multiply, and how does it turn a part’s failing strength into a working rating?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng102">
+  <h2 class="sthead"><span class="stno">8eng102</span>The Worst Stretch, Not the Average</h2>
+  <p data-pid="d99839">Evita’s roof gutter carries away up to 4 litres a minute. One wet day, 600 litres fell on the roof over 10 hours, an average of 1 litre a minute. But in the worst 10 minutes 50 litres fell, 5 a minute, and the gutter overflowed. Sized to the average, it fails. From here on, the <i>worst stretch</i> is the window of time in which the most load arrives.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s gutter, made-up teaching values">
+\tfrac{600}{600} = 1 \le 4 @@ litres a minute, day’s average
+\tfrac{50}{10} = 5 > 4 @@ worst ten minutes
+\htmlClass{new}{\text{size to the worst stretch}} @@ not the average
+  </pre>
+  <p data-pid="82d0d3">Nor is the single highest instant always the right test. A gutter holds a little water in itself, so a burst of a few seconds fills it and drains; what overflows it is a heavy stretch longer than it can hold. So the window is chosen to match how long the part can soak up a load: short for a thin wire that heats at once, longer for a gutter or a tank. Harm is judged by the worst window, the most load within any stretch of that length.</p>
+  <p data-pid="9c9186">Where many loads or parts combine, the worst case pushes each to its own worst end at once. Perfectionnements dans la construction des ponts, of 1851, deepened a bridge where the worst of all the load cases pushed its force line furthest from the middle, so no joint opened under any of them. A relief valve is sized for the single worst cause that could raise the pressure, not for the usual one.</p>
+  <p data-pid="e2b909">Worst-stretch technique: <b>design to the worst case, not the average: find the window of time a part can soak up, take the most load that arrives in any window of that length, and where several loads or parts combine, check them all at their worst ends at once.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng10.2.1</span><span class="ph understand">understand</span>Why can a part sized for the average load fail, and how is the length of the window that judges harm chosen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng103">
+  <h2 class="sthead"><span class="stno">8eng103</span>A Reserve for the Peak and the Delay</h2>
+  <p data-pid="56572a">Terry’s cabin runs from a solar panel and a battery. He uses 2 kWh a day. On dull days the panel gives almost nothing, and the longest run of dull days he has seen is 3. The battery must carry him through that run, and must never be drained below a least share it needs to stay healthy. From here on, a <i>reserve</i> is a store kept large enough to outlast the longest gap in supply or the largest peak in demand.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s battery, made-up teaching values">
+B - B_{\min} \ge u \times G @@ usable store, use, longest gap
+B - 2 \ge 2 \times 3 @@ kWh, keep 2 in it
+\htmlClass{new}{B \ge 8 \text{ kWh}} @@ add 2 to both sides (8g)
+  </pre>
+  <p data-pid="09dae3">A store that fills slowly and empties fast is 5·eng6’s move; here the point is its size, set by the worst gap and not the usual one. A reserve also ages: a battery holds less each year, so it is sized for its last year, not its first. A factory keeps a cushion of spare hours against stops and orders above forecast; a project keeps a share of its budget that no part owns, for what no list foresaw.</p>
+  <p data-pid="c12a75">A reserve can be used up on purpose, but never past its end. A flight guidance system for aircraft in windshear, of 1988, worked out the climb a sudden wind change called for, but capped the command by the margin still left, so the command used the margin and never exceeded it.</p>
+  <p data-pid="19dd3b">Reserve technique: <b>size a store so that what it holds above its least safe level covers the use through the longest gap in supply or the largest peak in demand, B − B<sub>min</sub> ≥ u × G; size it for its oldest, weakest state; and when a reserve must be drawn on, cap the draw by what is left.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng10.3.1</span><span class="ph understand">understand</span>How is a reserve sized against a gap in supply, and why is it sized for the end of its life and not the start?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng104">
+  <h2 class="sthead"><span class="stno">8eng104</span>Why Margins Differ, and Where It Climbs</h2>
+  <p data-pid="f777c2">Sarah and Mike each hang a load from a hook. Sarah knows her load well: between 90 and 110 N. Mike knows his loosely: somewhere between 50 and 150 N. Both use the same factor. 8h writes a band as a middle and a half-width; the worst load is the middle plus the half-width, so the wider the unknown, the larger the strength the hook must have. From here on, the <i>spread</i> of a load is the half-width of the band it may fall in.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two hooks, made-up teaching values">
+|L - 100| \le 10:\ s \ge 2 \times 110 = 220 @@ Sarah, N
+|L - 100| \le 50:\ s \ge 2 \times 150 = 300 @@ Mike, N
+\htmlClass{new}{s \ge f \times (m + h)} @@ middle plus spread (8h)
+  </pre>
+  <p data-pid="7eebb4">The factor itself is a choice. It is larger where a failure costs more, a lift that carries people, a rope that holds a climber; it is smaller where weight is precious, as in an aircraft, where every kilogram of margin is a kilogram of payload lost, <a href="r05eng14.html">5·eng14</a>’s move. There the margin is kept small and paid for with careful testing and checks.</p>
+  <p data-pid="1f09a4">A margin fixed for the worst case wastes something in every other case. Modified slowdown and braking of an elevator car, of 1983, measured the car’s actual state and moved the point where braking starts to suit it, instead of always starting at the point set for the worst run. A power line can likewise be rated by today’s weather instead of the hottest still day. Margins are kept in other moves too: the gap between a switch’s two set points in <a href="r08eng3.html">8·eng3</a>, and a slip set above the working turn in <a href="r08eng4.html">8·eng4</a>.</p>
+  <p data-pid="8b30b5">Margin-size technique: <b>design to the worst value the load may take, the middle plus its spread, times a factor, s ≥ f × (m + h); choose a larger factor where failure costs more and the unknown is wider, a smaller one where weight is precious and the load is well known, and trim the margin to the measured state where that can be done safely.</b> Where it climbs: how the scatter of loads and strengths sets the factor is a matter of chance, at rung 30 (30·eng8).</p>
+  <p data-pid="7f3f40">The move at work in the subject annexes: a margin between the two sides of a cell in <a href="r05chme18.html">5·chme18</a> (5chme182); a cushion of spare hours in <a href="r05inde7.html">5·inde7</a> (5inde72); a budget with a reserve in <a href="r07eng2.html">7·eng2</a> (7eng211); every part at its worst at once in <a href="r07eng3.html">7·eng3</a> (7eng36); the worst cause sets a relief valve’s size in <a href="r08chme17.html">8·chme17</a> (8chme171); a rating at a fraction of failure in 12·auto7; a safety factor in 12·strc and 16·aero2; harm judged over a window in 16·mech4; panels sized for their last year in 17·elec3; grip kept above grip used in 23·cvl; a rating by the day’s weather in 26·elec5; a rope used at its knotted strength over a margin in 42·eng.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng10.4.1</span><span class="ph understand">understand</span>Why should the margin be larger where the load is less well known or failure costs more, and when may it be trimmed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng105">
+  <h2 class="sthead"><span class="stno">8eng105</span>Moves to Watch Out For</h2>
+  <p data-pid="0494cb">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{strength just equal to the largest load}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; any load, material or wear that differs breaks it; keep s ≥ f × L (8eng101)
+\text{use a rope up to its failing pull}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; its working rating is the failing pull divided by the factor (8eng101)
+\text{size to the day’s average}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the worst stretch decides; take the most load in any window (8eng102)
+\text{check each part at its worst alone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; combined, all may be at their worst ends at once (8eng102)
+\text{a battery sized when new}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it holds less each year; size it for its last year (8eng103)
+\text{one factor on the middle load}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; apply it to the middle plus the spread, the worst value (8eng104)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng10.5.1</span><span class="ph understand">understand</span>Which move above judges a load by a typical value where the worst one should be used, and what does that leave unprotected?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">8·eng10.6.1</span><span class="tagq">do</span>Choose a largest load and a factor, find the strength a part must have, then find the working rating of a part whose failing strength you choose.</div>
+  <div class="chq"><span class="chid">8·eng10.6.2</span><span class="tagq">make</span>Make up a day of loads, choose a window a part can soak up, and find the worst stretch for that window and the day’s average.</div>
+  <div class="chq"><span class="chid">8·eng10.6.3</span><span class="tagq">converse</span>A part has carried its loads for years without failing. Decide whether that shows its margin is large enough, and give a reason.</div>
+  <div class="chq"><span class="chid">8·eng10.6.4</span><span class="tagq">edge</span>Say what happens to the strength a part needs as the spread of its load shrinks to nothing, and as the factor is brought down to one.</div>
+  <div class="chq"><span class="chid">8·eng10.6.5</span><span class="tagq">open</span>Pick something you rely on, a shelf, a battery, a water tank. Say what margin it seems to keep, and whether you would make it larger or smaller.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r08eng9.html">← 8·eng9 · where should the damage go?</a><a href="r08eng11.html">8·eng11 · how is harm made hard to happen? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f47a02">The factor by which strength exceeds the largest load is the <b>factor of safety</b>, <b>safety factor</b> or <b>design factor</b>; the strength left over above the load is the <b>margin of safety</b>, and a load the part must survive without lasting harm a <b>limit load</b>, with the load it must not break below the <b>ultimate load</b>. A working rating is a <b>working load limit</b> or <b>safe working load</b>, and running a part well below its rating is <b>derating</b>. Designing to the worst case is <b>worst-case design</b>, the stack of every part at its worst <b>worst-case analysis</b>, the single worst cause a valve must handle the <b>governing case</b> or <b>sizing case</b>, and harm judged over a window a <b>time-weighted</b> or <b>windowed</b> limit. A store sized for the longest gap is a <b>reserve</b> or <b>buffer</b>; a battery’s is set by its <b>days of autonomy</b> and its <b>depth of discharge</b>, and a budget’s by its <b>management reserve</b> or <b>contingency</b>. A rating that follows the measured state is <b>dynamic rating</b>, for power lines <b>dynamic line rating</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="81b5e2">The worked cases come from patent records read by grant year; each rests on one record and the case lines do not carry the inventors’ names, so each is not yet revisited: perfectionnements dans la construction des ponts, France (1851); spaceometer which indicates car lengths required for stopping at any given speed (1958); protective circuit for field effect transistor amplifier (1976); modified slowdown and braking of an elevator car (1983); flight guidance system for aircraft in windshear (1988). Older roots: factors of safety were in use for iron bridges and boilers in the 1800s (not yet revisited); a factor of 1.5 between limit load and ultimate load became the rule for aircraft in the 1930s (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>
