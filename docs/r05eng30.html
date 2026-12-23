@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·eng30 · How Do We Tell What a Machine Is Doing When We Cannot Watch It?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05eng29.html">← 5·eng29 why avoid a loss instead of recovering it?</a><a href="r05concl.html">next: 5·∎ every subtraction and division has an answer →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">5·eng30 · engineering</span></div>
+  <h1>How Do We Tell What a Machine Is Doing When We Cannot Watch It?</h1>
+  <p data-pid="2c1cab">How do we tell what a machine is doing when we cannot watch it? A buried tank, a drier full of hot air, a meter whose wheel has turned round more times than anyone counted, a pump deep in a cupboard, a test bench where faulty units go round and round: the process happens inside, out of sight. What can be seen is what crosses the edges: what goes in, what comes out, a reading now and a reading later. This page reads the inside from those edge counts. Balance in against out; follow the one part that passes through unchanged; read a counter only by its differences; time a fall in a marked column; share a loop’s closing gap; follow rounds that shrink by a share; and count losses by what their work is worth. It uses 5g’s same change to both sides and 5j’s ratios and units, and 4j’s remainders for a counter that wraps round. It goes with <a href="r05eng3.html">5·eng3</a>, which draws a boundary round a process to win back wasted energy, <a href="r05eng15.html">5·eng15</a>, where a hidden leak must move a quantity someone can watch, and <a href="r04eng12.html">4·eng12</a>, which traces a fault to its cause.</p>
+  <p class="gesture" data-pid="fb3806">Draw a line round the part you cannot see, and list everything that crosses it, with a number and a unit for each. Then ask what must be true of the inside for those numbers to agree: what is conserved, what passes unchanged, what was read twice, what goes round again. The missing piece is whatever makes the books balance.</p>
+</header>
+
+<section class="class step" data-step="5eng301">
+  <h2 class="sthead"><span class="stno">5eng301</span>Balance In Against Out</h2>
+  <p data-pid="b2ae85">Evita’s garden has a buried rain tank she cannot see into. A meter counts what flows in from the roof, a second meter counts what she draws at the tap, and a dipstick tells her how much the water held rose. In one week 1200 litres came in, 900 went out at the tap, and the water held rose by 250 litres. From here on, the <i>edge</i> is a line drawn round the part that cannot be watched, and an <i>edge count</i> is a count of something crossing it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s tank, one week, litres">
+\text{in} = \text{out} + \text{gain} + \text{lost} @@ every litre is somewhere
+1200 = 900 + 250 + \text{lost} @@ 
+\htmlClass{new}{\text{lost} = 1200 - 900 - 250 = 50} @@ take from both sides (5g)
+  </pre>
+  <p data-pid="4ca5c5">Nobody saw a leak, yet 50 litres a week left by a way no meter counts. The balance does not say where the leak is, only that there is one and how big; finding it is <a href="r04eng12.html">4·eng12</a>’s work, and making it show itself is <a href="r05eng15.html">5·eng15</a>’s. Every term must be in the same unit; a count in litres and one in buckets will not balance until one is turned into the other (5j).</p>
+  <p data-pid="cd3008">Edge-balance technique: <b>draw a line round the part that cannot be watched; what crosses in equals what crosses out plus what the inside gains; count every term in one unit, and whatever is left over is a flow or a store inside that nobody counted.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng30.1.1</span><span class="ph understand">understand</span>Why must what crosses into a hidden part equal what crosses out plus what the inside gains, and what does a leftover in the balance tell you?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng302">
+  <h2 class="sthead"><span class="stno">5eng302</span>Follow the Part That Passes Unchanged</h2>
+  <p data-pid="782cb7">Claire dries apple slices in a warm cabinet. Water leaves as vapour into the moving air, where she cannot weigh it, but the solid part of the apple, its sugars and fibre, stays in the slices from start to end. Fresh apples are 15 parts in 100 solids; the dried slices are 80 parts in 100 solids. She puts in 20 kg of fresh slices. From here on, a <i>tie part</i> is a part of a stream that passes every step unchanged in amount.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s apples, kilograms">
+\text{solids} = 20 \times \tfrac{15}{100} = 3 @@ in the fresh slices
+\tfrac{80}{100} \times \text{dried} = 3 @@ the same 3 kg after
+\text{dried} = 3 \times \tfrac{100}{80} = 3.75 @@ 5g, 5j
+\htmlClass{new}{\text{water off} = 20 - 3.75 = 16.25} @@ 
+  </pre>
+  <p data-pid="f55733">The water that left was never weighed; it follows from the tie part by a ratio. The answer is not 20 times the drop in the water share: the whole shrinks, so only the part that is kept can carry the ratio across. The same move reads a stream nobody can catch: drip a marker into it at a known rate, measure how thin it is downstream, and the flow is the rate in over the thinness. Air passing through a burner keeps its nitrogen unchanged, so the nitrogen in the chimney gas says how much air went in.</p>
+  <p data-pid="f81e69">Tie-part technique: <b>find a part that passes every step unchanged in amount, measure its share before and after, and get every other amount by ratio to it: the whole after is the tie part divided by its share after, and what left is the whole before less the whole after.</b></p>
+  <!--gfig 5eng302--><div class="gfigs" data-gfig="5eng302" data-story="[[&quot;Claire dries 20 kg of apple slices. The water leaves as vapour into the air, where she cannot weigh it.&quot;, []], [&quot;Fresh apples are 15 parts in 100 solids: 20 × 15/100 = 3 kg of solids, and 17 kg of water.&quot;, [&quot;~fresh: 20 kg&quot;, &quot;~water 17 kg&quot;]], [&quot;The solids pass through the drier unchanged. The same 3 kg sits in the dried slices: this is the tie part.&quot;, [&quot;gold&quot;, &quot;~solids 3 kg&quot;]], [&quot;In the dried slices those 3 kg are 80 parts in 100, so the whole is 3 × 100/80 = 3.75 kg.&quot;, [&quot;~dried: 3.75 kg&quot;]], [&quot;What left is the whole before less the whole after: 20 − 3.75 = 16.25 kg of water, found without weighing a drop of it.&quot;, [&quot;ember&quot;, &quot;~water off&quot;]]]"><svg class="gfig" viewBox="0 0 420 250" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="two bars on one scale of kilograms. Top, the fresh slices: 20 kilograms, a gold part of 3 kilograms of solids and a teal part of 17 kilograms of water, 15 parts in 100 solids. Bottom, the dried slices: the same gold 3 kilograms of solids, joined to the top by dashed gold lines, and a small teal part of 0.75 kilograms of water, 3.75 kilograms in all, 80 parts in 100 solids. An ember dashed line runs from the end of the dried bar to 20 kilograms: the water off, 20 less 3.75 equals 16.25 kilograms."><rect x="40.0" y="58.0" width="51.0" height="34.0" style="fill:var(--gold);fill-opacity:0.75;stroke:var(--card);stroke-width:.8"/><rect x="91.0" y="58.0" width="289.0" height="34.0" style="fill:var(--teal);fill-opacity:0.45;stroke:var(--card);stroke-width:.8"/><text x="40.0" y="50" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">fresh: 20 kg, 15 in 100 solids</text><text x="65.5" y="80" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">3</text><text x="235.5" y="80" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">water 17 kg</text><rect x="40.0" y="150.0" width="51.0" height="34.0" style="fill:var(--gold);fill-opacity:0.75;stroke:var(--card);stroke-width:.8"/><rect x="91.0" y="150.0" width="12.8" height="34.0" style="fill:var(--teal);fill-opacity:0.45;stroke:var(--card);stroke-width:.8"/><text x="40.0" y="142" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">dried: 3.75 kg, 80 in 100 solids</text><text x="65.5" y="172" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">3</text><line x1="91.0" y1="92.0" x2="91.0" y2="128.0" style="stroke:var(--gold);stroke-width:2;stroke-dasharray:4 3"/><line x1="40.0" y1="92.0" x2="40.0" y2="128.0" style="stroke:var(--gold);stroke-width:2;stroke-dasharray:4 3"/><text x="99.0" y="118" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">solids 3 kg: unchanged</text><line x1="107.8" y1="167.0" x2="380.0" y2="167.0" style="stroke:var(--ember);stroke-width:2;stroke-dasharray:5 4"/><line x1="380.0" y1="159.0" x2="380.0" y2="175.0" style="stroke:var(--ember);stroke-width:2"/><text x="241.875" y="161.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">water off: 20 − 3.75 = 16.25 kg</text><line x1="40.0" x2="380.0" y1="206" y2="206" style="stroke:var(--ink);stroke-width:1"/><line x1="40.0" x2="40.0" y1="206" y2="210" style="stroke:var(--ink);stroke-width:1"/><text x="40.0" y="221" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0</text><line x1="125.0" x2="125.0" y1="206" y2="210" style="stroke:var(--ink);stroke-width:1"/><text x="125.0" y="221" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">5</text><line x1="210.0" x2="210.0" y1="206" y2="210" style="stroke:var(--ink);stroke-width:1"/><text x="210.0" y="221" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">10</text><line x1="295.0" x2="295.0" y1="206" y2="210" style="stroke:var(--ink);stroke-width:1"/><text x="295.0" y="221" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">15</text><line x1="380.0" x2="380.0" y1="206" y2="210" style="stroke:var(--ink);stroke-width:1"/><text x="380.0" y="221" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">20</text><text x="380.0" y="234" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">kg</text><text x="210.0" y="242" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">Claire’s apple slices, dried in a warm cabinet</text></svg></div><!--/gfig 5eng302-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng30.2.1</span><span class="ph understand">understand</span>Why must the ratio that carries a process across be taken through the part that stays unchanged, not through the part that leaves?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng303">
+  <h2 class="sthead"><span class="stno">5eng303</span>Count Only the Differences</h2>
+  <p data-pid="5ee91c">Randy’s water meter has a wheel of three digits that runs from 000 to 999 and then starts again at 000. Nobody knows what it read when it was fitted, so a single reading says nothing about use. He reads it on Monday at 870 and on Tuesday at 125. From here on, a <i>wrap counter</i> is a counter that starts again at zero after a fixed count, its <i>wrap</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s meter, litres, wrap 1000">
+125 - 870 = -745 @@ the plain difference
+-745 + 1000 = 255 @@ add one wrap
+\htmlClass{new}{\text{used} = 255} @@ the remainder of the difference by 1000 (4j)
+  </pre>
+  <p data-pid="b1baaa">Only the difference of two readings means anything, and only when fewer than one wrap passed between them: 255 litres and 1255 litres leave the same pair of readings. So a wrap counter must be read at least once per wrap of the busiest use it will see. The same holds for a turn counter on a shaft, a tally of pieces made, or a clock’s seconds hand: each is read by the difference from the last reading.</p>
+  <p data-pid="271983">Difference technique: <b>a counter that starts again after a fixed wrap is read only by differences: take the later reading less the earlier, add one wrap if the result is below zero, and read it often enough that less than one wrap can pass between readings.</b></p>
+  <!--gwid 5eng303--><section class="pic gwid">
+    <div class="eyebrow">The picture · read Randy’s meter by differences</div>
+    <div class="panels">
+    <div class="panel"><canvas id="a58wv"></canvas><div class="kn"><span class="m">earlier reading</span><input type="range" id="a58wa" min="0" max="999" step="1" value="870"><output id="a58wao"></output></div><div class="kn"><span class="m">litres truly used</span><input type="range" id="a58wu" min="0" max="2500" step="5" value="255"><output id="a58wuo"></output></div><div class="cap">The dial runs 000 to 999 and starts again. Teal dot: the earlier reading. Gold dot: the later reading. Ember: the true path of the wheel, one loop farther out for each extra wrap. The verdict compares what the readings say with what was used.</div><div class="verdict" id="a58wd"></div></div>
+  </div>
+  </section><!--/gwid 5eng303-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng30.3.1</span><span class="ph understand">understand</span>Why does a single reading of a wrap counter say nothing, and what limits how far apart its readings may be taken?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng304">
+  <h2 class="sthead"><span class="stno">5eng304</span>Time the Fall in a Marked Column</h2>
+  <p data-pid="231a13">Jean’s pump doses a cleaning liquid into a wash line, deep in a cupboard where its flow cannot be seen. Beside its tank stands a clear tube marked every 100 mL. She shuts the tank’s valve so the pump draws only from the tube, and times the level: from the 1000 mL mark to the 400 mL mark takes 120 seconds. The pump’s dial is set at 20 litres an hour. From here on, a <i>drawdown check</i> is timing the fall in a marked column that is a pump’s only feed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s pump">
+\tfrac{1000 - 400 \text{ mL}}{120 \text{ s}} = 5 \tfrac{\text{mL}}{\text{s}} @@ fall over time
+5 \tfrac{\text{mL}}{\text{s}} \times 3600 \tfrac{\text{s}}{\text{h}} = 18 \tfrac{\text{L}}{\text{h}} @@ units turned (5j)
+\tfrac{18}{20} = 0.9 @@ the pump gives 0.9 of its dial
+\htmlClass{new}{\text{dial} = 20 \div 0.9 \approx 22.2} @@ to get 20 L/h
+  </pre>
+  <p data-pid="76f9aa">The column turns a flow nobody can see into two marks and a time. It must be the pump’s only feed while it is timed: with the tank’s valve open, the tank would refill the column as fast as the pump drew it, and the level would hardly move. The ratio of what was found to what was set is the pump’s own share, and the setting is divided by it to get what is wanted.</p>
+  <p data-pid="97f590">Drawdown technique: <b>make a marked column the only feed of a hidden flow, time the fall between two marks, and the flow is the volume between the marks over the time; the ratio of the flow found to the flow set is the machine’s share, and dividing the setting by it gives the setting that delivers what is wanted.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng30.4.1</span><span class="ph understand">understand</span>Why must the marked column be the only feed while the fall is timed, and how does the ratio of found to set correct the setting?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng305">
+  <h2 class="sthead"><span class="stno">5eng305</span>Share a Loop’s Closing Gap</h2>
+  <p data-pid="7468bc">Sarah walks a loop round a field with a level and staff, measuring how much the ground rises or falls on each leg, and comes back to her starting peg. Back at the start the rises and falls must add to nothing, since she is at the same height. Her three legs read a rise of 1.20 m over 200 m, a fall of 0.50 m over 100 m and a fall of 0.66 m over 100 m. From here on, the <i>closing gap</i> is what a loop’s steps add to when they should add to nothing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s loop, metres">
+1.20 - 0.50 - 0.66 = 0.04 @@ the closing gap
+0.04 \times \tfrac{200}{400} = 0.02 @@ first leg’s share
+0.04 \times \tfrac{100}{400} = 0.01 @@ each short leg’s share
+\htmlClass{new}{1.18 - 0.51 - 0.67 = 0} @@ each leg less its share
+  </pre>
+  <p data-pid="05ef0b">The gap says the small errors of each leg did not cancel. Nobody knows which leg went wrong, so each takes a share in the ratio of its length to the whole loop, since a long leg had more chances to pile up error. A gap too large to be the sum of small errors says something went wrong outright, and the loop is walked again. A method for lining up sun-following mirrors, patented in 1985, pointed each mirror at a known spot, measured the miss, and worked back from it to the small mounting errors no one could see.</p>
+  <p data-pid="142a34">Closing-gap technique: <b>where steps round a loop must add to nothing, their sum is the closing gap; share it among the steps in the ratio of each step’s length, or of whatever piles up its error, to the whole, and take each share off; a gap too large for small errors means a mistake, not a share.</b> How small errors add along a chain is <a href="r05eng12.html">5·eng12</a>’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng30.5.1</span><span class="ph understand">understand</span>Why is a loop’s closing gap shared in the ratio of the legs’ lengths, and when is the gap too large to share?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng306">
+  <h2 class="sthead"><span class="stno">5eng306</span>Rounds That Shrink by a Share</h2>
+  <p data-pid="4fb389">Mike’s workshop builds 100 units a day and tests every one. A fifth fail, are repaired and go back to the same test, where again a fifth of those fail, and so on. He cannot see each unit’s journey, only how many units the test bench handles. Each round is the last round times the fail share. From here on, a <i>rework loop</i> is a step whose failures are fixed and sent back through it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s test bench, units a day">
+100,\ 20,\ 4,\ 0.8,\ \dots @@ each round the last times one fifth
+100 \times (\tfrac{1}{5})^{n} @@ still failing after n rounds (4g)
+T = 100 + \tfrac{1}{5} T @@ balance at the bench
+\tfrac{4}{5} T = 100 @@ take a fifth of T from both sides
+\htmlClass{new}{T = 125} @@ tests a day
+  </pre>
+  <p data-pid="4bb904">The balance of footing 1 at the bench gives the total without following any unit: what reaches the test is the new units plus a fifth of all that reaches it. So the bench must handle 125 tests a day, not 100. A new line climbing to its rated output often behaves the same way: what it still falls short shrinks by about the same share each week. Where each extra unit of a dose takes a fixed share of what is left, the leftover falls in the same pattern; rung 17 (17·chme17) carries it as an exponential.</p>
+  <p data-pid="234f5e">Shrinking-rounds technique: <b>where each round is the last times a fixed share less than one, the amount still going round after n rounds is the first times the share to the power n; and the total that ever passes is found by a balance, total equals the first round plus the share times the total.</b></p>
+  <!--gfig 5eng306--><div class="gfigs" data-gfig="5eng306" data-story="[[&quot;Mike’s bench tests 100 new units a day. A fifth fail, are repaired and come back to the same test.&quot;, []], [&quot;Each round is the last times one fifth: 100, 20, 4, 0.8, and so on, shrinking but never quite gone.&quot;, [&quot;teal&quot;, &quot;~each round&quot;]], [&quot;The running total climbs 100, 120, 124, 124.8 and levels off.&quot;, [&quot;gold&quot;, &quot;~running total&quot;]], [&quot;A balance at the bench gives where it levels without following any unit: T = 100 + ⅕T, so ⅘T = 100 and T = 125 tests a day.&quot;, [&quot;ember&quot;, &quot;~T = 125&quot;]]]"><svg class="gfig" viewBox="0 0 420 262" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="teal bars for the units reaching Mike’s test bench in each round: 100 new units, then 20, 4, 0.8 and smaller, each round the last times one fifth. A gold line with dots climbs as the running total: 100, 120, 124, 124.8 and on, levelling under an ember dashed line at 125, the total found by the balance T equals 100 plus a fifth of T."><line x1="50" x2="380" y1="204.0" y2="204.0" style="stroke:var(--ink);stroke-width:1"/><line x1="81.9" x2="81.9" y1="204.0" y2="208.0" style="stroke:var(--ink);stroke-width:1"/><text x="81.9" y="219.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">1</text><line x1="135.2" x2="135.2" y1="204.0" y2="208.0" style="stroke:var(--ink);stroke-width:1"/><text x="135.2" y="219.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">2</text><line x1="188.4" x2="188.4" y1="204.0" y2="208.0" style="stroke:var(--ink);stroke-width:1"/><text x="188.4" y="219.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">3</text><line x1="241.6" x2="241.6" y1="204.0" y2="208.0" style="stroke:var(--ink);stroke-width:1"/><text x="241.6" y="219.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">4</text><line x1="294.8" x2="294.8" y1="204.0" y2="208.0" style="stroke:var(--ink);stroke-width:1"/><text x="294.8" y="219.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">5</text><line x1="348.1" x2="348.1" y1="204.0" y2="208.0" style="stroke:var(--ink);stroke-width:1"/><text x="348.1" y="219.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">6</text><line x1="50" x2="380" y1="179.7" y2="179.7" style="stroke:var(--grid);stroke-width:.7"/><text x="46" y="183.7" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">20</text><line x1="50" x2="380" y1="131.1" y2="131.1" style="stroke:var(--grid);stroke-width:.7"/><text x="46" y="135.1" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">60</text><line x1="50" x2="380" y1="82.6" y2="82.6" style="stroke:var(--grid);stroke-width:.7"/><text x="46" y="86.6" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">100</text><line x1="50" x2="380" y1="52.2" y2="52.2" style="stroke:var(--grid);stroke-width:.7"/><text x="46" y="56.2" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">125</text><rect x="64.9" y="82.6" width="34.1" height="121.4" style="fill:var(--teal);fill-opacity:0.6;stroke:var(--card);stroke-width:.6"/><rect x="118.1" y="179.7" width="34.1" height="24.3" style="fill:var(--teal);fill-opacity:0.6;stroke:var(--card);stroke-width:.6"/><rect x="171.4" y="199.1" width="34.1" height="4.9" style="fill:var(--teal);fill-opacity:0.6;stroke:var(--card);stroke-width:.6"/><rect x="224.6" y="203.0" width="34.1" height="1.0" style="fill:var(--teal);fill-opacity:0.6;stroke:var(--card);stroke-width:.6"/><rect x="277.8" y="203.8" width="34.1" height="0.2" style="fill:var(--teal);fill-opacity:0.6;stroke:var(--card);stroke-width:.6"/><rect x="331.0" y="204.0" width="34.1" height="0.0" style="fill:var(--teal);fill-opacity:0.6;stroke:var(--card);stroke-width:.6"/><line x1="50" x2="380" y1="52.2" y2="52.2" style="stroke:var(--ember);stroke-width:1;stroke-dasharray:5 4"/><polyline points="81.9,82.6 135.2,58.3 188.4,53.4 241.6,52.5 294.8,52.3 348.1,52.2" style="fill:none;stroke:var(--gold);stroke-width:2.4"/><circle cx="81.9" cy="82.6" r="3.6" style="fill:var(--gold)"/><circle cx="135.2" cy="58.3" r="3.6" style="fill:var(--gold)"/><circle cx="188.4" cy="53.4" r="3.6" style="fill:var(--gold)"/><circle cx="241.6" cy="52.5" r="3.6" style="fill:var(--gold)"/><circle cx="294.8" cy="52.3" r="3.6" style="fill:var(--gold)"/><circle cx="348.1" cy="52.2" r="3.6" style="fill:var(--gold)"/><text x="81.9" y="96.6" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">100</text><text x="135.2" y="174.7" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">20</text><text x="188.4" y="194.1" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">4</text><text x="241.6" y="198.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">0.8</text><text x="377.3" y="44.9" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">T = 125: the balance</text><text x="143.1" y="68.0" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">running total</text><text x="199.0" y="155.4" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">each round: the last × ⅕</text><text x="8" y="22" text-anchor="start" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">units a day</text><text x="380" y="238" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">round at the test bench</text><text x="210.0" y="254" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">Mike’s test bench: 100 new units, a fifth fail each round</text></svg></div><!--/gfig 5eng306-->
+  <!--gwid 5eng306--><section class="pic gwid">
+    <div class="eyebrow">The picture · size Mike’s test bench</div>
+    <div class="panels">
+    <div class="panel"><canvas id="a58rv"></canvas><div class="kn"><span class="m">fail share</span><input type="range" id="a58rf" min="0" max="0.8" step="0.05" value="0.2"><output id="a58rfo"></output></div><div class="kn"><span class="m">new units a day</span><input type="range" id="a58rn" min="50" max="200" step="10" value="100"><output id="a58rno"></output></div><div class="cap">Teal bars: units reaching the test in each round, each the last times the fail share. Gold: the running total. Ember dashed: the total from the balance, T = new ÷ (1 − share). Across: the round; up: units a day.</div><div class="verdict" id="a58rd"></div></div>
+  </div>
+  </section><!--/gwid 5eng306-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng30.6.1</span><span class="ph understand">understand</span>How does a balance at the step give the total load of a rework loop without following any one unit round it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng307">
+  <h2 class="sthead"><span class="stno">5eng307</span>Count by What Work Is Worth, and Where It Climbs</h2>
+  <p data-pid="ef25cc">Terry runs a bakery and wants to know which waste matters more. The oven’s chimney gas leaves at 300 °C carrying 20 kW of heat; warm rinse water leaves at 40 °C carrying 60 kW. The yard is at 20 °C. Heat can drive a machine only as it flows from hot to cold, and the share it can give as work is the gap to the cold side over the hot temperature, counted in kelvins, from absolute zero: degrees Celsius plus 273. From here on, the <i>work worth</i> of heat is the most work it could give in surroundings at the yard’s temperature.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s bakery, kW, yard 293 K">
+\text{worth} = \text{heat} \times \tfrac{T - 293}{T} @@ T in kelvins
+20 \times \tfrac{573 - 293}{573} \approx 9.8 @@ chimney gas, 573 K
+\htmlClass{new}{60 \times \tfrac{313 - 293}{313} \approx 3.8} @@ rinse water, 313 K
+  </pre>
+  <p data-pid="f785fe">Counted by heat, the rinse water is the bigger loss, three times the chimney. Counted by work worth, the chimney is worth more than twice the rinse water, so a heat recovery effort is better spent there first, the way <a href="r05eng3.html">5·eng3</a> sends heat back stage by stage. Each number rests on guesses, so move each guess alone from a low to a high value, keep the rest fixed, and rank the swings. For the rinse water, the yard from 15 to 25 °C swings its worth from about 4.8 to 2.9 kW, and the rinse from 35 to 45 °C swings it from 2.9 to 4.7: the yard’s temperature swings it a little more, so it is measured first.</p>
+  <p data-pid="daeeee">Work-worth technique: <b>rank losses not by the heat they carry but by the work it could give, the heat times the gap to the surroundings over its own temperature in kelvins; and to learn which guess matters, move each alone from low to high with the rest fixed, and rank the swings it makes.</b></p>
+  <p data-pid="7fe356">Where it climbs: following the hidden state as a reading that feeds a correction is 13·eng2’s. In the subject annexes, <a href="r05chme4.html">5·chme4</a> follows the dry part of a food to find the rest (5chme45), and 13·chme tracks dry solids through every step; <a href="r05chme25.html">5·chme25</a> checks a pump by timing a marked column (5chme255); 9·inde8 runs a rework loop, 9·inde lets a ramp-up’s shortfall shrink by a share each week, and 10·inde ranks guesses by their swings; 21·cvl shares a loop’s closing gap; 29·mech3 counts losses and shares a joint product’s cost by work worth; 39·inde reads a register that wraps round only by differences; and 46·inde3 treats a mixing tank as a step whose output carries every lot still in it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng30.7.1</span><span class="ph understand">understand</span>Why can a small loss of hot heat be worth more than a large loss of warm heat, and how does moving one guess at a time show which guess to measure better?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng308">
+  <h2 class="sthead"><span class="stno">5eng308</span>Moves to Watch Out For</h2>
+  <p data-pid="9d9db2">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{read a wrap counter’s value as the total}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; its start is unknown; only differences of readings mean anything (5eng303)
+\text{read a busy wrap counter once a month}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a whole wrap can pass unseen between readings (5eng303)
+\text{scale the whole by the water’s drop}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the whole shrinks; carry the ratio through the part that stays (5eng302)
+\text{time the column with the tank open}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the column must be the pump’s only feed (5eng304)
+\text{put the whole closing gap on one leg}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; share it by each leg’s length over the loop (5eng305)
+\text{size a rework bench for new units only}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the bench handles the first round over one less the fail share (5eng306)
+\text{rank losses by heat thrown away}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; rank them by work worth, which hot heat carries more of (5eng307)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng30.8.1</span><span class="ph understand">understand</span>Which move above trusts a single reading or a whole amount where only a difference or an unchanged part can be trusted, and which footing’s method mends it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·eng30.9.1</span><span class="tagq">do</span>Choose an amount going in, an amount coming out and a gain in a hidden store, and find what was lost by a way no meter counts.</div>
+  <div class="chq"><span class="chid">5·eng30.9.2</span><span class="tagq">make</span>Make up a fresh product and a dried one, each with its share of solids, and find how much water must leave a chosen amount of the fresh.</div>
+  <div class="chq"><span class="chid">5·eng30.9.3</span><span class="tagq">converse</span>A loop of measured steps closes with no gap at all. Decide whether that proves every step was right, and give a reason.</div>
+  <div class="chq"><span class="chid">5·eng30.9.4</span><span class="tagq">edge</span>Say what a rework loop’s total becomes when the fail share is nothing, and what happens to it as the fail share comes near to one.</div>
+  <div class="chq"><span class="chid">5·eng30.9.5</span><span class="tagq">open</span>Pick a machine at home whose inside you cannot see, and say which edge counts you could take to tell what it is doing.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05eng29.html">← 5·eng29 · why avoid a loss instead of recovering it?</a><a href="r05concl.html">5·∎ · every subtraction and division has an answer →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="1f1684">Balancing what crosses an edge is a <b>mass balance</b> or <b>material balance</b>, and for energy an <b>energy balance</b>, over a <b>control volume</b> or <b>system boundary</b>; a part that is not seen from inside is a <b>black box</b>, and working out its inside from its edges is <b>system identification</b> or <b>indirect measurement</b>. A part that passes unchanged is a <b>tie component</b>, <b>tie element</b> or <b>key component</b>, and drying worked by it is done on a <b>dry basis</b>; a marker dripped into a stream is a <b>tracer</b>, and reading the flow from how thin it gets is <b>dilution gauging</b> or the <b>tracer dilution method</b>. A wrap counter <b>rolls over</b> or <b>wraps around</b>; reading it by differences is <b>modular arithmetic</b> on a <b>rollover counter</b>, and reading often enough is set by the <b>sampling rate</b>. Timing a marked column is <b>drawdown calibration</b> with a <b>calibration column</b>. A loop’s closing gap is its <b>misclosure</b> or <b>closing error</b>, and sharing it by lengths is <b>loop adjustment</b> by the <b>compass rule</b> or <b>Bowditch rule</b>. A rework loop’s rounds form a <b>geometric series</b>, and the total by balance is its sum; a ramp-up is a <b>learning curve</b>, and a dose taking a share of what is left shows <b>diminishing returns</b>. Work worth is <b>exergy</b> or <b>availability</b>, the share the <b>Carnot factor</b>, and counting losses by it is <b>exergy analysis</b>; moving one guess at a time is <b>one-at-a-time sensitivity analysis</b>, drawn as a <b>tornado diagram</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="bf5022">That mass is neither made nor lost in a change was set out by Antoine Lavoisier in 1789. Sadi Carnot showed in 1824 that the work heat can give depends on the temperatures between which it flows, and Zoran Rant named exergy in 1956 (not yet revisited). Nathaniel Bowditch gave the rule for sharing a loop’s closing gap by lengths around 1808 (not yet revisited). Dilution gauging of streams with salt was in use by the early 1900s (not yet revisited). The worked case of the sun-following mirrors comes from a sweep of patents read by grant year from the patent office’s own records; it rests on that one record and is not yet revisited: automatic heliostat track alignment method (United States, 1985, 4,564,275).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<!--gwjs 5eng306--><script>
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const P=plane($('a58rv'),{x:[-0.9,9],y:[-60,1000],grid:0,labels:false,aspect:0.66,draw:P=>{ const s=+$('a58rf').value, n=+$('a58rn').value;
+  const T=n/(1-s), ym=Math.max(150,Math.ceil(T*1.15/50)*50); P.o.y=[-ym*0.08,ym];
+  for(let y=0;y<=ym;y+=ym<=300?50:(ym<=600?100:200)){ P.line(0,y,9,y,'--grid',0.7); if(y) P.text(String(y),-0.12,y-ym*0.015,'--muted','right',10); }
+  P.line(0,0,9,0,'--muted',1.3); P.line(0,0,0,ym,'--muted',1.3);
+  let v=n, run=0, prev=null;
+  for(let k=1;k<=8;k++){ P.poly([[k-0.3,0],[k-0.3,v],[k+0.3,v],[k+0.3,0]],null,'--teal',1,true); run+=v;
+    if(prev) P.line(prev[0],prev[1],k,run,'--gold',2.4); P.dot(k,run,'--gold',3.5); prev=[k,run];
+    P.text(String(k),k,-ym*0.06,'--muted','center',11); v*=s; }
+  P.line(0,T,9,T,'--ember',1.6,[6,4]); P.text('T = '+f(T,1),8.9,T+ym*0.025,'--ink','right',12);
+  $('a58rfo').textContent=f(s,2); $('a58rno').textContent=f(n,0);
+  let t='T = '+f(n,0)+' + '+f(s,2)+' × T, so '+f(1-s,2)+' × T = '+f(n,0)+' and T = '+f(T,1)+' tests a day. ';
+  if(s===0) t+='Nothing fails: the bench sees only the new units.';
+  else t+='The bench handles '+f(T-n,1)+' repeat tests on top of the '+f(n,0)+' new ones'+(s>=0.5?'; as the share nears one, the total grows without end.':'.');
+  $('a58rd').textContent=t; }});
+['a58rf','a58rn'].forEach(id=>$(id).oninput=()=>P.redraw()); P.redraw();
+})();
+</script><!--/gwjs 5eng306-->
+<!--gwjs 5eng303--><script>
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const P=plane($('a58wv'),{x:[-1.6,1.6],y:[-1.25,1.25],grid:0,labels:false,aspect:0.78,draw:P=>{ const a=+$('a58wa').value, u=+$('a58wu').value;
+  const c=P.ctx, cx=P.X(0), cy=P.Y(0), R=Math.min(Math.abs(P.Y(0.62)-cy),Math.abs(P.X(0.62)-cx));
+  const ang=v=>-Math.PI/2+2*Math.PI*(v/1000);
+  c.strokeStyle=col('--muted'); c.lineWidth=1.4; c.beginPath(); c.arc(cx,cy,R,0,7); c.stroke();
+  c.fillStyle=col('--muted'); c.font='11px Nunito, system-ui, sans-serif'; c.textAlign='center';
+  for(let k=0;k<10;k++){ const t=ang(k*100); c.beginPath(); c.moveTo(cx+Math.cos(t)*R*0.92,cy+Math.sin(t)*R*0.92); c.lineTo(cx+Math.cos(t)*R,cy+Math.sin(t)*R); c.stroke(); c.fillText(String(k*100).padStart(3,'0'),cx+Math.cos(t)*R*0.75,cy+Math.sin(t)*R*0.75+4); }
+  const b=(a+u)%1000, d=((b-a)%1000+1000)%1000;
+  c.strokeStyle=col('--ember'); c.lineWidth=2.4; c.beginPath();
+  const N=Math.max(2,Math.ceil(u/4)); for(let i=0;i<=N;i++){ const v=a+u*i/N, r=R*(1.1+0.11*(v-a)/1000), t=ang(v); const X=cx+Math.cos(t)*r, Y=cy+Math.sin(t)*r; i?c.lineTo(X,Y):c.moveTo(X,Y); } c.stroke();
+  const dot=(v,cl)=>{ const t=ang(v); c.fillStyle=col(cl); c.beginPath(); c.arc(cx+Math.cos(t)*R,cy+Math.sin(t)*R,6,0,7); c.fill(); };
+  dot(a,'--teal'); dot(b,'--gold');
+  c.fillStyle=col('--ink'); c.font='600 13px Nunito, system-ui, sans-serif'; c.fillText(String(b).padStart(3,'0'),cx,cy+5);
+  $('a58wao').textContent=String(a).padStart(3,'0'); $('a58wuo').textContent=f(u,0);
+  let s='Earlier '+String(a).padStart(3,'0')+', later '+String(b).padStart(3,'0')+'. ';
+  const pl=b-a; s+= pl<0 ? (f(b,0)+' − '+f(a,0)+' = '+f(pl,0)+', below zero, so add one wrap: '+f(d,0)+' litres. ') : (f(b,0)+' − '+f(a,0)+' = '+f(d,0)+' litres. ');
+  if(u<1000) s+='Truly used: '+f(u,0)+'. They agree, since less than one wrap passed.';
+  else s+='But '+f(u,0)+' were truly used: '+Math.floor(u/1000)+' whole wrap'+(u>=2000?'s':'')+' passed unseen. Read the meter more often.';
+  $('a58wd').textContent=s; }});
+['a58wa','a58wu'].forEach(id=>$(id).oninput=()=>P.redraw()); P.redraw();
+})();
+</script><!--/gwjs 5eng303-->
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>
