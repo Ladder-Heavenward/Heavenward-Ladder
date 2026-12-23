@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·eng11 · How Do a Few Switches Pick One of Many?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04eng10.html">← 4·eng10 how many copies does it take to blame one?</a><a href="r04concl.html">next: 4·∎ counting is an object, so induction works →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">4·eng11 · engineering</span></div>
+  <h1>How Do a Few Switches Pick One of Many?</h1>
+  <p data-pid="df8c7b">How do a few switches pick one of many? A telephone exchange joins one caller to one of thousands, a ticket machine adds a sale to one of hundreds of totals, a loom brings one of several shuttles to the race. A wire or a key for every choice grows as fast as the choices. For two hundred years inventors have made one move instead: give each choice an address, and pick by the address. Two-way switches, rows and columns, and digits each let a handful of controls reach thousands of places. This page teaches the move once, with cases from patent records of the 1880s to the 1990s, oldest first, using 4k5’s separate piles, 4k6’s stages, 4k10’s subsets, 4g4’s powers and 4i8’s rows of digits.</p>
+  <p class="gesture" data-pid="81bcd9">Count the choices, and count the controls it would take to give each its own. Then ask how the choices could be named: by a row of on-or-off switches, by a row and a column, or by digits. Count how many places each naming reaches, and how many controls it needs.</p>
+</header>
+
+<section class="class step" data-step="4eng111">
+  <h2 class="sthead"><span class="stno">4eng111</span>Name Each Choice, Then Pick by the Name</h2>
+  <p data-pid="a96834">Sarah’s farm road has 8 houses on one telephone line. A wire from the exchange to every house would mean 8 wires along the road. A harmonic selective signal for party telephone-lines, patented in 1895, kept one shared wire and gave each house a bell that answered only to its own pitch; the exchange rang a house by sending that pitch. From here on, an <i>address</i> is a name for one choice that the controls can set, so that only that choice answers.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s road">
+\text{a wire each}:\ 8 \text{ wires} @@ one per house
+\htmlClass{new}{\text{one wire},\ 8 \text{ pitches}} @@ the pitch is the address
+  </pre>
+  <p data-pid="94cfe0">The address can ride on any property of the signal. An electric signaling circuit of 1885 coded the choice in the sign of the current, so each of two receivers answered only to its own sign. An electrical call of 1890 stepped every receiver in unison and let each answer only at its own count. A polarity responsive neutral relay selector of 1932 sent two commands over one wire with plain relays, each tied to one sign.</p>
+  <p data-pid="9a1c33">Address technique: <b>in place of a wire or a key for every choice, give each choice its own address and send only the address; every choice listens, and only the one with that address answers; the number of choices reached is the number of different addresses the signal can carry.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng11.1.1</span><span class="ph understand">understand</span>Why does sending an address in place of running a wire to each choice keep the controls few, and what limits how many choices one signal can reach?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng112">
+  <h2 class="sthead"><span class="stno">4eng112</span>Each Two-Way Switch Doubles the Reach</h2>
+  <p data-pid="2426ad">A shuttle-box mechanism for looms, patented in 1880, chose one of several shuttle positions from a few on-or-off inputs: each input pulled the same line through a lever whose ratio was double the last, so the output was the sum of the inputs that were on. A shuttle-box position selector of 1938 chose among four positions with two two-state parts whose moves add. <a href="r04eng2.html">4·eng2</a> built this coded row (4eng21); here the row is read as an address.</p>
+  <p data-pid="9b99e0">Claire’s card machine prints letters and figures from holes in one column of a card. A tabulating-machine of 1920 read the holes in a column as a combination and let a translator map each combination to one character, so a few hole places coded a whole alphabet. Each place is in or out, and every choice of places that are in is one address (4k10).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s column of 6 hole places">
+2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 = 2^6 @@ in or out, in stages (4k6)
+\htmlClass{new}{2^6 = 64 \text{ signs}} @@ powers (4g4)
+2^{10} = 1024 @@ ten places
+  </pre>
+  <p data-pid="bf8a59">Each place added doubles the reach: every address of the old places goes once with the new place out and once with it in (4eng22). So 10 switches reach more than a thousand places, where one key each would need more than a thousand keys. The price is a translator: something must turn the combination into one choice.</p>
+  <p data-pid="65383e">Doubling-address technique: <b>n switches, each on or off, give 2 to the n addresses, every setting of the row naming exactly one choice; adding one switch doubles the choices reached, so the switches needed grow by one each time the choices double, and a translator turns each setting into its one choice.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng11.2.1</span><span class="ph understand">understand</span>Why does each two-way switch added to a row double the choices the row can address, and what must the machine add to use the address?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng113">
+  <h2 class="sthead"><span class="stno">4eng113</span>Rows and Columns</h2>
+  <p data-pid="b9040f">Randy sells tickets at a race meeting, and every sale must be added to one of many totals at once. A selection and operation mechanism for totalizator ticket machine registers, patented in 1952, set each store at the crossing of a row and a column: one key chose a row, one key chose a column, and the crossing picked the store. From here on, a <i>grid address</i> is a pair, a row and a column, that names the one place where they cross.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s 1024 totals">
+32 + 32 = 64 \text{ keys} @@ row keys and column keys (4k5)
+\htmlClass{new}{32 \cdot 32 = 1024 \text{ stores}} @@ a row, then a column (4k6)
+1024 \text{ keys} @@ one key each
+  </pre>
+  <p data-pid="7cf1c4">Keys add, places multiply: the row keys and the column keys are separate piles, while a row and then a column are choices in stages. An automatic telephone system of 1917 reached one of many outlets by choosing a row by number and then hunting a free outlet in it. An accounting machine of 1944 laid its records as contacts at the crossings of rows and columns, sent a pulse down each row in turn and sensed the columns. An electric switching assembly of 1964 joined the keys of an organ to its stops through a grid of contacts on one printed board.</p>
+  <p data-pid="ed9318">A grid can also be split. A switching device of 1954 with primary and secondary crossbar switches joined two smaller grids in two stages, so the points of the grid fell while every outlet could still be reached.</p>
+  <p data-pid="f54280">Grid technique: <b>set the choices at the crossings of n rows and m columns; n plus m controls then reach n times m choices, a row and a column picking the one place where they cross; the controls are a sum and the choices a product, so the gain grows with the size of the grid.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng11.3.1</span><span class="ph understand">understand</span>Why do the controls of a grid add while the places they reach multiply, and when is a grid better than one control for each place?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng114">
+  <h2 class="sthead"><span class="stno">4eng114</span>Digits as Addresses, and Where It Climbs</h2>
+  <p data-pid="6aea9b">An automatic telephone-exchange system of 1886 gave each party a stepping pointer over numbered contacts wired in common, so the caller’s count of steps named the one called. A keyboard counter for a stamp dispenser of 1969 split any count up to a limit into digit places, units and tens, each with its own small set of keys. Mike’s dispenser takes three places of 10 keys each.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s three digit places">
+10 + 10 + 10 = 30 \text{ keys} @@ one set per place (4k5)
+\htmlClass{new}{10 \cdot 10 \cdot 10 = 10^3 = 1000} @@ a digit in each place (4i8)
+  </pre>
+  <p data-pid="3013e4">An address need not say where the choice sits. A telephone-exchange system of 1924 stored the digits a caller dialled, translated them, and only then set the switches, so the numbers users knew stayed fixed while the switches behind them changed. A semiconductor device with spare memory cells, patented in 1985, built a few spare cells and, after testing, sent a faulty cell’s address to a spare, so one flaw did not spoil the whole part.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>to reach about 1000</th><th>controls</th><th>counted by</th></tr>
+    <tr><th>one key each</th><td>1000</td><td>one per choice</td></tr>
+    <tr><th>rows and columns, 32 by 32</th><td>64</td><td>sum and product</td></tr>
+    <tr><th>three digit places</th><td>30</td><td>10 to the 3</td></tr>
+    <tr><th>ten two-way switches</th><td>10</td><td>2 to the 10</td></tr>
+  </table></div>
+  <p data-pid="db3222">Digit technique: <b>split an address into places, each with its own small set of choices; k choices in each of p places reach k to the p addresses with only p times k controls; store and translate the address before acting on it, and the names users know can stay fixed while what they name is moved.</b> Where it climbs: 18·eng3 picks one place by two coordinates measured, not counted. <a href="r04eng6.html">4·eng6</a> holds each digit place in steps that multiply (4eng63), and <a href="r04eng3.html">4·eng3</a> shares one scarce thing among those the address picks.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng11.4.1</span><span class="ph understand">understand</span>Why do a few digit places reach so many addresses, and what is gained by storing and translating an address before acting on it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng115">
+  <h2 class="sthead"><span class="stno">4eng115</span>Moves to Watch Out For</h2>
+  <p data-pid="f8608d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one key for each choice}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but an address reaches the same choices with far fewer controls (4eng111)
+\text{two choices share one address}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; both would answer; each choice needs its own address (4eng111)
+\text{ten switches reach twenty places}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each switch doubles the reach: 2 to the 10 places (4eng112)
+\text{rows plus columns count the places}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the keys add, but a row and then a column multiply (4eng113)
+\text{renumber every user when the plant changes}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; store and translate the address, and the users’ names stay fixed (4eng114)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng11.5.1</span><span class="ph understand">understand</span>Which move above adds the rows and columns where they should be multiplied, and why do the places multiply?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·eng11.6.1</span><span class="tagq">do</span>Choose a number of choices. Count the controls needed with one key each, with a grid of rows and columns, with digit places and with two-way switches.</div>
+  <div class="chq"><span class="chid">4·eng11.6.2</span><span class="tagq">make</span>Make up a grid of rows and columns for a set of places, and find the shape of grid that reaches them with the fewest keys.</div>
+  <div class="chq"><span class="chid">4·eng11.6.3</span><span class="tagq">converse</span>A machine reaches many places with few controls. Decide whether that shows it picks them by an address, and give a reason.</div>
+  <div class="chq"><span class="chid">4·eng11.6.4</span><span class="tagq">edge</span>Say what happens to the controls a grid needs when it is one row only, and when its rows and columns are equal in number.</div>
+  <div class="chq"><span class="chid">4·eng11.6.5</span><span class="tagq">open</span>Pick something you choose from many, a channel, a floor, a seat. Say how its address is made up and how many controls it uses.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04eng10.html">← 4·eng10 · how many copies does it take to blame one?</a><a href="r04concl.html">4·∎ · counting is an object, so induction works →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="79715c">Picking one of many by an address is <b>addressing</b> or <b>selection</b>, and the part that turns an address into one choice an <b>address decoder</b> or <b>demultiplexer</b>. A shared line whose bells answer only their own pitch is a <b>party line</b> with <b>harmonic ringing</b> or <b>selective ringing</b>; choosing by the sign of the current is <b>polarized</b> or <b>polar selection</b>. A row of two-way switches is a <b>binary code</b>, and its reach 2 to the n is the count of a set’s <b>subsets</b>; the card’s column read as a combination is a <b>character code</b>. A grid of rows and columns is a <b>matrix</b> or <b>crossbar</b>, its keys <b>row and column select lines</b>, and a split grid a <b>multistage switching network</b>. A count of steps naming the one called is the <b>step-by-step switch</b> of a <b>dial telephone</b> exchange; storing and translating the dialled digits is a <b>register-translator</b>, and the address that moves to a spare a <b>redundant</b> or <b>spare memory cell</b> repair.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="171262">The cases come from a sweep of patent records by grant year; each rests on that one record, and the sweep did not carry the inventors’ names, so they are left for a later reading: a shuttle-box mechanism for looms with levers of doubled ratio (1880); an electric signaling circuit, the sign of the current picking the receiver (1885); an automatic telephone-exchange system with stepping pointers (1886); an electrical call by unison stepping (1890); a harmonic selective signal for party telephone-lines (1895); an automatic telephone system, a row then a free outlet (1917); a tabulating-machine with a translator (1920); a telephone-exchange system that stores and translates the digits (1924); a polarity responsive neutral relay selector (1932); a shuttle-box position selector of two two-state parts (1938); an accounting machine of contacts at crossings (1944); a selection and operation mechanism for totalizator ticket machine registers (1952); a switching device of primary and secondary crossbar switches (1954); an electric switching assembly for organs (1964); a keyboard counter for a stamp dispenser (1969); a semiconductor device with spare memory cells (1985) (not yet revisited). Almon Strowger’s step-by-step automatic exchange of 1891 is the best known early dial switch (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8·eng5 · How Are Things Sorted Into Bands?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r08eng4.html">← 8·eng4 how do we make something slip on purpose?</a><a href="r08eng6.html">next: 8·eng6 how does a weak link set the limit? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">8·eng5 · engineering</span></div>
+  <h1>How Are Things Sorted Into Bands?</h1>
+  <p data-pid="afff3a">How are things sorted into bands? Eggs are graded small, medium and large; coins of mixed sizes are split by kind; packs that leave a filling line too light are turned away. Each band of weight, size or length has a lower limit and an upper one, and a machine must send every item to its own band without anyone looking. For two hundred years inventors have done this with one move: let the item pass or trip a gate or a step set at each limit, and let what fits no band fall out as a reject. This page teaches the move once, with cases from patent records of the 1860s to the 1990s, oldest first, using 8g’s inequalities and stretches of the line and 8h’s distance on the line.</p>
+  <p class="gesture" data-pid="9e224c">Name the property the items carry and where each band begins and ends. Write each band as two inequalities, and check that every possible item lands in exactly one band or in the reject. Then ask what single test sets each limit, in what order the tests come, and what happens to an item that sits right at a limit.</p>
+</header>
+
+<section class="class step" data-step="8eng51">
+  <h2 class="sthead"><span class="stno">8eng51</span>A Band Is Two Inequalities</h2>
+  <p data-pid="26f184">Joy grades the eggs from her hens. An egg is small from 43 grams up to but not including 53, medium from 53 up to 63, large from 63 up to 73; anything lighter or heavier is put aside. From here on, a <i>band</i> is the stretch of a property between a lower limit, included, and an upper limit, left out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s egg bands, grams">
+43 \le w \lt 53 @@ small
+53 \le w \lt 63 @@ medium
+63 \le w \lt 73 @@ large
+\htmlClass{new}{w \lt 43 \ \text{or}\ 73 \le w} @@ put aside
+  </pre>
+  <p data-pid="057c50">Each band is a stretch of the line (8g3), and the bands touch end to end. Taking each lower limit in and each upper limit out makes an egg of exactly 53 grams medium and nothing else: the two inequalities at a shared limit cannot both hold. Bands closed at both ends would claim it twice, bands open at both ends would claim it not at all.</p>
+  <p data-pid="6d7f98">A band can also be the part worth keeping. A process of ore dredging, patented in 1929, classified the dredged stream by size first, discarded the coarsest and the finest, and processed only the band between, so the plant was sized to the useful part.</p>
+  <p data-pid="0e1d43">Band technique: <b>write each band as two inequalities, the lower limit included and the upper left out, and let neighbouring bands share their limits; every item then falls in exactly one band, and what falls in none is the reject.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng5.1.1</span><span class="ph understand">understand</span>Why is each band taken with its lower limit in and its upper limit out, and what would go wrong at a shared limit otherwise?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng52">
+  <h2 class="sthead"><span class="stno">8eng52</span>Gates in Order of Size</h2>
+  <p data-pid="72e476">An apparatus for counting money, patented in 1868, passed a mixed pile of coins over gates of increasing size, so each coin fell through the first gate it fitted. Each gate is one test, one inequality, but the order gives the second: a coin that rode over the gates before was too large for each of them. A device for sorting coins of 1931 stacked spinning sieves whose gaps shrank downward, each level keeping one size; a coin sorting machine of 1958 pushed the mixture outward through ever narrower rows of pins, each size stopping at its own ring.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s gates, 20, 23 and 26 mm">
+24 \not\lt 20,\ \ 24 \not\lt 23 @@ rides over the first two
+24 \lt 26 @@ falls through the third
+\htmlClass{new}{23 \le 24 \lt 26} @@ two inequalities, one band
+  </pre>
+  <p data-pid="dffd23">The same machine of 1868 counted each sorted kind by the length of its stack, not coin by coin: a stack of identical items is their count times one thickness. Terry’s stack of one kind is 60 mm tall and each piece is 2 mm thick, so it holds 30 (5j).</p>
+  <p data-pid="d00c5d">Gate-order technique: <b>set one gate at each limit and pass every item by the gates in order of size, smallest gate first; an item falls through the first gate it fits, so the gate it passed and the gate it fell through give its two inequalities, and one test at each limit sorts every band.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng5.2.1</span><span class="ph understand">understand</span>Why does passing items by one-sided gates in order of size give each item both of its inequalities, and why must the smallest gate come first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng53">
+  <h2 class="sthead"><span class="stno">8eng53</span>Weigh, Divert, and Reject What Fits No Band</h2>
+  <p data-pid="63e858">A classifying apparatus of 1938 weighed items on the fly and let the reading switch a diverter, so they were graded without stopping the line. An automatic weight sorting apparatus of 1958 weighed one at a time and pushed each one way or the other. A cradle for a coin sorter, patented in 1971, set a counterweight that items under a weight could not tip, so the counterweight itself was the lower limit.</p>
+  <p data-pid="ee9b1a">Evita’s line fills packs meant to hold 500 grams, and any within 5 grams pass. A check-weighing apparatus of 1961 weighed every article in passing and rejected the off-weight ones on the fly. Her band is a distance on the line from the mark (8h4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s packs">
+|w - 500| \lt 5 @@ within 5 of the mark (8h4)
+\htmlClass{new}{495 \lt w \lt 505} @@ the same band, as a stretch
+w = 507:\ |7| \not\lt 5 @@ rejected
+  </pre>
+  <p data-pid="d19541">A reject band works on any reading. An automatic diode sorter of 1961 tested each diode on several measures and routed it by grade. A packaging machine of 1973 tested every sealed pack for leaks and rejected the leakers at the line. An electronic cash register system of 1986 kept a plausible range for each kind of entry and refused amounts outside it. A method of 1992 measured the flaws on optical fibre end faces against limits to pass or fail each one.</p>
+  <p data-pid="4c08db">Reject technique: <b>read the property once, compare it with each limit, and divert the item to its band; whatever fits no band goes to a reject; a band about a mark is a distance less than the allowance, and one limit can be built into the machine itself, as a weight to tip or a gap to pass.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng5.3.1</span><span class="ph understand">understand</span>Why is a band about a target best written as a distance from the target, and why must a sorter always have somewhere for an item that fits no band?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng54">
+  <h2 class="sthead"><span class="stno">8eng54</span>The Price at the Edge, and Where It Climbs</h2>
+  <p data-pid="f0b3fa">Mike’s scale reads within 2 grams of the true weight. A pack that reads 496 grams might truly weigh anything from 494 to 498, so it might be under the limit of 495. Near every limit there is a stretch where a reading cannot say which band an item is in, and the item may go either way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s scale, error 2 g">
+|r - w| \le 2 @@ reading r, true weight w
+r \ge 497 \Rightarrow w \ge 495 @@ true weight safely in
+\htmlClass{new}{\text{accept only } 497 \le r} @@ the limit moved in by the error
+  </pre>
+  <p data-pid="656a58">Moving the accept limit in by the reading error keeps out every light pack, at a price: good packs that truly weigh 495 to 497 are sometimes turned away too. A coin separator of 1931 let each item set the selector first and held the throw until it was set, so an item near an edge was decided once and not tossed between two paths.</p>
+  <p data-pid="3f9b17">Edge technique: <b>an item within the reading error of a limit can land in either band; to keep every item outside a limit from passing, move the limit inward by the reading error, and accept that some good items near it will be rejected; decide each item once before it is moved.</b> Where it climbs: rung 30 counts how many items fall near a limit when readings scatter by chance, in 30·eng5, and 21·inde4 sorts a mixed stream of waste. <a href="r08eng3.html">8·eng3</a> sets two limits on a switch so it does not chatter at one, <a href="r08eng4.html">8·eng4</a> lets a part slip above a set force, and <a href="r01eng.html">1·eng</a> acts only past a set value.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng5.4.1</span><span class="ph understand">understand</span>Why can an item near a limit go to either band, and what is the price of moving the limit inward to make sure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng55">
+  <h2 class="sthead"><span class="stno">8eng55</span>Moves to Watch Out For</h2>
+  <p data-pid="979881">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{close every band at both ends}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; an item at a shared limit would fall in two bands (8eng51)
+\text{leave a gap between neighbouring bands}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; an item in the gap fits no band and is lost to the reject (8eng51)
+\text{put the largest gate first}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; every item falls through it; the smallest gate must come first (8eng52)
+\text{sort into bands with no reject}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; an item outside every band has nowhere to go (8eng53)
+\text{accept right up to the limit}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; items within the reading error of it can pass on the wrong side (8eng54)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng5.5.1</span><span class="ph understand">understand</span>Which move above leaves the order of the tests wrong, so that every item takes the same path, and what order is needed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">8·eng5.6.1</span><span class="tagq">do</span>Choose a property and three bands for it. Write each band as two inequalities and check that every value lands in exactly one band or the reject.</div>
+  <div class="chq"><span class="chid">8·eng5.6.2</span><span class="tagq">make</span>Make up a sorter of gates in order of size for a mixture of your own, and say which two inequalities each item’s path gives it.</div>
+  <div class="chq"><span class="chid">8·eng5.6.3</span><span class="tagq">converse</span>An item has landed in a band. Decide whether that shows its true value lies in the band, and give a reason.</div>
+  <div class="chq"><span class="chid">8·eng5.6.4</span><span class="tagq">edge</span>Say what happens to the good items turned away as the reading error grows towards half the width of a band.</div>
+  <div class="chq"><span class="chid">8·eng5.6.5</span><span class="tagq">open</span>Pick something sorted into grades in shops or at home. Say what property sets the grade, where the limits sit, and who decides them.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r08eng4.html">← 8·eng4 · how do we make something slip on purpose?</a><a href="r08eng6.html">8·eng6 · how does a weak link set the limit? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="07a27d">Sorting into bands is <b>grading</b> or <b>classification</b>, a band a <b>class interval</b> or <b>size class</b>, and a band taken with its lower limit in and its upper out a <b>half-open interval</b>. Sorting by size through gates or sieves is <b>screening</b> or <b>sieving</b>, a stack of sieves of shrinking gaps a <b>sieve stack</b>, and splitting a stream by size or weight in water or air <b>classifying</b>. Weighing on a moving line is <b>checkweighing</b>, the machine a <b>checkweigher</b>; a band about a mark is a <b>tolerance</b>, and an item outside it a <b>reject</b>. Refusing an entry outside its plausible range is a <b>range check</b> in <b>data validation</b>. Moving an accept limit inward by the reading error is a <b>guard band</b>, and the good items it turns away are <b>false rejects</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="61bfd5">The cases come from a sweep of patent records by grant year; each rests on that one record, and the sweep did not carry the inventors’ names, so they are left for a later reading: an apparatus for counting money, gates of increasing size and stacks counted by length (1868); a process of ore dredging, the useful band kept (1929); a coin separator and a device for sorting coins with stacked sieves (1931); a classifying apparatus weighing on the fly (1938); an automatic weight sorting apparatus and a coin sorting machine of rows of pins (1958); a check-weighing apparatus and an automatic diode sorter (1961); a cradle for a coin sorter (1971); a packaging machine testing every pack (1973); an electronic cash register system with input verification (1986); methods of grading optical fibre end faces (1992) (not yet revisited). Graded sieves for sorting grain and ore by size are far older than any of these patents (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

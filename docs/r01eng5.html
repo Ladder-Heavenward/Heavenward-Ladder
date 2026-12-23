@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1·eng5 · Why Set Up a Choice Before Making It?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r01eng4.html">← 1·eng4 how does a machine do its steps in order?</a><a href="r01concl.html">next: 1·∎ techniques change and combine statements →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">1·eng5 · engineering</span></div>
+  <h1>Why Set Up a Choice Before Making It?</h1>
+  <p data-pid="7a4953">Why set up a choice before making it? A worker punching a pattern card, a person tuning a radio, a driver filling a tank: each has a choice to make and a heavy or fast act to carry it out. If choosing and doing are one motion, the slow choosing holds up the doing, and a wrong choice is acted on before anyone sees it. Inventors met this again and again with one move: separate choosing from doing. Set every part of the choice ahead, check it, and then fire it all at once with one motion. This page teaches the move once, with patent cases oldest first, and reads them with 1c’s and and or, 1d’s if, 1e’s tables and the go conditions of <a href="r01eng.html">1·eng</a>.</p>
+  <p class="gesture" data-pid="81bdac">Ask which part of the job is choosing and which part is doing. Give the choosing light parts that can be set, changed and checked while nothing moves; give the doing one stroke that carries out whatever is set. Then ask what choices must never be fired together, and let the stroke through only when the set choice passes that check.</p>
+</header>
+
+<section class="class step" data-step="1eng51">
+  <h2 class="sthead"><span class="stno">1eng51</span>Choose, Then Fire</h2>
+  <p data-pid="8284e0">Randy punches the cards that tell a loom which threads to lift. Each card needs a row of holes, and punching each hole with its own heavy press is slow and tiring. A Jacquard-card-punching machine of 1910 split the work: light keys only chose which punches would act, and one common stroke then drove all the chosen punches through the card together.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one punch of Randy’s machine">
+K = \text{its key is set} @@ light, slow, can be changed
+F = \text{the common stroke is made} @@ heavy, fast, once
+\htmlClass{new}{\text{punch} \Leftrightarrow K \land F} @@ every punch alike (1c1)
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>K</th><th>F</th><th>punch</th></tr>
+    <tr><th>T</th><td>T</td><td>goes through</td></tr>
+    <tr><th>T</th><td>F</td><td>waits</td></tr>
+    <tr><th>F</th><td>T</td><td>stays up</td></tr>
+    <tr><th>F</th><td>F</td><td>stays up</td></tr>
+  </table></div>
+  <p data-pid="5e9e37">From here on, the <i>setting</i> is the part of a choice that is set ahead and can be changed freely, and the <i>firing</i> is the one motion that carries out whatever is set. A diaphragm-preselector mechanism for cameras of 1971 did the same for a lens: the opening was set ahead, and the shutter button fired it. A postage metering machine of 1964 set its date wheels inside the die, so date, town and value were printed in one stroke.</p>
+  <p data-pid="abb642">Choose-then-fire technique: <b>split a job into a setting, light parts that choose and can be changed while nothing moves, and a firing, one motion that carries out every part of the setting at once; each act is then an and of its setting and the firing, so slow choosing never holds up the doing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·eng5.1.1</span><span class="ph understand">understand</span>Why is each act of a choose-then-fire machine an and of its setting and the firing, and what does that split gain over choosing and doing in one motion?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="1eng52">
+  <h2 class="sthead"><span class="stno">1eng52</span>A Preset Holds a Whole Choice</h2>
+  <p data-pid="dd5d86">Jean’s old radio has a row of buttons. Finding a station by turning a dial is fiddly, so she did it once for each favourite and set a button to it; now one press brings the whole setting back. A mechanism for adjusting and setting radios of 1950 stored several settings on one selector, so one action restored them all. A preset tuning device for television receivers of 1973 kept each finished setting in its own adjustable piece on a stepping carrier.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s second button">
+B_2 = \text{button two is pressed} @@ 
+B_2 \Rightarrow \text{the station is set} @@ 
+\htmlClass{new}{B_2 \Rightarrow \text{the volume is set}} @@ one press, every part
+  </pre>
+  <p data-pid="14cf26">From here on, a <i>preset</i> is a setting made once and kept, so that one firing brings it back whole. Presets also stop a run. A gasoline dispensing apparatus with a pre-set control, of 1957, set the wanted amount on the counter that already turns with the flow, and the pump stopped itself there. A fluid dispenser of 1969 limited a pump’s stroke by a movable stop, so where the stop sat chose the amount. A scale of 1920 marked the wanted weight on its dial ahead, and the worker watched for the mark, not for a number.</p>
+  <p data-pid="da5f6b">A preset can also make many acts one. Secondary batteries patented in 1973 led all their filler tubes through one channel with one sliding pinch, so one motion opened or closed them all. A pattern-card for looms of 1909 was made of stops set in notches, so the same card could be set again for a new pattern.</p>
+  <p data-pid="8ed33d">Preset technique: <b>do the fiddly part of a choice once and keep it as a preset; let one firing bring back every part of it, or stop a run when the preset is reached; a preset that can be reset serves many jobs from one machine.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·eng5.2.1</span><span class="ph understand">understand</span>What does a preset keep, and why does one firing of a preset bring back every part of a choice at once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="1eng53">
+  <h2 class="sthead"><span class="stno">1eng53</span>Refuse a Conflict Before Anything Moves</h2>
+  <p data-pid="4f7459">Claire runs a machine that sells drinks. A buyer may press any button, but a choice must be allowed only when it is paid for. A price and credit sensing arrangement of 1971 let the credit put in decide how far the selectors could move, so an unpaid choice could not even be set. A selector mechanism of 1913 set each digit of a position on its own member, and the moving part stopped only where all the members together allowed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one selector of Claire’s machine">
+S = \text{this item is chosen} @@ 
+P = \text{the credit covers it} @@ 
+\htmlClass{new}{\text{deliver} \Leftrightarrow S \land P \land F} @@ set, checked, fired (1c1)
+  </pre>
+  <p data-pid="6b660d">The check belongs between setting and firing. Two settings that must never be fired together, two routes that cross or two valves that fight, can be refused while they are still only settings. From here on, a <i>conflict</i> is a pair of settings that must not both be fired. The firing is then let through only if no conflict is set.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two settings that must not both fire">
+\text{fire} \Rightarrow \neg(A \land B) @@ the check (1d1)
+\neg(A \land B) \Leftrightarrow \neg A \lor \neg B @@ 1f’s pushing in
+\htmlClass{new}{\text{fire} \Rightarrow \neg A \lor \neg B} @@ at most one of them
+  </pre>
+  <p data-pid="283575">Check-first technique: <b>check the whole setting while nothing moves, and let the firing through only if the setting is allowed and holds no conflict; a refused setting costs nothing, since nothing has moved, and a fired one was checked whole.</b> This is 1eng2’s and of go conditions, read at the moment of firing.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·eng5.3.1</span><span class="ph understand">understand</span>Why is a conflict refused between setting and firing rather than after the firing, and what does a refused setting cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="1eng54">
+  <h2 class="sthead"><span class="stno">1eng54</span>A Choice Found by Matching, and Where It Climbs</h2>
+  <p data-pid="d6785a">Joy’s record player holds many records and plays the one she picks. An automatic phonograph of 1940 stored each choice as a raised pin, and the carriage, moving along the row, stopped where a pin tripped its latch. A phonograph selecting system of 1941 stored each request as a set switch and cleared it when the record had played, so a row of requests waited their turn. A telephone system of 1910 set a target hand first, then stepped a wheel until it matched, and the match itself ended the stepping.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the stepping wheel and the target">
+T = \text{the wheel matches the target} @@ 
+\neg T \Rightarrow \text{step again} @@ 
+\htmlClass{new}{T \Rightarrow \text{stop}} @@ the setting ends the run
+  </pre>
+  <p data-pid="1823a5">Here the setting is not fired at once; a motion runs until it meets the setting. The same split holds: the choice was made ahead, and the doing needs no one to watch it.</p>
+  <p data-pid="6267ed">Match technique: <b>set the choice as a target, then let a motion run until it matches the target; the match, not a watcher, ends the run, and requests set ahead can wait in a row and be cleared as each is served.</b></p>
+  <p data-pid="57c7fa">Where it climbs: a switch with two set points that chooses on and off by a reading is 8·eng3’s; picking one of many by a code or an address is 4·eng11’s, and a machine that keeps its settings as a list it can be given anew is 39·eng3’s stored program. <a href="r06rail.html">6·rail</a> refuses crossing routes in a railway yard, and 1·eng4 sets the order in which settings are fired.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·eng5.4.1</span><span class="ph understand">understand</span>How can a choice set ahead end a motion without anyone watching, and why can requests set ahead wait in a row?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="1eng55">
+  <h2 class="sthead"><span class="stno">1eng55</span>Moves to Watch Out For</h2>
+  <p data-pid="93a877">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{choose and drive each act by its own key}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but slow choosing holds up the heavy work; split setting from firing (1eng51)
+\text{the firing alone makes every act}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each act is an and of its setting and the firing (1eng51)
+\text{find the station by hand every time}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; do the fiddly part once and keep it as a preset (1eng52)
+\text{fire, then check for a conflict}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; check while nothing moves; after firing it is too late (1eng53)
+\neg(A \land B) \Leftrightarrow \neg A \land \neg B\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; pushing not in turns the and to an or: not A or not B (1eng53)
+\text{a watcher stops the run at the choice}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; let the match with the target end the run itself (1eng54)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·eng5.5.1</span><span class="ph understand">understand</span>Which move above leaves a forbidden pair of settings to be found only after the machine has acted, and where should the check sit instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">1·eng5.6.1</span><span class="tagq">do</span>Find a machine at home where a choice is set before it is carried out. Say which parts are the setting and which motion is the firing, and write one act as an and.</div>
+  <div class="chq"><span class="chid">1·eng5.6.2</span><span class="tagq">make</span>Make up a machine with three settings, two of which must never fire together. Write the check that the firing needs, and fill in its table.</div>
+  <div class="chq"><span class="chid">1·eng5.6.3</span><span class="tagq">converse</span>A machine fires every setting that passes its check. Decide whether that means every setting it fires is a good one, and give a reason.</div>
+  <div class="chq"><span class="chid">1·eng5.6.4</span><span class="tagq">edge</span>Say what happens to the gain from setting ahead when there is only one choice and it never changes, and when there are very many choices that change every time.</div>
+  <div class="chq"><span class="chid">1·eng5.6.5</span><span class="tagq">open</span>A preset saves effort but keeps an old choice. Say how you would decide when a preset should be reset, and who or what should do it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r01eng4.html">← 1·eng4 · how does a machine do its steps in order?</a><a href="r01concl.html">1·∎ · techniques change and combine statements →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0be4ea">Setting a choice ahead and firing it later is <b>preselection</b> or <b>preset control</b>; the setting is held in a <b>buffer</b> or <b>register</b>, and firing all of it together is <b>simultaneous actuation</b> or a <b>strobe</b>. A setting kept to be recalled is a <b>preset</b> or <b>memory</b>, on a radio a <b>preset station</b>; a stop set at a wanted amount is a <b>preset counter</b> or <b>batch controller</b>, at a pump a <b>preset dispenser</b>. Refusing a forbidden pair before firing is an <b>interlock</b>, on a railway a <b>route interlocking</b>, and the check of a whole setting before it acts is <b>validation</b> or a <b>permissive</b>. A motion that runs until it matches a set target is a <b>seek</b>, done in telephone exchanges by a <b>finder</b> or <b>selector</b>; requests waiting to be served are a <b>queue</b>. Pushing a not into an and is one of <b>De Morgan’s laws</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b2b732">The worked cases come from a sweep of patent records sorted by why each change works; the year is the grant year as read in the sweep, most from the United States patent office’s own <i>Official Gazette</i>, and the sweep gives no inventors for them, so each rests on that one record and is not yet revisited. Pattern-card for looms, 1909; telephone system, 1910; Jacquard-card-punching machine, 1910; selector mechanism, 1913; scale, 1920; automatic phonograph, 1940; phonograph selecting system, 1941; mechanism for adjusting and setting radios or other apparatus, 1950; gasoline dispensing apparatus with a pre-set control, 1957; print selection means for postage metering machine, 1964; fluid dispenser with adjustable stroke pump piston, 1969; diaphragm-preselector mechanism for cameras with detachable objectives, 1971; price and credit sensing arrangement, 1971; preset tuning device for television receiver, 1973; secondary batteries, 1973 (not yet revisited). The pushing of a not into an and or an or is named for Augustus De Morgan, who stated it in the 1840s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

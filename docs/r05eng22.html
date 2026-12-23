@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·eng22 · How Do Parts Nest and Telescope?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05eng21.html">← 5·eng21 how does a steady beat pace the work?</a><a href="r05eng23.html">next: 5·eng23 how is room left for heat to grow? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">5·eng22 · engineering</span></div>
+  <h1>How Do Parts Nest and Telescope?</h1>
+  <p data-pid="8bc7c1">How do parts nest and telescope? Empty bins must ride home on a lorry, a mast must travel short and stand tall, an arm must reach deeper without a longer hull. Make each part a little smaller than the one it sits in, and the parts slide inside each other: a stack of bins stands little taller than one, and a mast of sliding tubes packs to one tube long. <a href="r05eng11.html">5·eng11</a> counted the stow ratio of nests and telescopes. This page asks what sets the step between nested parts, how sliding stages move in step, and how much each joint must overlap to stay stiff, following the move through patents from the 1880s to the 1990s, oldest first within each footing. It uses 5j’s ratios and proportion, 5c’s fractions, 5h’s decimals and 4g’s products.</p>
+  <p class="gesture" data-pid="d6455d">Ask what each part must clear to slide into the next: that sets the step of a nest and the width of a telescope. Then count the overlaps, decide how far each stage moves for one move of the drive, and check how much the play in each joint lets the far end wander.</p>
+</header>
+
+<section class="class step" data-step="5eng221">
+  <h2 class="sthead"><span class="stno">5eng221</span>Nest: The Taper Sets the Step</h2>
+  <p data-pid="cf7f33">Joy ships goods in bins that come back empty. Each bin is 40 cm tall, with walls that lean out so the top is wider than the base. Set into another, a bin sinks until its walls rest on the walls of the one below, and it stands only 4 cm higher. From here on, the <i>step</i> of a nest is how much higher each added part stands.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s ten bins">
+40 + 9 \times 4 = 76 \text{ cm} @@ nested (5eng113)
+10 \times 40 = 400 \text{ cm} @@ stacked rim on base
+\htmlClass{new}{\tfrac{400}{76} \approx 5.3} @@ times less height
+  </pre>
+  <p data-pid="7686bc">The step comes from the lean of the walls. Each wall moves out 4 cm over the bin’s 40 cm of height, and the walls are 0.4 cm thick. The upper bin must rise until its outside has grown by one wall’s thickness, and it grows 4 cm for every 40 cm of rise, so the rise is in proportion (5j1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: what sets Joy’s step">
+\tfrac{\text{rise}}{0.4} = \tfrac{40}{4} @@ in proportion (5j1)
+\text{rise} = 0.4 \times 10 = 4 \text{ cm} @@ the step
+\htmlClass{new}{\text{walls lean } 8 \text{ cm: step } 2 \text{ cm}} @@ steeper lean, smaller step
+  </pre>
+  <p data-pid="abc0fe">A steeper lean gives a smaller step but a narrower base, so each bin holds less; and parts that nest too deep can wedge and refuse to part, so a rim or a ledge often sets the least step. A store basket and carriage of 1949 made each cart narrower inside than the gap at its back, so carts slide into one another and store in a line; a self-supporting nesting cart of 1976 did the same. A high utility disk toy of 1980 shaped each piece so most of it fits inside the next, yet the pieces still part. Pallets moulded from wood flakes in 1982 were shaped to nest, and a container for bulk liquids and solids of 1993 tapered its sides so empties nest for the trip home.</p>
+  <p data-pid="428559">Nest technique: <b>a nest of n parts stands one part’s height plus n less one steps; the step is the wall’s thickness times the part’s height over how far its wall leans out, so a steeper lean gives a smaller step and less room inside; set a least step by a rim or ledge so nested parts can still be parted.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng22.1.1</span><span class="ph understand">understand</span>What sets how much higher each nested part stands, and what is given up when the walls are made to lean out more?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng222">
+  <h2 class="sthead"><span class="stno">5eng222</span>Telescope: Stages That Move in Step</h2>
+  <p data-pid="d52c7f">Evita raises a lamp on a mast of three tubes, each 2 m long, each sliding inside the one below. The outer tube is fixed; each of the two joints keeps 0.3 m of overlap when open. From here on, a <i>stage</i> is one tube or member that slides inside the next.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s mast">
+3 \times 2 - 2 \times 0.3 = 5.4 \text{ m} @@ open (5eng112)
+5.4 - 2 = 3.4 \text{ m} @@ the top’s rise
+3.4 \div 2 = 1.7 \text{ m} @@ each stage’s share
+\htmlClass{new}{\tfrac{3.4}{1.7} = 2} @@ top moves twice as fast
+  </pre>
+  <p data-pid="f1e8ff">If every stage slides the same distance out of the one below, at the same time, the stages move in step. The middle tube rises 1.7 m; the top rises with it and slides 1.7 m out of it, so it rises twice as far in the same time. With k moving stages in step, the top moves k times as fast as the first (5j).</p>
+  <p data-pid="6d36d9">A dredging-machine of 1883 made its digging arm telescope instead of tilting a longer one, and another of 1895 slid the end of its intake out on guided bars, so reach changed while pump and joint stayed put. An automobile of 1915 telescoped its frame for several lengths of vehicle, and a power driving mechanism for barges of 1921 carried its drive on a telescoping shaft set by a screw. A car aerial of 1939 telescoped up when the radio was switched on. A tent attachment for motor vehicles of 1952 slid an extension out of a shell, and a collapsible house for motor vehicles of 1961 gave a tall room at rest and a low height on the road. A hydraulic elevator installation of 1976 nested a second ram on the first and fed it through the first’s hollow core, so both extended together and the travel doubled from a short base. A panel hoist of 1986 let one rope make its inner tube rise twice as fast as the middle.</p>
+  <p data-pid="6276ad">Step-together technique: <b>a telescope of k stages of length L, each joint keeping an overlap, opens to k times L less the overlaps; driven so each stage slides the same distance out of the one below at once, the last stage travels as far, and as fast, as the first times the number of moving stages, so one short drive gives a long travel.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng22.2.1</span><span class="ph understand">understand</span>Why does the last stage of a telescope driven in step move faster than the first, and by how many times?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng223">
+  <h2 class="sthead"><span class="stno">5eng223</span>The Overlap Buys Stiffness</h2>
+  <p data-pid="d66a0d">Claire’s camera pole has a gap of 1 mm between each tube and the one around it, so the inner tube can lean until it touches. It touches at two places: the end of the outer tube, and its own end inside, an overlap’s length away. Across the overlap it can lean by the gap; along its whole length the lean grows in proportion (5j1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a gap of 1 mm, 1000 mm beyond the joint">
+\tfrac{\text{wander}}{1000} = \tfrac{1}{50} @@ overlap 50 mm (5j1)
+\text{wander} = 20 \text{ mm} @@ 
+\tfrac{\text{wander}}{1000} = \tfrac{1}{100} @@ overlap 100 mm
+\htmlClass{new}{\text{wander} = 10 \text{ mm}} @@ half, for 50 mm less reach
+  </pre>
+  <p data-pid="76e28f">Doubling the overlap halves the wander, but every millimetre of overlap is a millimetre of reach lost at that joint, and the wanders of several joints add, as plays add in <a href="r05eng12.html">5·eng12</a> and joints cost in <a href="r05eng11.html">5·eng11</a>. So the gap is made small, the overlap is made as long as the reach allows, and the stages are guided so they cannot twist.</p>
+  <p data-pid="c3289f">A telescope of 1920 set sprung balls that click into grooves, holding each draw tube at set points without clamps, as <a href="r04eng6.html">4·eng6</a>’s catches do. A railroad spreader of 1932 nested one member in another with a guide, so length was set and alignment kept under load. A telescope stand of 1948 built its legs from graded pieces that join end to end and nest when apart. A boat structure of 1961 set its frame’s width and height with telescoping tubes, one kit for many sizes. A track frame of 1974 joined its two sides by splined tubes sliding one in another, so their spacing changed while their line was kept.</p>
+  <p data-pid="c277b2">Overlap technique: <b>a stage with a gap to the one around it can lean by the gap across its overlap, so its far end wanders the gap times its length beyond the joint over the overlap; a longer overlap or a smaller gap cuts the wander, but each joint’s overlap costs reach and the wanders of joints in a row add; guide the stages, and hold them at set points by catches.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng22.3.1</span><span class="ph understand">understand</span>Why does a longer overlap at a sliding joint make the far end wander less, and what does the extra overlap cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng224">
+  <h2 class="sthead"><span class="stno">5eng224</span>Nest One Part in Another’s Hollow, and Where It Climbs</h2>
+  <p data-pid="fe3d80">Randy’s clutch has a coil 30 mm long and a moving plate 20 mm long. Set one after the other, the unit is 50 mm long. The coil is hollow, so he sets the plate inside it, and the unit is only as long as the coil.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s clutch">
+30 + 20 = 50 \text{ mm} @@ one after the other
+\text{nested: } 30 \text{ mm} @@ plate inside the coil
+\htmlClass{new}{\tfrac{50}{30} = \tfrac{5}{3}} @@ times shorter (5c)
+  </pre>
+  <p data-pid="2e8218">Many machines carry an empty middle that a second part can use. A pump of 1950 nested two rows of plungers in the same barrel, giving two capacities in one housing. A deep well pump of 1959 made its barrel and plunger two telescoping sleeves. A compound drum hoist of 1981 nested one drum inside another. An electromagnetic spring clutch of 1989 nested its moving part inside the coil to shorten the unit, and a flue control of the same year slid and turned telescoping pipes to set the draught. A wristwatch radiotelephone of 1993 slid apart from a curled worn shape into a straight handset.</p>
+  <p data-pid="6f6436">Hollow technique: <b>where parts sit one after another and one of them is hollow, set the next inside it; the length becomes that of the longest, not the sum, and every nest, telescope and fold trades length in use for a short box, paid in clearance, overlap and play.</b></p>
+  <p data-pid="26c3b6">Nesting and telescoping are the storage side of a winding path: <a href="r05eng17.html">5·eng17</a> folds a long path into a small box, and here a long thing slides into itself. Where it climbs: folding by hinges, with the angle each part turns, is 21·eng13; how much a long tube bends under its own load, beyond its joints’ play, is 16·eng.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng22.4.1</span><span class="ph understand">understand</span>When parts sit one after another, what does setting one inside another’s hollow do to the length, and what does every such move pay for it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng225">
+  <h2 class="sthead"><span class="stno">5eng225</span>Moves to Watch Out For</h2>
+  <p data-pid="214c33">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{nested height} = n \times \text{one height}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only the first counts whole; each added one adds a step (5eng221)
+\text{lean the walls more, no cost}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the step shrinks, but so does the room inside (5eng221)
+\text{all stages move as fast as the first}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; in step, the last moves as many times as fast as there are moving stages (5eng222)
+\text{cut the overlap for more reach}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but the far end wanders more in proportion (5eng223)
+\text{one joint’s wander is the whole wander}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the wanders of joints in a row add (5eng223)
+\text{nest as deep as it will go}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; parts that wedge will not part; set a least step by a rim (5eng221)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng22.5.1</span><span class="ph understand">understand</span>Which move above forgets that the wander at the far end of a sliding joint grows as the overlap shrinks, and what is the rule?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·eng22.6.1</span><span class="tagq">do</span>Find a stack of cups, bowls or bins at home. Measure one part’s height and the step, and check that the stack’s height is one height plus a step for each added part.</div>
+  <div class="chq"><span class="chid">5·eng22.6.2</span><span class="tagq">make</span>Make up a telescope: choose the number of stages, their length and the overlap. Find its open length and how far the last stage moves for each unit the first moves when they move in step.</div>
+  <div class="chq"><span class="chid">5·eng22.6.3</span><span class="tagq">converse</span>Two telescopes open to the same length. Decide whether they must wander equally at the far end, and give a reason.</div>
+  <div class="chq"><span class="chid">5·eng22.6.4</span><span class="tagq">edge</span>Say what happens to a nest’s step as its walls lean out less and less, and to a telescope’s wander as its overlap shrinks toward nothing.</div>
+  <div class="chq"><span class="chid">5·eng22.6.5</span><span class="tagq">open</span>Pick a thing that is long in use but carried short. Say whether nesting, telescoping or folding would suit it best, and what would limit how short it could be carried.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05eng21.html">← 5·eng21 · how does a steady beat pace the work?</a><a href="r05eng23.html">5·eng23 · how is room left for heat to grow? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="7800cb">Parts shaped to sit one inside the next are <b>nesting</b> or <b>stackable</b>, and the lean of their walls is <b>draft</b> or <b>taper</b>; the step is the <b>stack height increment</b> or <b>nesting pitch</b>, and a rim that sets the least step a <b>stacking lug</b> or <b>denesting lug</b>. Carts made to nest are <b>nesting carts</b>; containers that nest for the trip home are <b>nestable containers</b>, and the empty trip home is <b>backhaul</b>. Sliding stages are a <b>telescoping</b> member; a mast of them is a <b>telescopic mast</b>, a ram of them a <b>telescopic cylinder</b>, and stages driven to move together are <b>synchronised</b> telescoping, as in a <b>telescopic boom</b>. The overlap is the <b>overlap length</b> or <b>engagement length</b>; the gap is the <b>clearance</b>, and the lean it allows is <b>backlash</b> or <b>play</b>. Using a part’s empty middle for another part is <b>nested packaging</b> of a machine’s parts.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b14f64">The worked cases come from a sweep of United States patents read by grant year from the patent office’s own <i>Official Gazette</i>; the sweep did not carry the inventors’ names, so they are left for a later reading, and each case rests on that one record: dredging-machine (1883); dredging-machine (1895); automobile, a telescoping frame (1915); telescope with sprung balls (1920); power driving mechanism for canal and other barges (1921); railroad spreader (1932); car aerial (1939); telescope stand (1948); store basket and carriage (1949); hydraulic pump or motor (1950); tent attachment for motor vehicles (1952); deep well pump (1959); collapsible house for motor vehicles (1961); boat structures (1961); track frame with telescoping tubes (1974); hydraulic elevator installation (1976); self-supporting nesting cart (1976); high utility disk toy (1980); compound drum hoist (1981); pallets molded from matted wood flakes (1982); panel hoist (1986); electromagnetic spring clutch (1989); flue control device (1989); wristwatch radiotelephone (1993); container for bulk liquids and solids (1993) (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

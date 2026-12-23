@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16·eng2 · How Does Shape Meet the Load You Expect?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r16eng.html">← 16·eng why put the material far from the middle?</a><a href="r16concl.html">next: 16·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">16·eng2 · engineering</span></div>
+  <h1>How Does Shape Meet the Load You Expect?</h1>
+  <p data-pid="6e36da">How does shape meet the load you expect? A blade, a beam, a wing or a door panel will meet loads that can be read in advance: where it will bend most, where a thin wall will ripple first, where a push will try to leave the part. More material everywhere answers all of them badly. For two centuries inventors have answered with one move: read the load first, then put material where that load needs it, hold thin skins apart, brace a wall where it would ripple, and keep the line of a push inside the part. This page follows the move through patents from the 1840s to the 1990s. It goes further than <a href="r16eng.html">16·eng</a>, which puts material far from the middle; here the load decides how that changes along the part. It uses 16c’s antiderivatives, 16·eng’s bending sum (16eng2) and 5j’s ratios.</p>
+  <p class="gesture" data-pid="6a65d8">Before choosing a material or a thickness, draw the part with its load on it and ask three things at every point along it: how large is the bending turn here, where would a thin wall here ripple first, and where does the line of the push run. Then give each point the shape its own load asks for, and no more.</p>
+</header>
+
+<section class="class step" data-step="16eng21">
+  <h2 class="sthead"><span class="stno">16eng21</span>The Load Sets the Shape Along the Part</h2>
+  <p data-pid="690b8f">Randy designs a fan blade 2 m long, held at its root. Air presses evenly along it, 300 N on each metre. The bending turn at a point is made only by the load beyond it, so it is nothing at the tip and largest at the root. From here on, the <i>turn along the part</i> is the bending turn at each point, counted from the load beyond that point.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s blade, root at x = 0">
+M(x) = \int_x^{L} w\,(s - x)\,ds @@ load beyond x, times its arm
+= \tfrac{w (L - x)^2}{2} @@ by antiderivatives (16c)
+M(0) = \tfrac{300 \times 2^2}{2} = 600 \text{ N m} @@ at the root
+\htmlClass{new}{M(1) = \tfrac{300 \times 1^2}{2} = 150 \text{ N m}} @@ halfway: a quarter
+  </pre>
+  <p data-pid="56a451">At a fixed depth, the wall a section needs to keep its outer face from overstretching grows in proportion to the turn there, by 16eng1’s rule that each fibre’s stretch grows with its distance from the middle. So the wall can follow the turn: thick at the root, thin toward the tip. The material needed is the integral of the wall along the blade.</p>
+  <pre class="lines" data-k="ember" data-label="this page: material, tapered against even">
+\int_0^{L} \tfrac{w (L - x)^2}{2}\,dx = \tfrac{w L^3}{6} @@ wall follows the turn
+M(0) \times L = \tfrac{w L^3}{2} @@ wall sized for the root
+\htmlClass{new}{\tfrac{wL^3/6}{wL^3/2} = \tfrac{1}{3}} @@ a third of the material
+  </pre>
+  <p data-pid="24a7e0">A method of forming a propeller patented in 1932 drew the blade as a hollow shell whose wall thinned toward the tip, so metal sat where bending was greatest and weight was saved at the end. A locomotive buffer-beam of 1900 made a cross member a hollow plate box and stiffened it just where it handed its load on. A real tip still needs some wall, to hold its shape and take knocks, so the taper stops short of nothing.</p>
+  <p data-pid="e6e177">Load-along technique: <b>before sizing a part, find the bending turn at every point along it from the load it will meet, the integral of the load beyond that point times its arm; give each section the wall or depth its own turn needs, so the part thins where the turn is small; a part held at one end under an even load needs a third of the material of one sized everywhere for its root.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·eng2.1.1</span><span class="ph understand">understand</span>Why is the bending turn of a part held at one end largest at its root, and how much does sizing each section for its own turn save over sizing every section for the root?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16eng22">
+  <h2 class="sthead"><span class="stno">16eng22</span>Two Skins Held Apart, and a Cover That Carries</h2>
+  <p data-pid="d06439">Joy builds the wing of a model glider from two thin skins with light ribs between them. <a href="r16eng.html">16·eng</a>’s sandwich footing (16eng3) shows the pair is far stiffer than the same skins pressed together. Here the step further: a turn carried by two skins d apart becomes a pull in one skin and a push in the other, each the turn over d.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s wing, skins 0.1 m apart">
+F = \tfrac{M}{d} @@ pull in one skin, push in the other
+\text{root}: \tfrac{600}{0.1} = 6000 \text{ N} @@ 
+\htmlClass{new}{\text{halfway}: \tfrac{150}{0.1} = 1500 \text{ N}} @@ a quarter again
+  </pre>
+  <p data-pid="7c4640">So a skin may thin toward the tip as the turn falls, or the skins may spread apart where the turn is large and close where it is small, which is why a wing is deep at its root. From here on, a <i>carrying cover</i> is a cover that bears the load as well as giving the shape.</p>
+  <p data-pid="a2c852">An aeroplane fuselage patented in 1920 wove two walls of wicker and tied them by webs woven in the same piece, a spaced double skin stiff for its weight. An airplane patent of 1925 made the wing’s cover carry load and stiffened it with close ribs, so material that had only given the shape now worked twice, the second job of <a href="r05eng14.html">5·eng14</a>. A sliding roof for a motor vehicle of 1962 joined a second pressing to the first at its edges with a gap between, so the pair acted as a deep box. A method of fabricating airfoils of 1963 kept two sheets apart with a light cellular core, so stiffness rose far faster than weight.</p>
+  <p data-pid="1b6a74">Skin technique: <b>hold two thin skins apart and the turn they carry becomes a pull in one and a push in the other, each the turn over their spacing; spread them where the turn is large, thin them where it is small, and where a cover must be there anyway, make it carry the load so the same material does two jobs.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·eng2.2.1</span><span class="ph understand">understand</span>When two skins held apart carry a bending turn, what does each skin feel, and why may the skins be thinned or brought closer where the turn is small?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16eng23">
+  <h2 class="sthead"><span class="stno">16eng23</span>Brace Where Rippling Starts</h2>
+  <p data-pid="9b967a">Mike folds a tray from thin sheet. Pressed on its bottom, the flat sheet does not crush: it ripples, long before the metal itself gives. 16eng4 found a wall’s resistance to rippling goes with its thickness cubed. It also falls with the square of the panel’s width between supports. From here on, a <i>rib</i> is a stiff line, a fold, a bead or a fixed strip, that breaks a wide panel into narrow ones.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ripple load per edge length">
+\propto \tfrac{t^3}{b^2} @@ t thick, b between supports
+\text{rib halves } b:\ \tfrac{1}{(1/2)^2} = 4 \text{ times} @@ 
+\text{thicker instead}: t^3 = 4 \Rightarrow t \approx 1.59 @@ 
+\htmlClass{new}{\text{59 more metal in each 100}} @@ over the whole panel
+  </pre>
+  <p data-pid="7af39a">A rib costs a strip; thickening costs the whole panel. So the brace goes where rippling would start, and only there. Improvements in iron beams for bridges, patented in 1846, divided the squeezed top of a box girder into small closed cells, short braced panels that held far more before folding. Sleeper chairs of 1875 embossed ribs into a thin sheet that carried a point load. Buckled plates for railway sleepers of 1876 pressed arches in two crossing directions, so wherever the load fell two arch systems shared it.</p>
+  <p data-pid="878d41">An airplane-wing spar of 1924 folded a thin sheet into ridges and anchored its bracing at the ridges, where the sheet was stiffest. A double wall cellular beam of 1965 corrugated a thin web so it could not buckle. A friction shock absorbing mechanism of 1953 stacked short blocks with rigid centring plates, so a tall soft column stayed straight. A brick-wall construction of 1930 built ribs of bricks on end inside a thin wall.</p>
+  <p data-pid="e8fd74">Brace technique: <b>a thin wall under a push ripples before its material fails, and its resistance goes with its thickness cubed over the square of the width between supports; so find where rippling would start and break that panel into narrow ones with ribs, folds, beads, corrugations or cells, which buys far more than the same metal spread as extra thickness.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·eng2.3.1</span><span class="ph understand">understand</span>Why does a rib that narrows a panel buy more resistance to rippling than the same material spent on a thicker panel, and where should such ribs go?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16eng24">
+  <h2 class="sthead"><span class="stno">16eng24</span>Keep the Line of the Push Inside, and Where It Climbs</h2>
+  <p data-pid="5f171c">Evita builds a garden arch of stone blocks with no glue. The blocks carry their load as a push that runs from block to block along a line. From here on, the <i>push line</i> is the line along which a part’s push travels. Where an uneven load turns the part, the push line moves off the middle by the turn over the push.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one joint of Evita’s arch">
+e = \tfrac{M}{N} @@ turn over push
+\tfrac{3000 \text{ N m}}{20000 \text{ N}} = 0.15 \text{ m} @@ 
+e \le \tfrac{d}{6} @@ no joint opens
+\htmlClass{new}{d \ge 6 \times 0.15 = 0.9 \text{ m}} @@ depth this joint needs
+  </pre>
+  <p data-pid="bc3c5d">For a block of plain section, the joint stays shut everywhere while the push line keeps within the middle third of its depth. So the arch is made deep where the worst loads push the line furthest out, and slimmer where they do not. Improvements in the construction of bridges, patented in 1851, grew an arch’s depth toward its ends, so the push line never left it under any load and no joint opened.</p>
+  <p data-pid="214002">Two moves keep the push from leaving the structure at all. A new kind of suspension truss of 1851 tied a curved beam’s two ends together with a member in pull, so the push stayed inside and the supports carried only weight. A trussed suspension-bridge of 1899 joined a pushing member and a pulling member at the same ends, so push met pull and the ends carried little.</p>
+  <p data-pid="66249d">Push-line technique: <b>find where the line of a part’s push runs under every load case, its offset the turn over the push; give the part depth where the offset is largest, keeping the line within the middle third, or tie the part’s ends so the push meets a pull inside it.</b></p>
+  <p data-pid="d29d87">Where it climbs: a part can also be given a force before the load comes, so the push line is set in advance; 24·eng6, built-in force, carries that. 18·strc builds whole frames of members that carry only push or pull, and 21·eng9 follows arcs and wedges further.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·eng2.4.1</span><span class="ph understand">understand</span>How far does a part’s push line move off the middle under a turn, and what two moves keep it from leaving the part?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16eng25">
+  <h2 class="sthead"><span class="stno">16eng25</span>Moves to Watch Out For</h2>
+  <p data-pid="91fb75">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{size every section for the root}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it holds, but a section sized for its own turn needs far less (16eng21)
+\text{halfway, half the root turn}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the turn goes with the square of the length beyond, so halfway is a quarter (16eng21)
+\text{the cover only gives the shape}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a cover there anyway can carry the load and do two jobs (16eng22)
+\text{thicken the whole panel against ripple}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a rib where rippling starts buys more for less (16eng23)
+\text{one depth for the whole arch}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the push line strays furthest under the worst loads; deepen there (16eng24)
+\text{let the supports take the push}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a tie keeps the push inside, so supports carry only weight (16eng24)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·eng2.5.1</span><span class="ph understand">understand</span>Which move above forgets that the bending turn falls with the square of the length beyond a point, and what does that mean for the section halfway along?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">16·eng2.6.1</span><span class="tagq">do</span>Choose a length and an even load for a part held at one end, find its bending turn at the root and at several points along it, and find the share of material saved by sizing each section for its own turn.</div>
+  <div class="chq"><span class="chid">16·eng2.6.2</span><span class="tagq">make</span>Make up a thin panel that must carry a push. Say where it would ripple first, where you would put ribs or folds, and how far apart, and compare their cost with making the panel thicker.</div>
+  <div class="chq"><span class="chid">16·eng2.6.3</span><span class="tagq">converse</span>A part is light for its strength. Decide whether that proves its shape follows its load, and give a reason.</div>
+  <div class="chq"><span class="chid">16·eng2.6.4</span><span class="tagq">edge</span>Say what happens to the material a tapered part saves as its load gathers more and more toward its tip, and as it gathers toward its root.</div>
+  <div class="chq"><span class="chid">16·eng2.6.5</span><span class="tagq">open</span>Pick an everyday object made of thin material. Say what loads its maker expected, where its shape answers them, and what load it seems not to have expected.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r16eng.html">← 16·eng · why put the material far from the middle?</a><a href="r16concl.html">16·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a588f5">The turn along the part is the <b>bending moment</b>, and its plot along a beam a <b>bending moment diagram</b>; a part shaped so each section is just strong enough is a <b>beam of uniform strength</b> or <b>tapered beam</b>, and a part held at one end a <b>cantilever</b>. Two skins held apart are a <b>sandwich panel</b>, on a <b>honeycomb core</b> or <b>foam core</b>; the pull and push in its skins form a <b>couple</b>. A carrying cover is a <b>stressed skin</b>, and a body or wing built that way is <b>monocoque</b> or <b>semi-monocoque</b>. Rippling of a thin wall is <b>local buckling</b> or <b>plate buckling</b>; ribs are <b>stiffeners</b>, <b>beads</b>, <b>gussets</b> or <b>corrugations</b>, and the cells of a box girder’s top a <b>cellular flange</b>. The push line is the <b>line of thrust</b>; its offset is the <b>eccentricity</b>, and the middle third of a plain section is its <b>kern</b>, the rule the <b>middle third rule</b>. An arch whose ends are tied is a <b>tied arch</b> or <b>bowstring arch</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="9d6251">The worked cases come from a sweep of patents, most from the United States patent office’s own <i>Official Gazette</i>, by grant year; each rests on that one record, so each is not yet revisited: improvements in iron beams for bridges, a cellular top (1846); perfectionnements dans la construction des ponts, an arch deepened toward its ends (1851); a new kind of suspension truss, a tied arch (1851); sleeper chairs with embossed ribs (1875); buckled plates for railway sleepers (1876); a trussed suspension-bridge (1899); a locomotive buffer-beam (1900); an aeroplane fuselage of double wicker (1920); an airplane-wing spar of folded sheet (1924); an airplane with a stressed skin (1925); a brick-wall construction with ribs of bricks on end (1930); a method of forming a propeller as a tapering shell (1932); a friction shock absorbing mechanism with centring plates (1953); a sliding roof for a motor vehicle (1962); a method of fabricating airfoils on a cellular core (1963); a double wall cellular beam structure (1965) (not yet revisited). Older roots: Galileo Galilei described a beam of equal strength in 1638, and Robert Hooke wrote in 1675 that a hanging chain, turned upside down, gives the shape of a standing arch (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

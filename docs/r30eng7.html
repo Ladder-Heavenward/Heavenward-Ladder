@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·eng7 · How Do Many Users Take Turns on One Path?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30eng6.html">← 30·eng6 how long does a hidden failure sit unseen?</a><a href="r30eng8.html">next: 30·eng8 how does a material’s spread set a circuit’s limit? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">30·eng7 · engineering</span></div>
+  <h1>How Do Many Users Take Turns on One Path?</h1>
+  <p data-pid="727ab0">How do many users take turns on one path? A single railway track carries trains both ways, a telephone line serves a street, one costly machine serves several workshops. A path for every user would stand idle most of the time, so users share one, and sharing needs a rule for whose turn it is. For two hundred years inventors have used a few rules: hold the path for one user at a time, give each a slot in a repeating round, or let users take any free path of a few. How often a user must wait is then a matter of chance, and rung 30 can count it. This page teaches the moves once, with cases from patent records of the 1820s to the 1990s, oldest first, using 30f’s chances, 30l’s counted cases and 30o’s line at one window. <a href="r04eng3.html">4·eng3</a> met turns and slots with counting alone; this page adds the chance of waiting.</p>
+  <p class="gesture" data-pid="2aa899">Name the path and its users. Ask whether one user at a time must hold it, or whether time on it can be cut into slots. Then ask how busy each user keeps it, and from that, how likely a user is to find it taken and how many paths are worth building.</p>
+</header>
+
+<section class="class step" data-step="30eng71">
+  <h2 class="sthead"><span class="stno">30eng71</span>One User at a Time</h2>
+  <p data-pid="ac5a36">Evita runs trains on a single track between two towns. Two trains that meet head on have nowhere to go, so the track is cut into sections at short passing places, and a section may hold one train at a time. An improvement in the construction of wooden railroads, patented in 1824, used such passing places in place of a second line, so one track carried traffic both ways. From here on, a <i>held section</i> is a stretch of a path that one user holds until it leaves.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s line">
+\text{section } 6 \text{ km at } 30 \text{ km an hour} @@ 
+6 \div 30 = 0.2 \text{ h} = 12 \text{ minutes} @@ held per train
+60 \div 12 = 5 \text{ trains an hour} @@ both ways together
+\htmlClass{new}{\text{sections halved}:\ 10 \text{ an hour}} @@ more passing places
+  </pre>
+  <p data-pid="775328">A section is held only if every place that might use it knows it is taken. A multiple switchboard of 1893 marked a line as taken by changing a property only taken lines had, so a check at any board read the mark with no message between boards; a busy trunk line signal system of 1931 lit the mark of a trunk everywhere it appeared. Railway traffic controlling apparatus of 1944 passed one signal through the relays of every section in a row, and cleared the way only when it reached the end, the proof that all sections were empty.</p>
+  <p data-pid="dc1e01">Held-section technique: <b>cut a shared path into sections and let one user hold a section until it leaves; mark a held section where every other user can read it, and clear a route only when every section on it reads empty; the path then carries as many users an hour as there are holding times in an hour, and shorter sections carry more.</b> Whose turn it is when two ask at once is <a href="r04eng3.html">4·eng3</a>’s question (4eng33), and <a href="r02rail.html">2·rail</a> keeps two trains apart with a single staff.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng7.1.1</span><span class="ph understand">understand</span>Why must a held section be marked where every user can read it, and why do shorter sections let a path carry more users?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30eng72">
+  <h2 class="sthead"><span class="stno">30eng72</span>Turns by Rotation and by Slot</h2>
+  <p data-pid="b52d18">A telephone system of 1885 had one controller attend to many lines, visiting them one after another on a rotating selector, so one device served all, each for a share of the time. A manual-call-distributing system of 1915 handed each new call to the next operator in a fixed rotation, so the load evened out with no judgement. A signal distributing and synchronizing system of 1954 used one rotor both to route each slot of a shared line and to mark each slot’s boundary.</p>
+  <p data-pid="4a5d10">Terry’s machine has one controller and several tasks that each need it often. A microprocessor motor controller of 1989 fixed a repeating cycle and gave every task its slot, with leftover slots for slack work, so the table itself promised each task its turn. A synchronous multi-processor system of 1975 gave each of two processors a fixed half of every memory cycle, so they never had to settle a clash. From here on, a <i>slot table</i> is a fixed list of slots in a repeating cycle, each naming its user.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s slot table, 8 slots of 1 ms">
+\text{A B A C A B A D} @@ one cycle
+\text{A: every } 2 \text{ ms},\ \ \text{B: every } 4 \text{ ms} @@ slots spread evenly
+\htmlClass{new}{\text{longest wait} = \tfrac{8}{k} \text{ slots}} @@ k slots spread in 8
+  </pre>
+  <p data-pid="27073f">A slot table wastes the slots of a user with nothing to send. Data exchange systems of 1962 let many stations share the air by speaking only when addressed, so a station spoke when the centre asked, a turn passed out by asking.</p>
+  <p data-pid="e7bc04">Slot technique: <b>where users need the path regularly, give each a fixed place in a repeating cycle, or visit them in a fixed rotation, or ask each in turn; a user with k places spread evenly in a cycle of n slots never waits more than n over k slots, and no two users ever meet, at the price of slots that pass empty.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng7.2.1</span><span class="ph understand">understand</span>What does a fixed table of slots promise every user, and what does it waste when a user has nothing to send?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30eng73">
+  <h2 class="sthead"><span class="stno">30eng73</span>Waiting by Chance</h2>
+  <p data-pid="908fad">A telephone-exchange system of 1920 noted that many users rarely call at the same time, and gave them fewer shared paths than users, each path picking a free one. The plant then grew with the traffic, not with the number of users. Joy’s street has 5 houses. Each is on the line a tenth of the time, at random and independently of the others (30f2).</p>
+  <p data-pid="d2aac1">Joy lifts her phone. With one shared line she waits if any of the other 4 is on it, the chance of at least one (30l2). With two lines she waits only if two or more of the other 4 are on, which is one less the chance that none is on and the chance that exactly one is (30l1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s street, one line">
+P(\text{none on}) = 0.9^4 = 0.6561 @@ independent (30f2)
+\htmlClass{new}{P(\text{wait}) = 1 - 0.6561 \approx 0.34} @@ at least one (30l2)
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: two lines">
+P(\text{one on}) = 4 \times 0.1 \times 0.9^3 @@ which one: 4 ways
+= 0.2916 @@ 
+\htmlClass{new}{P(\text{wait}) = 1 - 0.6561 - 0.2916 \approx 0.05} @@ 
+  </pre>
+  <p data-pid="e6d4fd">One more line cuts Joy’s chance of waiting from about a third to about a twentieth, while 4 lines, one for each of the others, would cut it to nothing at twice the cost again. Traffic recording equipment for telephone systems, patented in 1928, sampled every shared path in a fixed round and tallied how many were busy, so the number of paths was set from counts, not guesses.</p>
+  <p data-pid="56d91d">Shared-pool technique: <b>where users rarely act together, give them fewer paths than users, each taking any free one; a user waits only when every path is taken, a chance read from how busy each user keeps a path and counted case by case; each path added cuts that chance sharply, so measure the busy share and build only as many paths as the chance of waiting allows.</b> <a href="r30eng3.html">30·eng3</a> counts enough generators for a load the same way (30eng37).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng7.3.1</span><span class="ph understand">understand</span>Why can fewer paths than users serve them well, and what decides how many paths are worth building?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30eng74">
+  <h2 class="sthead"><span class="stno">30eng74</span>A Line at One Path, and Where It Climbs</h2>
+  <p data-pid="1eb1f4">A laser time-sharing system of 1990 switched one costly beam to several workstations in turn. Sarah’s workshop shares one such machine. Jobs arrive at random, 4 an hour, and each takes 10 minutes on average, so the machine can serve 6 an hour. Read as a line at one window (30o4), the busy share is the arrival rate over the service rate, and the average number waiting or being served is the busy share over what is left.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s shared machine">
+\rho = \tfrac{4}{6} = \tfrac{2}{3} @@ busy share
+\tfrac{\rho}{1 - \rho} = \tfrac{2/3}{1/3} = 2 \text{ jobs} @@ average in the system (30o4)
+\htmlClass{new}{\rho = \tfrac{5}{6}:\ 5 \text{ jobs}} @@ one more job an hour
+  </pre>
+  <p data-pid="f28aab">One more job an hour, from 4 to 5, more than doubles the line. As the busy share nears one the line grows without limit, so a shared path is run well below full. A traffic cycle selector apparatus of 1942 counted vehicles over a window and stepped one timing plan up or down to follow the load; a method for sub-zoning an elevator group, patented in 1989, split the calls into zones at the morning peak and moved a zone’s edge as the load shifted.</p>
+  <p data-pid="c2ddff">Busy-share technique: <b>the share of time a shared path is busy is the rate users arrive times the average time each holds it; the line waiting for it grows faster and faster as that share nears one, so keep it well below one, and follow a changing load by changing the plan of turns.</b> Where it climbs: 42·eng3 reuses a channel where users never meet, 42·eng4 counts how many messages fit on one line, and 43·comp3 lets many transmitters share one channel.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng7.4.1</span><span class="ph understand">understand</span>Why does the line for a shared path grow so fast as the path nears full use, and what can a designer do about a load that changes through the day?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30eng75">
+  <h2 class="sthead"><span class="stno">30eng75</span>Moves to Watch Out For</h2>
+  <p data-pid="881764">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a path for every user}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but users who rarely act together need far fewer (30eng73)
+\text{clear a route when the first section is empty}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; every section on the route must read empty before it is cleared (30eng71)
+\text{bunch a user’s slots together in the cycle}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; spread evenly, k slots in n never leave a wait longer than n over k (30eng72)
+\text{add the users’ chances of being on}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the chance of waiting is counted case by case from independent users (30eng73)
+\text{run a shared path close to full}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the line grows without limit as the busy share nears one (30eng74)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng7.5.1</span><span class="ph understand">understand</span>Which move above treats the chance of finding a path taken as a sum, and how should that chance be found instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·eng7.6.1</span><span class="tagq">do</span>Choose a number of users, the share of time each holds a path, and one, two or three shared paths. Find the chance that a user must wait in each case.</div>
+  <div class="chq"><span class="chid">30·eng7.6.2</span><span class="tagq">make</span>Make up a slot table for one controller and several tasks that each need it at least every so often, and check the longest wait of each task.</div>
+  <div class="chq"><span class="chid">30·eng7.6.3</span><span class="tagq">converse</span>A shared path is seldom found busy. Decide whether that shows it has more capacity than it needs, and give a reason.</div>
+  <div class="chq"><span class="chid">30·eng7.6.4</span><span class="tagq">edge</span>Say what happens to the line at one shared path as the busy share falls towards nothing, and as it climbs towards one.</div>
+  <div class="chq"><span class="chid">30·eng7.6.5</span><span class="tagq">open</span>Pick a shared path in your town, a road, a desk, a lift. Say which rule of turns it uses, and whether another rule would serve its users better.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30eng6.html">← 30·eng6 · how long does a hidden failure sit unseen?</a><a href="r30eng8.html">30·eng8 · how does a material’s spread set a circuit’s limit? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d341c0">A held section is a <b>block</b>, and one train to a block is <b>block working</b> or <b>block signalling</b>; a passing place is a <b>passing loop</b> or <b>siding</b>, and a single line with passing loops is <b>single-track railway</b> working. Marking a line busy at every board is a <b>busy test</b>, and one user at a time on a shared thing is <b>mutual exclusion</b>. Turns in a fixed rotation are <b>round-robin</b> scheduling, the rotating selector a <b>commutator</b>, a slot table a <b>time-division multiple access</b> frame or a <b>cyclic executive</b>, and asking each station in turn <b>polling</b>. Fewer paths than users is <b>trunking</b>, and the paths a <b>trunk group</b>; counting how busy it is is <b>teletraffic engineering</b>, whose unit of busy share is the <b>erlang</b>, and the chance of finding all paths busy is the <b>blocking probability</b> or <b>grade of service</b>. The line at one path is the <b>M/M/1 queue</b>, and its busy share the <b>utilization</b> or <b>traffic intensity</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="75f0b1">The cases come from a sweep of patent records by grant year; each rests on that one record, and the sweep did not carry the inventors’ names, so they are left for a later reading: wooden railroads with passing places (1824); a telephone system with a rotating selector (1885); a multiple switchboard with a busy mark (1893); a manual-call-distributing system (1915); a telephone-exchange system with fewer paths than users (1920); traffic recording equipment for telephone systems (1928); a busy trunk line signal system (1931); a traffic cycle selector apparatus (1942); railway traffic controlling apparatus (1944); a signal distributing and synchronizing system (1954); data exchange systems that speak when addressed (1962); a synchronous multi-processor system sharing one memory (1975); a microprocessor motor controller with a slot table, and a method for sub-zoning an elevator group (1989); a laser time-sharing system (1990) (not yet revisited). Agner Krarup Erlang founded the counting of telephone traffic in Copenhagen in the 1900s and 1910s, and the unit of busy share bears his name.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

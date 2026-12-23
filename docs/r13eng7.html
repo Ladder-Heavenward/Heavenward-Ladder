@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13·eng7 · How Are Two Machines Kept in Step?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r13eng6.html">← 13·eng6 how long should a delay be?</a><a href="r13concl.html">next: 13·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">13·eng7 · engineering</span></div>
+  <h1>How Are Two Machines Kept in Step?</h1>
+  <p data-pid="4f065a">How are two machines kept in step? A clock in a hall and a clock in a classroom, two rollers of a printing press, a sender and a receiver at the two ends of a wire: each runs well alone, and no two run at exactly the same rate. Left alone they drift apart, and the drift grows for as long as they run. For two hundred years inventors have met this with two moves: make the follower stop at a mark each cycle and wait for the leader, or give both one shared beat. Either way the drift is wiped out every cycle instead of growing. This page teaches the moves once, with cases from patent records of the 1840s to the 1990s, oldest first, using 5j’s ratios and rates, 13a’s chord slope and 13n’s units of a rate.</p>
+  <p class="gesture" data-pid="19e8c3">Find the two rates and take their difference: that is how fast the gap grows. Ask how large a gap the job can stand, and how long the machines may run alone before the gap reaches it. Then ask what could wipe the gap out once a cycle: a mark the follower waits at, or a beat both hear.</p>
+</header>
+
+<section class="class step" data-step="13eng71">
+  <h2 class="sthead"><span class="stno">13eng71</span>Drift Is the Difference of Rates Times the Time</h2>
+  <p data-pid="f04d44">Randy looks after the clocks of a school. The hall clock is right. The classroom clock gains 3 seconds a day: in each day it counts 3 seconds more than the hall clock. Each clock alone looks fine, but after a month of school the classroom bell rings a minute and a half early. From here on, the <i>drift</i> is how far a follower has run ahead of its leader, or fallen behind, since they last agreed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s classroom clock">
+\text{rate difference} = 3 \text{ s a day} @@ gain against the hall
+3 \times 30 = 90 \text{ s} @@ after 30 days alone
+\htmlClass{new}{\text{drift} = (r_f - r_l) \times t} @@ units: s a day times days (13n1)
+  </pre>
+  <p data-pid="c722e6">The drift plotted against time is a straight line through nothing, and its slope is the rate difference: the chord’s slope between any two days is the same 3 seconds a day (13a1). So the drift never settles. However small the difference, the drift grows in proportion to the time (5j), and a job that can stand only a small gap is ruined in time.</p>
+  <p data-pid="3a6330">The same sum says how long two machines may run alone. A buffer arrangement of a PCM exchange system, patented in 1983, passed a stream of frames between two exchanges whose clocks drift, and slipped a whole frame whenever the drift used up its store. The time until a slip is the gap the store allows over the rate difference.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two exchange clocks">
+\text{store} = 125\ \mu\text{s},\ \ r_f - r_l = 1\ \mu\text{s a second} @@ 
+\htmlClass{new}{\tfrac{125}{1} = 125 \text{ s between slips}} @@ gap over rate difference (5j)
+  </pre>
+  <p data-pid="7635b9">Drift technique: <b>two machines that run alone drift apart by the difference of their rates times the time since they last agreed; the drift grows without limit, so the longest they may run alone is the largest gap the job can stand divided by the rate difference.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng7.1.1</span><span class="ph understand">understand</span>Why does the gap between two machines that run alone keep growing, however close their rates, and how long may they run before it is too large?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng72">
+  <h2 class="sthead"><span class="stno">13eng72</span>Halt at the Mark and Wait</h2>
+  <p data-pid="25c92e">An electric synchronizer for clocks, patented in 1893, kept many clocks in a building to one standard clock. Each copy runs a little fast on purpose. When its hand reaches the top of the hour it halts at a mark and waits, and the standard clock’s signal on the hour releases it. A synchronizer patented in 1895 did the same, stopping each copy at the mark and releasing all of them together on the standard’s signal.</p>
+  <p data-pid="c5da96">Claire’s office clock is a copy of this kind. It gains 4 seconds an hour, so it reaches the mark 4 seconds early, waits 4 seconds and starts again exactly with the standard. The drift climbs for one hour and is wiped out; it never grows past one hour’s gain. From here on, a <i>reset</i> is any event that brings the follower back to the leader once a cycle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s clock, reset each hour">
+\text{alone}:\ 4 \times 24 = 96 \text{ s a day} @@ and growing
+\text{reset}:\ 4 \times 1 = 4 \text{ s at most} @@ one hour’s gain
+\htmlClass{new}{\text{largest drift} = (r_f - r_l) \times \text{cycle}} @@ 
+  </pre>
+  <p data-pid="455815">The copy must run fast. A slow copy would reach the mark after the signal, and the mark would have nothing to hold. So the halt turns an unknown small error into a known one of one sign, and then cancels it each cycle.</p>
+  <p data-pid="73b1eb">A copying telegraph patented in 1848 swept a picture at both ends of a wire as one long line in a fixed order and corrected the pace of both ends once per sweep. A regenerative telegraph repeater of 1930 restarted a local clock on each character, so the errors of a long line did not add up along the route. Printers do the same on paper: <i>register marks</i> printed with each colour let the press be set so each colour falls back on the same place every sheet.</p>
+  <p data-pid="73c8fb">Reset technique: <b>let the follower run a little fast and halt at a mark each cycle until the leader releases it; the drift is then never more than the rate difference times one cycle, whatever the number of cycles run.</b> This is <a href="r13eng.html">13·eng</a>’s correcting loop with the correction made all at once, once a cycle.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng7.2.1</span><span class="ph understand">understand</span>Why must a follower that halts at a mark run a little fast rather than a little slow, and what then limits its drift however long it runs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng73">
+  <h2 class="sthead"><span class="stno">13eng73</span>One Shared Beat</h2>
+  <p data-pid="fa018b">A printing-machine patented in 1886 drove its cylinder and its inking rollers from one main shaft through fixed gears. Gears cannot slip, so the speeds are tied: when the shaft turns once, every roller turns its fixed share, and there is no rate difference to grow into a drift. Jean’s press is built the same way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s press, one shaft">
+\text{roller} = \tfrac{1}{2} \times \text{shaft} @@ fixed by the gears (5j)
+r_f - \tfrac{1}{2} r_l = 0 @@ no rate difference
+\htmlClass{new}{\text{drift} = 0 \times t = 0} @@ for any time
+  </pre>
+  <p data-pid="1f6e87">Where a shaft cannot reach, a signal can. A printing-telegraph exchange system of 1893 fed two distant stepping machines from one common pulse source at the joining point. A patent of 1895 for transmitting time-signals used a network built for something else to send one master tick at set times, silencing its usual signals meanwhile, so every clock was reset at once. A printing telegraph system of 1938 gave both ends the same steady beat and released each step by an escapement.</p>
+  <p data-pid="699037">Inside a machine the beat can be its own drive. A breadmaking machine of 1945 timed what it added from the machine’s own drive, so the amount followed the output. A synchronized gated transistor trigger circuit of 1962 admitted inputs only on the clock, so the system saw them in step. A method of establishing a clock in the I/O card of a personal computer, patented in 1993, let the card borrow the host’s beat in place of its own timing part.</p>
+  <p data-pid="f58979">Shared-beat technique: <b>drive every part that must keep in step from one source, a shaft through fixed gears or a beat sent to all; the rate difference is then nothing and so is the drift, and a part with no beat of its own cannot wander from the rest.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng7.3.1</span><span class="ph understand">understand</span>Why does driving every part from one shared beat remove the drift altogether, where a reset only keeps it small?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng74">
+  <h2 class="sthead"><span class="stno">13eng74</span>Pick by an Instant, and Where It Climbs</h2>
+  <p data-pid="236c6f">An individual call bell of 1880 called one station on a shared line with no address wires. Identical clocks ran at every station, and each station had its own instant in the cycle; the sender picked the station by sending at that instant. An electrical call of 1890 stepped all receivers in unison and let each answer only at its own count.</p>
+  <p data-pid="07059b">Mike’s line has 6 stations on a 60 second cycle, so each owns a window of 10 seconds. A window works only while the drift stays well inside it: here less than half a window, 5 seconds, either way. That needs both moves at once: a start signal each cycle as the reset, and clocks close enough that one cycle’s drift stays small.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s 6 stations">
+60 \div 6 = 10 \text{ s a window} @@ 
+\text{rate difference} = 0.02 \text{ s each second} @@ 
+0.02 \times 60 = 1.2 \text{ s} @@ drift in one cycle
+\htmlClass{new}{1.2 \lt 5} @@ inside half a window
+  </pre>
+  <p data-pid="b92eda">Without the reset the same clocks would drift 5 seconds in 250 seconds, about four cycles, and every call after that would ring the wrong station.</p>
+  <p data-pid="7a16dd">Instant technique: <b>to pick one of many users on a shared line by timing, give each its own window in a cycle that all keep, and reset the cycle often enough that the rate difference times one cycle stays well inside half a window.</b> Where it climbs: rung 21 measures where in its cycle a machine stands as an angle, its phase, and 21·eng8 does work with it; 13·eng6 treats a delay that a signal takes on its way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng7.4.1</span><span class="ph understand">understand</span>When users are picked by their instant in a shared cycle, what decides how often the cycle must be reset?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng75">
+  <h2 class="sthead"><span class="stno">13eng75</span>Moves to Watch Out For</h2>
+  <p data-pid="19811b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{set both to the same speed and let them run}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; no two rates are exactly equal, and the drift grows with the time (13eng71)
+\text{set the copy a little slow, halt at the mark}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it reaches the mark after the signal, so the halt cannot hold it (13eng72)
+\text{reset once a day, not once a cycle}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the drift then grows to the rate difference times a whole day (13eng72)
+\text{a separate timing part in every unit}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but each part brings its own rate; one shared beat has none to drift (13eng73)
+\text{windows narrower than the drift in a cycle}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the drift in one cycle must stay well inside half a window (13eng74)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng7.5.1</span><span class="ph understand">understand</span>Which move above lets the drift grow to many cycles’ worth before anything wipes it out, and what should set how often the reset comes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">13·eng7.6.1</span><span class="tagq">do</span>Choose two clocks or timers and a rate difference between them. Find the drift after a day, a week and a month alone, and the largest drift if one waits for the other at a mark once an hour.</div>
+  <div class="chq"><span class="chid">13·eng7.6.2</span><span class="tagq">make</span>Make up a line of stations picked by their instant: choose the cycle, the number of stations and a rate difference, and find how often the cycle must be reset.</div>
+  <div class="chq"><span class="chid">13·eng7.6.3</span><span class="tagq">converse</span>Two machines were found exactly in step at a check. Decide whether that shows they share a beat, and give a reason.</div>
+  <div class="chq"><span class="chid">13·eng7.6.4</span><span class="tagq">edge</span>Say what happens to the largest drift under a reset as the rate difference shrinks towards nothing, and as the cycle between resets grows very long.</div>
+  <div class="chq"><span class="chid">13·eng7.6.5</span><span class="tagq">open</span>Pick two things in daily life that must happen together at a distance. Say which of the two moves keeps them in step, and what would happen if the link between them failed.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r13eng6.html">← 13·eng6 · how long should a delay be?</a><a href="r13concl.html">13·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b6284c">Keeping machines in step is <b>synchronization</b>; the drift between two clocks is <b>clock drift</b>, and its rate the <b>clock skew</b> or <b>frequency offset</b>. The clock that halts at a mark and waits is a <b>slave clock</b> under a <b>master clock</b>, the scheme a <b>synchronous clock system</b> or <b>master clock system</b>; a reset each cycle is <b>resynchronization</b>. A stream that crosses between drifting clocks is held in an <b>elastic store</b> or <b>slip buffer</b>, and a lost or repeated frame is a <b>frame slip</b>. Register marks are <b>registration marks</b>, and setting colours on one place is <b>registration</b>. One shaft through fixed gears is a <b>line shaft</b> or <b>gear train</b>; one shared beat is a <b>common clock</b>, and taking inputs only on the beat is <b>clocked</b> or <b>synchronous logic</b>. Picking a user by its instant in a cycle is <b>time-division</b> addressing, an early form of <b>time-division multiplexing</b>. Where a machine stands in its cycle is its <b>phase</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="079d27">The cases come from a sweep of patent records by grant year; each rests on that one record, and the sweep did not carry the inventors’ names, so they are left for a later reading: a copying telegraph swept at both ends with the pace corrected each sweep (1848); an individual call bell, stations picked by their instant (1880); a printing-machine driven from one shaft (1886); an electrical call by unison stepping (1890); a printing-telegraph exchange system fed from one pulse source (1893); an electric synchronizer for clocks that halt at a mark (1893); transmitting time-signals, and a second electric synchronizer for clocks (1895); a regenerative telegraph repeater (1930); a printing telegraph system held in step by escapements (1938); a breadmaking machine timed from its own drive (1945); a synchronized gated transistor trigger circuit (1962); a buffer arrangement of a PCM exchange system (1983); a clock for the I/O card of a personal computer (1993) (not yet revisited). Electric master and slave clocks were in wide use in offices, schools and railways by the 1890s (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

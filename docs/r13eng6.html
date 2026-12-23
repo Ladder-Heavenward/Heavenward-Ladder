@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13·eng6 · How Long Should a Delay Be?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r13eng5.html">← 13·eng5 why make a flow take the long way?</a><a href="r13eng7.html">next: 13·eng7 how are two machines kept in step? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">13·eng6 · engineering</span></div>
+  <h1>How Long Should a Delay Be?</h1>
+  <p data-pid="caf5b9">How long should a delay be? A light that stays on after the switch is turned off, a starter that waits before its next step, a trip that lets a motor’s starting surge pass but stops a lasting overload: each needs a wait of a chosen length, made by a machine with no one watching a clock. Inventors made such waits with one move again and again: let an amount move at a known rate, and act when it is all moved; the wait is the amount over the rate. This page follows the move through patents from the 1850s to the 1990s, using 5j’s ratios, 13a’s slope and 13n’s units of a rate.</p>
+  <p class="gesture" data-pid="c6cb01">Ask what amount the delay will move, charge, liquid, heat or turns, and at what rate it moves. The wait is the one over the other. Then ask what the delay must tell apart: a short event from a long one, a small fault from a large one, and set the amount and the rate so the line falls between them.</p>
+</header>
+
+<section class="class step" data-step="13eng61">
+  <h2 class="sthead"><span class="stno">13eng61</span>A Delay Is an Amount Over a Rate</h2>
+  <p data-pid="750a88">Jean wants her porch light to stay on a little while after she turns it off, long enough to reach the gate. A vehicle light control with shut-off time delay, of 1966, held lights on after the cutoff with a slowly leaking store: the light stays on until the store has leaked away. An electronic timer of 1952 let a charge leak to a set level, and the timer acted when the level was reached.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s porch light">
+t = \tfrac{\text{amount}}{\text{rate}} @@ contents over draw (5j)
+\tfrac{3 \text{ mL}}{0.05 \text{ mL a second}} @@ a leaking store
+\htmlClass{new}{= 60 \text{ seconds}} @@ mL over mL a second (13n1)
+  </pre>
+  <p data-pid="60c526">From here on, a <i>timing store</i> is a store that fills or empties at a steady rate, and the <i>trip level</i> is the amount at which it makes the machine act. The wait is the amount between the start and the trip level over the rate. Two knobs set it: move the trip level, or change the rate through a narrower hole or a larger resistance. The same line is 13eng51’s contact time, length over speed, in a pipe of soap and steam patented in 1855 that gave every part of the mix the same time.</p>
+  <p data-pid="7cedb6">A rate that drifts spoils the delay unless the trip level drifts with it. Semiconductor time delay circuits of 1962 fired at a fixed fraction of the same supply that charged them: a higher supply fills faster but also raises the trip level, and the ratio, so the delay, stays the same.</p>
+  <pre class="lines" data-k="ember" data-label="this page: supply up by a quarter">
+\text{rate} \times \tfrac{5}{4},\ \text{trip level} \times \tfrac{5}{4} @@ 
+\htmlClass{new}{\tfrac{5/4 \times \text{amount}}{5/4 \times \text{rate}} = \tfrac{\text{amount}}{\text{rate}}} @@ scaling (5c)
+  </pre>
+  <p data-pid="07735f">Timing-store technique: <b>to make a delay, let a timing store fill or empty at a steady rate and act at a trip level; the wait is the amount to the trip level over the rate, in units that check; set it by the trip level or the rate, and make both follow the same supply so its drift cancels.</b> A store that fills through a resistance slows as it fills, and <a href="r24elec2.html">24·elec2</a> counts that.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng6.1.1</span><span class="ph understand">understand</span>Why is a delay the amount to the trip level over the rate, and why does a delay stay steady when its rate and its trip level follow the same supply?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng62">
+  <h2 class="sthead"><span class="stno">13eng62</span>Count a Steady Beat</h2>
+  <p data-pid="466646">Mike’s workshop machine runs a cycle with several timed parts. A cycle timer of 1936 let each relay start the next timer, each timed by a charging store, so the phases ran one after another, each set by its own resistance. An automatic starter and controller of 1918 drove its steps through switches held back for set times. A relay control system of 1952 gave each load its own restart delay after the power came back, so the loads did not all start at once, the start in turn of <a href="r05eng13.html">5·eng13</a> (5eng132).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s three phases">
+4 + 10 + 6 = 20 \text{ s} @@ staged waits add
+\text{beat: } 2 \text{ a second} @@ a steady motor’s contacts
+\htmlClass{new}{20 \times 2 = 40 \text{ beats}} @@ the whole cycle as a count
+  </pre>
+  <p data-pid="57787c">A delay can also be counted. From here on, a <i>beat timer</i> counts the beats of a steady source and acts at a set count, so the wait is the count over the beat rate. A time recorder of 1929 built its shift cam from adjustable pieces, so one machine fitted many schedules. An electrical system of 1943 lengthened a traffic signal’s cycle by inserting equal pauses evenly through it, so every phase kept its share. A signal generator of 1992 drew several timed copies of one beat from a counter’s staggered outputs, each at a set fraction of the period.</p>
+  <p data-pid="85a5d0">A beat timer is as steady as its beat. A leaking store is cheap and simple but drifts with heat and wear; a count of a steady beat holds its length as long as the beat holds.</p>
+  <p data-pid="b07300">Count technique: <b>for a delay that must hold its length, count the beats of a steady source and act at a set count: the wait is the count over the beat rate; staged waits, each starting the next, add, and copies of one beat at set fractions of its period stay in step with it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng6.2.1</span><span class="ph understand">understand</span>Why is a delay made by counting a steady beat as steady as the beat, and what happens to the whole cycle when staged waits each start the next?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng63">
+  <h2 class="sthead"><span class="stno">13eng63</span>Wait Less for a Bigger Fault</h2>
+  <p data-pid="29a346">Evita’s saw motor draws a large surge for a moment as it starts, and that surge must not trip it. A lasting overload, though, will cook its windings. A thermal relay of 1925 let current heat a sealed fluid that swelled a bellows, so the trip came from heat built up, not from a spike. A delayed-action thermal relay of 1985 let a heater warm a snap disc. Both trip when stored heat reaches a level, and heat comes in faster the larger the overload.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s relay, trip at 600 J stored">
+t = \tfrac{600}{P - 50} @@ heat in less 50 W shed
+P = 100 \text{ W}: \tfrac{600}{50} = 12 \text{ s} @@ a small overload
+P = 350 \text{ W}: \tfrac{600}{300} = 2 \text{ s} @@ a large one
+\htmlClass{new}{P \le 50 \text{ W}: \text{ never trips}} @@ J over J a second (13n1)
+  </pre>
+  <p data-pid="e22bd4">From here on, an <i>inverse wait</i> is a delay whose rate grows with the fault, so a larger fault trips sooner. A brief surge passes because it ends before the store fills, and a load the part can shed for ever never trips at all. This is 13eng44’s rule that a larger fault be acted on sooner, built into one part. In a real relay the heat shed grows as the part warms, so the line bends; rung 24 follows a store that leaks by its own level.</p>
+  <p data-pid="be2484">The rate here is a slope (13a): stored heat against time rises at the heat in less the heat shed. Two readings of a relay’s warmth an interval apart give the chord’s slope, and the level still to go over that slope says how long is left.</p>
+  <p data-pid="ba70a5">Inverse-wait technique: <b>to let a short surge pass but stop a lasting fault, let the fault fill a timing store at a rate that grows with its size, and trip at a set level; the wait is the level over the excess rate, long for a small fault, short for a large one, and endless for a load the part can shed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng6.3.1</span><span class="ph understand">understand</span>Why does a trip whose store fills faster for a larger fault let a brief surge pass, and why does a load the part can shed for ever never trip it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng64">
+  <h2 class="sthead"><span class="stno">13eng64</span>Tell Things Apart by How Long They Last, and Where It Climbs</h2>
+  <p data-pid="d80754">Joy dials a number on an old telephone. Each digit is a train of short breaks in the line, and the exchange must know when one train has ended. A telephone system of 1925 used a magnet that could not fall during the short gaps between pulses but fell in the longer gap after the last one, so the end of a digit became a signal. An automatic exchange-selector of 1906 read one wire with a fast part and a slow part: the fast part counted the pulses and the slow part saw only the long hold.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>what arrives</th><th>the fast part</th><th>the slow part</th></tr>
+    <tr><th>a short break</th><td>counts one</td><td>stays put</td></tr>
+    <tr><th>a long hold</th><td>stays put</td><td>acts</td></tr>
+    <tr><th>the gap after a digit</th><td>stays put</td><td>falls: digit ended</td></tr>
+  </table></div>
+  <p data-pid="b7c176">A television receiver of 1940 separated two kinds of pulse on one wire that differed only in length, by letting each fill a store: only the long one built up to the trip level. A method of detecting skipped stitches of 1993 watched for an expected event within a window of time, and its absence flagged the fault, the window of <a href="r13eng4.html">13·eng4</a> (13eng42).</p>
+  <p data-pid="e08fd8">Duration technique: <b>to tell events apart by how long they last, let each fill a timing store and set the trip level between them: the wait to the trip is longer than the short events and shorter than the long ones, so only the long ones act; a fast part and a slow part on one line read both kinds at once.</b></p>
+  <p data-pid="92b359">Where it climbs: a delay fed back into a correcting loop changes how the loop behaves, which is <a href="r13eng.html">13·eng</a>’s ground and rung 24’s hunting; keeping two beating machines in step is 13·eng7’s. <a href="r24elec2.html">24·elec2</a> counts the wait of a capacitor filling through a resistance.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng6.4.1</span><span class="ph understand">understand</span>How does a timing store tell a short event from a long one, and where should its trip level be set?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng65">
+  <h2 class="sthead"><span class="stno">13eng65</span>Moves to Watch Out For</h2>
+  <p data-pid="2b05a4">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+t = \text{amount} \times \text{rate}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the units fail; the wait is the amount over the rate (13eng61)
+\text{steady the rate, let the trip level float}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; both must follow the same supply so its drift cancels (13eng61)
+\text{a leaking store for a delay that must hold}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but it drifts; a count of a steady beat holds (13eng62)
+\text{trip at once on any current over the limit}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a starting surge trips it; let a lasting fault fill a store first (13eng63)
+\text{the same wait for every size of fault}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a larger fault should fill the store faster and trip sooner (13eng63)
+\text{trip level below the short events}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; set it between the short events and the long ones (13eng64)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng6.5.1</span><span class="ph understand">understand</span>Which move above stops a machine on a brief starting surge, and what should the trip wait for instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">13·eng6.6.1</span><span class="tagq">do</span>Find a delay at home, a light, a fan or a kettle that waits. Guess the amount it moves and its rate, and check the wait it gives against a watch.</div>
+  <div class="chq"><span class="chid">13·eng6.6.2</span><span class="tagq">make</span>Make up an inverse wait: choose a trip level, the rate a part sheds for ever and two sizes of fault, and find how long each fault takes to trip it.</div>
+  <div class="chq"><span class="chid">13·eng6.6.3</span><span class="tagq">converse</span>A timing store tripped after exactly the wait it was built for. Decide whether that shows its rate is steady, and give a reason.</div>
+  <div class="chq"><span class="chid">13·eng6.6.4</span><span class="tagq">edge</span>Say what happens to an inverse wait as the fault shrinks toward what the part can shed, and as it grows very large.</div>
+  <div class="chq"><span class="chid">13·eng6.6.5</span><span class="tagq">open</span>A delay that is too short acts on false signs, and one that is too long acts late. Say how you would choose the length for a job where both cost something.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r13eng5.html">← 13·eng5 · why make a flow take the long way?</a><a href="r13eng7.html">13·eng7 · how are two machines kept in step? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="fc083d">A delay made by a store filling or emptying at a rate is a <b>time delay</b> or <b>timer</b>; with a leaking liquid or air it is a <b>dashpot</b>, with a capacitor and resistance an <b>RC timer</b>, and the trip level a <b>threshold</b>; firing at a fixed fraction of the supply is <b>ratiometric</b> timing, done with a <b>unijunction transistor</b> or, later, a <b>555 timer</b>. A relay that acts a set time after it is worked is a <b>time delay relay</b>, on-delay or off-delay; staged timers that start each other make a <b>cascade</b>, and spreading restarts out is <b>staggered starting</b>. A delay counted from a steady beat is a <b>counter timer</b> or <b>synchronous timer</b>. A trip whose wait shrinks as the fault grows has an <b>inverse-time characteristic</b>, in a <b>thermal overload relay</b> or <b>circuit breaker</b>, drawn as a <b>time-current curve</b>; a slow-release magnet is a <b>slow-release relay</b>, and telling pulses apart by length is <b>pulse-width discrimination</b>, as in a television’s <b>sync separator</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ae6d6a">The worked cases come from a sweep of patent records sorted by why each change works; the year is the grant year as read in the sweep, most from the United States patent office’s own <i>Official Gazette</i>, and the sweep gives no inventors for them, so each rests on that one record and is not yet revisited. Converting fatty substances into fatty acids and soap, 1855; automatic exchange-selector, 1906; automatic starter and controller, 1918; telephone system, 1925; thermal relay, 1925; time recorder, 1929; cycle timer, 1936; television receiver, 1940; electrical system, 1943; electronic timer, 1952; relay control system, 1952; semiconductor time delay circuits utilizing unijunction transistors, 1962; vehicle light control with shut-off time delay, 1966; delayed-action thermal relay, 1985; signal generator for generating a delayed clock signal, 1992; detecting skipped stitches for a chainstitch sewing machine, 1993 (not yet revisited). The 555 timer chip was designed by Hans Camenzind and sold from 1972 (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·eng6 · Why Build a Force In Before the Load Comes?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24eng5.html">← 24·eng5 how can grip grow with the load?</a><a href="r24chme.html">next: 24·chme how do a tank’s level, contents and temperature change over time? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">24·eng6 · engineering</span></div>
+  <h1>Why Build a Force In Before the Load Comes?</h1>
+  <p data-pid="3ba760">Why build a force in before the load comes? A bolted cover, a concrete beam, a rail clamp and a heavy lid all meet a load that would open a joint, stretch a material that is weak in pull, shake a fastener loose or tire the hand that lifts. Inventors have answered with one move: put a force into the part before the load arrives, a squeeze, a stretch or a counterweight, so the working load only reduces it and the part works where it is strong. This page follows the move through patents from the 1840s to the 1990s: it shares a load between a bolt and the parts it clamps, puts a beam in squeeze, sets the force by construction, and counts how it slowly leaks away. It uses 5j’s ratios, 16·eng’s bending sum (16eng1) and 24h’s model equation.</p>
+  <p class="gesture" data-pid="b95f52">Ask which way the expected load will push the part, and in which state the part is weak: open, stretched, loose or unbalanced. Then put in, before the load comes, a force the other way, large enough that the load can only reduce it, and ask how that force is set and how long it will last.</p>
+</header>
+
+<section class="class step" data-step="24eng61">
+  <h2 class="sthead"><span class="stno">24eng61</span>A Preloaded Joint Shares the Load</h2>
+  <p data-pid="58630d">Terry bolts a cover onto a pump. Tightened, the bolt is stretched and the cover and body are squeezed, each by the same force. From here on, the <i>built-in force</i> is a force put into a part before its load arrives, and in a bolt it is the force the tightening leaves. When the pump’s pressure pushes the cover off, the bolt stretches a little more and the squeezed parts relax a little; the stiffer the squeezed parts are against the bolt, the smaller the bolt’s share of the load.</p>
+  <pre class="lines" data-k="ember" data-label="this page: built-in force F, load P, bolt’s share s">
+\text{bolt}: F + sP @@ only its share is added
+\text{squeeze left}: F - (1 - s)P @@ 
+\text{opens when } (1 - s)P = F @@ squeeze gone
+F = 20 \text{ kN},\ s = \tfrac{1}{5} @@ Terry’s cover
+\htmlClass{new}{P = \tfrac{20}{4/5} = 25 \text{ kN}} @@ more than the built-in force
+  </pre>
+  <p data-pid="b25576">Two gains follow. The joint stays shut under loads larger than the built-in force itself. And a load that swings from nothing to 10 kN and back swings the bolt’s force by only a fifth of that, 2 kN, so the bolt hardly notices the shaking that would loosen or tire it. <a href="r12mech2.html">12·mech2</a> sizes the bolt for the whole force it then carries.</p>
+  <p data-pid="7cdd77">Fish plates for rails, patented in 1869, kept each keyed nut under a spring plate, so a loaded nut had no slack to walk out in. A railroad track construction of 1939 replaced a rigid fastener with a preloaded spring clip, so the rail stayed clamped as gaps opened. An adjustable railway fastening of 1988 bolted through a squeezed spring arch, so the clamp force survived small movement.</p>
+  <p data-pid="3c11a4">Preload technique: <b>tighten a joint until its parts are squeezed by a built-in force larger than the share of the load that relaxes them; the bolt then feels only its own share of the load, the squeeze left is the built-in force less the parts’ share of the load, and the joint opens only when that share reaches the built-in force.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·eng6.1.1</span><span class="ph understand">understand</span>Why does a preloaded bolt feel only a share of the load on its joint, and when does the joint open?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24eng62">
+  <h2 class="sthead"><span class="stno">24eng62</span>Squeeze a Beam Before It Bends</h2>
+  <p data-pid="656934">Joy builds a concrete beam for a footbridge. Concrete is strong in squeeze and weak in pull, and a loaded beam’s bottom face is stretched, as 16eng1 showed. So Joy runs a steel tendon through the beam, draws it tight and anchors its ends: the beam is squeezed before any walker steps on it. From here on, a <i>prestressed</i> part is one squeezed or stretched by a built-in force so its load only reduces that force.</p>
+  <pre class="lines" data-k="ember" data-label="this page: tendon force T, section b by d">
+\text{tendon in the middle}: \tfrac{T}{A} @@ squeeze everywhere
+\text{tendon } e \text{ low, bottom}: \tfrac{T}{A} + \tfrac{Te}{Z} @@ Z: bending sum over half depth
+Z = \tfrac{bd^2}{6},\ e = \tfrac{d}{6}:\ \tfrac{Te}{Z} = \tfrac{T}{A} @@ 
+\tfrac{T}{A} = \tfrac{600 \text{ kN}}{0.12 \text{ m}^2} = 5 \text{ MPa} @@ Joy’s beam
+\htmlClass{new}{\text{bottom } 10 \text{ MPa},\ \text{top } 0} @@ 
+  </pre>
+  <p data-pid="3d0d5f">Set the tendon low, a sixth of the depth below the middle, and the bottom face starts with twice the squeeze while the top starts with none. A load whose bending stretches the bottom face by up to 10 MPa now only reduces its squeeze, and the beam never goes into pull.</p>
+  <p data-pid="f18ebd">Platform wagon-gear of 1880 ran a tension rod beneath a long member over a post and tightened it, so the member was held straight by pull, not bulk. A prestressed roof support system of 1976 threaded tendons through a span weak in pull and drew them tight, so it carried its load in squeeze. A method of making a curved roof of 1977 cast a flat slab with sagging tendons inside and then pulled them, so the slab lifted itself into a curve. A stretch works as well as a squeeze: a front assembly for a picture tube of 1989 held a thin heated sheet taut on a stiff frame, so heat only relaxed its stretch instead of buckling it.</p>
+  <p data-pid="c75c0e">Prestress technique: <b>where a material is weak in pull, squeeze it in advance with a tendon drawn tight; set the tendon below the middle so the squeeze is largest where the load will stretch most, and the load then only reduces a squeeze that is already there.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·eng6.2.1</span><span class="ph understand">understand</span>Why is a part weak in pull squeezed before its load arrives, and why is the tendon set below the middle rather than through it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24eng63">
+  <h2 class="sthead"><span class="stno">24eng63</span>Set the Force by Construction, and Counterbalance</h2>
+  <p data-pid="da1971">Evita fits a spring clamp in a tight place under a rail. Tightened by feel, one clamp would grip hard and the next barely at all. A device for fixing stock rails in railway switches, patented in 1990, fitted the clamp slack and then drove a separate wedge up a shaped ramp: the ramp’s height sets how far the spring is squeezed, so every clamp gets the same built-in force. A spring’s force is its stiffness times how far it is squeezed, so a fixed squeeze set by shape gives a fixed force.</p>
+  <p data-pid="699c62">A counterweight is a built-in force against a weight. A counter-balance machine of 1845 let a worker climb up light and ride down tied to a load over a pulley. A pumping-jack of 1921 hung a weight on its beam so a heavy string of rods was shared over the whole cycle, and a counterbalanced well pumping apparatus of 1954 balanced the load through pulleys so the motor lifted only the difference. From here on, a <i>counterbalance</i> is a weight or spring set in advance against a load that will come again and again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s pump, rods 30 kN, water 10 kN">
+\text{no weight: up } 40,\ \text{down } {-30} @@ kN on the motor
+\text{weight } 30:\ \text{up } 10,\ \text{down } 0 @@ 
+\htmlClass{new}{\text{weight } 35:\ \text{up } 5,\ \text{down } {-5}} @@ rods and half the water
+  </pre>
+  <p data-pid="3631db">A hood or deck lid hinge of 1957 balanced a heavy lid with twisted bars across the opening, so it lifted lightly and stayed open with no prop. A counterbalanced manipulator of 1968 set springs whose pull followed the same law as the load’s turn at every pose, so the arm floated anywhere. <a href="r12mech4.html">12·mech4</a> balances a heavy load by a counterweight on a lever.</p>
+  <p data-pid="a4b4f8">Construction technique: <b>set a built-in force by a length the parts are made to, a ramp, a spacer or a stop that fixes how far a spring is squeezed, not by feel; and against a load that comes again and again, set a counterweight or spring in advance at the middle of the load’s range, so the drive meets only the swing either side of it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·eng6.3.1</span><span class="ph understand">understand</span>Why is a built-in force set by a length the parts are made to rather than by feel, and where in a load’s range should a counterbalance be set?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24eng64">
+  <h2 class="sthead"><span class="stno">24eng64</span>The Price: the Force Creeps Away, and Where It Climbs</h2>
+  <p data-pid="e14ae6">Sarah tightens the bolts of a timber deck and comes back a month later: they are loose. The faces bedded in, the timber crept, and the built-in force leaked away. A simple model: the force falls toward a floor at a rate in proportion to how far it still stands above it, 24h’s model equation.</p>
+  <pre class="lines" data-k="ember" data-label="this page: built-in force F over time t">
+F' = -k\,(F - F_\infty) @@ 24h
+F = F_\infty + (F_0 - F_\infty)\,e^{-kt} @@ 
+F_0 = 20,\ F_\infty = 14 \text{ kN},\ k = 0.1 \text{ a day} @@ 
+\htmlClass{new}{F(10) = 14 + 6e^{-1} \approx 16.2 \text{ kN}} @@ 
+  </pre>
+  <p data-pid="45c51b">So the joint must be designed for the floor, not for the force it started with. With the bolt’s share of a fifth from the first footing, a floor of 14 kN opens the joint at 17.5 kN, not 25. The answers are to retighten once the faces have bedded in, or to press through a soft spring with a long travel. A spring-loaded clamping device for rails of 1973 did that: a small settling is then a small share of the spring’s travel.</p>
+  <pre class="lines" data-k="ember" data-label="this page: both springs set to 20 kN, joint settles 0.1 mm">
+\text{stiff, squeezed } 0.4 \text{ mm}: \tfrac{0.1}{0.4} = \tfrac{1}{4} \text{ lost} @@ 
+\htmlClass{new}{\text{soft, squeezed } 10 \text{ mm}: \tfrac{0.1}{10} = \tfrac{1}{100} \text{ lost}} @@ 
+  </pre>
+  <p data-pid="8dfe03">Price technique: <b>a built-in force leaks away as faces bed in and materials creep, falling toward a floor; design for the floor, retighten after bedding in, and set the force through a soft spring with a long travel, so a settling of the joint costs only its share of that travel.</b> <a href="r05eng20.html">5·eng20</a> presses its friction clamps through springs for the same reason.</p>
+  <p data-pid="d03eeb">Where it climbs: here the force is set once before the load; in <a href="r24eng5.html">24·eng5</a> the load itself sets the press as it comes. 16·eng2 shapes a part to meet the load it expects, and 16·mech3 chooses the spring. How long a preloaded joint lasts under a load that shakes it millions of times is carried beyond this rung.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·eng6.4.1</span><span class="ph understand">understand</span>Why must a joint be designed for the floor its built-in force creeps down to, and why does a soft spring with a long travel lose less of its force when the joint settles?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24eng65">
+  <h2 class="sthead"><span class="stno">24eng65</span>Moves to Watch Out For</h2>
+  <p data-pid="512827">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the bolt carries preload plus all the load}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it feels only its own share of the load (24eng61)
+\text{the joint opens once the load passes the preload}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it opens when the parts’ share of the load reaches it (24eng61)
+\text{run the tendon through the middle}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; set low, it doubles the squeeze where the load stretches (24eng62)
+\text{set the clamp force by feel}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a ramp, spacer or stop sets it the same every time (24eng63)
+\text{counterweight the rods alone}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; balance the middle of the range, so the drive meets only the swing (24eng63)
+\text{design for the force as first tightened}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it creeps toward a floor; design for the floor (24eng64)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·eng6.5.1</span><span class="ph understand">understand</span>Which move above forgets that the bolt of a preloaded joint feels only a share of the load, and what decides how large that share is?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·eng6.6.1</span><span class="tagq">do</span>Choose a built-in force and a bolt’s share for a joint, find the load that opens it and how much the bolt’s force swings under a shaking load; then find the opening load again with the force fallen to its floor.</div>
+  <div class="chq"><span class="chid">24·eng6.6.2</span><span class="tagq">make</span>Make up a hinged lid or arm that must be lifted often by hand. Say how you would counterbalance it, where in its range you would set the balance, and what you would build in to keep the balance as it wears.</div>
+  <div class="chq"><span class="chid">24·eng6.6.3</span><span class="tagq">converse</span>A preloaded joint has never opened. Decide whether that proves its built-in force is still what it was when it was tightened, and give a reason.</div>
+  <div class="chq"><span class="chid">24·eng6.6.4</span><span class="tagq">edge</span>Say what happens to a preloaded joint as the bolt’s share of the load grows toward the whole of it, and as it shrinks toward nothing.</div>
+  <div class="chq"><span class="chid">24·eng6.6.5</span><span class="tagq">open</span>Pick a part around you that is squeezed, stretched or balanced before it is loaded. Say what load it was built for, and how you could tell whether its built-in force has crept away.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24eng5.html">← 24·eng5 · how can grip grow with the load?</a><a href="r24chme.html">24·chme · how do a tank’s level, contents and temperature change over time? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="bc72e5">A built-in force in a fastener is <b>preload</b> or <b>clamp load</b>, set by <b>bolt tensioning</b> or <b>torquing</b>; the bolt’s share is the <b>joint stiffness factor</b> or <b>load factor</b>, found from the <b>bolt stiffness</b> and <b>joint stiffness</b>, and the joint opening is <b>joint separation</b> or <b>gapping</b>. A nut walking loose is <b>self-loosening</b>; a bolt tiring under a swinging load is <b>fatigue</b>. A beam squeezed in advance is <b>prestressed concrete</b>: <b>pre-tensioned</b> when the tendons are pulled before casting and <b>post-tensioned</b> when after; the tendon’s offset is its <b>eccentricity</b>, and a tendon a sixth of the depth low sits at the edge of the <b>kern</b>. A rod tightened under a member makes a <b>trussed beam</b> or <b>king post truss</b>. A counterbalance is a <b>counterweight</b>, on a well a <b>pumpjack</b>, and on a robot arm <b>gravity compensation</b>; twisted bars are <b>torsion bars</b>. The leak of a built-in force is <b>preload loss</b>, from <b>embedding</b> of the faces, <b>creep</b> and <b>stress relaxation</b>; a soft spring with long travel is often a stack of <b>disc springs</b> or <b>Belleville washers</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="dd0074">The worked cases come from a sweep of patents, most from the United States patent office’s own <i>Official Gazette</i>, by grant year; each rests on that one record, so each is not yet revisited: a counter-balance machine (1845); fish plates with a spring-loaded keyed nut (1869); platform wagon-gear with a tightened truss rod (1880); a pumping-jack (1921); a railroad track construction with a spring clip (1939); a counterbalanced well pumping apparatus (1954); a hood or deck lid hinge with torsion bars (1957); a counterbalanced manipulator (1968); spring-loaded clamping devices for rails (1973); a prestressed roof support system (1976); a method of making a curved roof (1977); an adjustable railway fastening (1988); a front assembly for a picture tube with a stretched sheet (1989); a device for fixing stock rails with a wedge on a ramp (1990) (not yet revisited). Older roots: Eugène Freyssinet patented prestressed concrete in France in 1928 (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

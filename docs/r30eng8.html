@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·eng8 · How Does a Material’s Spread Set a Circuit’s Limit?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30eng7.html">← 30·eng7 how do many users take turns on one path?</a><a href="r30logi3.html">next: 30·logi3 how many seats, lifts or spaces does a crowd need? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">30·eng8 · engineering</span></div>
+  <h1>How Does a Material’s Spread Set a Circuit’s Limit?</h1>
+  <p data-pid="eb504a">How does a material’s spread set a circuit’s limit? 8·eng6 put one part in a chain made to give way at a known value. But no two fuses, pins or valves give way at exactly the same value: the metal, the thickness, the spring and the heat around them all vary, so a batch of weak links gives way over a band. Sort two centuries of patents by why each change works, and the answers recur from the 1850s to the 1990s: state the limit as a band, keep the working load safely below it and the guarded part safely above it, make the weak link drift together with what it guards, and give the trip a second path. This page works each with rung 30’s bells and spreads, and goes with <a href="r30eng3.html">30·eng3</a>’s chance of failure and <a href="r30eng5.html">30·eng5</a>’s random errors.</p>
+  <p class="gesture" data-pid="a54a29">Ask how the set value of a batch of weak links scatters, and how the working load and the guarded part’s strength scatter too. Then ask which two failures the gaps between them allow, what moves both gaps at once, and what happens if the weak link and the guarded part drift apart.</p>
+</header>
+
+<section class="class step" data-step="30eng81">
+  <h2 class="sthead"><span class="stno">30eng81</span>A Rating Is a Band</h2>
+  <p data-pid="82e771">Randy’s snow thrower drives its auger through shear pins, so a stone jammed in the auger breaks a pin and not the gearbox. The maker tests a batch: the force at which a pin shears varies from pin to pin as a bell, average 4.0 kN, spread width 0.2 kN. From here on, a weak link’s <i>band</i> is the bell of values at which a batch of such links gives way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s pins, made-up teaching values">
+P(W < x) = \Phi\!\left(\tfrac{x - \mu}{\sigma}\right) @@ the bell table (30m3)
+P(W < 3.6) = \Phi(-2) \approx 0.023 @@ one pin in 44
+\htmlClass{new}{P(W > 4.6) = \Phi(-3) \approx 0.0013} @@ one in 740
+  </pre>
+  <p data-pid="e11cef">So a pin sold as a 4 kN pin is really a 4 kN band: about one in 44 shears below 3.6 kN, and about one in 740 holds past 4.6 kN. The band comes from the material: a little more or less of an alloy, a slightly thicker wire, a harder heat treatment, a warmer room. <a href="r30eng5.html">30·eng5</a> splits such errors into an average and a scatter.</p>
+  <p data-pid="98ae95">Bands matter most where several links must act in order. A shear pin brake for auto bumpers of 1958 let pins shear in stages, each soaking part of the blow; the stages go in order only if their bands do not overlap. A roll of thermoplastic material of 1971 welded its end to itself with a tack weaker than the strip, so the tack broke before the strip tore; a sealing member of 1976 planted a straight weak line so cracks fell where they were wanted.</p>
+  <p data-pid="3bedd0">Rating-band technique: <b>a batch of weak links gives way not at one value but over a bell of average μ and spread width σ; the share that gives way below a value x is Φ((x − μ)/σ), so state a rating as a band, the average with so many widths either side, and keep the bands of links that must act in turn apart.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng8.1.1</span><span class="ph understand">understand</span>Why is a weak link’s rating a band rather than a single value, and how is the share of a batch that gives way below a chosen value found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30eng82">
+  <h2 class="sthead"><span class="stno">30eng82</span>Three Bands, Two Gaps</h2>
+  <p data-pid="088f87">The jams Randy’s auger meets vary too, and so does the strength of the gearbox the pin guards. There are three bands: the working load L, the weak link W and the guarded part G. From here on, a <i>nuisance trip</i> is the weak link giving way under a working load, W below L, and an <i>unguarded failure</i> is the guarded part giving way first, G below W.</p>
+  <p data-pid="5ea7d8">Each is a margin falling below 0, so each is 30·eng3’s interference: averages subtract (30g1) and independent spreads add (30g3), and the safety index counts the widths between the margin’s average and 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: L 2.8, width 0.3; W 4.0, width 0.2; G 6.0, width 0.4">
+\beta_1 = \tfrac{4.0 - 2.8}{\sqrt{0.3^2 + 0.2^2}} \approx 3.33 @@ load to link
+\Phi(-3.33) \approx 0.0004 @@ nuisance trips
+\beta_2 = \tfrac{6.0 - 4.0}{\sqrt{0.2^2 + 0.4^2}} \approx 4.47 @@ link to gearbox
+\htmlClass{new}{\Phi(-4.47) \approx 0.000004} @@ unguarded failures
+  </pre>
+  <p data-pid="dd2335">Raising the pins’ average cuts nuisance trips and brings the pins nearer the gearbox; lowering it does the reverse: moving the average only trades one gap for the other. Narrowing the pins’ spread widens both at once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the same pins, width 0.1">
+\beta_1 = \tfrac{1.2}{\sqrt{0.09 + 0.01}} \approx 3.79 @@ was 3.33
+\htmlClass{new}{\beta_2 = \tfrac{2.0}{\sqrt{0.01 + 0.16}} \approx 4.85} @@ was 4.47
+  </pre>
+  <p data-pid="02c107">A balanced pressure relief valve of 1956 balanced the pressures on its moving part so it opened at one steady set pressure: a narrower band. A thermal relay of 1932 mounted its snap disc on a screw, so one turn moved the trip point: a way to move the average. A low pressure relief valve assembly for a high pressure boiler, of 1985, added a switchable lower-set valve, so one boiler could be held to either of two ratings, each with its own bands.</p>
+  <p data-pid="6d9dd3">Two-gap technique: <b>set the weak link’s band between the working load’s band and the guarded part’s, and read two chances: a nuisance trip, Φ(−β₁), and an unguarded failure, Φ(−β₂), each β the gap between two averages over the root of the sum of their squared widths; moving the link’s average trades one for the other, and narrowing its spread lowers both.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng8.2.1</span><span class="ph understand">understand</span>What two failures does a weak link’s band risk, and why does narrowing its spread reduce both while moving its average only trades one for the other?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30eng83">
+  <h2 class="sthead"><span class="stno">30eng83</span>Make the Link Track What It Guards</h2>
+  <p data-pid="e4f661">A semiconductor diode can overheat faster than an ordinary fuse can melt. Semiconductor diode protection of 1961 shaped a fuse to heat like the diode it guards, so the two warmed together and the fuse blew first. The insulated fusible plug for steam boilers of 1851 did the same in a boiler, timing its plug to reach its melting heat before the crown reached harm. From here on, a link <i>tracks</i> what it guards when the same things move both.</p>
+  <p data-pid="567c5c">Why tracking narrows the gap: both the link’s value and the guarded part’s strength drift with the heat around them, with age and with the shape of the load. If they drift apart, every drift adds to the margin’s spread. If they drift together, the shared part cancels in their difference, because Var(G − W) carries −2 Cov(G, W) (30g2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: margin 2.0, own scatter 0.3 each, drift 0.4">
+\text{Var} = 2 \times (0.09 + 0.16) = 0.5 @@ drifting apart
+\beta = \tfrac{2.0}{\sqrt{0.5}} \approx 2.83 @@ one in 430 unguarded
+\text{Var} = 0.5 - 2 \times 0.16 = 0.18 @@ drifting together (30g2)
+\htmlClass{new}{\beta = \tfrac{2.0}{\sqrt{0.18}} \approx 4.71} @@ about one in a million
+  </pre>
+  <p data-pid="22de4d">Tracking also means answering the same measure as the harm. A thermal relay of 1925 let current boil a sealed fluid that swelled a bellows, so it tripped on heat built up, as a wire is harmed, and not on a brief spike. A microprocessor controlled circuit breaker trip unit of 1986 sampled an odd-shaped current and computed the measure that actually heats the wire before tripping.</p>
+  <p data-pid="382734">Tracking technique: <b>make the weak link answer the same thing as the part it guards, the same heat over the same time, so whatever moves one moves the other; the shared drift then drops out of their difference, since Var(G − W) = Var G + Var W − 2 Cov(G, W), and the margin’s spread shrinks to their own scatter.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng8.3.1</span><span class="ph understand">understand</span>Why does a weak link that drifts together with the part it guards leave a steadier margin than one that drifts on its own?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30eng84">
+  <h2 class="sthead"><span class="stno">30eng84</span>A Second Path, and the Nearer Link First</h2>
+  <p data-pid="411f8e">A trip that fails to act is as bad as no weak link. An electric-circuit breaker of 1910 gave its trip two independent causes, either enough alone. An overcurrent protective system for motor circuits of 1951 sensed a blown fuse across the fuse itself and opened the whole motor circuit, so a motor was not left running on what remained. From here on, a <i>second path</i> is an independent way for the same trip to happen.</p>
+  <pre class="lines" data-k="ember" data-label="this page: each path misses with chance 0.01">
+P(\text{both miss}) = 0.01 \times 0.01 @@ independent (30f2)
+\htmlClass{new}{= 0.0001} @@ one in ten thousand
+  </pre>
+  <p data-pid="477ac9">Links in a row must also act in the right order. Joy’s house has a 10 A fuse on the lamp circuit and a main fuse upstream. A fault on the lamps should blow only the lamp fuse, so only that branch goes dark. The chance the main goes first is the chance its band falls below the branch fuse’s band.</p>
+  <pre class="lines" data-k="ember" data-label="this page: branch 10, width 0.5; main 12, width 1.0">
+\beta = \tfrac{12 - 10}{\sqrt{0.5^2 + 1.0^2}} \approx 1.79 @@ gap over widths
+\Phi(-1.79) \approx 0.037 @@ main first, one in 27
+\htmlClass{new}{\text{main } 20:\ \beta \approx 8.9} @@ never, in practice
+  </pre>
+  <p data-pid="6fc939">A selective trip circuit breaker of 1958 waited on a fault in normal running, to let the nearer breaker act first, but tripped at once when it was being closed onto a fault, when no nearer breaker could help.</p>
+  <p data-pid="a360b9">Coordination technique: <b>give a trip a second, independent path, so it is missed only when both miss, the product of their chances; and set the nearer link’s band well below the upstream link’s, reading the chance they act out of order from the gap over the root of the sum of their squared widths, so a fault darkens only its own branch.</b> Where it climbs: how a fuse’s blowing time falls as the overload grows, its time-current curve, needs heat flow through time, which later rungs carry.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng8.4.1</span><span class="ph understand">understand</span>Why does a second independent path cut the chance of a missed trip so sharply, and what must be true of two links in a row for the nearer one to act first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30eng85">
+  <h2 class="sthead"><span class="stno">30eng85</span>Moves to Watch Out For</h2>
+  <p data-pid="a6b9f0">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{rate a weak link by its average alone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a share of the batch gives way below it; state a band (30eng81)
+\text{stage links with overlapping bands}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the later stage may go first (30eng81)
+\text{raise the link’s average to stop nuisance trips}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it narrows the gap to the guarded part (30eng82)
+\text{compare averages, ignore the widths}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; failure lives where the bands overlap (30eng82)
+\text{a link of the right rating that heats differently}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it drifts apart from what it guards and widens the margin’s spread (30eng83)
+\text{two trip paths from one cause}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the product of chances holds only for independent paths (30eng84)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng8.5.1</span><span class="ph understand">understand</span>Which move above trades one failure for another instead of lowering both, and what change to the weak link lowers both at once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·eng8.6.1</span><span class="tagq">do</span>Choose an average and a spread width for a batch of weak links, and find the share that gives way below a chosen value and the share that holds past another.</div>
+  <div class="chq"><span class="chid">30·eng8.6.2</span><span class="tagq">make</span>Make up bands for a working load, a weak link and a guarded part. Find both safety indices, then choose a narrower link spread and find them again.</div>
+  <div class="chq"><span class="chid">30·eng8.6.3</span><span class="tagq">converse</span>A batch of weak links shows no nuisance trips in a long trial. Decide whether that shows the guarded part is safe, and give a reason.</div>
+  <div class="chq"><span class="chid">30·eng8.6.4</span><span class="tagq">edge</span>Say what happens to both gaps as a weak link’s spread shrinks towards nothing, and what then still sets how often each failure happens.</div>
+  <div class="chq"><span class="chid">30·eng8.6.5</span><span class="tagq">open</span>Pick a part that guards another in a machine you know. Say what makes their values drift, and how the guard could be made to drift with what it guards.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30eng7.html">← 30·eng7 · how do many users take turns on one path?</a><a href="r30logi3.html">30·logi3 · how many seats, lifts or spaces does a crowd need? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a62eaf">A weak link’s band is its <b>rating tolerance</b> or the <b>scatter</b> of its <b>breaking strength</b>; for a fuse, the currents it must carry and must blow at are its <b>rated current</b>, <b>conventional non-fusing current</b> and <b>conventional fusing current</b>. The overlap of a load’s band and a strength’s band is <b>stress-strength interference</b>, and the widths between them the <b>safety index</b> or <b>reliability index</b>. A trip under a normal load is a <b>nuisance trip</b>; a guard shaped to heat like its part is a <b>semiconductor fuse</b> or <b>high-speed fuse</b>, matched by its <b>I²t</b> rating. Tripping on the heating measure of an odd-shaped current is tripping on the <b>true RMS</b> value. Setting links in a row so the nearer acts first is <b>selectivity</b> or <b>discrimination</b>, also called <b>protective coordination</b>; a second, independent path is <b>redundancy</b>, and a higher link that acts if the nearer fails is <b>backup protection</b>. A fuse’s blowing time against its current is its <b>time-current characteristic</b>. Drifting together is <b>positive correlation</b>, measured by <b>covariance</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="6a6cfc">The worked cases come from a sweep of United States patents read by grant year from the patent office’s own <i>Official Gazette</i>; each rests on that one record, and the sweep’s case lines do not carry the inventors’ names, so each is not yet revisited: insulated fusible plug for steam boilers (1851); electric-circuit breaker, two independent causes (1910); thermal relay, a boiling-fluid bellows (1925); thermal relay, a snap disc set by a screw (1932); overcurrent protective system for motor circuits (1951); balanced pressure relief valve (1956); shear pin brake for auto bumpers (1958); selective trip circuit breaker with instantaneous trip during closing (1958); semiconductor diode protection (1961); roll of thermoplastic material (1971); sealing member (1976); low pressure relief valve assembly for high pressure boiler (1985); microprocessor controlled circuit breaker trip unit (1986). Older roots: setting structural safety on chances of overlapping load and strength is credited to Alfred Freudenthal in 1947 (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8·eng6 · How Does a Weak Link Set the Limit?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r08eng5.html">← 8·eng5 how are things sorted into bands?</a><a href="r08logi.html">next: 8·logi how full can the lorries be? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">8·eng6 · engineering</span></div>
+  <h1>How Does a Weak Link Set the Limit?</h1>
+  <p data-pid="4e4f6e">How does a weak link set the limit? A boiler must not run dry and burn, a wire must not overheat, a propeller’s drive must not be torn apart by a hard strike, a plough must not snap on a hidden rock. Each could be built stronger, and something else would then give way first, somewhere no one chose. Sort two centuries of patents by why each change works, and one move recurs from the 1850s to the 1990s: put one part in the chain that is made to give way at a known value, a plug that melts, a pin that shears, a valve or a breaker that trips, so that nothing else in the chain ever carries more. This page builds the limit with 8g’s inequalities and 8h’s bands, and goes with <a href="r01eng.html">1·eng</a>’s thresholds and <a href="r08eng4.html">8·eng4</a>’s slip on purpose.</p>
+  <p class="gesture" data-pid="11931d">List every part a load passes through and the most each can bear. Ask which gives way first as things stand, and whether that is the part you would choose. Then choose the part that should give way, set its value between the working load and every other strength, and ask whether it must be replaced or can reset after it acts.</p>
+</header>
+
+<section class="class step" data-step="8eng61">
+  <h2 class="sthead"><span class="stno">8eng61</span>The Weakest Link Decides</h2>
+  <p data-pid="b7f3d6">Mike tows a trailer through a hitch, a chain, a shackle and a rope. Each part bears a pull up to its own strength. The pull is the same in every part, so the line holds only while the pull is at most every one of the strengths, which is the same as at most the least of them. From here on, a part’s <i>strength</i> is the largest pull it bears without giving way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s tow, made-up teaching values">
+L \le 15,\ L \le 9,\ L \le 12,\ L \le 6 @@ kN, each part holds
+\iff L \le 6 @@ the least of them (8g)
+\htmlClass{new}{\text{the rope gives way first}} @@ chosen by no one
+  </pre>
+  <p data-pid="b1d041">The line’s limit was set by the rope, by accident. So set it on purpose. From here on, a <i>weak link</i> is one part made to give way at a known value w, its <i>set value</i>, below every other part’s strength. With it in the line, no other part ever carries more than w, because the weak link lets go first. It must also stand the ordinary pulls of the job, so w lies above the working load.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a weak link in Mike’s tow">
+L_{\text{work}} < w < s_{\min} @@ the weak link’s place
+3 < 4 < 6 @@ kN
+\htmlClass{new}{\text{every other part sees } L \le 4} @@ w caps the chain
+  </pre>
+  <p data-pid="9aaaa8">A barrier can be a weak link too. Appliances for the rails of 1876 set a stop block that held a vehicle in the usual case, but under a pull past a limit let the wheel ride over it rather than derail: it protected without causing a worse failure.</p>
+  <p data-pid="bd2b85">Weak-link technique: <b>a chain carries a load only while the load is at most every part’s strength, so its limit is the least of them; put in one part made to give way at a known set value, above the working load and below every other strength, and nothing else in the chain ever carries more than that value.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng6.1.1</span><span class="ph understand">understand</span>Why is a chain’s limit set by its least strength, and where must a weak link’s set value lie against the working load and the other parts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng62">
+  <h2 class="sthead"><span class="stno">8eng62</span>Melt: Fuses and Fusible Plugs</h2>
+  <p data-pid="090359">A steam boiler whose water runs low overheats its crown, the plate over the fire. An insulated fusible plug for steam boilers, of 1851, set a plug of a metal that melts at a known heat in the crown, so that the plug melted first, let steam into the fire and spared the crown. The insulation was the point: it let the plug reach its melting heat before the crown reached harm. From here on, a <i>melting link</i> is a weak link that gives way by melting.</p>
+  <p data-pid="e2f14c">Jean’s workshop circuit runs a wire that bears up to 20 amperes before it overheats, and the tools draw at most 10. A fuse of a thin strip that melts at 13 amperes sits in the same circuit: the same current passes through it, and it melts first.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s circuit, made-up teaching values">
+I_{\text{work}} < w < s_{\text{wire}} @@ the weak link’s place
+10 < 13 < 20 @@ amperes
+\htmlClass{new}{\text{fuse with } w = 25:\ 25 > 20} @@ the wire goes first
+  </pre>
+  <p data-pid="7fa1d1">A melting link can open a path as well as cut one. A railway-journal-box protector of 1929 sealed a reserve of oil behind a plug that melts at the heat of a failing bearing, so the fault itself released the remedy. And a melted link leaves a sign: a fuse box of 1977 let a melted fuse open a path for light, so it showed at a glance as a lit hole.</p>
+  <p data-pid="3acbf7">Melt technique: <b>make the weak link of a material that melts at a known heat, set above the working heat and below the heat that harms what it guards, and place it where it heats at least as fast as the guarded part, so it melts first; melting can cut a path, open one or release a remedy, and leaves a sign that it acted.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng6.2.1</span><span class="ph understand">understand</span>Why must a melting link heat at least as fast as the part it guards, as well as melt at a lower heat?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng63">
+  <h2 class="sthead"><span class="stno">8eng63</span>Break or Trip at a Set Force</h2>
+  <p data-pid="eab7ad">A propeller that strikes a log stops in an instant, and the engine’s whole drive is wrenched. Shock absorbing positive drive means for marine propellers, of 1962, put a soft link in the drive and a cheap pin that shears on a hard strike: the pin is replaced, the drive is saved. From here on, a <i>shearing link</i> is a weak link that gives way by breaking at a set force.</p>
+  <p data-pid="ade7f9">A weak link need not break: a spring can let go and come back. A steam-engine of 1911 put a spring valve in a bypass round a closed outlet, set by hand, so it vented only when the pressure passed the set value. Pressure pushes on the valve’s face with pressure times area; the spring holds it shut with its own force.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s relief valve, made-up teaching values">
+p \times 2 > 120 @@ face 2 cm², spring 120 N
+\iff p > 60 @@ divide by 2, a positive (8g)
+\htmlClass{new}{p_{\text{set}} = \tfrac{F}{A} = 60 \text{ N/cm}^2} @@ spring over area (5j)
+  </pre>
+  <p data-pid="194834">A stronger spring raises the set pressure, a wider face lowers it. An electric-circuit breaker of 1911 let the load’s own pull release a latch through a gap set by a screw, so a turn of the screw moved the limit. A spring trip mechanism for plows of 1981 held the blade’s standard with a spring that yields only above a set force, so on a rock it swings back and returns instead of breaking. A boat propeller guard of 1985 put a springy frame ahead of the blades that meets an obstacle first and takes the blow. A breakaway clutch system for robot end-of-arm tooling of 1989 let the tool shift out under an overload and stop the robot. A joint that slips instead of breaking is <a href="r08eng4.html">8·eng4</a>’s move.</p>
+  <p data-pid="8b865c">Set-force technique: <b>a pin that shears, a spring that lets a latch or a valve go, or a frame that bends first, gives way when the force or pressure on it passes its set value; a spring valve opens when pressure times area passes the spring’s force, so its set pressure is the spring force over the area, and changing the spring moves the limit.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng6.3.1</span><span class="ph understand">understand</span>How does a spring-loaded valve set the pressure at which it opens, and what changes that pressure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng64">
+  <h2 class="sthead"><span class="stno">8eng64</span>Once or Reset, a Band, and Where It Climbs</h2>
+  <p data-pid="9698b6">Sarah’s house has a fuse on one circuit and a breaker on another. The fuse acts once and must be replaced, so someone must notice it acted and look for the cause. The breaker trips and is pushed back. From here on, a <i>one-time link</i> must be replaced after it acts, and a <i>reset link</i> returns by itself or at a touch.</p>
+  <p data-pid="263f86">A reset link suits a limit met often: a relief valve that vents, a plough’s spring trip. It needs two set points, one to let go and a lower one to close again, or it chatters about a single value; that is <a href="r08eng3.html">8·eng3</a>’s move. A one-time link suits a limit that should be met rarely and looked into each time. An electric-circuit breaker of 1910 gave its trip two independent causes, either enough alone, so if one path failed the other still tripped.</p>
+  <p data-pid="40c827">Some harm lies on both sides. An automatic electric cut-out of 1892 let one sensor that moves both ways trip one latch from either side, so it opened on too much current and on too little. A pressure-vacuum relief valve assembly of 1976 lifted at a set pressure and let air in at a set vacuum, so the vessel neither burst nor collapsed. Each guards a band, which 8h writes with bars.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a safe band, made-up teaching values">
+2 \le I \le 8 @@ amperes, safe
+|I - 5| \le 3 @@ middle 5, half-width 3 (8h4)
+\htmlClass{new}{\text{trip when } |I - 5| > 3} @@ either side
+  </pre>
+  <p data-pid="a1ac0a">Once-or-reset technique: <b>a one-time link, a fuse, a plug or a shear pin, must be replaced, so someone sees that it acted; a reset link, a breaker, a spring trip or a relief valve, returns, suits limits met often, and needs two set points so it does not chatter; where harm lies on both sides, one part that trips from either side guards a band, |x − m| ≤ h.</b> Where it climbs: no two fuses or pins give way at exactly the same value, and how that spread sets the limit is 30·eng8 at rung 30.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng6.4.1</span><span class="ph understand">understand</span>When is a link that must be replaced after it acts better than one that resets, and how does one part guard a band of safe values?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng65">
+  <h2 class="sthead"><span class="stno">8eng65</span>Moves to Watch Out For</h2>
+  <p data-pid="740b13">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+w \text{ above another part’s strength}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; that part gives way first, and the weak link guards nothing (8eng61)
+w \text{ just over the working load}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it acts on ordinary peaks; leave room above the work (8eng61)
+\text{a heavier fuse after one melts}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the limit then lies above what the wire bears (8eng62)
+\text{a link that melts lower, but heats slower}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it must heat at least as fast as the guarded part (8eng62)
+\text{a stiffer spring for a lower set pressure}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; set pressure is spring force over area; a stiffer spring raises it (8eng63)
+\text{a reset link with one set point}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it chatters about the value; it needs two (8eng64)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng6.5.1</span><span class="ph understand">understand</span>Which move above leaves another part of the chain weaker than the weak link, and what does that do to the limit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">8·eng6.6.1</span><span class="tagq">do</span>Choose the strengths of the parts in a chain and a working load, find the chain’s limit as things stand, and choose a set value for a weak link that would cap it.</div>
+  <div class="chq"><span class="chid">8·eng6.6.2</span><span class="tagq">make</span>Make up a spring relief valve: choose a spring force and a face area, find its set pressure, and say how you would halve that pressure.</div>
+  <div class="chq"><span class="chid">8·eng6.6.3</span><span class="tagq">converse</span>A weak link has never acted in years of service. Decide whether that shows it is set at the right value, and give a reason.</div>
+  <div class="chq"><span class="chid">8·eng6.6.4</span><span class="tagq">edge</span>Say what happens to the chain as a weak link’s set value is brought down to the working load, and as it is raised to the next weakest part’s strength.</div>
+  <div class="chq"><span class="chid">8·eng6.6.5</span><span class="tagq">open</span>Pick a machine or appliance at home. Say which part should give way first under an overload, and whether it should be one-time or reset.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r08eng5.html">← 8·eng5 · how are things sorted into bands?</a><a href="r08logi.html">8·logi · how full can the lorries be? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="627481">A chain limited by its least strength obeys the <b>weakest link</b> rule; a part made to give way on purpose is a <b>sacrificial part</b>, <b>mechanical fuse</b> or <b>weak link</b>, and the whole idea is <b>overload protection</b>. A melting link is a <b>fuse</b> in a circuit and a <b>fusible link</b> or <b>fusible plug</b> elsewhere; a boiler’s is a <b>boiler fusible plug</b>. A shearing link is a <b>shear pin</b> or <b>breakaway coupling</b>, and a joint that slips at a set torque a <b>torque limiter</b>. A spring valve that vents above a set pressure is a <b>relief valve</b> or <b>safety valve</b>, and one that also admits air at a vacuum a <b>pressure-vacuum relief valve</b>; a switch that opens on too much current is a <b>circuit breaker</b>, on too much heat a <b>thermal overload relay</b>, and one that trips on too little an <b>undervoltage</b> or <b>undercurrent release</b>. Letting go at one value and closing at a lower one is <b>hysteresis</b>. A plough’s spring standard is a <b>spring trip</b> or <b>auto-reset</b> standard.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="0f6a39">The worked cases come from a sweep of United States patents read by grant year from the patent office’s own <i>Official Gazette</i>; each rests on that one record, and the sweep’s case lines do not carry the inventors’ names, so each is not yet revisited: insulated fusible plug for steam boilers (1851); appliances for the rails to stop vehicles without derailing (1876); automatic electric cut-out (1892); electric-circuit breaker, two independent causes (1910); steam-engine with a spring valve in its bypass (1911); electric-circuit breaker, a latch set by a screw (1911); railway-journal-box protector (1929); shock absorbing positive drive means for marine propellers (1962); pressure-vacuum relief valve assembly (1976); fuse box, particularly for motor vehicles (1977); spring trip mechanism for plows (1981); boat propeller guard (1985); breakaway clutch system for robot end-of-arm tooling (1989). Older roots: Denis Papin fitted a weighted safety valve to his steam digester in 1679 (not yet revisited); fusible plugs in boilers were required by law in the United States in the 1800s (not yet revisited); Thomas Edison patented an electric fuse in 1890 (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>
