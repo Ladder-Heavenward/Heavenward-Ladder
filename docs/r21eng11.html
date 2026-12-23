@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·eng11 · Why Does a Wedge Hold Itself?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21eng10.html">← 21·eng10 how does a winding path sort what passes?</a><a href="r21concl.html">next: 21·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">21·eng11 · engineering</span></div>
+  <h1>Why Does a Wedge Hold Itself?</h1>
+  <p data-pid="a88315">Why does a wedge hold itself? A wedge under a door, a jack under a car, a roller in a freewheel, a tapered post in its socket: each stays where it is put, with no catch and no teeth, and the harder the load pushes the harder it holds. Sort tens of thousands of old patents by why each change works, and this move recurs from the railways of the 1860s to the cars of the 1990s: make friction do the holding. It holds because the slope is shallower than an angle set by the grip of the two surfaces. This page names that angle, then follows it through screws and worms, rollers and pinching struts, and tapers that hold or free themselves, with real patented cases, oldest first. It uses 21c3’s tangent as a slope, 21m2’s angle from its tangent, 21d4’s tangent of a sum, 21a2’s π and 21j’s degrees, 21phys1’s pushes added part by part, 21phys2’s block on a slope and 5mech35’s grip share. <a href="r21eng9.html">21·eng9</a> found how hard a wedge squeezes; <a href="r12mech2.html">12·mech2</a> found that a screw jack holds when its efficiency is below one half and left the exact rule to this rung.</p>
+  <p class="gesture" data-pid="a24745">Find the slope the load would have to push the part back along: the slant of a wedge, the lead of a thread, the pinch of a roller, the side of a taper. Find the grip share of the surfaces that rub. Then ask whether the slope lies inside the friction angle, how much room it leaves for the grip to change, and how the part will be freed when it must be.</p>
+</header>
+
+<section class="class step" data-step="21eng111">
+  <h2 class="sthead"><span class="stno">21eng111</span>The Friction Angle: When a Wedge Stays Put</h2>
+  <p data-pid="e53aca">Jean props a heavy door open with a wooden wedge on a tiled floor. The door’s edge presses on the wedge’s slanted top and tries to squeeze it out; the floor rubs its underside and the door rubs its top. 21phys2 showed that a block on a slope holds while tan α is at most μ. Since tan rises steadily across the quarter turn (21g3), that is the same as α being at most the angle whose tangent is μ (21m2). From here on, the <i>friction angle</i> φ of two surfaces is the angle whose tangent is their grip share μ.</p>
+  <p data-pid="ce11b1">The angle describes the push itself. A face pushes back with a press square to it and a rubbing along it of at most μ times the press, so the whole push leans from square by an angle whose tangent is rubbing over press: at most φ (21c3). A wedge with two rubbing faces feels two such pushes. With its own weight left out, they must be equal and opposite along one line (21phys1). The lines square to its two faces meet at the wedge’s angle α, so each push must lean by half of α to line up with the other. Both can, without slipping, while half of α is at most φ. The load appears nowhere in the test.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s wedge, grip share 0.3 on both faces">
+\varphi = \arctan 0.3 \approx 0.29 @@ the friction angle (21m2)
+0.29 \times \tfrac{180}{\pi} \approx 17^\circ @@ in degrees (21j)
+\text{holds} \iff \alpha \le 2\varphi \approx 0.58 @@ two rubbing faces
+\alpha = \arctan 0.2 \approx 0.20 @@ a slope of 1 in 5
+\htmlClass{new}{0.20 < 0.58} @@ it stays put
+  </pre>
+  <p data-pid="7b213d">Railway builders drove wedges for this hold long before the angle had a name. The permanent way of railways, of 1867, set a soft layer where two hard parts met and wedged it tight, so blows spread. A cylinder-to-frame connection for locomotives, of 1900, seated one heavy part in a pocket of the other and took up the gap with a driven wedge; when the fit wore, the wedge was driven further. A steel mine-rail tie of 1921 held its rails with sliding wedges and few loose parts, an excavator of 1940 held a reversible pin with a wedge from either end, and slackless railcar connections of 1991 used a wedge that takes up its own wear and moves a marker as it goes.</p>
+  <p data-pid="957878">Friction-angle technique: <b>the friction angle of two surfaces is the angle whose tangent is their grip share; a face’s push leans from square by at most that angle, so a part on a slope holds while the slope is at most the friction angle, and a wedge rubbing on both faces holds itself, whatever the load, while its angle is at most twice the friction angle.</b> <a href="r21eng9.html">21·eng9</a> found how hard a wedge squeezes; this test says whether it stays.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·eng11.1.1</span><span class="ph understand">understand</span>Why does a wedge that rubs on both faces hold itself up to twice the friction angle, and why does the size of the load not enter the test?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21eng112">
+  <h2 class="sthead"><span class="stno">21eng112</span>Screws and Worms That Cannot Run Back</h2>
+  <p data-pid="2b2ea8">Mike raises a trailer on a screw jack. 12mech26 found that a screw holds its load when its efficiency is below about one half, and left the exact rule to this rung. Unroll one turn of the thread: it is a slope that rises one lead, the distance the nut moves in a turn, over a run of the screw’s circle, π times its middle width d (21a2). From here on, the <i>lead angle</i> λ is that slope’s angle, so tan λ is the lead over πd.</p>
+  <p data-pid="3278f7">The nut is a block pushed up that slope by a push square to the screw’s axis. The thread pushes back leaning by φ against the motion, so the three pushes balance when the push is the load times tan(λ + φ) (21phys1); with no rubbing it would be the load times tan λ. Lowering, the rubbing turns round, and the push needed is the load times tan(φ − λ). While λ is less than φ, that is a push that must be given to drive the load down: the load cannot run back by itself.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s jack, lead 4 mm, d = 20 mm, grip share 0.15">
+\tan\lambda = \tfrac{4}{\pi \times 20} \approx 0.064 @@ one turn unrolled
+\varphi = \arctan 0.15 \approx 0.149 @@ so the lead angle is less: it holds
+\eta = \tfrac{\tan\lambda}{\tan(\lambda + \varphi)} \approx \tfrac{0.064}{0.216} @@ push with no rubbing over push
+\eta \approx 0.30 @@ 
+\htmlClass{new}{\lambda = \varphi:\ \eta = \tfrac{1 - \mu^2}{2} < \tfrac12} @@ tangent of a double (21d4)
+  </pre>
+  <p data-pid="5dea32">A worm, a screw turning a toothed wheel, holds the same way. A davit for hoisting and lowering boats, of 1910, tipped its support by a worm-driven rack: slow, strong, and stopping where it was left. A mounting for wing panels of automobiles, of 1954, and a controllable pitch propeller of 1958 held their settings through a worm that cannot back-drive. A beam compass of 1961 set its length through a worm and rack, fine and self-holding, and slack adjusters for vehicle brakes, of 1966, took up wear through a self-holding worm advanced by a one-way click.</p>
+  <p data-pid="cc0c4c">The price is the bound on the last line: a screw that holds itself spends more than half the work put in on rubbing. Where that matters, a free-running screw is given a brake that acts only against back-driving. A power transmitting mechanism for vehicle seats, of 1962, split its paths by direction and braked only the back-drive; a no-back apparatus for propeller pitch control, of 1989, allowed small play but braked larger reverse motion. Self-locking technique: <b>a screw or worm whose lead angle, the angle whose tangent is the lead over the screw’s circle, is at most the friction angle cannot be driven back by its load; its efficiency raising the load is tan λ over tan(λ + φ), which for a screw that holds itself is below one half; a drive that must be efficient runs free instead and holds with a brake that acts only against back-driving.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·eng11.2.1</span><span class="ph understand">understand</span>Why can a screw whose lead angle is below the friction angle not be driven back by its load, and what does that hold cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21eng113">
+  <h2 class="sthead"><span class="stno">21eng113</span>Rollers, Struts and Clamps That Lock at Any Point</h2>
+  <p data-pid="e319af">Terry’s windlass must hold its rope at any point, not only at the next tooth of a ratchet. 21·eng9 met a windlass of 1929 that did it with a roller in a tapered pocket. Turned one way, the roller runs free; turned back, it rolls toward the narrow end and pinches between the ring and the pocket’s floor. The roller is a wedge between two faces. From here on, the <i>pinch angle</i> is the angle between the lines square to those two faces where the roller touches them, and by 21eng111 the roller locks while the pinch angle is at most 2φ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s roller, oiled steel, grip share 0.1">
+2\varphi = 2\arctan 0.1 \approx 0.20 @@ the most it may be
+\text{pinch angle chosen}: 0.12 @@ 
+0.12 \times \tfrac{180}{\pi} \approx 6.9^\circ @@ in degrees (21j)
+\htmlClass{new}{\tfrac{0.12}{0.20} = 0.6 \text{ of the limit}} @@ room for oil and wear
+  </pre>
+  <p data-pid="dbb168">The pinch works wherever a part can roll or tilt into a narrowing gap. A pump attachment of 1924 drove a roller against the wall of its tube when the rod moved the wrong way, a one-way catch. A reciprocating worktable for band saws, of 1948, stepped the table aside on the return with a one-way jamming strut, and a safety device for saws, of 1963, let pivoted arms ride the work so that they jam if it moves backward. A welder’s tool of 1920 gripped a rod in two holes that move out of line when closed, and a toy game operating mechanism of 1975 stepped a rod by tilting a washer on it: a tilted hole pinches its rod at two edges, with the pinch set by the tilt.</p>
+  <p data-pid="0bf198">A rope can be pinched too. A clamp for dumb-waiters, of 1885, let a weight close a grip on the line while the user held it open, so letting go was the safe state; a belaying clamp of 1989 held a windsurfer’s line with no knot. Pinch technique: <b>a roller, strut, tilted washer or cam set in a narrowing gap is a wedge whose angle is the pinch angle between the two faces it touches; it locks against motion one way at any point, with no teeth and no click, while that angle is at most twice the friction angle, and runs free the other way; choose the angle well under the limit, so it still locks when the grip share falls.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·eng11.3.1</span><span class="ph understand">understand</span>Why does a roller in a narrowing gap lock at any point rather than at fixed steps, and why is its angle chosen well under the limit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21eng114">
+  <h2 class="sthead"><span class="stno">21eng114</span>Release by Design, and Where It Climbs</h2>
+  <p data-pid="d3b717">Claire fits a tapered post into a matching socket. Each side of the post slants at β to its middle line, so the post is a wedge of angle 2β rubbing on every face, and by 21eng111 it holds itself while β is at most φ. A shallow taper stays home and needs a tap to free it; a steep one is pushed back out by the press of its own seat. From here on, a <i>self-holding</i> taper is one whose sides lie inside the friction angle, and a <i>self-freeing</i> taper one whose sides lie outside it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s post, grip share 0.15">
+\varphi = \arctan 0.15 \approx 0.149 \approx 8.5^\circ @@ the friction angle
+\beta = 0.026 \approx 1.5^\circ @@ self-holding: a tap frees it
+\htmlClass{new}{\beta = 0.28 \approx 16^\circ} @@ self-freeing: it lifts out
+  </pre>
+  <p data-pid="527ec7">A soap dish support of 1928 seated a tapered post in a tapered socket by its own weight; an advertising device of 1938 had splayed legs that wedge as it drops in; a beehive cover of 1943 bevelled its supports so that weight alone wedges the lid in place. A tunnel ship clamp of 1954 drove a taper through a matching tunnel: friction keeps it, a tap frees it. A rail joint fastening of 1878, its title not legible, was set by one blow on a wedge and freed by one blow back.</p>
+  <p data-pid="be0a4d">A hold can also be made by shape. A toggle, 21eng93’s two links meeting at a knee, pushed just past straight against a stop, is held there by its own load: the load drives it further onto the stop, not back through the straight line. 12mech28 says why shape is chosen where shaking matters: shaking can walk a friction hold loose a little at a time. This page treats locks only in principle.</p>
+  <p data-pid="d4b336">Release technique: <b>to make a hold that frees itself, set its slope outside the friction angle; to make one that must be knocked free, set it inside, so a tap releases it; where shaking must not loosen it, hold by shape, a toggle pushed past straight against a stop, rather than by friction.</b> Where it climbs: latches shaped so a growing load tightens them, as a seat assembly of 1993 did, are 24·eng5’s move at rung 24; joints held at a set friction, a rear view mirror’s pivot of 1964 or a sun visor’s of 1990, are <a href="r05eng20.html">5·eng20</a>’s; a rope that grips harder with every turn round a post is <a href="r17eng9.html">17·eng9</a>’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·eng11.4.1</span><span class="ph understand">understand</span>What decides whether a taper holds itself or frees itself, and when is a hold by shape chosen over a hold by friction?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21eng115">
+  <h2 class="sthead"><span class="stno">21eng115</span>Moves to Watch Out For</h2>
+  <p data-pid="b8a713">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a two-faced wedge holds while } \tan\alpha \le \mu\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; with rubbing on both faces it holds up to twice the friction angle (21eng111)
+\text{compare the lead itself with } \mu\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; tan λ is the lead over the screw’s circle; compare λ with the friction angle (21eng112)
+\text{a self-locking screw for an efficient drive}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it holds, but wastes more than half the work; a free screw with a no-back brake does both (21eng112)
+\text{set the pinch angle right at the limit}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; oil and wear lower the grip share; leave room under twice the friction angle (21eng113)
+\text{a steep taper to hold a part for good}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; once its sides pass the friction angle it pushes itself out (21eng114)
+\text{trust friction where shaking must not loosen}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; shaking walks a friction hold loose; a toggle past straight holds by shape (21eng114)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·eng11.5.1</span><span class="ph understand">understand</span>Which move above counts the rubbing on only one face of a wedge, and what limit does a wedge rubbing on both faces really have?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·eng11.6.1</span><span class="tagq">do</span>Choose a grip share and find the friction angle in radians and degrees; then find the steepest wedge, screw lead angle and taper side that will hold by themselves.</div>
+  <div class="chq"><span class="chid">21·eng11.6.2</span><span class="tagq">make</span>Make up a clamp that holds at any point with no teeth: say what part wedges, what angle it must stay under, how much room you leave, and how it is freed.</div>
+  <div class="chq"><span class="chid">21·eng11.6.3</span><span class="tagq">converse</span>A part holds by itself under its load. Decide whether its slope must lie inside the friction angle, or whether something else could be holding it, and give a reason.</div>
+  <div class="chq"><span class="chid">21·eng11.6.4</span><span class="tagq">edge</span>Say what happens to a self-locking screw’s efficiency, and to its hold, as the grip share falls toward nothing and as it grows large.</div>
+  <div class="chq"><span class="chid">21·eng11.6.5</span><span class="tagq">open</span>Pick a part that holds by friction alone. Say what could change its grip share in service, and how you would decide how much room to leave below the limit.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21eng10.html">← 21·eng10 · how does a winding path sort what passes?</a><a href="r21concl.html">21·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b16771">The friction angle is the <b>angle of friction</b>, and for loose material on a slope the <b>angle of repose</b>; the grip share is the <b>coefficient of friction</b>. A part that holds under its load by friction alone is <b>self-locking</b>; a wedge so set is a <b>self-locking wedge</b>, and a driven wedge that takes up a gap is a <b>cotter</b> or <b>gib</b>. A screw for lifting is a <b>power screw</b> or <b>lead screw</b>, its slope the <b>lead angle</b>; a screw turning a toothed wheel is a <b>worm drive</b>; a screw that the load can turn is <b>back-drivable</b>, and a brake that acts only against that is a <b>no-back</b>. A roller in a tapered pocket is a <b>roller clutch</b> or <b>freewheel</b>, a tilting strut a <b>sprag</b> in a <b>sprag clutch</b>, and the pinch angle the <b>wedging angle</b> or <b>strut angle</b>; a rope grip that closes as the rope pulls is a <b>cam cleat</b> or <b>jam cleat</b>. A taper that holds is a <b>self-holding taper</b>, such as a <b>Morse taper</b>, and one that frees itself a <b>self-releasing taper</b>; a toggle pushed past straight is <b>over-centre</b>, as in a <b>toggle clamp</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="258795">The worked cases come from a sweep of United States patents read by grant year from the patent office’s own <i>Official Gazette</i>; each rests on that one record, so each is not yet revisited: permanent way of railways, a soft layer wedged (1867); a rail joint fastening set and freed by one blow, title not legible (1878); clamp for dumb-waiters (1885); cylinder-to-frame connection for locomotives (1900); davit for hoisting and lowering boats (1910); welder’s tool (1920); steel mine-rail tie (1921); pump attachment (1924); soap dish support (1928); advertising device (1938); excavator (1940); beehive cover (1943); reciprocating worktable for band saws (1948); mounting for wing panels of automobiles and the like (1954); tunnel ship clamp (1954); controllable pitch propeller (1958); beam compass (1961); power transmitting mechanism for vehicle seats (1962); safety device for saws (1963); rear view mirror (1964); slack adjusters for vehicle brakes (1966); toy game operating mechanism (1975); belaying clamp (1989); no-back apparatus for propeller pitch control (1989); hinge mounted and slidable sun visors (1990); slackless railcar connections with upward wear indicator (1991); seat assembly with irreversible pawl adjusting latch mechanism (1993) (not yet revisited). The windlass of 1929 is 21·eng9’s case. Older roots: Guillaume Amontons stated in 1699 that friction is in proportion to the press, and Charles-Augustin de Coulomb extended it in 1785 (not yet revisited); the Morse taper is named for Stephen A. Morse, in the 1860s (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

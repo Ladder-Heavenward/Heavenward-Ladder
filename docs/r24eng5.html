@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·eng5 · How Can Grip Grow With the Load?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24eng4.html">← 24·eng4 how do we hold something up without touching it?</a><a href="r24chme.html">next: 24·chme how do a tank’s level, contents and temperature change over time? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">24·eng5 · engineering</span></div>
+  <h1>How Can Grip Grow With the Load?</h1>
+  <p data-pid="ac1238">How can grip grow with the load? A clamp screwed shut once, a brake pushed by a hand, a damper pressed by a fixed spring: each gives the same rubbing whatever it must resist, too little when the load is heavy and too much when it is light. For a century and a half inventors have met this with one move: arrange the rubbing part so the load or the motion itself presses it harder, so the grip or the damping grows in step with what it must resist. This page follows the move through patents from the 1860s to the 1980s: a load that closes its own jaws, a brake shoe the drum drags in, a wedge that turns weight into rubbing pressure, and a ramp that turns twist into clamp. It uses 5j’s ratios, 22d1’s geometric sum, 24b2’s feeding a guess back in and 24c3’s map that shrinks.</p>
+  <p class="gesture" data-pid="90f1bc">Ask what the rubbing must resist, and whether that same load or motion could be led round to press the rubbing faces. Then ask how much of the output comes back to press again, and keep that share well below one.</p>
+</header>
+
+<section class="class step" data-step="24eng51">
+  <h2 class="sthead"><span class="stno">24eng51</span>A Fixed Press Gives a Fixed Grip</h2>
+  <p data-pid="44170d">Randy lifts crates of bricks with a sling whose two jaws are screwed shut by hand before each lift. Screwed hard enough for the heaviest crate, the jaws crush a light one; screwed gently, a heavy crate slides out. A fixed press gives a fixed grip, whatever hangs from it. So Randy changes the jaws for a pair hinged like tongs, so the crate’s own weight, led through the levers, squeezes each face. From here on, a <i>load-pressed grip</i> is a grip whose press is made by the very load or motion it must resist.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s sling, grip share 0.4, two faces">
+2 \times 0.4 \times 1500 = 1200 \text{ N} @@ jaws screwed to 1500 N
+W = 1600 \text{ N}:\ 1200 < 1600 @@ the heavy crate slips
+\text{squeeze} = 1.5\,W @@ tongs, from the levers
+\htmlClass{new}{2 \times 0.4 \times 1.5\,W = 1.2\,W \ge W} @@ holds every crate
+  </pre>
+  <p data-pid="8069f0">The move is old. A railway chair of 1874 let the load itself close a clamp through a lever, so the grip grew with need and lifting the load freed it. A nipper for boat ropes of 1880 ran the line into a tapering slot, so the pull itself wedged it tighter. A tool for removing hub bushings of 1929 spread tapered fingers inside a sleeve, so the harder it was drawn, the harder they bit. A hoisting sling of 1942, a device for lifting bricks of 1950, a grapple of 1951 and an elevator with rocking jaws of 1953 all let the weight close the jaws. A pallet puller of 1986 used a shoe whose shape turned the pull on a plain line into a bite on the load: the harder the pull, the firmer the grip.</p>
+  <p data-pid="21a27c">A brake can be pressed the same way. A rail brake of 1932 let the car’s own weight apply the brake, so the braking force was a fixed share of the weight. Then the force over the weight is the same ratio for an empty car and a full one (5j), and every car slows alike.</p>
+  <p data-pid="8a6573">Load-press technique: <b>a press set once gives the same grip at every load, too little for a heavy one and too much for a light one; make the press a fixed multiple of the load or motion to be resisted, so the grip is a fixed share of what it resists and suits every size alike.</b> <a href="r13eng3.html">13·eng3</a> finds the least multiple that holds at every size.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·eng5.1.1</span><span class="ph understand">understand</span>Why does a press set once suit only one size of load, and what does making the press a fixed multiple of the load keep the same at every size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24eng52">
+  <h2 class="sthead"><span class="stno">24eng52</span>The Shoe That Drags Itself In</h2>
+  <p data-pid="583a23">Mike’s handcart has a brake shoe on a pivot, set so the wheel’s rubbing drags the shoe further into the wheel. The lever takes a push P. The brake force B drags the shoe, and that drag presses it harder, adding a share of B back to the push. From here on, the <i>fed-back share</i> k is the part of the output that comes back to press the rubbing faces; for a pivoted shoe it is the grip share times the drag’s arm over the press’s arm, as 13·auto works out for a car’s drum.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s shoe, the drag fed back">
+B = P + k\,B @@ the statement
+B_0 = P,\ \ B_1 = P + kP @@ feed the guess back (24b2)
+B_2 = P + kP + k^2 P @@ 
+B = P\,(1 + k + k^2 + \cdots) @@ geometric sum (22d1)
+\htmlClass{new}{B = \tfrac{P}{1 - k}} @@ settles while k < 1
+  </pre>
+  <p data-pid="25a447">Each round adds k times the round before, so the guesses are running totals of a geometric sum, and they settle while k is less than 1. The map that takes B to P + kB brings any two guesses k times closer, so by 24c3 it has exactly one fixed point. Solving the statement straight away gives the same: B less kB is P (5g).</p>
+  <p data-pid="d96c8b">The gain comes at a price. The grip share changes with heat, wet and wear, and the fed-back share moves with it. The nearer k sits to 1, the more the output swings for the same change in grip.</p>
+  <pre class="lines" data-k="ember" data-label="this page: grip share up by a fifth">
+k = 0.5:\ B = 2P @@ 
+k = 0.6:\ B = 2.5P @@ up a quarter
+k = 0.8:\ B = 5P @@ 
+\htmlClass{new}{k = 0.96:\ B = 25P} @@ five times as much
+  </pre>
+  <p data-pid="0ed5bd">At k equal to 1 or more the sum never settles: the shoe drags itself in with no push at all, and the wheel locks. A vehicle brake of 1951 set its pad’s slope against the friction angle so the gain stayed under control. Self-energizing disc brakes of 1988 fed the output back into the input so a scarce push gave a large stop. A synchronous ring of 1976 found its self-reinforcing grip too strong and cut away contact area to bring it down.</p>
+  <p data-pid="85b817">Self-feed technique: <b>when a part’s rubbing drag is led back to press it harder, the output is the input over one less the fed-back share, the settled sum of feeding it back round after round; it settles only while the share is below one, and the nearer one it sits, the larger the gain and the more the output swings with the grip share, so a designer keeps the share well below one.</b> The gain is <a href="r05eng10.html">5·eng10</a>’s ratio of output to command; too much gain in a loop is what makes <a href="r24eng3.html">24·eng3</a>’s loops hunt.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·eng5.2.1</span><span class="ph understand">understand</span>Why does feeding a share of a brake’s drag back into its press multiply the push by one over one less that share, and what happens to the output as the share nears one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24eng53">
+  <h2 class="sthead"><span class="stno">24eng53</span>Let the Load Press the Damper</h2>
+  <p data-pid="e4c1af">Jean’s farm wagon rides on springs, and after a bump it bounces on. A damper with a fixed press rubs the same whatever the wagon carries: hard enough to calm a full wagon, it makes an empty one ride stiff; gentle enough for the empty one, it lets the full one bounce. So Jean sets a wedge between the load and an upright wall, as in <a href="r21eng9.html">21·eng9</a>: the load pushes the wedge into the wall, and the wedge rubs there as the spring works.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s wedge, squeeze = L, grip share 0.3">
+\text{drag} = 0.3\,L @@ squeeze times grip share
+L = 20 \text{ kN}:\ 6 \text{ kN} @@ empty
+L = 80 \text{ kN}:\ 24 \text{ kN} @@ full
+\htmlClass{new}{\tfrac{6}{20} = \tfrac{24}{80} = 0.3} @@ the same share (5j)
+  </pre>
+  <p data-pid="8c374d">The drag rises in step with the load, so the share of each bounce taken away is the same, empty or full. Railway car trucks took this up in a run of patents: a snubbed truck of 1950 added friction that grew as the springs closed; snubbing means of 1955 let a load spring press the friction shoe; a snubbed railway truck of 1961 used a wedge that turned load into rubbing pressure, and another of the same year put the wedge in a pocket of the frame; a tracking truck of 1968 set the wedge at the axle guide.</p>
+  <p data-pid="7150c6">Load-damping technique: <b>let the load press the rubbing shoe, through a wedge or a spring it compresses, so the drag is a fixed share of the load and a light load and a heavy one are damped alike; a fixed press would stiffen the light ride or let the heavy one bounce.</b> <a href="r16rail.html">16·rail</a> sets such dampers among a rail car’s springs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·eng5.3.1</span><span class="ph understand">understand</span>Why does a damper whose rubbing shoe is pressed by the load treat a light load and a heavy one alike, when a damper with a fixed press does not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24eng54">
+  <h2 class="sthead"><span class="stno">24eng54</span>Turn the Carried Twist Into Clamp, and Where It Climbs</h2>
+  <p data-pid="2311c8">Terry’s winch has a clutch: two faces pressed together pass the twist from the motor to the drum. Between the driven plate and its hub Terry cuts a shallow ramp. The twist the plate carries pushes it up the ramp, and the ramp turns that push into a clamp on the faces, as a wedge does (<a href="r05eng2.html">5·eng2</a>). More clamp lets the faces carry more twist, which climbs the ramp again: the fed-back share is the grip share times the ramp’s ratio.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s ramp, ratio 2, grip share 0.3">
+k = 0.3 \times 2 = 0.6 @@ the fed-back share
+\tfrac{1}{1 - 0.6} = 2.5 @@ the gain
+\htmlClass{new}{\text{ratio } 4:\ k = 1.2 > 1} @@ grabs, will not let go
+  </pre>
+  <p data-pid="ae404a">An electromagnetic friction unit of 1966 used a small pull only to start a self-energizing ramp, so the drive itself supplied the squeeze. Drives for overhead haulage vehicles of the same year linked the pulling bar to the arms that clamp the driving wheel on its rail: the load set the clamp, so light running wasted nothing. A side gear mounting for a differential of 1989 seated the sideways push of a loaded gear, so the push became useful friction. Motion can press as well as load: a clutch control mechanism of 1950 and an automatic clutch mechanism of 1952 let weights flung out by the turning press the faces, so the clutch closed harder the faster it ran.</p>
+  <p data-pid="1238af">Ramp technique: <b>a ramp between a driven part and a rubbing face turns the twist it carries into clamp, so the grip rises with the twist; the fed-back share is the grip share times the ramp’s ratio, and the self-feed technique sets the gain and the limit below one.</b></p>
+  <p data-pid="52d00f">Where it climbs: a grip that falls as the rubbing speeds up feeds a swing instead of calming it, the squeal and chatter of a grabbing shoe; 24h2’s steady swinging then grows, and rung 26 joins growing and turning into one. The other pages of the same principle: friction that drives is <a href="r05eng19.html">5·eng19</a>, friction that holds a joint is <a href="r05eng20.html">5·eng20</a>; a wedge that holds itself, a rope round a post and a slip at a chosen force are 21·eng11, 17·eng9 and 8·eng4.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·eng5.4.1</span><span class="ph understand">understand</span>How does a ramp turn the twist a clutch carries into the clamp that lets it carry more, and why is it limited in the same way as a shoe that drags itself in?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24eng55">
+  <h2 class="sthead"><span class="stno">24eng55</span>Moves to Watch Out For</h2>
+  <p data-pid="cabf49">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{set the clamp for the heaviest load}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it holds, but it crushes or grabs every lighter one (24eng51)
+B = P + kP\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the drag adds to the drag too; fed back round after round, B is P over one less k (24eng52)
+\text{a fed-back share near one, for gain}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the output then swings hard with the grip share (24eng52)
+B = \tfrac{P}{1-k} \text{ for } k \ge 1\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the sum never settles there; the shoe drags itself in and locks (24eng52)
+\text{damp a full and an empty car alike}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; with a fixed press the share damped changes with the load (24eng53)
+\text{cut the ramp, then check the grip share}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; find the fed-back share first and keep it below one (24eng54)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·eng5.5.1</span><span class="ph understand">understand</span>Which move above adds the fed-back drag only once, and what does feeding it back round after round give instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·eng5.6.1</span><span class="tagq">do</span>Choose a grip share and arms for a pivoted shoe, find its fed-back share and its gain over a plain press, then raise the grip share by a fifth and find how much the output rises.</div>
+  <div class="chq"><span class="chid">24·eng5.6.2</span><span class="tagq">make</span>Make up a grip or a damper pressed by its own load: say what presses it and by what multiple of the load, and show that its drag is the same share of the load at every size.</div>
+  <div class="chq"><span class="chid">24·eng5.6.3</span><span class="tagq">converse</span>A brake gives far more force than the push on its lever. Decide whether it must be self-energising, and give a reason.</div>
+  <div class="chq"><span class="chid">24·eng5.6.4</span><span class="tagq">edge</span>Say what the output of a shoe that drags itself in does as the fed-back share climbs towards one, and what happens once the share passes one.</div>
+  <div class="chq"><span class="chid">24·eng5.6.5</span><span class="tagq">open</span>A load-pressed grip has no grip when there is no load. Say where that is a fault, and how a designer might add a small fixed press without losing the growth with load.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24eng4.html">← 24·eng4 · how do we hold something up without touching it?</a><a href="r24chme.html">24·chme · how do a tank’s level, contents and temperature change over time? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="894914">A grip pressed by its own load is a <b>self-energizing</b> or <b>self-tightening</b> grip, and the move as a whole is <b>servo action</b>. In a drum brake the shoe the drum drags in is the <b>leading shoe</b>, the other the <b>trailing shoe</b>; a pair in which one shoe’s drag applies the other is a <b>duo-servo brake</b>, and a brake that grabs because its share reaches one is <b>self-locking</b>. The fed-back share is the <b>self-energizing factor</b> or <b>loop gain</b> of a <b>positive feedback</b>, and the output over the input is the <b>brake factor</b>; the settled sum is a <b>geometric series</b>, and its one settling point the <b>fixed point</b> of a <b>contraction mapping</b>. The grip share is the <b>coefficient of friction</b>, and the angle whose tangent it is the <b>friction angle</b>. A wedge damper in a rail truck is a <b>friction snubber</b> or <b>friction wedge damper</b>, and a damper whose drag grows with load gives <b>load-proportional damping</b>. A ramp that turns carried twist into clamp is a <b>ball ramp</b> or <b>servo clutch</b>; weights flung out to press a clutch make a <b>centrifugal clutch</b>. A grip that alternately sticks and slips is <b>stick-slip</b>, heard as <b>brake squeal</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="fe88a0">The worked cases come from a sweep of patent records read by grant year from the patent offices’ own journals; the sweep did not carry the inventors’ names for these cases, so they are left for a later reading. Railway chairs (1874); nipper for boat ropes (1880); tool for removing hub bushings (1929); rail brake (1932); hoisting sling (1942); snubbed truck (1950); device for lifting bricks (1950); clutch control mechanism (1950); vehicle brake (1951); grapple (1951); automatic clutch mechanism (1952); elevator with gripping jaws (1953); snubbing means for springs of railway car trucks (1955); snubbed railway truck (1961); railway car truck with a wedge pocket (1961); electromagnetic friction unit (1966); drives for overhead haulage vehicles (1966); tracking truck (1968); synchronous ring (1976); pallet puller (1986); self-energizing disc brakes (1988); side gear mounting for a differential (1989) (not yet revisited). Guillaume Amontons set out in 1699 that rubbing grows in proportion to the press; the internal drum brake is usually credited to Louis Renault in 1902 (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28·eng · How Do We Heat From the Inside?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r28elec3.html">← 28·elec3 how does a transformer trade volts for amps?</a><a href="r28eng2.html">next: 28·eng2 how do we drive through a closed wall? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">28·eng · engineering</span></div>
+  <h1>How Do We Heat From the Inside?</h1>
+  <p data-pid="a6dda5">How do we heat from the inside? A thick slab warmed on a hot plate scorches on its face long before its middle is warm, and the plate must always be hotter than the work it feeds. Inventors from the 1920s to the 1990s met this with one move: make the heat inside the work itself. A changing magnetic field drives currents round inside a piece of metal, and a fast swinging electric field shakes the molecules of a wet or lossy material, so the heat appears where it is wanted and only while the field is on. A glowing surface does the same across a gap, though only on the work’s face. This page is the heating part of a design principle: act without touching, across a gap or through a wall, so nothing rubs, wears, leaks or soils the work. It uses <a href="r13mech2.html">13·mech2</a>’s steady leak, <a href="r28phys2.html">28·phys2</a>’s changing field, <a href="r08chme12.html">8·chme12</a>’s fourth power and 8i’s square roots.</p>
+  <p class="gesture" data-pid="2e420a">Ask where the heat is wanted: the whole body, a thin skin, one glue line, or one face. Ask what the work is made of: metal that carries current, a wet or lossy material that does not, or a surface that can take in glow. Then choose the field that makes heat in that stuff, and set its pace or reach so the heat lands where it is wanted.</p>
+</header>
+
+<section class="class step" data-step="28eng1">
+  <h2 class="sthead"><span class="stno">28eng1</span>Heat Through a Surface Is Slow and Burns the Face</h2>
+  <p data-pid="b16f92">Sarah must soften a thick plastic sheet before bending it. She lays it on a hot plate. The plate cannot be hotter than the plastic can stand at its face, or the face scorches; and heat only flows inward while the face is hotter than the middle. So the face is always the hottest part, and the middle waits.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s sheet, per square metre">
+q = \tfrac{k\,\Delta T}{L} @@ the steady leak (13mech21)
+k = 0.2,\ \Delta T = 60,\ L = 0.02 @@ W per m per K, K, m
+\tfrac{0.2 \times 60}{0.02} = 600 \text{ W} @@ the most the face can pass
+\htmlClass{new}{L \to 2L:\ \text{half the flow, four times the wait}} @@ 
+  </pre>
+  <p data-pid="fb73fa">The temperature step the face can stand caps the flow, and a thicker piece both halves the flow and holds more to be warmed. The wait grows as the square of the thickness; rung 33’s heat equation carries why. From here on, <i>surface heating</i> is any heating that must pass in through the work’s own face.</p>
+  <p data-pid="73c44f">The patents name the same trouble again and again. A dielectric embossing process of 1962 found that heating a plastic part through its tool was slow. A fluid heater powered by microwave energy of 1981 found that heating a liquid through a wall wasted heat and left scale on the hot surface.</p>
+  <p data-pid="089c7d">Surface technique: <b>heat that must pass in through a face flows only while the face is hotter than the inside, so the face is always hottest, the flow is capped by what the face can stand, and the wait grows fast with thickness; where that is too slow or harms the face, make the heat inside the work instead.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·eng.1.1</span><span class="ph understand">understand</span>Why is the face always the hottest part of a piece heated through its surface, and what caps how fast heat can be passed in that way?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28eng2">
+  <h2 class="sthead"><span class="stno">28eng2</span>A Changing Field Heats the Metal Itself</h2>
+  <p data-pid="47ced1">Joy must harden the outside of a steel shaft and leave its core tough. A coil of copper tube carrying a fast alternating current is set round the shaft, not touching it. The coil’s changing field makes a voltage round every loop inside the metal (28phys25), and since the metal is solid, current runs round in it and heats it where it runs. From here on, a <i>loop current</i> is a current that a changing field drives round inside a solid piece of metal.</p>
+  <p data-pid="73d271">The loop currents crowd toward the face, and the faster the field swings, the thinner the layer they crowd into. From here on, the <i>heating depth</i> is the depth at which the loop current has fallen to about a third of its strength at the face. It goes as one over the square root of the pace (8i):</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s shaft, made-up teaching values">
+d = \sqrt{\tfrac{\rho}{\pi f \mu}} @@ heating depth
+f = 10 \text{ kHz}:\ d = 2 \text{ mm} @@ 
+f \to 4f:\ d \to \tfrac{d}{\sqrt{4}} = \tfrac{d}{2} @@ square root (8i)
+\htmlClass{new}{40 \text{ kHz}: 1 \text{ mm};\ 160 \text{ kHz}: 0.5 \text{ mm}} @@ pace picks the depth
+  </pre>
+  <p data-pid="4406ba">So the pace is the depth knob. A high pace heats only a skin, for hardening a surface; a low pace reaches deep, for melting a whole charge. In a melting furnace the same field also pushes on the currents it makes, as a field pushes any current (28phys27), so the melt is stirred with nothing put into it. An induction furnace patented in 1937 set two fields at right angles on one melt so that each acted as if the other were not there.</p>
+  <p data-pid="f17689">The coil can be shaped to the work. An electrical heating apparatus of 1956 shaped its coil to the one surface that needed treating. An inductor of 1974 heated the whole length of a turning workpiece at once; a patent of 1978 spun a lobed part past a straight coil so every lobe was heated. A 1953 apparatus formed brittle metal strip by heating only the next section in a floating coil; a stud welding method of 1965 heated both faces to be joined and pressed them while hot. Inductively heatable utensils of 1973 made the dish’s own wall the part the field heats, so the dish is the cooker and the stove top stays cool. And since the work changes as it heats, an oscillator circuit of 1945 took its timing from the load’s own circuit, so it stayed matched.</p>
+  <p data-pid="f9ebc4">Loop-current technique: <b>a changing magnetic field drives loop currents round inside a conductor and they heat it with nothing touching; the currents crowd toward the face, within a heating depth that goes as one over the square root of the pace, so a high pace heats a skin and a low pace reaches through; shape the coil, or move the work past it, to put the heat where it is wanted.</b> <a href="r28elec3.html">28·elec3</a>’s heat in the iron is this same heat, unwanted there.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·eng.2.1</span><span class="ph understand">understand</span>Why does a faster swinging field heat a thinner layer of metal, and how does that let one kind of coil either harden a surface or melt a whole charge?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28eng3">
+  <h2 class="sthead"><span class="stno">28eng3</span>A Fast Field Shakes a Wet or Lossy Material</h2>
+  <p data-pid="96ae2e">Mike glues a wooden frame. The glue is wet; the wood is dry. Between two plates he sets a field that swings millions of times a second. Molecules of water turn to follow it but lag behind (26·phys5’s late-turning molecules), and the lag turns some of the field’s energy into heat at every swing. Dry wood barely lags, so the glue line heats and the wood around it stays cool. From here on, a material is <i>lossy</i> when its molecules lag a swinging field and so take heat from it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s frame, made-up teaching values">
+\text{heat per cm}^3 \propto f \times \text{lossiness} \times E^2 @@ pace, stuff, field
+\text{glue lossiness} = 20 \times \text{wood} @@ same f, same E
+\htmlClass{new}{\text{glue line gets } 20 \times \text{ the heat}} @@ heat lands where the water is
+  </pre>
+  <p data-pid="6d5fb4">A high-frequency heating system of 1950 cured the glue between loudspeaker parts this way, heating only the glue line. A 1982 patent put water into an adhesive on purpose and cured it by microwave, so a bond formed only there. A dielectric embossing process of 1962 heated the plastic itself and left its tool cool. A fluid heater of 1981 put microwave energy straight into the liquid, with no hot surface to scale, and a 1990 method heated a glass preform’s whole volume evenly where a torch had heated it unevenly.</p>
+  <p data-pid="7b1388">The field is seldom even, and the work changes as it heats. A dielectric heating apparatus of 1971 moved each piece across the whole of the field, so every piece took the same total; a turntable microwave oven of 1977 carried items round through a shielded zone, a continuous flow. A heater of 1952 floated grains in a rising gas inside the field, so grains that were done grew lighter and left by themselves. A control of 1950 retuned the source as the load changed, and an electrode of 1952 pivoted to meet each part flat. A microwave heater of 1971 had a wall pierced with holes far smaller than the waves and far larger than light, so the waves were held in and the work could still be watched.</p>
+  <p data-pid="2ac4dc">Lossy-heat technique: <b>a fast swinging electric field heats a material that does not carry current but lags the field, and the heat goes where the lossy stuff is, usually the water; so wet or lossy parts heat and dry ones stay cool; even out an uneven field by moving the work through it, and keep the waves in with a wall whose holes are far smaller than they are.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·eng.3.1</span><span class="ph understand">understand</span>Why does a fast swinging field heat a wet glue line and leave the dry parts around it cool, and how can a designer even out a field that is stronger in some places than others?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28eng4">
+  <h2 class="sthead"><span class="stno">28eng4</span>Glow Across a Gap, and the Price</h2>
+  <p data-pid="573d1c">Randy heats a tall workshop. Warm air rises and pools under the roof, far from the people. A radiant heater system of 1985 hung a hot tube that glowed downward, warming the floor and whoever stood on it, and heated less air. Glow crosses a gap with nothing touching, but it lands only on the face it strikes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s tube, glow per square metre">
+\text{glow} \propto T^4 @@ kelvin, fourth power (8chme124)
+T: 300 \to 600 \text{ K} @@ twice as hot
+\htmlClass{new}{2^4 = 16 \times \text{ the glow}} @@ 
+  </pre>
+  <p data-pid="62b845">A gas stove of 1924 spread one flame over many small jets under a hood that glowed, so one burner gave more glowing surface. A radiant gas burner of 1963 confined the flame behind a mesh so the mesh glowed onto the target instead of heating air. An electric plate heater of 1962 filtered its glow and cooled its face, for gentle heat. A railway track appliance of 1965 beamed infrared heat at a hard-to-reach part when ice was sensed there, and a 1968 patent softened the end of a pipe’s plastic liner by glow so it could be turned over a flange.</p>
+  <p data-pid="a053de">Every inside heater has a price. The field must be made from electricity, which usually costs more per unit of heat than burning fuel; each method works only on its own stuff, metal for loop currents, lossy stuff for a swinging field, a face for glow; the heat is uneven at edges, corners and lumps; and the field must be kept in. A combination microwave and gas oven of 1981 added a second heater because inside heating cooks fast but cannot brown a face.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>heater</th><th>heats</th><th>reach set by</th></tr>
+    <tr><th>changing magnetic field</th><td>metal</td><td>pace: faster, shallower</td></tr>
+    <tr><th>fast electric field</th><td>wet or lossy stuff</td><td>where the water is</td></tr>
+    <tr><th>glow</th><td>any face it strikes</td><td>the face only</td></tr>
+  </table></div>
+  <p data-pid="f47fb6">Inside-heat technique: <b>to heat the work itself, choose the field that its stuff takes in, loop currents for metal, a swinging field for lossy stuff, glow for a face, and set the pace or reach to put the heat where it is wanted; then weigh the cost of the power, the unevenness and the shielding against the time and the scorched faces saved.</b> Where it climbs: how fast a part may be heated and quenched is 33·inde4; how heat spreads in time is rung 33’s heat equation; the same field that heats through a wall can drive through one, <a href="r28eng2.html">28·eng2</a>, and <a href="r05eng18.html">5·eng18</a> gathers the other ways to act across a gap.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·eng.4.1</span><span class="ph understand">understand</span>What does each way of heating from the inside need from the work, and what price does a designer pay for heat made without touching?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28eng5">
+  <h2 class="sthead"><span class="stno">28eng5</span>Moves to Watch Out For</h2>
+  <p data-pid="76fe91">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a hotter plate to heat faster}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the face scorches first; the flow is capped by what the face can stand (28eng1)
+\text{raise the pace to heat deeper}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a faster field heats a thinner skin; a slower one reaches deeper (28eng2)
+\text{a coil to heat dry wood}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; loop currents need a conductor; a lossy stuff needs a swinging electric field (28eng3)
+\text{hold the work still in an uneven field}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it heats in patches; move it through the whole field (28eng3)
+\text{glow to cook a thick middle}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; glow lands only on the face; the middle still waits on the leak (28eng4)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·eng.5.1</span><span class="ph understand">understand</span>Which move above expects a faster field to reach deeper into metal, and which way does the heating depth really go?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">28·eng.6.1</span><span class="tagq">do</span>Find a heater at home that heats through a surface and one that heats from inside. For each, say where the heat is made, what the work must be made of, and which part ends up hottest.</div>
+  <div class="chq"><span class="chid">28·eng.6.2</span><span class="tagq">make</span>Make up a part that needs heat in one place only. Choose a field that makes heat in that stuff, say how you would set its pace or shape, and how you would keep it from heating the rest.</div>
+  <div class="chq"><span class="chid">28·eng.6.3</span><span class="tagq">converse</span>A loop current heats a metal only within its heating depth. Decide whether a piece thinner than the heating depth is heated evenly through, and give a reason.</div>
+  <div class="chq"><span class="chid">28·eng.6.4</span><span class="tagq">edge</span>Say what happens to the heating depth as the pace of the field is made very slow, and as it is made very fast.</div>
+  <div class="chq"><span class="chid">28·eng.6.5</span><span class="tagq">open</span>Pick a material that neither carries current nor holds water. Say how you might make heat inside it without touching it, and what you would want to test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r28elec3.html">← 28·elec3 · how does a transformer trade volts for amps?</a><a href="r28eng2.html">28·eng2 · how do we drive through a closed wall? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="5f666c">Heating made inside the work is <b>volumetric heating</b>; heating through a face is <b>conduction</b> through the surface, and the wait that grows as the square of the thickness is <b>thermal diffusion</b>. The loop current is an <b>eddy current</b> or <b>Foucault current</b>, its heating is <b>induction heating</b> or <b>Joule heating</b>, and the crowding toward the face is the <b>skin effect</b>, with the heating depth called the <b>skin depth</b>. Hardening only a skin is <b>induction hardening</b> or <b>surface hardening</b>; a melting furnace heated so is an <b>induction furnace</b>, and the stirring is <b>electromagnetic stirring</b>. A shaped coil is an <b>inductor</b> or <b>work coil</b>. Heating a lossy stuff by a swinging electric field is <b>dielectric heating</b>, called <b>radio-frequency heating</b> at lower paces and <b>microwave heating</b> at higher ones; lossiness is the <b>dielectric loss factor</b> or <b>loss tangent</b>; curing glue so is <b>radio-frequency welding</b> or <b>RF gluing</b>. The pierced wall that holds waves in is a <b>Faraday cage</b> or <b>choke screen</b>. Glow is <b>thermal radiation</b>, in heating <b>infrared heating</b> or <b>radiant heating</b>, and its fourth power is the <b>Stefan-Boltzmann law</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b5df43">The worked cases come from a sweep of United States patents sorted by why each change works; the year is the grant year in the patent office’s own <i>Official Gazette</i>, and the sweep’s case lines do not carry the inventors’ names. Surface: dielectric embossing process and apparatus (1962); fluid heater powered by microwave energy (1981). Loop currents: induction furnace with two fields at right angles (1937); oscillator circuit for inductive heating (1945); apparatus for forming parts from brittle metal strip (1953); electrical heating apparatus with a shaped coil (1956); method and apparatus for stud welding (1965); inductively heatable utensils or vessels for heating, serving and storing food (1973); inductor for inductively heating a rotating workpiece (1974); apparatus for the inductive heating of lobed workpieces (1978). Swinging field: oscillator control arrangement for dielectric heating systems (1950); high-frequency heating system for cementing speaker parts (1950); electrostatic dielectric heating apparatus (1952); high-frequency dielectric heater for grains (1952); internally viewable microwave induction heater (1971); high frequency dielectric heating apparatus (1971); turntable-type microwave continuous oven (1977); combination microwave and gas oven (1981); hydrogel adhesives using microwave energy (1982); soot overcladding an optical preform (1990). Glow: gas stove (1924); electric plate heater (1962); radiant atmospheric gas burner (1963); railway track appliance (1965); flanging plastic-lined pipe (1968); radiant heater system (1985). Each rests on the Gazette alone (not yet revisited). Landmarks of the same move: Michael Faraday found that a changing magnetic field makes a voltage in 1831; Léon Foucault showed the heating of a metal disc turned in a field in 1855; Horace Lamb worked out the skin effect in 1883; Edwin Northrup built a high-frequency induction furnace around 1916; a microwave cooking patent was filed by Percy Spencer in 1945 (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·eng4 · How Do We Hold Something Up Without Touching It?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24eng3.html">← 24·eng3 why does a correcting loop hunt, and how is it calmed?</a><a href="r24eng5.html">next: 24·eng5 how can grip grow with the load? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">24·eng4 · engineering</span></div>
+  <h1>How Do We Hold Something Up Without Touching It?</h1>
+  <p data-pid="f5468d">How do we hold something up without touching it? A compass needle sticks on its pivot, a bearing’s oil fouls a vacuum, a melt picks up dirt from the pot that holds it. Sorted by why each change works, patents from the 1840s to the 1990s hold the part on a film of air, on a magnet’s pull or on a field’s push, so nothing rubs. But not every way of floating holds itself: a film pushes back harder as the gap closes and settles, while a magnet pulls harder as the gap closes and runs away. It is the holding half of the principle <i>act without touching</i>. This page teaches it once, with cases oldest first, using 24h1’s shift to rest and 24m1’s resting places that hold, and it leans on <a href="r13eng.html">13·eng</a>’s feedback and <a href="r24eng3.html">24·eng3</a>’s hunting.</p>
+  <p class="gesture" data-pid="4243b6">Ask what touching costs the part: wear, friction, a lubricant that spoils it, a container that dirties it. Then ask what holds the part across the gap, and how that hold changes as the gap closes. Write the gap’s rate as a statement, find the gap where the hold equals the weight, and read from the slope there whether the gap settles or runs away. If it runs away, feed the gap back, and check the gain against the lag.</p>
+</header>
+
+<section class="class step" data-step="24eng41">
+  <h2 class="sthead"><span class="stno">24eng41</span>Why Float: No Rub, No Wear, Nothing to Spoil</h2>
+  <p data-pid="2e3c62">In the 1920s, a compass needle stuck on its pivot, so a compass carried its moving part on a cushion of blown air, and another spun a ball and floated it on air, with no bearing at all. In the 1950s, a pointer in a well surveying tool was floated on a liquid that centred it by its own surface. In the 1970s, a pump that empties a chamber to a near vacuum carried its spinning rotor on gas, because bearing oil would foul the vacuum it made.</p>
+  <p data-pid="5a05dc">Rubbing costs a force in proportion to the load, and it costs wear and a lubricant besides. Randy compares a pivot with a film under the same load.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s pivot and film, load 20 N">
+\text{rub} = \mu \times \text{load} @@ in proportion
+0.1 \times 20 = 2 \text{ N} @@ a dry pivot
+\htmlClass{new}{0.001 \times 20 = 0.02 \text{ N}} @@ on a film: a hundredth
+  </pre>
+  <p data-pid="6263e1">Floating has a price too. A film needs a steady supply of air or pressure, a magnet a steady current, and the hold must be strong enough at the gap the part sits at. In the 1990s, a magnetic bearing floated a shaft in fields so it never wore, and a carrier for clean rooms was floated and driven by fields because rolling wheels shed dust.</p>
+  <p data-pid="173408">Float technique: <b>where rubbing would wear a part, stick it, or leave a lubricant or a wall to spoil it, hold the part across a gap by a film or a field, and pay instead with a steady supply of air, pressure or current.</b> 5·eng18 sends a push across a gap at the lower rung; this page asks whether the hold stays put.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·eng4.1.1</span><span class="ph understand">understand</span>What does holding a part across a gap save, and what must be paid instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24eng42">
+  <h2 class="sthead"><span class="stno">24eng42</span>A Film Pushes Back Harder as the Gap Closes</h2>
+  <p data-pid="c5dd40">In the 1840s, a hull was fed air along its sides so it slid on a thin layer of gas, not on water. In the 1950s, a pump’s heavily loaded sliding shoe was fed its own working pressure underneath, so it floated on a film. In the 1960s, heavy loads were lifted on pallets that blew air beneath them, and a craft rode over land and water on a cushion held in by soft skirts.</p>
+  <p data-pid="ced343">A film’s push falls as the gap grows: squeeze it thin and the air escapes less easily, so its pressure climbs. Joy’s air pallet has a film push of a over the gap. Take a pallet with so much squeeze in its film that the gap’s rate is in proportion to the push less the weight. The rest gap solves push equals weight, and 24m1 reads whether it holds from the slope there.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s pallet, a = 600, W = 300">
+g^{\prime} = c\,\big(\tfrac{a}{g} - W\big) @@ push less weight
+\tfrac{a}{g^{*}} = W:\ \ g^{*} = \tfrac{600}{300} = 2 @@ the rest gap, mm
+F^{\prime}(g^{*}) = -\tfrac{c\,a}{(g^{*})^2} < 0 @@ it holds (24m1)
+\htmlClass{new}{g - g^{*} \approx (g_0 - g^{*})\,e^{-c\,a\,t/(g^{*})^2}} @@ a shift to rest (24h1)
+  </pre>
+  <p data-pid="e29817">Push the pallet down and the push rises above the weight, so the gap opens again; lift it and the push falls, so it sinks back. No reading and no correction are needed: the film holds itself, as <a href="r13eng3.html">13·eng3</a>’s loads that limit themselves do.</p>
+  <p data-pid="6e2ca2">Film technique: <b>a film of air or fluid whose push rises as the gap closes holds a part at the gap where the push equals the weight; the slope of push less weight is below 0 there, so the rest gap holds, and the part needs no feedback to stay up.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·eng4.2.1</span><span class="ph understand">understand</span>Why does a hold that grows stronger as the gap closes keep a part at a steady gap without any correction?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24eng43">
+  <h2 class="sthead"><span class="stno">24eng43</span>A Magnet Pulls Harder as the Gap Closes: Feed the Gap Back</h2>
+  <p data-pid="cc919b">Hang a steel part under a magnet. The pull grows as the gap shrinks, the opposite of the film. At the gap where the pull equals the weight, the part rests for a moment, but lift it a little and the pull wins, so it climbs and snaps to the magnet; let it fall a little and the weight wins, so it drops. Sarah’s part near its rest gap: write the pull as the weight less a times the gap’s excess.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s part, a = 40, K = 100">
+x = g - g^{*} @@ the gap’s excess
+x^{\prime} = c\,(W - \text{pull}) = c\,a\,x @@ pull = W − a x
+c\,a > 0 @@ falls apart (24m1)
+\text{pull} = W - a\,x + K\,x @@ feed the gap back
+x^{\prime} = -c\,(K - a)\,x @@ a shift to rest (24h1)
+\htmlClass{new}{K > a:\ \ 100 > 40 \text{ holds}} @@ the gain beats the magnet
+  </pre>
+  <p data-pid="544a99">In 1913 an electromagnetic suspension did exactly this: it pulled the load toward the support and continually trimmed the current by the gap, so the load hung with nothing touching. The feedback is <a href="r13eng.html">13·eng</a>’s, and the gain has a floor: it must beat the magnet’s own growth of pull as the gap closes. It also has a ceiling, since a gain read late hunts, as in <a href="r24eng3.html">24·eng3</a>; counting the part’s mass, the gap swings as in 24h2 until a rate term calms it. In the 1960s, a transport system held loads up by like poles pushing apart; that push holds up and down, but fixed magnets alone cannot also hold side to side, so something else must.</p>
+  <p data-pid="13abf0">Suspension technique: <b>a magnet whose pull grows as the gap closes cannot hold a part at a steady gap by itself, since the slope of the gap’s rate is above 0 and the rest gap falls apart; read the gap and trim the pull by it, with a gain larger than the magnet’s own growth of pull, and the gap holds, so long as the loop looks soon enough not to hunt.</b> <a href="r21rail2.html">21·rail2</a> carries it into a train that floats on magnets.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·eng4.3.1</span><span class="ph understand">understand</span>Why can a fixed magnet not hold a part steady at a gap, and what must be true of the feedback gain for a trimmed pull to hold it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24eng44">
+  <h2 class="sthead"><span class="stno">24eng44</span>Eddy Currents Push Back, and Where It Climbs</h2>
+  <p data-pid="c0040f">A field that changes near a metal stirs eddy currents in it, and the eddies push back against the change. In the 1950s, a delicate suspended reader was damped in transport by a magnet beside its moving part, with no contact, and clamped when idle. The drag is in proportion to the speed, so the speed obeys 24h1: Claire’s pointer slows by equal factors and never rubs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s pointer, b over m = 4 a second">
+v^{\prime} = -\tfrac{b}{m}\,v @@ drag in proportion to speed
+v = v_0\,e^{-4t} @@ 24h1, rest at 0
+\htmlClass{new}{t = 1:\ \ e^{-4} \approx 0.018} @@ under 2% of its speed
+  </pre>
+  <p data-pid="ff45bd">The same push can hold metal up. In the 1950s, a melt was held up and heated by a field with no pot at all, so nothing dirtied it; in the 1970s, a casting process shaped liquid metal with a field instead of a mould and held the gap by feedback. Like the film, the push grows as the metal comes closer to the coil, so it holds itself up and down. In the 1980s, focused light held objects too small to grip.</p>
+  <p data-pid="1c055d">Eddy technique: <b>a field changing near a conductor stirs currents that push back: on a moving part they give a drag in proportion to speed, which slows it by equal factors with no contact; on a part brought near the coil they give a push that grows as the gap closes, which can hold it up without a container.</b> How such a field heats the part it holds is 28·eng, and how a field drives through a sealed wall is 28·eng2; <a href="r17eng8.html">17·eng8</a> reads the gap these holds depend on.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·eng4.4.1</span><span class="ph understand">understand</span>Why does an eddy current drag slow a moving part by equal factors in equal times, and why can an eddy current push hold a conductor up by itself?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24eng45">
+  <h2 class="sthead"><span class="stno">24eng45</span>Moves to Watch Out For</h2>
+  <p data-pid="5c0875">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{floating costs nothing once the part is up}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a film needs steady air or pressure, a magnet steady current (24eng41)
+\text{an air film needs feedback to hold its gap}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its push rises as the gap closes, so the rest gap holds by itself (24eng42)
+\text{a strong enough fixed magnet holds a steady gap}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; its pull grows as the gap closes, so the rest gap falls apart (24eng43)
+\text{any feedback gain holds a magnet’s gap}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the gain must beat the magnet’s own growth of pull (24eng43)
+\text{raise the gain as high as it will go}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a gain read late hunts; check it against the lag (24eng43)
+\text{an eddy drag stops a swing in a set time}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the speed falls by equal factors and only heads to rest (24eng44)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·eng4.5.1</span><span class="ph understand">understand</span>Which move above forgets that a magnet’s pull grows as the gap closes, and what must be added before the gap can hold?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·eng4.6.1</span><span class="tagq">do</span>Choose a film push that falls as the gap grows and a weight; find the rest gap, and show from the slope there whether the gap holds.</div>
+  <div class="chq"><span class="chid">24·eng4.6.2</span><span class="tagq">make</span>Make up a way to hold a part up without touching it: say what holds it, how the hold changes as the gap closes, and whether it needs feedback.</div>
+  <div class="chq"><span class="chid">24·eng4.6.3</span><span class="tagq">converse</span>A hold that grows as the gap closes keeps a steady gap by itself. Decide whether every hold that keeps a steady gap by itself must grow as the gap closes, and give a reason.</div>
+  <div class="chq"><span class="chid">24·eng4.6.4</span><span class="tagq">edge</span>Say what happens to a magnetic suspension as its feedback gain comes down toward the magnet’s own growth of pull, and as it is raised far past it with a lag in the loop.</div>
+  <div class="chq"><span class="chid">24·eng4.6.5</span><span class="tagq">open</span>Fixed magnets alone cannot hold a part steady in every direction at once. Say what you would add to such a system to hold it in the directions it does not hold, and what each addition would cost.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24eng3.html">← 24·eng3 · why does a correcting loop hunt, and how is it calmed?</a><a href="r24eng5.html">24·eng5 · how can grip grow with the load? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="4ad3d2">Holding a part with nothing touching is <b>levitation</b>; on a film of air or gas it is an <b>air bearing</b> or <b>gas bearing</b>, on fed pressure a <b>hydrostatic bearing</b>, and on a cushion under skirts a <b>hovercraft</b> or <b>air cushion vehicle</b>, with <b>air casters</b> for heavy loads. A hull fed with air is <b>air lubrication</b>. A magnet’s pull held by feedback is <b>electromagnetic suspension</b>, on shafts an <b>active magnetic bearing</b>, on trains <b>maglev</b>; like poles pushing apart is <b>repulsive levitation</b>, and that fixed magnets alone cannot hold in every direction is <b>Earnshaw’s result</b>. A rest gap that holds is <b>stable equilibrium</b>, one that falls apart <b>unstable equilibrium</b>. The eddy drag is <b>eddy current damping</b> or an <b>eddy current brake</b>; a melt held by a field is <b>levitation melting</b>, shaping by a field <b>electromagnetic casting</b>, and light that holds small objects is an <b>optical tweezers</b> or <b>optical trap</b>. The pump floated on gas is a <b>turbomolecular pump</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="5ce2db">Cases from patent records, most from the United States patent office’s own Gazette, by grant year; each rests on that one record, so each is not yet revisited: air forced along a hull to diminish friction (1847); a device for electromagnetic suspension (1913); a compass on a cushion of blown air (1921); a compass ball spun and floated on air (1924); damping and arresting means for suspension systems (1952); a fluid pressure recorder (1952); a well surveying instrument (1953); magnetic levitation and heating of conductive materials (1954); an axial piston pump (1956); levitation and heating of conductive materials (1956); a magnetic system of transportation (1964); an air cushion load supporting device (1964); a ground effect machine, title lost (1969); a turbomolecular vacuum pump with a gas bearing rotor (1976); an electromagnetic casting apparatus (1979); a single-beam gradient force optical trap (1989); a magnetic levitating transportation system (1992); a magnetic bearing (1993) (not yet revisited). Older roots: Samuel Earnshaw on magnets that cannot hold in every direction, 1842 (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·eng8 · How Do We Measure Without Touching?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17eng7.html">← 17·eng7 why does a rocket drop its stages?</a><a href="r17eng9.html">next: 17·eng9 why does a rope around a post hold a ship? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">17·eng8 · engineering</span></div>
+  <h1>How Do We Measure Without Touching?</h1>
+  <p data-pid="849413">How do we measure without touching? A feeler laid on a moving strand slips, on a hot part it burns, on a soft surface it dents, and on a part sealed inside a wall it cannot reach at all. Sorted by why each change works, patents from the 1870s to the 1990s show one move again and again: send a field, light or sound across the gap and read what comes back, so nothing rubs, wears or disturbs the part. It is the sensing half of the principle <i>act without touching</i>. This page teaches it once, with cases oldest first, using 17c’s log of a product, 17e’s exp, 17h4’s two measurements and 17j1’s equal factors in equal steps. Its lower-rung sibling, 5·eng18, sends a push across a gap; <a href="r13eng2.html">13·eng2</a> turned a hidden state into a reading, and this page asks how to take that reading from a distance.</p>
+  <p class="gesture" data-pid="3d1116">Ask what a feeler would do to the part, and what the part would do to the feeler. Then ask what crosses the gap: a field the part disturbs, or light or sound it sends back. Ask how the reading falls with distance, fix that fall from two readings at known gaps, and read any gap back through logs. Last, ask what the method cannot see, and how far it reaches before the reading sinks into noise.</p>
+</header>
+
+<section class="class step" data-step="17eng81">
+  <h2 class="sthead"><span class="stno">17eng81</span>Touching Disturbs and Wears</h2>
+  <p data-pid="276507">In the 1870s, a railway signal had to know that a train had passed. A lever struck by every wheel wears out. Instead a magnet on the train swept past a coil beside the track, and the moving field drove a pulse in the coil with nothing touching; a mark at the front of the train and one at the back proved all of it had passed.</p>
+  <p data-pid="6a73b5">In the 1950s, a wire running off a machine was measured by a wheel pressed on it. The wheel slips, so its turns overcount or undercount. The fix wrote small marks on the wire at a fixed spacing and read them a set distance further on: the count of marks read, times their spacing, is the true length, however the wheel slips. Sarah’s line marks every metre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s wire, a mark every metre">
+\text{length} = \text{marks} \times \text{spacing} @@ no wheel to slip
+\htmlClass{new}{250 \times 1 \text{ m} = 250 \text{ m}} @@ 250 marks read
+  </pre>
+  <p data-pid="25cf44">Light does the same for a surface too soft or too fine to touch. In the 1970s, a laser mapped the shape of a surface from the light it sent back, and another measured how fast a stream flowed from the light scattered by specks drifting in it, where a probe put in the stream would have changed the flow it was meant to read.</p>
+  <p data-pid="c4bc63">Contact-free technique: <b>where a feeler would wear, slip, dent, burn or disturb what it measures, send something across the gap, a field, light or sound, and read what the part does to it, so that the part and the gauge never touch.</b> <a href="r05eng9.html">5·eng9</a> kept parts from disturbing each other; here the gauge is kept from disturbing the part.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·eng8.1.1</span><span class="ph understand">understand</span>Why does a feeler that touches a part give a worse reading than a gauge that never touches it, and what must a contact-free gauge read in place of the touch?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17eng82">
+  <h2 class="sthead"><span class="stno">17eng82</span>Read by a Field: Fix the Fall, Then Take Logs</h2>
+  <p data-pid="6bd149">In the 1930s, a railway relay held two coils in balance, and an iron plate passing near upset the balance. In the 1960s, a hand near a plate changed the plate’s pull on charge and detuned a small oscillator, and a lift door sensed an obstacle the same way before touching it. In the 1980s, a probe that drives a changing field into metal read the eddy currents it stirred there. Every one of these readings grows weaker as the gap grows.</p>
+  <p data-pid="af5b84">Over a gauge’s working range, the reading often falls close to the way 17j1’s quantities fall: by equal factors in equal steps of gap. From here on, the <i>fall length</i> is the gap over which the reading falls by a factor of e. Mike calibrates his gauge on two known gaps; by 17h4, two measurements fix an exponential by their ratio. Then any reading gives the gap through 17c’s logs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s gauge, two known gaps">
+R = R_0\,e^{-g/s} @@ s is the fall length
+g = 1:\ R = 600;\ \ g = 3:\ R = 150 @@ gaps in mm
+\tfrac{600}{150} = e^{2/s} @@ the ratio (17h4)
+s = \tfrac{2}{\ln 4} \approx 1.44 \text{ mm} @@ take logs (17c)
+g = 1 + s \ln \tfrac{600}{R} @@ any reading, back to a gap
+\htmlClass{new}{R = 300:\ g = 1 + \tfrac{2 \ln 2}{\ln 4} = 2 \text{ mm}} @@ halfway in logs
+  </pre>
+  <p data-pid="2ccafa">From here on, a <i>calibration curve</i> is the rule, fixed on known gaps, that turns a reading into a gap. The fall’s slope is minus the reading over the fall length (17e’s exp is its own slope), so the reading changes most per millimetre close in, and the gauge is sharpest there.</p>
+  <p data-pid="1335ff">Field technique: <b>a gauge that reads a gap by a field the part disturbs gives a reading that falls smoothly as the gap grows, often by equal factors in equal steps; fix that fall from readings at two known gaps, read any gap back through logs, and expect the sharpest reading where the gap is smallest.</b> <a href="r09phys3.html">9·phys3</a> turned an instrument’s reading into a number; this curve is the same move on a curved scale.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·eng8.2.1</span><span class="ph understand">understand</span>Why are two readings at known gaps enough to calibrate a gauge whose reading falls by equal factors in equal steps of gap, and why is such a gauge sharpest close in?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17eng83">
+  <h2 class="sthead"><span class="stno">17eng83</span>Read by Sound or Light</h2>
+  <p data-pid="d29188">In the 1930s, a bore too deep for calipers was sized by looking down it with a telescope carrying a marked scale. In the 1970s, a part’s size was read from where a laser beam fell on a pair of sensors, much faster than a touching gauge. In the 1960s, a traffic signal timed the echo of a pulse of sound off a vehicle, listening only in a window of time where a vehicle’s echo could arrive.</p>
+  <p data-pid="f39f08">Sound reads a thickness from one side. Terry’s gauge sends a click of sound into a steel pipe wall and times its echo from the inner face. As in <a href="r13eng2.html">13·eng2</a>’s delay technique, the delay times the speed is the path there and back, so half of it is the wall.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s pipe wall">
+\text{wall} = \tfrac{v\,t}{2} @@ there and back
+\htmlClass{new}{\tfrac{5900 \times 3.4 \times 10^{-6}}{2} \approx 10 \text{ mm}} @@ v in m/s, t in s (13n)
+  </pre>
+  <p data-pid="0be9b6">Sound must usually be passed into the part through a film of gel or water. In the 1980s, a field was made to shake the metal itself, so the part became its own source of sound and no film was needed; in the 1990s, a sound probe slid in on a guided sleeve checked a weld buried deep inside a bundle of tubes.</p>
+  <p data-pid="c8c06c">Echo technique: <b>to read a distance or a thickness from one side without touching, send light or sound and time or place what comes back: a delay times the known speed, halved, is the distance; a spot’s place on a pair of sensors is a position; and listening only in the window where a true return can arrive shuts out stray ones.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·eng8.3.1</span><span class="ph understand">understand</span>Why is the delay of an echo halved before it gives a distance, and what does listening only in a window of time add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17eng84">
+  <h2 class="sthead"><span class="stno">17eng84</span>The Price, and Where It Climbs</h2>
+  <p data-pid="ccb591">Each method sees only some things. An eddy current gauge reads only metal that carries current; a plate that senses by charge reads whatever fills the gap, damp air included; light needs a surface that sends it back; sound needs a path into the part. In the 1990s, a sensor of direct current was wrapped in a magnetic shield because fields from nearby wires changed its reading, and a coin tester was made to follow its own peak because the peak drifted with warmth.</p>
+  <p data-pid="214442">The reach is short as well. Mike’s reading falls by equal factors, but the noise in his gauge stays the same, so beyond some gap the reading is lost in the noise. Doubling the drive doubles every reading, and by 17c that adds only the fall length times the log of 2 to the reach.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s gauge, noise of 10">
+R_0 e^{-g/s} = \text{noise} @@ the edge of the reach
+g = s \ln \tfrac{R_0}{\text{noise}} @@ take logs (17c)
+1.44 \ln \tfrac{1200}{10} \approx 6.9 \text{ mm} @@ R0 = 1200
+\htmlClass{new}{1.44 \ln 2 \approx 1 \text{ mm more}} @@ for double the drive
+  </pre>
+  <p data-pid="d400a0">Price technique: <b>a gauge that never touches pays for it in what it can see and how far it reaches: each method reads only the materials and surfaces that change its field, light or sound, stray fields and drift must be shielded or followed, and because the reading falls by equal factors, multiplying the drive adds only a fixed step to the reach.</b> How fast such a gauge must look is <a href="r13eng4.html">13·eng4</a>’s question, and a leak read without opening a pipe is <a href="r05eng15.html">5·eng15</a>’s. Why a field falls off as it does waits for the field rungs; 28·eng and 28·eng2 carry the same principle into heating from inside and driving through a wall.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·eng8.4.1</span><span class="ph understand">understand</span>What does a contact-free gauge give up in return for never touching, and why does multiplying its drive add so little to its reach?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17eng85">
+  <h2 class="sthead"><span class="stno">17eng85</span>Moves to Watch Out For</h2>
+  <p data-pid="f1cc7b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a wheel on a moving strand gives its true length}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the wheel slips; count marks read past a fixed point instead (17eng81)
+\text{one reading at a known gap calibrates the gauge}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; two known gaps are needed to fix both the start and the fall length (17eng82)
+\text{read the gap from a straight scale on the reading}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the reading falls by equal factors, so the gap is read back through logs (17eng82)
+\text{the echo’s delay times the speed is the thickness}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; that is the path there and back; halve it (17eng83)
+\text{an eddy current gauge reads any material}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it reads only material that carries current (17eng84)
+\text{double the drive to double the reach}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it adds only the fall length times the log of two (17eng84)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·eng8.5.1</span><span class="ph understand">understand</span>Which move above reads a gap from a reading that falls by equal factors as if it fell by equal steps, and how should the gap be read back instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·eng8.6.1</span><span class="tagq">do</span>Choose readings at two known gaps for a gauge whose reading falls by equal factors in equal steps; find its fall length, then the gap that gives a reading of your choosing.</div>
+  <div class="chq"><span class="chid">17·eng8.6.2</span><span class="tagq">make</span>Make up a contact-free gauge for a part that is moving, hot or sealed: say what crosses the gap, what the part does to it, and how you would calibrate it.</div>
+  <div class="chq"><span class="chid">17·eng8.6.3</span><span class="tagq">converse</span>A gauge that never touches the part cannot wear it. Decide whether a gauge that never wears the part can never disturb what it measures, and give a reason.</div>
+  <div class="chq"><span class="chid">17·eng8.6.4</span><span class="tagq">edge</span>Say what happens to a contact-free gauge’s sharpness as the gap shrinks toward nothing, and as it grows toward the edge of its reach.</div>
+  <div class="chq"><span class="chid">17·eng8.6.5</span><span class="tagq">open</span>A field, light and sound each read some materials and miss others. Say how you would choose among them for a new part, and what you would test before trusting the choice.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17eng7.html">← 17·eng7 · why does a rocket drop its stages?</a><a href="r17eng9.html">17·eng9 · why does a rope around a post hold a ship? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f94094">Measuring without contact is <b>non-contact measurement</b>, and on finished parts <b>non-destructive testing</b>. A switch that senses a near object is a <b>proximity sensor</b>: by eddy currents an <b>inductive sensor</b> or <b>eddy current testing</b> probe, by charge a <b>capacitive sensor</b>; a magnet sweeping past a coil is <b>electromagnetic induction</b>, and a sensor that reads a field directly is a <b>Hall effect sensor</b>. Marks written and read downstream are <b>non-contact length measurement</b>. The fall length is the <b>decay length</b> or <b>characteristic length</b>, and the rule from reading to gap is a <b>calibration curve</b>. The echo gauge is an <b>ultrasonic thickness gauge</b>, part of <b>ultrasonic testing</b>, and the film of gel is a <b>couplant</b>; sound made in the metal by a field comes from an <b>electromagnetic acoustic transducer</b>. Light scattered by drifting specks gives <b>laser Doppler velocimetry</b>; the laser size check is a <b>laser micrometer</b>, and the window of listening is <b>time gating</b>. Stray fields are kept out by <b>magnetic shielding</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="7a46f3">Cases from patent records, most from the United States patent office’s own Gazette, by grant year; each rests on that one record, so each is not yet revisited: signals worked by a passing train by magneto-electricity (1871); a double-coil inductor relay (1932); a device for examining the diameter of bores (1935); apparatus for measuring wire (1952); capacitance operated electronic control (1960); proximity detector circuitry for lift doors (1965); an ultrasonic vehicle detection system (1967); a phase sensing laser contour mapper (1970); a laser dimension comparator (1975); a laser Doppler velocimeter (1975); apparatus for generating and detecting an electromagnetic ultrasonic wave (1981); a supply circuit for an eddy current probe (1985); ultrasonic testing of a circular weld inside a tube bundle (1991); coin discrimination apparatus (1992); magnetic shielding for a direct current sensor (1992) (not yet revisited). Older roots: eddy currents named after Léon Foucault, 1851, and induction found by Michael Faraday, 1831 (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

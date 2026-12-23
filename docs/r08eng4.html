@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8·eng4 · How Do We Make Something Slip on Purpose?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r08eng3.html">← 8·eng3 why does a switch need two set points?</a><a href="r08logi.html">next: 8·logi how full can the lorries be? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">8·eng4 · engineering</span></div>
+  <h1>How Do We Make Something Slip on Purpose?</h1>
+  <p data-pid="72f170">How do we make something slip on purpose? A saw’s feed rolls meet a knot, a tiller’s blades meet a stone, a mower’s bar meets a stump: a drive built solid passes the whole shock on and something breaks. Inventors from the 1890s to the 1990s met this with one move: join the parts by friction pressed to a chosen force. Below that force the joint drives as if solid; above it the joint slides, turns the excess into heat, and grips again when the shock has passed. This page is one part of a design principle: make friction work for us, instead of only fighting it. It builds the limit with 8g’s inequalities, 5j’s ratios and <a href="r05eng2.html">5·eng2</a>’s push times arm and push times path; <a href="r01eng.html">1·eng</a>’s set value and <a href="r08eng3.html">8·eng3</a>’s band come back as a force that is set by a spring.</p>
+  <p class="gesture" data-pid="3a537b">Find the largest push the joint must pass in normal work and the smallest push that would harm what lies after it. Set the joint’s slipping force between the two, by the press force on its faces, and allow for the grip of the faces drifting. Then ask where the heat of each slip goes, and whether the joint should grip again by itself or be put back by hand.</p>
+</header>
+
+<section class="class step" data-step="8eng41">
+  <h2 class="sthead"><span class="stno">8eng41</span>Hold Below a Limit, Slip Above It</h2>
+  <p data-pid="e7121a">Claire clamps a wooden block between two pads, pressed together by a spring, and pulls on the block. A gentle pull does nothing: the pads hold it. Pull harder, and at one force the block starts to slide and keeps sliding with that same drag. From here on, the <i>press force</i> is the force squeezing the faces together, the <i>grip ratio</i> is the most drag one pair of faces can give over the press force on them, and the <i>slip limit</i> is the grip ratio times the press force times the number of rubbing pairs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s block, made-up teaching values">
+S = g \times P \times n @@ slip limit
+g = 0.4,\ P = 100 \text{ N},\ n = 2 @@ two pads
+S = 0.4 \times 100 \times 2 = 80 \text{ N} @@ ratio times force (5j)
+50 \le 80:\ \text{holds} @@ pull at or under S
+\htmlClass{new}{120 > 80:\ \text{slides, drag } 80 \text{ N}} @@ pull over S
+  </pre>
+  <p data-pid="d22550">Below the limit the drag rises to match the pull exactly, so the block does not move. Above it the drag stops rising: the joint passes only the limit, and the rest of the pull goes into speeding the block. So a slipping joint is a cap on the force it passes. The cap is set by the press force, which a spring holds steady.</p>
+  <p data-pid="48afbd">A saw-machine of 1895 drove its feed rolls through slipping friction clutches, so the feed pushed the work up to a set force and no harder. A rack for calculating machines of 1931 held each set value by a ratchet and let an overload pass by a friction slip. And a joint kept always slipping passes its limit and nothing else: a multistylus facsimile recorder of 1944 drove its winder a little too fast through a slip, so the strip was pulled at one steady tension whatever the roll’s size, and a tension device for loom shuttles of 1950 squeezed the thread between sprung pads, so the drag was set by the spring and not by the speed.</p>
+  <p data-pid="ccba69">Slip-limit technique: <b>a friction joint holds while the push across it is at most the grip ratio times the press force times the number of rubbing pairs, and slides above that, passing only the limit; so a spring that sets the press force sets the largest force the joint can pass, and a joint kept always slipping passes exactly that force.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng4.1.1</span><span class="ph understand">understand</span>Why does a friction joint pass no more than its slip limit once it slides, and what part of the joint sets that limit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng42">
+  <h2 class="sthead"><span class="stno">8eng42</span>Slip Clutches, Torque Limiters and a Pin That Shears</h2>
+  <p data-pid="76fd24">Evita’s garden tiller turns its blades through a pair of friction plates pressed by a spring. In loose soil the blades need a modest push at the plates; a stone that jams them would need a push the gears cannot stand. The plates must pass the first and slip before the second. For a turning drive, read each push at the plates’ own radius, by <a href="r05eng2.html">5·eng2</a>’s push times arm (5eng21).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s tiller, at the plates">
+W < S < B @@ work, limit, break (8g)
+W = 150 \text{ N},\ B = 600 \text{ N} @@ 
+S = 0.3 \times P \times 2 = 0.6\,P @@ grip ratio, two pairs
+150 < 0.6\,P < 600 @@ 
+\htmlClass{new}{250 < P < 1000:\ P = 500 \text{ N},\ S = 300 \text{ N}} @@ divide through by 0.6 (8g1)
+  </pre>
+  <p data-pid="0c9cd1">From here on, a <i>slip limiter</i> is a friction joint in a drive, pressed by a spring so its slip limit sits above the work and below the harm. The working push never reaches the limit, so in normal work the limiter drives as if solid; a jam reaches it, and the limiter slips and spares the drive. When the jam clears it grips again by itself.</p>
+  <p data-pid="8e2a8b">The patents use it wherever a drive can meet something that will not move. An intermittent propelling device of 1911 pressed shoes out against a drum with a ring spring, so the drive took up without shock and slipped past its limit. A wheel trenching machine of 1947 shared its drive between two sides through a torque limiter, so shocks slipped. A rotary cutterhead for cultivators of 1954 slipped at a set torque when it met a fixed object. A model aircraft of 1962 coupled its drive by a grip that slipped at a limit. Electrically worked vehicle windows of 1973 capped the closing force by a slip clutch, so nothing could be trapped. A hoist of 1985 and a chain hoist of 1992 passed their power through a set slip coupling, so neither could lift too much.</p>
+  <p data-pid="eb1086">A pin made to shear at a set force does the same job once: the drive runs solid until the pin breaks, and then must be stopped and the pin replaced. It is cheaper and its limit does not drift, but it does not grip again.</p>
+  <p data-pid="7e6375">Slip-limiter technique: <b>put a spring-pressed friction joint in a drive and set its press force so the slip limit lies above the largest working push and below the smallest harmful one, each read at the faces; it then drives as if solid in normal work, slips on a jam, and grips again when the jam clears; a shear pin gives the same cap once.</b> It is <a href="r01eng.html">1·eng</a>’s act-past-a-set-value, built from a spring and two faces.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng4.2.1</span><span class="ph understand">understand</span>Between which two pushes must a slip limiter’s limit be set, and what does it do that a pin made to shear at the same force does not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng43">
+  <h2 class="sthead"><span class="stno">8eng43</span>Give Way and Come Back, or Soak the Shock</h2>
+  <p data-pid="21e735">Jean’s boat lies against a pier. A plain rubber fender squeezes when a wave throws the boat in, and then throws it back out just as hard. A boat fender and brake of 1974 made the fender rub as it squeezed, so the blow was turned into heat instead of being handed back. The work a slipping joint soaks up is its drag times how far it slides, <a href="r05eng2.html">5·eng2</a>’s push times path.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s fender, made-up teaching values">
+\text{soaked} = S \times \text{slide} @@ push times path (5eng21)
+400 \text{ N} \times 0.15 \text{ m} @@ 
+\htmlClass{new}{= 60 \text{ J turned to heat}} @@ not handed back
+  </pre>
+  <p data-pid="0261d5">From here on, a <i>rub damper</i> is a friction joint placed so that each swing or blow must slide it, soaking that swing’s energy as heat. A railway draft gear of 1948 added wedged rubbing shoes so the stroke ground away the blow a spring alone would return; a mechanism of 1954 put a rubber spring in a row with friction shoes, soft to start and lossy to finish; a spring group of 1957 carried its own rubbing member inside, and a damper between spring leaves of 1969 let a leaf spring rub on itself. A side bearing of 1964 held a steady rub on a railway truck so its swinging died away, and a trailer sway control of 1979 put friction at the towing joint.</p>
+  <p data-pid="3d325d">The same joint can let a mount give way and come back. A suction-dredger of 1912 held its tool down through a member that gave way above a set force, so the tool met a lump without breaking. A mower mounting of 1953 held its bar by a spring clamp that let go past a set force, so it swung back unbroken from an obstacle; a break away mirror bracket of 1985 used slipping plates to survive a knock. A frame for roof support of 1963 let its joints slip at a set friction, so it yielded as the ground moved and still held.</p>
+  <p data-pid="894c73">Give-way technique: <b>a friction joint set to slip at a chosen force lets a mount give way before it breaks and be put back after, and a joint that must slide at every swing or blow soaks the drag times the slide as heat instead of handing it back as a spring does; set the force by the press, and the slide by the room the motion allows.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng4.3.1</span><span class="ph understand">understand</span>Why does a rubbing joint calm a swing that a spring alone would hand back, and what two things set how much energy it soaks up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng44">
+  <h2 class="sthead"><span class="stno">8eng44</span>The Price: Heat, Wear and a Drifting Limit</h2>
+  <p data-pid="9d59c9">Every slip makes heat, and the faces wear. A limiter that slips for long, or often, grows hot, and its grip ratio changes with heat, wet, oil and wear. So a limit worked out from one grip ratio is really a stretch of limits. Evita checks the tiller’s plates for grip ratios from dry and new to damp and worn:</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s plates, P = 500 N, two pairs">
+0.25 \le g \le 0.4 @@ the drift
+250 \le S \le 400 @@ times 1000 N (8g)
+150 < 250:\ \text{never slips at work} @@ lowest S above W
+\htmlClass{new}{400 < 600:\ \text{always slips before harm}} @@ highest S below B
+  </pre>
+  <p data-pid="c5691d">The rule of the second footing becomes a rule about the ends of the stretch: the lowest limit must stay above the working push, and the highest below the harm. If the drift is too wide for the gap between them, no press force serves, and the designer must narrow the drift with better faces or widen the gap. A tensioning mechanism for loom warp beams of 1952 split its brake’s rubbing face into segments, because a whole face chattered and gave an uneven drag.</p>
+  <p data-pid="2014c9">Price technique: <b>a slipping joint turns every slip into heat and wear, and its grip ratio drifts with heat, wet, oil and wear, so its limit is a stretch, not a value; choose the press force so the lowest limit in that stretch stays above the working push and the highest stays below the harm, and give the heat somewhere to go.</b> Where it climbs: a coupling whose slip is set by a magnetic field, as in a particle clutch of 1966 whose grip was set by a current, needs no worn faces and is 28·eng2; a car’s clutch plates are 9·auto; grip that grows with the load is 24·eng5 and a wedge that holds itself is 21·eng11; friction made to drive and to join are <a href="r05eng19.html">5·eng19</a> and <a href="r05eng20.html">5·eng20</a>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng4.4.1</span><span class="ph understand">understand</span>Why is the slip limit of a real friction joint a stretch rather than one value, and how must the press force be chosen to allow for it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng45">
+  <h2 class="sthead"><span class="stno">8eng45</span>Moves to Watch Out For</h2>
+  <p data-pid="488366">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the joint passes the whole pull}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; once it slides it passes only the slip limit (8eng41)
+\text{set the limit just under the work}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it slips in normal work; the limit must lie above the working push (8eng42)
+\text{press harder to protect the drive}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a harder press raises the limit toward the harm; protection needs it lower (8eng42)
+\text{a stiffer spring to calm a swing}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a spring hands the swing back; a rub soaks it as heat (8eng43)
+\text{one grip ratio, one limit}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the grip drifts with heat, wet and wear; the limit is a stretch (8eng44)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng4.5.1</span><span class="ph understand">understand</span>Which move above expects more press force to protect a drive better, and which way does a harder press move the slip limit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">8·eng4.6.1</span><span class="tagq">do</span>Find a joint at home or in a tool that is meant to slip, such as a ratchet that clicks, a reel’s drag or a lid that slips when overtightened. Say what sets its limit and what it protects.</div>
+  <div class="chq"><span class="chid">8·eng4.6.2</span><span class="tagq">make</span>Make up a drive with a working push and a harmful push. Choose a grip ratio and a number of rubbing pairs, and find the press forces that put the slip limit between them.</div>
+  <div class="chq"><span class="chid">8·eng4.6.3</span><span class="tagq">converse</span>A slip limiter that never slips in normal work is set above the working push. Decide whether a limiter set above the working push is sure never to slip in normal work, and give a reason.</div>
+  <div class="chq"><span class="chid">8·eng4.6.4</span><span class="tagq">edge</span>Say what happens to a slipping joint’s protection as the drift of its grip ratio grows until it fills the whole gap between work and harm.</div>
+  <div class="chq"><span class="chid">8·eng4.6.5</span><span class="tagq">open</span>Pick a place where a part breaks because it is held too rigidly. Say where a joint set to slip could go, what force it should slip at, and where its heat would go.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r08eng3.html">← 8·eng3 · why does a switch need two set points?</a><a href="r08logi.html">8·logi · how full can the lorries be? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c10a45">The grip ratio is the <b>coefficient of friction</b>, the press force the <b>normal force</b>, and the rule that drag is at most the coefficient times the normal force is <b>Coulomb friction</b> or <b>Amontons’ laws</b>; the drag while sliding is <b>kinetic friction</b>, and the most before sliding is <b>static friction</b>. A slip limiter is a <b>slip clutch</b>, <b>friction clutch</b>, <b>torque limiter</b> or <b>overload clutch</b>; a pin made to shear is a <b>shear pin</b>; a joint kept always slipping to hold a tension is a <b>slip drive</b> or <b>friction tensioner</b>. A rub damper is a <b>friction damper</b>, <b>Coulomb damper</b> or <b>snubber</b>, in railway couplings the <b>draft gear</b>; a mount that gives way and is put back is a <b>breakaway</b> mount, and a steering column that slides to soak a blow is an <b>energy-absorbing steering column</b>. Jerky sliding of faces whose grip at rest exceeds their grip sliding is <b>stick-slip</b>. A clutch whose grip is set by a field is a <b>magnetic particle clutch</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c24e0a">The worked cases come from a sweep of United States patents sorted by why each change works; the year is the grant year in the patent office’s own <i>Official Gazette</i>, and the sweep’s case lines do not carry the inventors’ names. Limit: saw-machine (1895); rack controlling means for calculating machines (1931); multistylus facsimile recorder (1944); tension for loom shuttles (1950). Limiter: intermittent propelling device (1911); wheel trenching machine (1947); rotary cutterhead for motor cultivators (1954); model aircraft (1962); arrangement for electrically actuated windows of vehicles (1973); hoist (1985); chain hoist with integral safety device (1992). Give way and soak: suction-dredger (1912); railway draft gear friction shock absorbing mechanism (1948); mower mounting (1953); combined rubber and friction shock absorbing mechanism for railway cars (1954); package spring group and snubber (1957); frame for mine roof support (1963); railway truck side bearing (1964); damper between spring leaves (1969); boat fender and brake (1974); trailer sway control (1979); break away mirror bracket (1985). Price: tensioning mechanism for loom warp beams (1952); liquid-cooled magnetizable particle clutch (1966). Each rests on the Gazette alone (not yet revisited). Landmarks of the same rule: Leonardo da Vinci noted in his notebooks that friction does not depend on the area of contact; Guillaume Amontons stated the rule that drag goes as the press force in 1699; Charles-Augustin de Coulomb tested it and separated friction at rest from friction sliding in 1785 (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>
