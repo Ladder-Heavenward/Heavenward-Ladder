@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·eng31 · How Does a Field Steer a Body?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05eng30.html">← 5·eng30 how do we tell what a machine is doing when we cannot watch it?</a><a href="r05eng32.html">next: 5·eng32 how is a field led where it is needed? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">5·eng31 · engineering</span></div>
+  <h1>How Does a Field Steer a Body?</h1>
+  <p data-pid="74c832">How does a field steer a body? A rubbed balloon lifts scraps of paper off a table, and a magnet pulls a pin across it, though nothing touches either. Whatever carries charge or iron is pushed by an invisible field, and the push can be made far larger than the body’s weight. So a field can do a hand’s work on bodies too small, too many or too hot to hold: charged drops of paint curl round to coat the back of a railing, charged dust is pulled out of a chimney’s smoke onto plates, a magnet lifts iron out of a stream of rock or rubbish. This page is the first of thirteen on one question, how do we make fields work for us. It works the push as charge times field strength, with 5j’s ratios and units and 5g’s equations, and puts each push beside the body’s weight. It goes with <a href="r05eng18.html">5·eng18</a>, where a field carries power across a gap, and <a href="r05chme12.html">5·chme12</a>, where ores are sorted by magnet and charge.</p>
+  <p class="gesture" data-pid="adf31d">Ask what the body carries that a field can grip: a charge, or iron. Then find the field strength where the body is, multiply to get the push, and set it beside the body’s weight and the drag of the air or water that carries it. If the push wins, lay the field so its lines run from where the body is to where you want it.</p>
+</header>
+
+<section class="class step" data-step="5eng311">
+  <h2 class="sthead"><span class="stno">5eng311</span>The Push Is Charge Times Field</h2>
+  <p data-pid="db874f">Sarah rubs a balloon on her jumper and holds it over scraps of paper. The scraps jump up and cling. The balloon now carries a charge, and round any charge there is a region where other charges are pushed or pulled. From here on, a <i>field</i> is that region, and the <i>field strength</i> at a place is the push on each unit of charge put there. The unit of charge is the coulomb; a nanocoulomb is a billionth of one.</p>
+  <p data-pid="0f1855">Between two flat metal plates with a voltage across them, the field is nearly the same everywhere, and its strength is the voltage divided by the gap, in volts per metre. A body carrying a charge between them is pushed by its charge times the field strength. With the charge in nanocoulombs and the field in kilovolts per metre, the push comes out in micronewtons, millionths of a newton (5j).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a paint drop near a spray gun, made-up teaching values">
+E = \tfrac{60 \text{ kV}}{0.3 \text{ m}} = 200 \tfrac{\text{kV}}{\text{m}} @@ field strength
+F = q \times E = 1 \text{ nC} \times 200 \tfrac{\text{kV}}{\text{m}} @@ the push
+F = 200 \ \mu\text{N} @@ 
+\text{weight of 1 mg} \approx 10 \ \mu\text{N} @@ about 10 N per kg
+\htmlClass{new}{\tfrac{200}{10} = 20 \text{ times its weight}} @@ push over weight (5j)
+  </pre>
+  <p data-pid="3149df">Double the charge or double the field and the push doubles: it is in direct proportion to each (5j3). The ratio of push to weight is what decides whether the field steers: at twenty times its weight the drop goes where the field sends it, and gravity barely bends its path. A drop of twice the size carrying twice the charge has the same ratio, so what matters is the charge each milligram carries.</p>
+  <p data-pid="4e1fa5">A magnet grips iron the same way, without touching, and its pull grows with the amount of iron and with the field strength where the iron is; footing 4 uses it. Why a field can push with nothing in between is the question <a href="r05eng18.html">5·eng18</a> starts from, and 24·eng4 holds a body up by such a push.</p>
+  <p data-pid="353ad7">Field-push technique: <b>a body that carries charge is pushed by its charge times the field strength where it is, and a field between plates has a strength equal to the voltage over the gap; put the push beside the body’s weight, and where the ratio is large the field, not gravity, sets the path.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng31.1.1</span><span class="ph understand">understand</span>What two quantities set the push of a field on a charged body, and why is the ratio of that push to the body’s weight the number that decides whether the field steers it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng312">
+  <h2 class="sthead"><span class="stno">5eng312</span>Charge the Paint, Earth the Part</h2>
+  <p data-pid="46564d">Joy paints an iron garden railing with a spray gun. Sprayed plainly, most of the mist drifts past the thin bars and settles on the grass. Then she borrows a gun that charges every drop as it leaves, and clips a wire from the railing to the earth. Now the field runs from the gun to the railing, and the drops follow it. Drops that miss the front of a bar are pulled round to its back. From here on, <i>charged spraying</i> is giving the drops a charge and the part the other side of the field.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s railing, made-up teaching values">
+\text{paint on the bars} = 2 \text{ L} @@ one coat
+\text{plain: } 2 \div \tfrac{40}{100} = 5 \text{ L} @@ 40 of 100 land
+\text{charged: } 2 \div \tfrac{80}{100} = 2.5 \text{ L} @@ 80 of 100 land
+\htmlClass{new}{\tfrac{5}{2.5} = 2} @@ half the paint bought
+  </pre>
+  <p data-pid="871855">The paint bought is the paint needed divided by the share that lands, so raising the share from two fifths to four fifths halves the paint and the mist. The pull wraps round thin parts and edges, where field lines crowd. It fails in a deep inside corner or a box: there the field is weak, so the drops pile on the rims and leave the inside thin.</p>
+  <p data-pid="2e1ec4">A dry powder is charged the same way, held by its charge until it is baked into a coat. An electrical precipitation apparatus patented in 1956 made a cloud of coating particles, charged it and made the object the other pole, so the field carried the coating on. An electrostatic printing apparatus of 1974 put a matching electrode behind a curved surface that would not pass charge, so the field and the deposit spread evenly over it. An electrostatic paint spray apparatus of 1980 threw the paint from a fast spinning head and wrapped the head in a curtain of air, so its own mist could not foul it. A coating patented in 1990 was made to be sprayed charged with little solvent, so more landed and less escaped.</p>
+  <p data-pid="a5ea68">Charged-spray technique: <b>charge the drops or the powder as they leave the gun and put the part on the other side of the field, so they follow the field lines onto the part, round edges and onto the back; the stuff bought is the coat needed over the share that lands, and a deep hollow, where the field is weak, coats poorly.</b> 21·inde5 counts the share that lands on a real line (21inde54).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng31.2.1</span><span class="ph understand">understand</span>Why does charging the drops and earthing the part raise the share of spray that lands, and where on a part does the method do worst?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng313">
+  <h2 class="sthead"><span class="stno">5eng313</span>Charge the Dust, Catch It on Plates</h2>
+  <p data-pid="98c658">Terry’s workshop stove sends its smoke up a flue. In a dust catcher the smoke passes slowly between two rows of earthed metal plates. Down the middle runs a thin wire at a high voltage, so fine that the air round it glows faintly and sprays charge onto every passing grain. The charged grains are pushed sideways across the stream to the plates and stick. From here on, a <i>charge catcher</i> is a passage where dust is charged and pulled to plates.</p>
+  <p data-pid="2c7117">A grain is caught only if it reaches a plate before the gas carries it out of the far end. It drifts sideways at a steady speed set by its push against the drag of the gas, and must cross at most half the gap. The time to cross, times the gas speed, is the length of plate it needs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s catcher, made-up teaching values">
+\text{half gap} = 0.15 \text{ m} @@ 
+\text{drift} = 0.05 \tfrac{\text{m}}{\text{s}} @@ sideways
+\tfrac{0.15 \text{ m}}{0.05 \text{ m/s}} = 3 \text{ s} @@ time to reach a plate
+\htmlClass{new}{1.5 \tfrac{\text{m}}{\text{s}} \times 3 \text{ s} = 4.5 \text{ m}} @@ plate length needed
+  </pre>
+  <p data-pid="6b3e43">Halve the gas speed and the plates may be half as long; give the grains twice the drift, by a stronger field or more charge, and the same. The plates are rapped from time to time so the dust falls into a hopper below. A smaller grain drifts more slowly, so the plates must be long enough for the slowest grain that matters.</p>
+  <p data-pid="2e197e">An apparatus for recovery of gas-suspended solids, patented in 1952, charged and caught the dust in a furnace’s waste gas, so metal was got back and the air left cleaner. A precipitator of 1957 made its collecting plates also a moving store of heat, so dust and heat were both recovered. A spray condenser of 1969 used a cloud of charged water drops as its cold surface and steered them by a field, so no large cold wall was needed. A method of 1990 treated the gas so the dust took charge better and more was caught.</p>
+  <p data-pid="796748">Charge-catch technique: <b>charge the dust as it passes between earthed plates and let the field drive it sideways; a grain is caught if the time to drift across half the gap, times the gas speed, is no more than the plate length, so slow the gas, strengthen the drift or lengthen the plates until the slowest grain that matters is caught.</b> 9·chme10 and 8·chme16 put the catcher in a works.</p>
+  <!--gfig 5eng313--><div class="gfigs" data-gfig="5eng313" data-story="[[&quot;Terry’s smoke passes between two rows of earthed plates at 1.5 metres a second, and a thin wire down the middle sprays charge onto every grain.&quot;, []], [&quot;The plates are the field’s other side: a charged grain is pushed sideways toward them.&quot;, [&quot;gold&quot;, &quot;~earthed plate&quot;, &quot;~charging wire&quot;]], [&quot;A grain drifts across at 0.05 m/s and must cross half the gap, 0.15 m: that takes 0.15 ÷ 0.05 = 3 seconds.&quot;, [&quot;teal&quot;]], [&quot;In those 3 seconds the gas carries it 1.5 × 3 = 4.5 m along, so the plates must be 4.5 m long.&quot;, [&quot;~caught at 4.5 m&quot;]], [&quot;A grain that drifts half as fast needs twice the length. These plates are too short for it, so the slowest grain that matters sets the length.&quot;, [&quot;ember&quot;, &quot;~slower grain escapes&quot;]]]"><svg class="gfig" viewBox="0 0 420 262" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="a side view of a dust catcher, along the passage in metres from 0 to 6 and across in metres from 0 to 0.3. Two gold earthed plates run along the top and bottom from 0 to 4.5 metres, with a dotted charging wire down the middle at 0.15. Gas flows to the right at 1.5 metres a second. A teal grain starts at the middle and drifts at 0.05 metres a second, reaching the top plate in 3 seconds, at 4.5 metres along, where it is caught. An ember dashed grain that drifts half as fast, made-up, has crossed only half way by the end of the plates and escapes."><line x1="52" x2="392" y1="190.6" y2="190.6" style="stroke:var(--ink);stroke-width:1"/><line x1="52.0" x2="52.0" y1="190.6" y2="194.6" style="stroke:var(--ink);stroke-width:1"/><text x="52.0" y="205.6" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0</text><line x1="137.0" x2="137.0" y1="190.6" y2="194.6" style="stroke:var(--ink);stroke-width:1"/><text x="137.0" y="205.6" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">1.5</text><line x1="222.0" x2="222.0" y1="190.6" y2="194.6" style="stroke:var(--ink);stroke-width:1"/><text x="222.0" y="205.6" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">3</text><line x1="307.0" x2="307.0" y1="190.6" y2="194.6" style="stroke:var(--ink);stroke-width:1"/><text x="307.0" y="205.6" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">4.5</text><line x1="392.0" x2="392.0" y1="190.6" y2="194.6" style="stroke:var(--ink);stroke-width:1"/><text x="392.0" y="205.6" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">6</text><line x1="52" x2="392" y1="190.6" y2="190.6" style="stroke:var(--grid);stroke-width:.7"/><text x="48" y="194.6" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0</text><line x1="52" x2="392" y1="120.0" y2="120.0" style="stroke:var(--grid);stroke-width:.7"/><text x="48" y="124.0" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.15</text><line x1="52" x2="392" y1="49.4" y2="49.4" style="stroke:var(--grid);stroke-width:.7"/><text x="48" y="53.4" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.3</text><line x1="52.0" y1="49.4" x2="307.0" y2="49.4" style="stroke:var(--gold);stroke-width:4"/><line x1="52.0" y1="190.6" x2="307.0" y2="190.6" style="stroke:var(--gold);stroke-width:4"/><line x1="52.0" y1="120.0" x2="307.0" y2="120.0" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:2 3"/><line x1="52.0" y1="120.0" x2="307.0" y2="49.4" style="stroke:var(--teal);stroke-width:2.4"/><circle cx="307.0" cy="49.4" r="4.5" style="fill:var(--teal)"/><line x1="52.0" y1="120.0" x2="392.0" y2="72.9" style="stroke:var(--ember);stroke-width:2;stroke-dasharray:5 4"/><circle cx="392.0" cy="72.9" r="3.5" style="fill:var(--ember)"/><text x="57.7" y="42.4" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">earthed plate</text><text x="176.7" y="134.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">charging wire</text><text x="297.3" y="42.4" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">caught at 4.5 m</text><text x="389.2" y="106.9" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">slower grain escapes</text><text x="389.2" y="119.9" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">(made-up)</text><text x="8" y="26" text-anchor="start" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">across, m</text><text x="392" y="232" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">along the passage, m</text><text x="392" y="24" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">gas 1.5 m/s →</text><text x="210.0" y="254" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">Terry’s catcher: drift 0.05 m/s across half a gap of 0.15 m</text></svg></div><!--/gfig 5eng313-->
+  <!--gwid 5eng313--><section class="pic gwid">
+    <div class="eyebrow">The picture · size Terry’s dust catcher</div>
+    <div class="panels">
+    <div class="panel"><canvas id="a59av"></canvas><div class="kn"><span class="m">gas m/s</span><input type="range" id="a59ag" min="0.5" max="3" step="0.1" value="1.5"><output id="a59ago"></output></div><div class="kn"><span class="m">drift m/s</span><input type="range" id="a59ad" min="0.01" max="0.15" step="0.005" value="0.05"><output id="a59ado"></output></div><div class="kn"><span class="m">plates m</span><input type="range" id="a59al" min="1" max="8" step="0.5" value="4.5"><output id="a59alo"></output></div><div class="cap">Gold: the earthed plates, as long as you set them. Teal: a grain’s path from the middle while it is between the plates; ember dashed if it leaves the end uncaught. Across: metres along the passage; up: metres across, half a gap of 0.15 m.</div><div class="verdict" id="a59ae"></div></div>
+  </div>
+  </section><!--/gwid 5eng313-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng31.3.1</span><span class="ph understand">understand</span>How does the time a grain takes to drift across the passage, set against the gas speed, fix the length of plate a dust catcher needs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng314">
+  <h2 class="sthead"><span class="stno">5eng314</span>Pull Out What Is Magnetic, and Where It Climbs</h2>
+  <p data-pid="4c49d0">Randy runs a belt of crushed rubbish past a magnet. Its head pulley is a drum with magnets inside. Over the drum, nails, cans and bolts cling to the belt and are carried round underneath, then fall off behind a splitter. Glass, plastic and wood fly straight off the end. From here on, a <i>magnet pulley</i> is a belt’s head drum with magnets inside that hold iron to the belt.</p>
+  <p data-pid="b2dca7">The pull on a lump of iron grows with its iron, as its weight does, so a big lump and a small one of the same iron feel the same pull for each gram. But a magnet’s field fades fast with distance, so the ratio of pull to weight is large at the belt and small a little way above it. A piece buried deep in a thick layer is never held.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s pulley, pull over weight, made-up teaching values">
+\text{on the belt: } 30 @@ held
+\text{5 cm up: } 4 @@ held
+\text{10 cm up: } \tfrac{1}{2} @@ thrown off with the rest
+\htmlClass{new}{\text{keep the layer under 10 cm}} @@ 
+  </pre>
+  <p data-pid="4c9b9d">So spread the stream thin and bring it close: the magnet works only on what it can reach. A road cleaner patented in 1956 swept a magnet low over the road, so scattered iron was picked up as it passed. A method of 1977 for getting back the material of old records loosened what was stuck to it and then sorted the rest by size and by magnet, so clean material went back into use. A spinning magnet throws aluminium, which no magnet holds, by the currents it drives inside it, as <a href="r05chme12.html">5·chme12</a> shows (5chme124, 5chme125).</p>
+  <p data-pid="7e73c0">Magnet-pull technique: <b>a magnet pulls each piece of iron in proportion to its iron, so the pull over weight is the same for big and small pieces, but it falls fast with distance; spread the stream thin and pass it close, so every piece is within the reach where pull beats weight.</b></p>
+  <p data-pid="0167be">Where it climbs: the field’s steady push here becomes a beam of charges bent by fields in 28·phys3, a body held up by a field in 24·eng4, a train floated on magnets in 21·rail2, and a recycling plant’s whole line in 21·inde4. Leading a field to where the work is, keeping it out, and switching it on and off are <a href="r05eng32.html">5·eng32</a>, <a href="r05eng33.html">5·eng33</a> and <a href="r05eng34.html">5·eng34</a>.</p>
+  <!--gfig 5eng314--><div class="gfigs" data-gfig="5eng314" data-story="[[&quot;Randy’s magnet pulley pulls each piece of iron in proportion to its iron, so pull over weight is the same for a big piece and a small one.&quot;, []], [&quot;On the belt the pull is 30 times the weight, and 5 cm up it is still 4 times: both are held.&quot;, [&quot;teal&quot;, &quot;~held&quot;]], [&quot;At 10 cm up it is only half the weight, and the piece is thrown off with the glass and wood.&quot;, [&quot;ember&quot;, &quot;~thrown off&quot;]], [&quot;Above the line the magnet wins. So the stream is spread thin, under 10 cm, and passed close.&quot;, [&quot;~pull = weight&quot;]]]"><svg class="gfig" viewBox="0 0 420 250" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="three bars of the magnet’s pull over a piece’s weight at three heights above the belt: 30 on the belt and 4 at 5 centimetres up, both teal and held, and one half at 10 centimetres up, ember, thrown off with the rest. A dashed line at 1 marks where the pull equals the weight."><line x1="52" x2="382" y1="200.0" y2="200.0" style="stroke:var(--ink);stroke-width:1"/><line x1="52" x2="382" y1="195.0" y2="195.0" style="stroke:var(--grid);stroke-width:.7"/><text x="48" y="199.0" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">1</text><line x1="52" x2="382" y1="150.0" y2="150.0" style="stroke:var(--grid);stroke-width:.7"/><text x="48" y="154.0" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">10</text><line x1="52" x2="382" y1="100.0" y2="100.0" style="stroke:var(--grid);stroke-width:.7"/><text x="48" y="104.0" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">20</text><line x1="52" x2="382" y1="50.0" y2="50.0" style="stroke:var(--grid);stroke-width:.7"/><text x="48" y="54.0" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">30</text><rect x="74.0" y="50.0" width="66.0" height="150.0" style="fill:var(--teal);fill-opacity:0.6;stroke:var(--card);stroke-width:.6"/><text x="107.0" y="45.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">30</text><rect x="184.0" y="180.0" width="66.0" height="20.0" style="fill:var(--teal);fill-opacity:0.6;stroke:var(--card);stroke-width:.6"/><text x="217.0" y="175.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">4</text><rect x="294.0" y="197.5" width="66.0" height="2.5" style="fill:var(--ember);fill-opacity:0.6;stroke:var(--card);stroke-width:.6"/><text x="327.0" y="175.5" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">0.5</text><line x1="52" x2="382" y1="195.0" y2="195.0" style="stroke:var(--ink);stroke-width:1;stroke-dasharray:5 3"/><text x="376.5" y="189.0" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">pull = weight</text><text x="107.0" y="215.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">on the belt</text><text x="217.0" y="215.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">5 cm up</text><text x="327.0" y="215.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">10 cm up</text><text x="217.0" y="155.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">held</text><text x="327.0" y="155.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">thrown off</text><text x="8" y="20" text-anchor="start" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">pull over weight</text><text x="210.0" y="242" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">Randy’s pulley, made-up teaching values: keep the layer under 10 cm</text></svg></div><!--/gfig 5eng314-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng31.4.1</span><span class="ph understand">understand</span>Why does a magnet pull a big and a small piece of the same iron equally for their weight, and why must the stream it sorts be spread thin?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng315">
+  <h2 class="sthead"><span class="stno">5eng315</span>Moves to Watch Out For</h2>
+  <p data-pid="56730b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{more voltage, same push, if the gap grows too}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; field strength is voltage over gap, so a wider gap undoes a higher voltage (5eng311)
+\text{charge the part, leave the drops plain}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the drops must carry charge for the field to push them (5eng312)
+\text{charged spray into a deep box}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the field is weak inside a hollow, so the paint piles on the rims (5eng312)
+\text{faster gas, same plates}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; grains reach the plate only if drift time times gas speed fits the plate length (5eng313)
+\text{a thick bed past a strong magnet}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the pull fades with distance, so deep pieces pass; spread the stream thin (5eng314)
+\text{take the aluminium out by magnet first}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a plain magnet holds iron only; take the iron first, then throw the other metals (5eng314)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng31.5.1</span><span class="ph understand">understand</span>Which move above forgets that a field fades or weakens with distance or in a hollow, and which footings say so?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·eng31.6.1</span><span class="tagq">do</span>Choose a voltage, a gap and a charge, work out the push on a charged body between two plates, and compare it with the body’s weight.</div>
+  <div class="chq"><span class="chid">5·eng31.6.2</span><span class="tagq">make</span>Make up a gas speed, a gap and a drift speed for a dust catcher, and find the shortest plates that catch every grain.</div>
+  <div class="chq"><span class="chid">5·eng31.6.3</span><span class="tagq">converse</span>A field pushes a charged body hard yet the body still falls. Say what must be true of its push compared with its weight, and what you would change.</div>
+  <div class="chq"><span class="chid">5·eng31.6.4</span><span class="tagq">edge</span>Say what a field does to a body that carries no charge and no iron, and what happens to charged spray aimed into a closed box.</div>
+  <div class="chq"><span class="chid">5·eng31.6.5</span><span class="tagq">open</span>Look round your home for a place where dust, drops or bits of metal go where they are not wanted, and say how a field might steer them somewhere better.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05eng30.html">← 5·eng30 · how do we tell what a machine is doing when we cannot watch it?</a><a href="r05eng32.html">5·eng32 · how is a field led where it is needed? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6e9176">A field is an <b>electric field</b> or a <b>magnetic field</b>; the field strength is the <b>electric field strength</b>, in <b>volts per metre</b> or <b>newtons per coulomb</b>, and the push is the <b>electrostatic force</b> or <b>Coulomb force</b>, F = qE; a field between plates is a <b>uniform field</b>. Charged spraying is <b>electrostatic spray painting</b>, and with powder <b>electrostatic powder coating</b>; the coat on the back is <b>wrap-around</b>; the weak field in a hollow is the <b>Faraday cage effect</b>; the share that lands is <b>transfer efficiency</b>. A charge catcher is an <b>electrostatic precipitator</b>; the glowing wire makes a <b>corona discharge</b>; the sideways speed is the <b>migration velocity</b> or <b>drift velocity</b>; rapping the plates is <b>rapping</b>. A magnet pulley is a <b>magnetic head pulley</b> in <b>magnetic separation</b>, a magnet hung over a belt an <b>overband magnet</b>, and the spinning magnet an <b>eddy current separator</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="665aa3">Charles-Augustin de Coulomb measured the push between charges in 1785, and Michael Faraday pictured the field as lines in the 1830s and 1840s. Oliver Lodge cleared smoke with charge in the 1880s, and Frederick Gardner Cottrell patented the electrostatic precipitator in 1907 (not yet revisited). Harold Ransburg developed electrostatic spray painting in the United States in the 1940s, and powder was sprayed charged from the 1960s (not yet revisited). Magnetic separation of iron ore was tried at scale in the 1880s and 1890s, Thomas Edison among others (not yet revisited). The worked cases come from a sweep of United States patents read by grant year from the Official Gazette, each resting on that one record, so each is not yet revisited: apparatus for recovery of gas-suspended solids (1952); electrical precipitation apparatus (1956); electro-magnetic road cleaner (1956); combination electrostatic precipitator and heat conserving device (1957); electrically charged spray-condenser for recovering water distillate (1969); electrostatic printing apparatus having improved counter-electrode (1974); method for recovering material from the centers of phonograph records (1977); electrostatic paint spray apparatus having rotary spray head with an air seal (1980); polymerizable composition for electrostatic spraying (1990); removal of particulate matter from combustion gas streams (1990).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<!--gwjs 5eng313--><script>
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const P=plane($('a59av'),{x:[-0.3,8.3],y:[-0.06,0.36],grid:0,labels:false,aspect:0.5,draw:P=>{ const g=+$('a59ag').value, d=+$('a59ad').value, L=+$('a59al').value;
+  for(let x=0;x<=8;x+=1){ P.line(x,-0.01,x,0.31,'--grid',0.7); P.text(String(x),x,-0.05,'--muted','center',11); }
+  P.line(0,0,L,0,'--gold',5); P.line(0,0.3,L,0.3,'--gold',5); P.line(0,0.15,L,0.15,'--muted',1,[2,3]);
+  const t=0.15/d, need=g*t;
+  if(need<=L){ P.line(0,0.15,need,0.3,'--teal',2.6); P.dot(need,0.3,'--teal',5); }
+  else { const y=0.15+d*L/g; P.line(0,0.15,L,y,'--teal',2.6); const x2=8.2, y2=Math.min(0.3,0.15+d*x2/g); P.line(L,y,x2,y2,'--ember',2,[5,4]); }
+  P.text('gas '+f(g,1)+' m/s →',8.2,0.33,'--ink','right',12);
+  $('a59ago').textContent=f(g,1); $('a59ado').textContent=f(d,3); $('a59alo').textContent=f(L,1);
+  let s='Half the gap ÷ drift = 0.15 ÷ '+f(d,3)+' = '+f(t,1)+' s to reach a plate; the gas carries it '+f(g,1)+' × '+f(t,1)+' = '+f(need,2)+' m in that time. ';
+  s+= need<=L ? 'The plates are '+f(L,1)+' m: caught, with '+f(L-need,2)+' m to spare.' : 'The plates are only '+f(L,1)+' m: the grain escapes. Slow the gas, strengthen the drift or lengthen the plates.';
+  $('a59ae').textContent=s; }});
+['a59ag','a59ad','a59al'].forEach(id=>$(id).oninput=()=>P.redraw()); P.redraw();
+})();
+</script><!--/gwjs 5eng313-->
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8·eng12 · How Does a Field Hold a Memory?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r08eng11.html">← 8·eng11 how is harm made hard to happen?</a><a href="r08logi.html">next: 8·logi how full can the lorries be? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">8·eng12 · engineering</span></div>
+  <h1>How Does a Field Hold a Memory?</h1>
+  <p data-pid="5a82e0">How does a field hold a memory? A screwdriver stroked along a magnet goes on picking up screws after the magnet is gone. A tape keeps a song for years in a drawer. A computer of the 1960s kept its numbers in tiny iron rings that did not forget when it was switched off. Each keeps a one or a zero with no power at all. Sort two centuries of patents by why each change works, and one move recurs from the 1930s to the 1980s: use a material whose magnetism flips only when a push passes a set value, one way to set it and the other way to clear it, and keeps its state in between. This page builds the move with 8g’s inequalities and 8h’s bands, and goes with <a href="r08eng3.html">8·eng3</a>’s two set points and <a href="r04eng11.html">4·eng11</a>’s rows and columns. It is one of thirteen pages that ask how we make fields work for us; its neighbours here are <a href="r05eng32.html">5·eng32</a> on leading a field, <a href="r05eng34.html">5·eng34</a> on switching a magnet, and 13·eng12 on how motion makes a current.</p>
+  <p class="gesture" data-pid="567185">Ask what push sets the state and what push clears it, and check that every stray push the part will meet lies between them. Then ask how one part is chosen among many, how a state is read without losing it, and what each flip costs in time and heat.</p>
+</header>
+
+<section class="class step" data-step="8eng121">
+  <h2 class="sthead"><span class="stno">8eng121</span>Two Set Points in the Iron</h2>
+  <p data-pid="658cf7">Mike strokes a steel screwdriver along a magnet, and afterwards the screwdriver picks up screws: the magnet has gone, but the steel stays magnetised. He holds a soft iron nail to the same magnet, and it picks up a screw too, but drops it the moment the magnet is taken away. The steel kept a state; the nail did not.</p>
+  <p data-pid="9f20a9">To see the steel’s rule, Mike threads a wire through a small ring of the same hard steel and sends a current along it. The current’s field pushes round the ring. From here on, the <i>push</i> is that current, with a sign: plus for one way round, minus for the other. Past a set push the ring’s magnetism turns to point along it, and stays so when the current stops; to turn it back, the push must pass the same size the other way. From here on, that size is the ring’s <i>flip value</i> c.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s ring, flip value 4 A, made-up teaching values">
+I \ge 4:\ \text{set, a one} @@ points round one way
+I \le -4:\ \text{cleared, a zero} @@ points round the other
+\htmlClass{new}{|I| < 4:\ \text{keeps what it had}} @@ the hold band (8h)
+  </pre>
+  <p data-pid="cb7810">This is <a href="r08eng3.html">8·eng3</a>’s switch with two set points (8eng32), and the ring is two-way stable like its bowed spring (8eng33), only here the iron itself does the holding. A push inside the band leaves no mark, so the ring’s state is a record of the last push that went past a set point. Nothing has to flow to keep it. From here on, a <i>field memory</i> is a part whose magnetism keeps either of two states with no power.</p>
+  <p data-pid="0f0a56">The width of the band decides the job. Steel for memories and for lasting magnets has a wide band, so the stray pushes of daily life cannot flip it. Soft iron for cores that must follow a current has a narrow band, so it forgets as soon as the push stops: that is what <a href="r05eng34.html">5·eng34</a>’s switched magnets and <a href="r05eng32.html">5·eng32</a>’s field paths want.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a stray push of 1 A, made-up">
+|1| < 4 @@ hard steel: kept
+\htmlClass{new}{|1| \ge 0.1} @@ soft iron, c = 0.1: flipped
+  </pre>
+  <p data-pid="55b88c">Two-set-point technique: <b>a material whose magnetism turns one way only when the push passes +c and back only when it passes −c keeps its state for every push with |push| &lt; c, so it holds a one or a zero with no power; choose a wide band, a hard material, to remember, and a narrow band, a soft one, to follow.</b></p>
+  <!--gfig 8eng121--><div class="gfigs" data-gfig="8eng121" data-story="[[&quot;Mike threads a wire through a ring of hard steel. The push is the current I, plus one way round, minus the other; the ring’s flip value is 4 A (made-up).&quot;, []], [&quot;Push past +4 A and the ring sets to a one, and it stays a one as the push falls back to nothing.&quot;, [&quot;teal&quot;, &quot;~set: I ≥ 4&quot;, &quot;~keeps a one&quot;]], [&quot;Only a push past −4 A clears it to a zero, and then it stays a zero.&quot;, [&quot;ember&quot;, &quot;~cleared&quot;, &quot;~keeps a zero&quot;]], [&quot;Between, |I| &lt; 4, the ring keeps what it had: the hold band, 8·eng3’s two set points with the iron doing the holding.&quot;, [&quot;gold&quot;, &quot;~hold band&quot;]], [&quot;A stray 1 A leaves either state alone, so the ring remembers the last push that passed a set point, with no power at all.&quot;, [&quot;~stray 1 A&quot;]]]"><svg class="gfig" viewBox="0 0 420 262" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="the state of a steel ring, one or zero, against the push I in amperes from minus 8 to 8. A gold band from minus 4 to 4 is the hold band, the absolute value of I less than 4. An ember line at zero runs from minus 8 to 4; at 4 a teal dashed arrow climbs to one: set when I is at least 4. A teal line at one runs from minus 4 to 8; at minus 4 an ember dashed arrow drops to zero: cleared when I is at most minus 4. Gold dots at a stray push of 1 ampere sit on both lines: either state is kept."><line x1="60" x2="380" y1="119.0" y2="119.0" style="stroke:var(--ink);stroke-width:1"/><line x1="60.0" x2="60.0" y1="119.0" y2="123.0" style="stroke:var(--ink);stroke-width:1"/><text x="60.0" y="134.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">-8</text><line x1="140.0" x2="140.0" y1="119.0" y2="123.0" style="stroke:var(--ink);stroke-width:1"/><text x="140.0" y="134.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">-4</text><line x1="220.0" x2="220.0" y1="119.0" y2="123.0" style="stroke:var(--ink);stroke-width:1"/><text x="220.0" y="134.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0</text><line x1="300.0" x2="300.0" y1="119.0" y2="123.0" style="stroke:var(--ink);stroke-width:1"/><text x="300.0" y="134.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">4</text><line x1="380.0" x2="380.0" y1="119.0" y2="123.0" style="stroke:var(--ink);stroke-width:1"/><text x="380.0" y="134.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">8</text><rect x="140.0" y="34.0" width="160.0" height="170.0" style="fill:var(--gold);fill-opacity:0.2;stroke:none"/><polyline points="60.0,169.0 300.0,169.0" style="fill:none;stroke:var(--ember);stroke-width:2.4"/><polyline points="140.0,69.0 380.0,69.0" style="fill:none;stroke:var(--teal);stroke-width:2.4"/><line x1="300.0" y1="169.0" x2="300.0" y2="69.0" style="stroke:var(--teal);stroke-width:2.4;stroke-dasharray:5 3"/><line x1="300.0" y1="89.0" x2="293.0" y2="97.0" style="stroke:var(--teal);stroke-width:2"/><line x1="300.0" y1="89.0" x2="307.0" y2="97.0" style="stroke:var(--teal);stroke-width:2"/><line x1="140.0" y1="69.0" x2="140.0" y2="169.0" style="stroke:var(--ember);stroke-width:2.4;stroke-dasharray:5 3"/><line x1="140.0" y1="149.0" x2="133.0" y2="141.0" style="stroke:var(--ember);stroke-width:2"/><line x1="140.0" y1="149.0" x2="147.0" y2="141.0" style="stroke:var(--ember);stroke-width:2"/><circle cx="240.0" cy="69.0" r="4.5" style="fill:var(--gold)"/><circle cx="240.0" cy="169.0" r="4.5" style="fill:var(--gold)"/><text x="220.0" y="46.5" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">hold band: |I| &lt; 4</text><text x="340.0" y="61.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">keeps a one</text><text x="100.0" y="186.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">keeps a zero</text><text x="306.0" y="104.0" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">set: I ≥ 4</text><text x="134.0" y="104.0" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">cleared: I ≤ −4</text><text x="240.0" y="186.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">stray 1 A: kept</text><text x="56" y="73.0" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">one</text><text x="56" y="173.0" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">zero</text><text x="380" y="232" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">push I, A</text><text x="210.0" y="254" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">Mike’s steel ring: flip value 4 A, made-up</text></svg></div><!--/gfig 8eng121-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng12.1.1</span><span class="ph understand">understand</span>Why does a part whose magnetism flips only past a set push one way, and back only past the same push the other way, keep a state, and which jobs want a wide band and which a narrow one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng122">
+  <h2 class="sthead"><span class="stno">8eng122</span>Half a Push From the Row, Half From the Column</h2>
+  <p data-pid="db1d0c">A core store, the working memory of many computers from the 1950s to the 1970s, is a frame of tiny rings strung on a grid of wires: each ring sits where one row wire and one column wire cross. Claire’s teaching frame has 64 rows and 64 columns, so 128 wires reach 4096 rings. That is <a href="r04eng11.html">4·eng11</a>’s grid address (4eng113): wires add, places multiply.</p>
+  <p data-pid="c80fcf">To set one ring, Claire sends half a push along its row and half along its column. Every ring on that row feels a half push, and so does every ring on that column; only the ring at the crossing feels both at once. From here on, the <i>half push</i> h is the push one wire gives. The one wire alone must not flip any ring, and the two together must.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s frame, c = 4 A, made-up">
+h < c @@ one wire alone: no flip
+2h \ge c \iff h \ge \tfrac{c}{2} @@ both wires: a flip (8g)
+\htmlClass{new}{2 \le h < 4} @@ the half pushes that work
+  </pre>
+  <p data-pid="9e97d6">Rings are never made all alike. If their flip values spread from a lowest to a highest, the half push must be below the lowest, and twice it must reach the highest. So the spread must be less than double, or no half push works.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rings from 3.5 A to 4.5 A, made-up">
+h < 3.5 \text{ and } 2h \ge 4.5 @@ every ring at once
+\htmlClass{new}{2.25 \le h < 3.5} @@ a window to aim for
+c_{\text{high}} < 2\,c_{\text{low}} @@ needed for any window
+  </pre>
+  <p data-pid="7f14ce">To read a ring, Claire drives it toward zero. If it held a one, it flips, and the sudden change gives a small pulse on a third wire threaded through every ring, the sense wire; if it held a zero, nothing happens. Why a change of field makes a pulse is 13·eng12’s. So reading empties the ring, and the store writes back every one it reads.</p>
+  <p data-pid="80be02">A multidimensional high speed magnetic element memory matrix of 1958 chose each ring by two half-currents crossing, so a large store needed no switch for each bit. A method of fabricating magnetic core arrays of 1964 seated the rings in a sheet with the links printed over it in one pass, instead of threading each by hand. A magneto-resistive readout of 1977 read a stored bit by a change in resistance instead of a flip, so reading left it in place.</p>
+  <p data-pid="6419d8">Half-push technique: <b>to pick one part of many with few wires, set each part where two wires cross and send part of the push along each: the push from one wire must lie below every part’s flip value and the pushes together must reach the highest, so half pushes work only while the highest flip value is less than double the lowest; a read that works by flipping empties the part, so it must be written back.</b></p>
+  <!--gwid 8eng122--><section class="pic gwid">
+    <div class="eyebrow">The picture · aim Claire’s half pushes</div>
+    <div class="panels">
+    <div class="panel"><canvas id="a60cv"></canvas><div class="kn"><span class="m">half push h, A</span><input type="range" id="a60ch" min="1" max="5" step="0.05" value="3"><output id="a60cho"></output></div><div class="kn"><span class="m">lowest flip value, A</span><input type="range" id="a60cl" min="2.5" max="4" step="0.1" value="3.5"><output id="a60clo"></output></div><div class="kn"><span class="m">highest flip value, A</span><input type="range" id="a60cu" min="4" max="6.5" step="0.1" value="4.5"><output id="a60cuo"></output></div><div class="cap">A corner of Claire’s frame: 25 rings, each with its own flip value between the lowest and the highest (made-up spread). The chosen ring sits where the teal row and column cross. Teal filled: the chosen ring set. Ember filled: a ring flipped by mistake. Ember ring: the chosen ring missed. Below, on the push line: gold, the spread of flip values; teal tick, one wire’s push h; ember tick, two wires’ push 2h.</div><div class="verdict" id="a60cd"></div></div>
+  </div>
+  </section><!--/gwid 8eng122-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng12.2.1</span><span class="ph understand">understand</span>Why must the push from one wire lie below every ring’s flip value while two together reach the highest, and why must a read that works by flipping be followed by a write?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng123">
+  <h2 class="sthead"><span class="stno">8eng123</span>Marks Along a Moving Surface</h2>
+  <p data-pid="5c8593">Jean records onto tape. The tape is coated with fine grains of a hard magnetic material and runs past a head: a small iron ring with a narrow gap and a coil round it. Current in the coil drives a field round the ring, and at the gap the field leaks out into the coating, past the coating’s flip value only close to the gap. Each patch of coating keeps the push it had as it left the gap. From here on, a <i>mark</i> is a stretch of coating magnetised one way.</p>
+  <p data-pid="10d288">When the current reverses, the coating leaving the gap points the other way, so a mark’s length is the tape’s speed times the time between reversals, a speed times a time as rung 5’s units allow. The gap pushes on a gap’s length of coating at once, so a mark shorter than the gap comes out smeared; this page takes as measured that a mark must be at least as long as the gap.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s tape, made-up teaching values">
+50 \tfrac{\text{mm}}{\text{s}} \times 0.001 \text{ s} = 0.05 \text{ mm} @@ one mark
+v \times t \ge g @@ the mark at least the gap
+\htmlClass{new}{t \ge \tfrac{0.002}{50} = 0.00004 \text{ s}} @@ gap 0.002 mm
+\tfrac{1}{0.00004} = 25\,000 @@ reversals a second at most
+  </pre>
+  <p data-pid="c03aa8">Two things pack marks closer: a narrower gap, and a head held closer to the coating, since a field that must cross a space spreads before it arrives. A faster surface writes more marks a second without packing them closer. A disk is the same move on a spinning surface, with the head floating just above it.</p>
+  <p data-pid="85f052">A magnetic recorder head of 1949 put a single conductor exactly where the field was needed, for a strong local field with little lag. A keyboard operated magnetic recorder of 1951 stored a message as marks of magnetism instead of punched holes, so it could be erased and the machine ran quiet. A magnetic transducer device of 1963 shaped its gap faces precisely, for finer marks. A broad band magnetic tape system of 1968 spun several heads across a slowly fed tape, so the head moved fast over the coating while the tape crept. A magnetic recording medium of 1985 laid a film one molecule thin over the coating, guarding it without holding the head away. How much tape fits a reel is 21·mech3’s, and how a disk keeps track of its files is 40·comp19’s.</p>
+  <p data-pid="7a3f6e">Moving-mark technique: <b>write a memory along a moving surface of hard magnetic material with a head whose field passes the flip value only at its gap; each mark is the surface’s speed times the time between reversals, and must be no shorter than the gap and the spacing allow, so a narrower gap and a closer head pack marks closer, and a faster surface writes more each second.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng12.3.1</span><span class="ph understand">understand</span>Why does a mark’s length follow from the surface’s speed and the time between reversals, and what sets the shortest mark a head can write?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng124">
+  <h2 class="sthead"><span class="stno">8eng124</span>Holding With No Power, the Price, and Where It Climbs</h2>
+  <p data-pid="269fc0">Randy’s garden lights are worked by a latching relay. A short pulse in one coil throws its contacts over, and a small permanent magnet holds them there; a pulse in a second coil throws them back. Between pulses no current flows. A plain relay, <a href="r07elec2.html">7·elec2</a>’s, must keep current in its coil the whole time it is held in (7elec21), and lets go when the power fails.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s relays over a day, made-up">
+2 \text{ W} \times 86\,400 \text{ s} = 172\,800 \text{ J} @@ plain relay held all day
+2 \text{ W} \times 0.05 \text{ s} \times 20 = 2 \text{ J} @@ latching: 20 pulses
+\htmlClass{new}{2 < 172\,800} @@ pay only for changes
+  </pre>
+  <p data-pid="4842cc">An automatic block signaling system for railroads of 1938 used a latching relay to change a track relay’s threshold once it had picked up, so it picked up and dropped away at different currents and stopped chattering. A magnetic recorder of 1961 moved a part between two states with a short pulse and held it with a permanent magnet, so power was spent only on changes. A polarised magnetostatic relay of 1961 made the switch itself a magnetic core whose own feedback held its state, with no contacts to wear. A bistable device of complementary transistors of 1968 shows the other road: a memory that needs power to hold, made to draw almost none at rest.</p>
+  <p data-pid="73a053">The price comes in three parts. Each flip takes time: a relay’s contacts move in thousandths of a second, a core ring flips in about a millionth. Each flip costs energy, which ends as warmth in the iron, so a part flipped very often runs warm. And a strong stray field, or enough heat, can wipe what is held.</p>
+  <p data-pid="958433">Held-state technique: <b>to keep a state through a power cut, hold it in a magnet and spend power only to change it; that wins whenever the energy of the pulses is less than the power of holding times the time held; pay for it in slow flips, heat for each flip, and a care to keep strong fields and heat away.</b> Where it climbs: why fast memory is small is 39·comp’s, and why the tiny magnets inside iron agree to point together is 42·phys2’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng12.4.1</span><span class="ph understand">understand</span>When does a memory held by a magnet use less energy than one held by a current, and what does it pay for that?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng125">
+  <h2 class="sthead"><span class="stno">8eng125</span>Moves to Watch Out For</h2>
+  <p data-pid="b9ec17">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one flip value to set and clear}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with no hold band the part follows every push and keeps nothing (8eng121)
+\text{a soft iron ring to store a bit}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; its band is too narrow; it forgets when the push stops (8eng121)
+h \ge c_{\text{low}}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; one wire alone then flips rings along its whole row (8eng122)
+\text{read a ring and move on}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; reading by flipping turns a one to a zero; write it back (8eng122)
+\text{marks shorter than the gap}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the gap pushes a gap’s length at once, so the marks smear (8eng123)
+\text{a plain relay to remember a cut}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it lets go when power fails; latch it with a magnet (8eng124)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng12.5.1</span><span class="ph understand">understand</span>Which move above leaves the store with no band between its set and clear pushes, and what does that do to what it holds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">8·eng12.6.1</span><span class="tagq">do</span>Choose a spread of flip values for the rings of a store, and find every half push that sets one ring and no other.</div>
+  <div class="chq"><span class="chid">8·eng12.6.2</span><span class="tagq">make</span>Make up a recorder: choose a surface speed and a head gap, and find the most reversals a second it can write.</div>
+  <div class="chq"><span class="chid">8·eng12.6.3</span><span class="tagq">converse</span>A part keeps its state when the power is cut. Decide whether it must have two set points, and give a reason.</div>
+  <div class="chq"><span class="chid">8·eng12.6.4</span><span class="tagq">edge</span>Say what happens to a core store as the half push is brought down to half the highest flip value, and up to the lowest.</div>
+  <div class="chq"><span class="chid">8·eng12.6.5</span><span class="tagq">open</span>Pick something at home that remembers with the power off. Say what holds its state, what changes it, and what could wipe it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r08eng11.html">← 8·eng11 · how is harm made hard to happen?</a><a href="r08logi.html">8·logi · how full can the lorries be? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="eef6f0">A magnetism that lags behind the push and keeps a state when the push is gone shows <b>magnetic hysteresis</b>; the state left with no push is <b>remanence</b>, and the push needed to undo it is the <b>coercivity</b>, here the flip value. A material with a wide band is <b>magnetically hard</b>, one with a narrow band <b>magnetically soft</b>; a field memory is <b>non-volatile magnetic storage</b>. A frame of rings chosen by two half pushes is <b>magnetic-core memory</b> with <b>coincident-current selection</b>; the half push is the <b>half-select current</b>, the third wire the <b>sense wire</b>, and a read that empties the ring a <b>destructive read</b> followed by <b>write-back</b>. A mark is a <b>magnetised domain</b> or <b>bit cell</b>; the head is a <b>magnetic recording head</b> with a <b>head gap</b>, the head’s height over the surface the <b>flying height</b> or <b>head-to-medium spacing</b>, and marks per length the <b>linear recording density</b>. A relay held by a magnet between pulses is a <b>latching relay</b> or <b>bistable relay</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="089508">The worked cases come from a sweep of United States patents read by grant year from the patent office’s own <i>Official Gazette</i>; each rests on that one record, and the sweep’s case lines do not carry the inventors’ names, so each is not yet revisited: automatic block signaling system for railroads, US 2,125,243 (1938); magnetic recorder head, US 2,479,308 (1949); keyboard operated magnetic recorder, US 2,560,474 (1951); multidimensional high speed magnetic element memory matrix (1958); magnetic recorder, US 3,002,670, number as read from a doubtful scan (1961); polarised magnetostatic relay (1961); magnetic transducer device, US 3,098,126 (1963); method of fabricating magnetic core arrays, US 3,162,931 (1964); bistable device employing transistors of complementary types, US 3,392,290 (1968); broad band magnetic tape system, US 3,392,234 (1968); magneto-resistive readout of a cross-tie wall memory system, US 4,034,359 (1977); magnetic recording medium, US 4,565,734 (1985). Older roots: James Alfred Ewing named hysteresis in the 1880s (not yet revisited); Valdemar Poulsen recorded sound on steel wire in 1898 (not yet revisited); An Wang and Jay Forrester worked out core memory around 1949 to 1951, Forrester with coincident-current selection (not yet revisited); IBM sold the first disk drive, in the RAMAC, in 1956 (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<!--gwjs 8eng122--><script>
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const rng=s=>{ s=s>>>0; return ()=>{ s=(s*1664525+1013904223)>>>0; return (s+0.5)/4294967296; }; };
+const R=rng(60); const U=[]; for(let i=0;i<5;i++){ U.push([]); for(let j=0;j<5;j++) U[i].push(R()); }
+U[2][2]=1;
+const P=plane($('a60cv'),{x:[0,10.4],y:[-1.9,6.4],grid:0,labels:false,aspect:0.8,draw:P=>{ const h=+$('a60ch').value, cl=+$('a60cl').value, cu=+$('a60cu').value;
+  const X=i=>2.4+i*1.4, Y=j=>1.3+j*1.1;
+  for(let k=0;k<5;k++){ P.line(1.6,Y(k),8.8,Y(k),k===2?'--teal':'--grid',k===2?2.2:1); P.line(X(k),0.6,X(k),6.0,k===2?'--teal':'--grid',k===2?2.2:1); }
+  let stray=0, hit=false;
+  for(let i=0;i<5;i++) for(let j=0;j<5;j++){ const c=cl+(cu-cl)*U[i][j], push=(i===2?h:0)+(j===2?h:0), fl=push>=c;
+    if(i===2&&j===2){ hit=fl; if(fl) P.circle(X(i),Y(j),0.36,'--teal',2.4,'--teal'); else P.circle(X(i),Y(j),0.36,'--ember',3); }
+    else if(fl){ stray++; P.circle(X(i),Y(j),0.3,'--ember',2,'--ember'); }
+    else P.circle(X(i),Y(j),0.3,'--muted',1.6); }
+  P.text('row',9.0,Y(2)-0.12,'--teal','left',12); P.text('column',X(2),6.15,'--teal','center',12);
+  const y0=-0.6; P.line(0.3,y0,10.1,y0,'--muted',1.3);
+  P.ctx.globalAlpha=0.35; P.poly([[0.3+cl*0.98,y0-0.25],[0.3+cu*0.98,y0-0.25],[0.3+cu*0.98,y0+0.25],[0.3+cl*0.98,y0+0.25]],null,'--gold',1,true); P.ctx.globalAlpha=1;
+  for(let v=0;v<=10;v+=2){ P.line(0.3+v*0.98,y0-0.12,0.3+v*0.98,y0+0.12,'--muted',1); P.text(String(v),0.3+v*0.98,y0-0.75,'--muted','center',11); }
+  const xh=0.3+Math.min(h,10)*0.98, x2=0.3+Math.min(2*h,10)*0.98;
+  P.line(xh,y0-0.35,xh,y0+0.35,'--teal',3); P.text('h',xh,y0+0.5,'--teal','center',12);
+  P.line(x2,y0-0.35,x2,y0+0.35,'--ember',3); P.text('2h',x2,y0+0.5,'--ember','center',12);
+  P.text('push, A',10.1,y0+0.5,'--muted','right',11);
+  $('a60cho').textContent=f(h,2); $('a60clo').textContent=f(cl,1); $('a60cuo').textContent=f(cu,1);
+  const lo=cu/2, ok=lo<cl;
+  let s='One wire gives h = '+f(h,2)+' A; two give 2h = '+f(2*h,2)+' A. ';
+  if(!hit&&stray) s+='The chosen ring is missed and '+stray+' other ring'+(stray>1?'s flip':' flips')+' by mistake. ';
+  else if(!hit) s+='2h is below the chosen ring’s flip value: it is missed. ';
+  else if(stray) s+='The chosen ring is set, but h reaches some rings on its row or column: '+stray+' flip'+(stray>1?'':'s')+' by mistake. ';
+  else s+='The chosen ring is set and no other flips. ';
+  s+= ok?'For every ring at once you need '+f(lo,2)+' ≤ h < '+f(cl,1)+' A.':'No half push works: the highest, '+f(cu,1)+', is not less than double the lowest, '+f(2*cl,1)+'.';
+  $('a60cd').textContent=s; }});
+['a60ch','a60cl','a60cu'].forEach(id=>$(id).oninput=()=>P.redraw()); P.redraw();
+})();
+</script><!--/gwjs 8eng122-->
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

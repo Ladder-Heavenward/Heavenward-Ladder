@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·eng33 · How Is a Field Kept Out?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05eng32.html">← 5·eng32 how is a field led where it is needed?</a><a href="r05eng34.html">next: 5·eng34 how is a magnet switched on and off? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">5·eng33 · engineering</span></div>
+  <h1>How Is a Field Kept Out?</h1>
+  <p data-pid="93620a">How is a field kept out? Every wire that carries a changing current sends a field round it, and every other wire nearby picks some of it up. A guitar lead hums beside a mains cable, a long sensor wire beside a motor reads a flicker that is not there, a radio buzzes near a cheap charger. The field that does work in one place is a nuisance in the next. There are three ways to keep it out: surround the thing with a closed metal screen the field cannot cross; give a magnetic field an easier iron path round it; or let the field in, but arrange two wires so that whatever one picks up the other picks up too, and read only their difference. This page is the third of thirteen on how we make fields work for us. It uses 5j’s ratios and units and inverse proportion, and goes with <a href="r05eng9.html">5·eng9</a>, which breaks the path one part disturbs another by, and <a href="r05eng24.html">5·eng24</a>, which cancels an error with a twin.</p>
+  <p class="gesture" data-pid="de04c9">Name the path the stray field takes into the wire: through the air as an electric field, as a magnetic field through the loop the wires make, or as a wave. Then choose: close a metal screen round the thing, with every hole small against the wave; lead a magnetic field round it through iron; or let both wires pick it up alike and read only the difference.</p>
+</header>
+
+<section class="class step" data-step="5eng331">
+  <h2 class="sthead"><span class="stno">5eng331</span>A Wire Picks Up What Passes It</h2>
+  <p data-pid="c8edf7">Mike runs a long thin lead from a microphone to his amplifier, laid along the floor beside the cable of a heater. The heater’s cable carries a current that turns back and forth fifty times a second. Its changing field passes through the loop his lead makes, and, just as in <a href="r05eng18.html">5·eng18</a>’s two coils, makes a small voltage in it. He hears a hum. From here on, <i>stray pickup</i> is the voltage a wire takes from a field it was not meant to share.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s lead, made-up teaching values">
+\text{voice} = 10 \text{ mV},\ \text{hum} = 2 \text{ mV} @@ 
+\tfrac{2}{10} = \tfrac{1}{5} @@ hum over voice
+\text{run beside it twice as far: } 4 \text{ mV} @@ in proportion (5j3)
+\htmlClass{new}{\tfrac{4}{10} = \tfrac{2}{5}} @@ twice as bad
+  </pre>
+  <p data-pid="7a491a">What counts is the stray pickup over the signal: a large signal shrugs off a small hum, a faint one drowns in it. The pickup grows with how long the two run side by side, how close they are, and how wide the loop of the victim’s wires is. So the first cures cost nothing: cross the cables at a right angle instead of running them together, keep them apart, and keep the two wires of each loop close.</p>
+  <p data-pid="6a0a30">Path technique: <b>a changing current sends a field into every wire near it, and the stray pickup grows with the length run side by side, the nearness and the width of the victim’s loop; judge it as pickup over signal, and first shorten, separate and narrow, as <a href="r05eng9.html">5·eng9</a> names the path and breaks it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng33.1.1</span><span class="ph understand">understand</span>What sets how much a wire picks up from a field it was not meant to share, and why is the pickup judged against the signal?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng332">
+  <h2 class="sthead"><span class="stno">5eng332</span>Close a Metal Screen</h2>
+  <p data-pid="43d805">Claire’s kitchen has a microwave oven. Its waves, which would heat anything wet nearby, are kept inside by a metal box. The door glass carries a metal sheet full of small holes, so she can see in, but the waves cannot get out. Inside a closed metal skin, charges in the metal move until they cancel any electric field that would cross it. From here on, a <i>screen</i> is a closed metal skin round a space.</p>
+  <p data-pid="532c51">A screen may have holes, for light, air or wires, only if each hole is small against the length of the wave. A wave’s length is its speed divided by how many times a second it turns, a ratio with units (5j). A common rule keeps every hole under a tenth of the wavelength; finer is better.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s oven door">
+\lambda = \tfrac{300\,000\,000 \text{ m/s}}{2\,450\,000\,000 \text{ /s}} @@ speed over turns
+\lambda \approx 0.12 \text{ m} = 120 \text{ mm} @@ one wavelength
+\tfrac{120 \text{ mm}}{10} = 12 \text{ mm} @@ a tenth
+\htmlClass{new}{\text{holes of } 2 \text{ mm: about a sixtieth}} @@ well inside
+  </pre>
+  <p data-pid="a2816b">A long slot leaks as if it were a hole as big as its length, so a seam must be closed all along, not at a few screws. A lightning protection device for cars, patented in 1975, laid a thin metal network inside a plastic body, so the new body kept the screening a steel one had given for free. A printed circuit board of 1988 printed an earthed metal cover over its tracks, so the screen was part of the board. A heating surface of 1969 buried its element under an earthed screen, so the surface was warm and safe to touch.</p>
+  <p data-pid="d3e2a3">Screen technique: <b>surround the space with a closed metal skin, so that charges in it cancel any electric field that would cross; keep every hole and every slot, measured along its longest side, small against the wavelength, the wave’s speed over its turns each second, a tenth or less.</b></p>
+  <!--gwid 5eng332--><section class="pic gwid">
+    <div class="eyebrow">The picture · check a screen’s holes</div>
+    <div class="panels">
+    <div class="panel"><canvas id="a59cv"></canvas><div class="kn"><span class="m">millions of turns a second</span><input type="range" id="a59cf" min="100" max="6000" step="50" value="2450"><output id="a59cfo"></output></div><div class="kn"><span class="m">hole mm</span><input type="range" id="a59ch" min="1" max="100" step="1" value="2"><output id="a59cho"></output></div><div class="cap">Teal: one wavelength, speed over turns each second, in mm. Gold mark: a tenth of it, the largest hole the rule allows. Ember: your hole, drawn to the same scale.</div><div class="verdict" id="a59cd"></div></div>
+  </div>
+  </section><!--/gwid 5eng332-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng33.2.1</span><span class="ph understand">understand</span>Why does a closed metal skin keep an electric field out, and how small must its holes be?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng333">
+  <h2 class="sthead"><span class="stno">5eng333</span>Lead a Magnetic Field Round</h2>
+  <p data-pid="fead99">Randy’s small compass sits on a bench beside a power supply, whose transformer spreads a steady and slowly changing magnetic field. A copper box round the compass does nothing: a slow magnetic field passes through thin copper. But a box of soft iron does. The field is not stopped; as in <a href="r05eng32.html">5·eng32</a>, a field takes the easier path, and the iron walls are a path a thousand times easier than the air inside. From here on, a <i>field shell</i> is a closed shell of soft iron that leads a magnetic field round what it holds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s shell, made-up teaching values">
+\text{air lengths: shell } 1,\ \text{inside } 50 @@ 
+\tfrac{1}{1} : \tfrac{1}{50} = 50 : 1 @@ inverse proportion (5j3)
+\text{inside share} = \tfrac{1}{51} \approx 2\% @@ one shell
+\htmlClass{new}{\text{two shells: } \tfrac{1}{51} \times \tfrac{1}{51} \approx \tfrac{1}{2600}} @@ shares multiply
+  </pre>
+  <p data-pid="33003a">The field splits between the shell and the space inside in inverse proportion to their air lengths, so a thicker shell, of an iron that passes the field more easily, leaves less inside. Two shells, one inside the other with a gap between, multiply their shares, as stages multiply in <a href="r05eng10.html">5·eng10</a>. A shell must not fill: a strong field squeezed into thin iron fills it, and then it leads no better than air.</p>
+  <p data-pid="a0e11a">A welding apparatus of 1969 sent a beam of charged particles along a path that a stray field would bend, so it wrapped the path in a magnetic shield with only a small hole for the beam, and the beam stayed on line. Watches made to run beside strong magnets carry a soft iron inner case for the same reason.</p>
+  <p data-pid="e0504b">Field-shell technique: <b>a magnetic field cannot be stopped but can be led round: enclose the space in a shell of soft iron, so the field splits between shell and inside in inverse proportion to their air lengths and almost all of it goes round; nest shells to multiply the shares, and keep the iron thick enough not to fill.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng33.3.1</span><span class="ph understand">understand</span>Why does a magnetic shell lead a field round instead of blocking it, and why do two nested shells do so much better than one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng334">
+  <h2 class="sthead"><span class="stno">5eng334</span>Cancel Instead of Block, and Where It Climbs</h2>
+  <p data-pid="57df9b">Jean’s microphone lead has no screen at all, yet it does not hum. Its two wires are twisted round each other, and the amplifier reads only the difference between them. The microphone drives the voice onto one wire up and the other down, while a stray field pushes both the same way, since they lie almost in the same place. From here on, a <i>balanced pair</i> is two wires that carry the signal as equal and opposite halves and are read by their difference.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s lead, made-up teaching values">
+A = +5 + 2 = 7 \text{ mV} @@ voice up, hum
+B = -5 + 2 = -3 \text{ mV} @@ voice down, same hum
+\htmlClass{new}{A - B = 10 \text{ mV}} @@ the hum cancels
+\text{if } B \text{ took } 1.9\!: \ 0.1 \text{ mV left} @@ only as good as the match
+  </pre>
+  <p data-pid="42fb56">This is <a href="r05eng24.html">5·eng24</a>’s twin: what both wires suffer alike drops out of the difference. The twist keeps them alike. Each half twist swaps which wire is nearer the source, and each little loop between twists takes its pickup the opposite way to the next, so neighbouring loops cancel. The cancelling is only as good as the match between the two wires, so they are made and laid as alike as possible.</p>
+  <p data-pid="b0af4d">Telephone repeater equipment of 1921 joined a listener to a balanced line through a coil that kept it balanced, so the line still rejected what both wires picked up. A balun of 1965 joined a balanced line to an unbalanced one through a coil on a ferrite core, and a telephone line circuit of 1981 turned a balanced line into one wire with a difference amplifier, so the pickup was left behind at the join.</p>
+  <p data-pid="eca63a">Balanced-pair technique: <b>send the signal as equal and opposite halves on two wires kept alike, by twisting them together, and read only their difference; whatever a stray field pushes into both alike cancels, and it cancels only as well as the two wires match.</b></p>
+  <p data-pid="d503a1">Where it climbs: shaping a signal by its frequencies, so a filter blocks a hum and passes the rest, is 32·eng2’s, and 26·elec7 builds the filter from coils and capacitors; headphones that cancel noise by adding its opposite are 32·elec; why a slow magnetic field passes copper and a fast one does not comes with 26·elec4 and the wave annexes. Leading a field where it is wanted is <a href="r05eng32.html">5·eng32</a>, and making waves add where we want them is 32·eng7.</p>
+  <!--gfig 5eng334--><div class="gfigs" data-gfig="5eng334" data-story="[[&quot;Jean’s microphone drives the voice up on one wire and down on the other; a stray field pushes the same hum into both.&quot;, []], [&quot;Wire A carries +5 of voice and 2 of hum: 7 mV.&quot;, [&quot;~A = 7&quot;, &quot;~voice +5&quot;]], [&quot;Wire B carries −5 of voice and the same 2 of hum: −3 mV.&quot;, [&quot;~B = −3&quot;, &quot;~voice −5&quot;]], [&quot;The amplifier reads the difference: 7 − (−3) = 10. The voice doubles and the hum, the same in both, drops out.&quot;, [&quot;~A − B = 10&quot;, &quot;~hum 0&quot;]]]"><svg class="gfig" viewBox="0 0 420 262" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="three bars in millivolts. Wire A: teal voice plus 5 with ember hum 2 on top, 7 in all. Wire B: teal voice minus 5 below the line and the same ember hum 2 above it, minus 3 in all. Their difference, A minus B: teal voice 10 and no hum at all."><line x1="56" x2="386" y1="145.0" y2="145.0" style="stroke:var(--ink);stroke-width:1"/><line x1="56" x2="386" y1="195.0" y2="195.0" style="stroke:var(--grid);stroke-width:.7"/><text x="52" y="199.0" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">-5</text><line x1="56" x2="386" y1="145.0" y2="145.0" style="stroke:var(--grid);stroke-width:.7"/><text x="52" y="149.0" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0</text><line x1="56" x2="386" y1="95.0" y2="95.0" style="stroke:var(--grid);stroke-width:.7"/><text x="52" y="99.0" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">5</text><line x1="56" x2="386" y1="45.0" y2="45.0" style="stroke:var(--grid);stroke-width:.7"/><text x="52" y="49.0" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">10</text><rect x="83.5" y="95.0" width="55.0" height="50.0" style="fill:var(--teal);fill-opacity:0.55;stroke:var(--card);stroke-width:.8"/><rect x="83.5" y="75.0" width="55.0" height="20.0" style="fill:var(--ember);fill-opacity:0.55;stroke:var(--card);stroke-width:.8"/><rect x="193.5" y="145.0" width="55.0" height="50.0" style="fill:var(--teal);fill-opacity:0.55;stroke:var(--card);stroke-width:.8"/><rect x="193.5" y="125.0" width="55.0" height="20.0" style="fill:var(--ember);fill-opacity:0.55;stroke:var(--card);stroke-width:.8"/><rect x="303.5" y="45.0" width="55.0" height="100.0" style="fill:var(--teal);fill-opacity:0.55;stroke:var(--card);stroke-width:.8"/><circle cx="111.0" cy="75.0" r="4" style="fill:var(--ink)"/><circle cx="221.0" cy="175.0" r="4" style="fill:var(--ink)"/><circle cx="331.0" cy="45.0" r="4" style="fill:var(--ink)"/><text x="111.0" y="68.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">A = 7</text><text x="197.0" y="179.0" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">B = −3</text><text x="331.0" y="38.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">A − B = 10</text><text x="111.0" y="124.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">voice +5</text><text x="221.0" y="162.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">voice −5</text><text x="331.0" y="99.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">voice 10</text><text x="144.0" y="89.0" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">hum 2</text><text x="254.0" y="139.0" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">hum 2</text><text x="331.0" y="165.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">hum 0</text><text x="111.0" y="209.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">wire A</text><text x="221.0" y="209.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">wire B</text><text x="331.0" y="209.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">difference</text><text x="8" y="20" text-anchor="start" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">mV</text><text x="210.0" y="254" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">Jean’s lead, made-up teaching values: the hum drops out</text></svg></div><!--/gfig 5eng334-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng33.4.1</span><span class="ph understand">understand</span>Why does reading the difference between two matched wires cancel what a stray field pushes into both, and what limits how well it cancels?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5eng335">
+  <h2 class="sthead"><span class="stno">5eng335</span>Moves to Watch Out For</h2>
+  <p data-pid="469696">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{run signal and power cables together}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; pickup grows with the length run side by side; cross them or keep them apart (5eng331)
+\text{a screen with one long open seam}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a slot leaks like a hole as long as itself (5eng332)
+\text{a copper box against a slow magnetic field}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; slow magnetic fields pass copper; lead them round with iron (5eng333)
+\text{a thin iron shell in a very strong field}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; thin iron fills and then leads no better than air (5eng333)
+\text{balanced pair, one wire twice as long}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the pickups must match for the difference to cancel them (5eng334)
+\text{screen first, then separate the cables}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; shorten, separate and narrow first; they cost nothing (5eng331)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·eng33.5.1</span><span class="ph understand">understand</span>Which move above leaves a path open for a stray field, and which footing closes it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·eng33.6.1</span><span class="tagq">do</span>Choose a wave’s speed and how many times a second it turns, find its wavelength, and give the largest hole a screen for it should have.</div>
+  <div class="chq"><span class="chid">5·eng33.6.2</span><span class="tagq">make</span>Make up the air lengths of a magnetic shell and the space inside it, and find the share of the field left inside with one shell and with two.</div>
+  <div class="chq"><span class="chid">5·eng33.6.3</span><span class="tagq">converse</span>A balanced pair still hums. Say what must differ between its two wires, and how you would find which.</div>
+  <div class="chq"><span class="chid">5·eng33.6.4</span><span class="tagq">edge</span>Say what a balanced pair does to a signal that arrives on both wires alike, and what a screen does when its holes are as large as the wave.</div>
+  <div class="chq"><span class="chid">5·eng33.6.5</span><span class="tagq">open</span>Find a cable at home that hums, buzzes or flickers, and say whether a screen, an iron shell, separating it or a balanced pair would cure it, and why.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05eng32.html">← 5·eng32 · how is a field led where it is needed?</a><a href="r05eng34.html">5·eng34 · how is a magnet switched on and off? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="cd8876">Stray pickup is <b>electromagnetic interference</b>, by <b>capacitive coupling</b> or <b>inductive coupling</b>, and the hum at the mains turning rate is <b>mains hum</b>; the ratio of signal to pickup is the <b>signal-to-noise ratio</b>. A screen is an <b>electromagnetic shield</b> or <b>Faraday cage</b>; the small-hole rule is often given as a tenth or a twentieth of the <b>wavelength</b>, λ = v / f, and the door of a microwave oven is the best known example. A field shell is <b>magnetic shielding</b>, often of <b>mu-metal</b>, a nickel-iron alloy, and nested shells are <b>multilayer shielding</b>; a watch with an inner iron case is an <b>antimagnetic watch</b>. A balanced pair is a <b>balanced line</b> or <b>differential signalling</b>, twisted, a <b>twisted pair</b>; what it rejects is <b>common-mode</b> pickup, read by a <b>differential amplifier</b>; a coil joining balanced to unbalanced is a <b>balun</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="64ad90">Michael Faraday showed in 1836 that charge sits on the outside of a closed conductor and none is felt inside (not yet revisited). Alexander Graham Bell patented twisting the two wires of a telephone line in 1881, and telephone lines were run as balanced pairs from then on (not yet revisited). Mu-metal was made for screening undersea telegraph cables in Britain in 1923 (not yet revisited). The worked cases come from a sweep of United States patents read by grant year from the Official Gazette, each resting on that one record, so each is not yet revisited: telephone repeater equipment (1921); impedance matching balun employing a ferrite core (1965); heating surface with an earthed screen (1969); welding apparatus for a beam of charged particles with a magnetic shield (1969); lightning protection device for automobiles (1975); telephone line circuit (1981); printed circuit board capable of preventing electromagnetic interference (1988).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<!--gwjs 5eng332--><script>
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const P=plane($('a59cv'),{x:[-0.04,1.04],y:[0,1],grid:0,labels:false,aspect:0.42,draw:P=>{ const fM=+$('a59cf').value, h=+$('a59ch').value;
+  const lam=300000/fM, S=Math.max(lam,h)*1.0, X=v=>v/S;
+  P.line(0,0.62,X(lam),0.62,'--teal',6); P.text('one wavelength '+f(lam,0)+' mm',0,0.76,'--ink','left',12);
+  P.line(X(lam/10),0.5,X(lam/10),0.74,'--gold',2.5); P.text('a tenth: '+f(lam/10,1),X(lam/10)+0.01,0.44,'--gold','left',12);
+  P.line(0,0.22,X(h),0.22,'--ember',6); P.text('hole '+f(h,0)+' mm',0,0.06,'--ink','left',12);
+  $('a59cfo').textContent=f(fM,0); $('a59cho').textContent=f(h,0);
+  const r=lam/h;
+  $('a59cd').textContent='300 000 000 m/s ÷ '+f(fM,0)+' million a second = '+f(lam,0)+' mm. The hole is 1/'+f(r,0)+' of a wavelength: '+(h<=lam/10?'under a tenth, so the screen keeps the wave out.':'more than a tenth, so the wave leaks through. Make the holes smaller.'); }});
+['a59cf','a59ch'].forEach(id=>$(id).oninput=()=>P.redraw()); P.redraw();
+})();
+</script><!--/gwjs 5eng332-->
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

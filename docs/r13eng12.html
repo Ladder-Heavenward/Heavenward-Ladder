@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13·eng12 · How Does Motion Make a Current?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r13eng11.html">← 13·eng11 how should control loops be arranged?</a><a href="r13concl.html">next: 13·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">13·eng12 · engineering</span></div>
+  <h1>How Does Motion Make a Current?</h1>
+  <p data-pid="be2fc2">How does motion make a current? A bicycle lamp lights from the turning wheel. A car charges its battery from a belt off the engine. An old car’s magneto makes its sparks with no battery at all. A train slows on a wet rail with magnets that never touch it. Each turns motion into a current, or a current back into a drag on the motion. Sort two centuries of patents by why each change works, and one move recurs from the 1850s to the 1970s: change how much of a magnet’s field passes through a coil, and the coil gets a voltage as large as the rate of that change times its turns; and the current it drives pushes back on the motion that made it. This page builds the move with 13a’s slope as a rate and 13n’s units, and goes with <a href="r09auto2.html">9·auto2</a>’s alternator and <a href="r13rail.html">13·rail</a>’s brakes that never touch. It is one of thirteen pages that ask how we make fields work for us; <a href="r08eng12.html">8·eng12</a> holds a memory in a field, and 21·eng16 turns a shaft with one.</p>
+  <p class="gesture" data-pid="e6beed">Ask how much of the field passes through the coil, and how fast that changes: the voltage is the rate times the turns. Then ask what keeps the change going, a spin or a passing magnet, where the current goes, and what the push back costs or gives.</p>
+</header>
+
+<section class="class step" data-step="13eng121">
+  <h2 class="sthead"><span class="stno">13eng121</span>Voltage Is How Fast the Field Through the Coil Changes</h2>
+  <p data-pid="4a5913">Terry pushes a bar magnet into a coil of 200 turns joined to a meter. While the magnet moves in, the needle kicks one way; while it rests inside, the needle sits at zero; while it is pulled out, the needle kicks the other way. A magnet sitting still in the coil, however strong, gives nothing. From here on, the <i>field through the coil</i>, Φ, is how much of the magnet’s field passes through one turn, in webers, Wb.</p>
+  <p data-pid="798265">The voltage follows the slope of Φ (13a), not Φ itself: each turn gets a voltage equal to the rate Φ changes, and the turns are in a row, so their voltages add, as in 7·phys’s one path (7phys4). A weber a second is a volt (13n).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s coil, made-up teaching values">
+V = N\,\Phi^{\prime} @@ turns times the rate
+\Phi^{\prime} = \tfrac{0.002}{0.1} = 0.02 \tfrac{\text{Wb}}{\text{s}} @@ in: 0 to 0.002 Wb in 0.1 s
+200 \times 0.02 = 4 \text{ V} @@ pushing in
+\Phi^{\prime} = 0:\ V = 0 @@ resting inside
+\htmlClass{new}{200 \times \tfrac{-0.002}{0.2} = -2 \text{ V}} @@ pulled out in 0.2 s
+  </pre>
+  <p data-pid="516fc2">So the same magnet moved twice as fast gives twice the voltage, for half as long. A coil of twice the turns gives twice the voltage. A stronger magnet, more field to change, gives more. And the sign follows the direction of change, not where the magnet is.</p>
+  <p data-pid="1078cb">Rate-of-change technique: <b>a coil of N turns gets a voltage V = N Φ′, the turns times the rate at which the field through one turn changes; a steady field gives none, a faster change, more turns or a stronger field give more, and the sign follows whether the field through the coil grows or falls.</b></p>
+  <!--gfig 13eng121--><div class="gfigs" data-gfig="13eng121" data-story="[[&quot;Terry moves a bar magnet into and out of a coil of 200 turns. Top: the field through the coil. Bottom: the voltage.&quot;, []], [&quot;Pushed in, the field climbs 0.002 Wb in 0.1 s, a rate of 0.02 Wb/s.&quot;, [&quot;teal&quot;, &quot;~in 0.1 s&quot;]], [&quot;The voltage is the turns times that rate: 200 × 0.02 = 4 V.&quot;, [&quot;ember&quot;, &quot;~4 V = 200&quot;]], [&quot;Resting inside, the field is large but steady: its slope is zero, and so is the voltage.&quot;, [&quot;~resting inside&quot;, &quot;~no change&quot;]], [&quot;Pulled out more slowly, over 0.2 s, the field falls at 0.01 Wb/s: −2 V, the other sign and half the size, for twice as long.&quot;, [&quot;~out in 0.2 s&quot;, &quot;~−2 V&quot;]]]"><svg class="gfig" viewBox="0 0 420 346" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="two panels against time in seconds from 0 to 0.7. Top, teal, the field through the coil in milliwebers: 0, then rising to 2 between 0.1 and 0.2 seconds as the magnet goes in, flat at 2 while it rests inside until 0.4, then falling to 0 by 0.6 as it is pulled out. Bottom, ember, the voltage: plus 4 volts while the field rises, 200 times 0.02; zero while it rests, no change; minus 2 volts while it falls more slowly."><line x1="58" x2="378" y1="140.0" y2="140.0" style="stroke:var(--ink);stroke-width:1"/><line x1="58" x2="378" y1="58.5" y2="58.5" style="stroke:var(--grid);stroke-width:.7"/><text x="54" y="62.5" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">2</text><polyline points="58.0,140.0 103.7,140.0 149.4,58.5 240.9,58.5 332.3,140.0 378.0,140.0" style="fill:none;stroke:var(--teal);stroke-width:2.6"/><text x="120.6" y="99.3" text-anchor="end" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">in 0.1 s</text><text x="195.1" y="51.5" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">resting inside</text><text x="294.6" y="99.3" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">out in 0.2 s</text><line x1="58" x2="378" y1="300.0" y2="300.0" style="stroke:var(--ink);stroke-width:1"/><line x1="58.0" x2="58.0" y1="300.0" y2="304.0" style="stroke:var(--ink);stroke-width:1"/><text x="58.0" y="315.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0</text><line x1="103.7" x2="103.7" y1="300.0" y2="304.0" style="stroke:var(--ink);stroke-width:1"/><text x="103.7" y="315.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.1</text><line x1="149.4" x2="149.4" y1="300.0" y2="304.0" style="stroke:var(--ink);stroke-width:1"/><text x="149.4" y="315.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.2</text><line x1="195.1" x2="195.1" y1="300.0" y2="304.0" style="stroke:var(--ink);stroke-width:1"/><text x="195.1" y="315.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.3</text><line x1="240.9" x2="240.9" y1="300.0" y2="304.0" style="stroke:var(--ink);stroke-width:1"/><text x="240.9" y="315.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.4</text><line x1="286.6" x2="286.6" y1="300.0" y2="304.0" style="stroke:var(--ink);stroke-width:1"/><text x="286.6" y="315.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.5</text><line x1="332.3" x2="332.3" y1="300.0" y2="304.0" style="stroke:var(--ink);stroke-width:1"/><text x="332.3" y="315.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">0.6</text><line x1="58" x2="378" y1="286.0" y2="286.0" style="stroke:var(--grid);stroke-width:.7"/><text x="54" y="290.0" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">-2</text><line x1="58" x2="378" y1="202.0" y2="202.0" style="stroke:var(--grid);stroke-width:.7"/><text x="54" y="206.0" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">4</text><line x1="58" x2="378" y1="258.0" y2="258.0" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3"/><polyline points="58.0,258.0 103.7,258.0 103.7,202.0 149.4,202.0 149.4,258.0 240.9,258.0 240.9,286.0 332.3,286.0 332.3,258.0 378.0,258.0" style="fill:none;stroke:var(--ember);stroke-width:2.6"/><text x="155.4" y="206.0" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">4 V = 200 × 0.02</text><text x="195.1" y="251.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">no change: 0</text><text x="286.6" y="279.0" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">−2 V</text><text x="8" y="22" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">field through the coil Φ, mWb</text><text x="8" y="180" text-anchor="start" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">voltage V, volts</text><text x="378" y="322" text-anchor="end" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">time, s</text><text x="210.0" y="338" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">Terry’s coil of 200 turns: V = N Φ′, made-up</text></svg></div><!--/gfig 13eng121-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng12.1.1</span><span class="ph understand">understand</span>Why does a coil give a voltage only while the field through it changes, and which three things raise that voltage?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng122">
+  <h2 class="sthead"><span class="stno">13eng122</span>Spin a Coil, or Spin the Magnet</h2>
+  <p data-pid="6403d4">Mike’s bicycle lamp runs from a small generator rolled by the tyre. Inside it a magnet spins within a coil of 200 turns. In each half turn the field through the coil swings from 0.0003 Wb one way to 0.0003 Wb the other: a change of 0.0006 Wb. At a brisk ride the magnet spins 20 times a second, so each half turn takes a fortieth of a second. From here on, the <i>generator</i> is any machine that keeps the field through a coil changing by motion.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s lamp generator, made-up teaching values">
+\tfrac{0.0006}{0.025} = 0.024 \tfrac{\text{Wb}}{\text{s}} @@ average rate, a half turn
+200 \times 0.024 = 4.8 \text{ V} @@ average voltage, brisk
+\htmlClass{new}{5 \text{ turns a s}:\ 1.2 \text{ V}} @@ walking pace: dim
+  </pre>
+  <p data-pid="f90884">This is an average rate, the chord over a half turn (13a); within the half turn the rate rises and falls, and how it does so is rung 21’s. The voltage reverses each half turn, because the field through the coil grows and then falls. A machine that gives it so is an alternator, <a href="r09auto2.html">9·auto2</a>’s (9auto24), and six one-way valves make it flow one way (9auto25). The older way puts a switch on the shaft that swaps the coil’s two ends each half turn, so the output always runs one way. From here on, that turning switch is the <i>commutator</i>.</p>
+  <p data-pid="2eb279">An improved magneto-electric battery of 1854 fed part of its own output back to build its field from a small leftover seed, so the machine built itself up to a strength set by the iron, not by a fixed magnet. A magneto-electric machine of 1871 added many like coils staggered round the shaft, so the dips of one fell where the others were high and the sum ran nearly steady. A hoisting cradle of 1924 let the battery’s own voltage move the field tap of a generator whose output wandered with its speed. A power output accessory unit of 1972 tapped a vehicle’s alternator before its one-way valves, so the vehicle gave mains-like power with no second machine. Turning the field down to hold the voltage is 9·auto2’s regulator (9auto26).</p>
+  <p data-pid="534c19">Generator technique: <b>keep the field through a coil changing by spinning a coil in a field or a magnet inside a coil; the average voltage over a half turn is the turns times the change of field over the time of a half turn, so it grows in step with the speed, the turns and the field; the voltage reverses each half turn, and one-way valves or a commutator make it flow one way.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng12.2.1</span><span class="ph understand">understand</span>Why does a spinning generator’s voltage grow in step with its speed, and why does it reverse unless something turns it one way?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng123">
+  <h2 class="sthead"><span class="stno">13eng123</span>The Current Pushes Back</h2>
+  <p data-pid="ec3591">Randy turns the handle of a hand generator joined to a lamp. With the lamp switched off, the handle spins freely. With it on, the handle goes stiff: the current through the coil makes the coil itself a magnet, and its field pulls against the turning. From here on, the <i>push back</i> is the drag that a generator’s own current puts on the motion that drives it.</p>
+  <p data-pid="258c59">The lamp’s power is current times voltage (7phys6), and the current is the voltage over the lamp’s resistance (7phys3). That power can come only from Randy’s arm, so the drag on the handle times the handle’s speed is at least the lamp’s power, by 13·mech’s force times speed (13mech2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s generator, 12 Ω lamp, handle 0.6 m round, made-up">
+2 \tfrac{\text{turns}}{\text{s}}:\ 6 \text{ V},\ 0.5 \text{ A},\ 3 \text{ W} @@ P = VI
+F = \tfrac{3 \text{ W}}{1.2 \text{ m/s}} = 2.5 \text{ N} @@ force times speed (13mech2)
+4 \tfrac{\text{turns}}{\text{s}}:\ 12 \text{ V},\ 1 \text{ A},\ 12 \text{ W} @@ twice as fast
+\htmlClass{new}{F = \tfrac{12}{2.4} = 5 \text{ N}} @@ the drag doubles too
+  </pre>
+  <p data-pid="be7b1e">So the work comes out of whatever drives the generator: a bicycle lamp is felt in the legs, and a power station burns more fuel when more lamps are lit. The same push back makes a brake with nothing to wear. Pass a disc, or the rail itself, through a magnet’s field, and currents swirl in the metal and drag against the magnet, harder the faster it moves: <a href="r13rail.html">13·rail</a>’s swirling currents in the rail (13rail7), and <a href="r13meas2.html">13·meas2</a>’s speedometer cup (13meas22). The swirling currents in a transformer’s iron are the same push back, unwanted, and cut by <a href="r05eng27.html">5·eng27</a>’s thin sheets (5eng273); heating by them is <a href="r05eng7.html">5·eng7</a>’s.</p>
+  <p data-pid="7057ec">An electromagnetic brake of 1944 stopped a spinning machine by keeping its field on and letting it work as a generator into a load, so its own motion made the braking force, which faded as it stopped. An induction heating method of 1964 brought a small coil close to one spot, so the swirling currents heated that spot and nothing else.</p>
+  <p data-pid="ac8ecb">Push-back technique: <b>the current a generator delivers makes a drag on the motion that drives it, and the drag times the speed supplies the electrical power drawn, so more current means harder driving and no current means free turning; swirling currents in moving metal give a brake that touches nothing, whose drag grows with speed and fades to nothing at rest.</b></p>
+  <!--gwid 13eng123--><section class="pic gwid">
+    <div class="eyebrow">The picture · turn Randy’s hand generator</div>
+    <div class="panels">
+    <div class="panel"><canvas id="a60gv"></canvas><div class="kn"><span class="m">crank turns a second</span><input type="range" id="a60gn" min="0" max="5" step="0.1" value="2"><output id="a60gno"></output></div><div class="kn"><span class="m">lamp resistance, Ω</span><input type="range" id="a60gr" min="6" max="60" step="6" value="12"><output id="a60gro"></output></div><div class="cap">The generator gives 3 V for each turn a second, and the handle travels 0.6 m each turn (made-up). Teal: the drag on the handle, in newtons, against crank speed, for the lamp you choose. Gold dashed: the page’s 12 Ω lamp. The dot is your crank speed.</div><div class="verdict" id="a60gd"></div></div>
+  </div>
+  </section><!--/gwid 13eng123-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng12.3.1</span><span class="ph understand">understand</span>Why does drawing current from a generator make it harder to turn, and why does a brake made of swirling currents fade as the motion stops?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng124">
+  <h2 class="sthead"><span class="stno">13eng124</span>Reading Speed, Sparks With No Battery, and Where It Climbs</h2>
+  <p data-pid="957d6b">Joy’s lathe shows its spindle speed on a meter that is really a small generator on the spindle. Its voltage grows in step with the speed, so a voltmeter marked in turns a minute reads the speed directly. It must drive only a tiny current, or its own push back and the drop inside it would bend the reading. From here on, a <i>speed generator</i> is a generator used as a gauge.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s speed generator, made-up">
+V = k\,n,\ k = 0.002 \tfrac{\text{V}}{\text{turn a min}} @@ set once, on a known speed
+\htmlClass{new}{3 \text{ V} \div 0.002 = 1500 \tfrac{\text{turns}}{\text{min}}} @@ read the speed
+  </pre>
+  <p data-pid="e8f425">A magneto, <a href="r07auto2.html">7·auto2</a>’s (7auto26), is a generator and a spark coil in one box, so an engine makes its own sparks with no battery. A passing thing can be sensed the same way with nothing to wear: it carries a magnet past a coil, or moves iron near one. Signals actuated by a passing train by magneto-electricity, of 1871, let the train itself make the current that worked the signal. And because the voltage falls with the speed, a battery and generator vehicle lighting system of 1975 sensed the speed and handed the lamps to the battery below a set value, so the light never dropped out.</p>
+  <p data-pid="4811ea">Speed-reading technique: <b>a generator whose voltage grows in step with its speed is a speed gauge, read by dividing its voltage by a constant set once at a known speed, so long as it drives almost no current; the same move makes sparks with no battery and senses a passing magnet with no contact, and a source tied to speed needs a store to take over when the motion is slow.</b> Where it climbs: running the same machine backwards, a current turning a shaft, is 21·eng16’s; the voltage over a turn as a smooth wave is rung 21’s; a generator kept in step with a grid is 24·elec3’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng12.4.1</span><span class="ph understand">understand</span>How does a generator serve as a speed gauge, and why must it drive almost no current to read true?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13eng125">
+  <h2 class="sthead"><span class="stno">13eng125</span>Moves to Watch Out For</h2>
+  <p data-pid="8bab91">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a strong magnet resting in the coil}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a steady field gives no voltage; only its change does (13eng121)
+V = N\,\Phi\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the voltage follows the rate of change of the field, N Φ′ (13eng121)
+\text{spin slowly, the same voltage}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the average voltage grows in step with the speed (13eng122)
+\text{more current at no extra effort}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the drag times the speed supplies the power drawn (13eng123)
+\text{a swirling-current brake to park}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; its drag fades to nothing at rest; it needs a friction brake to hold (13eng123)
+\text{a speed generator loaded with a lamp}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; its current sags the voltage and the reading falls short (13eng124)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·eng12.5.1</span><span class="ph understand">understand</span>Which move above expects electrical power without anything paying for it, and what does the push back say instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">13·eng12.6.1</span><span class="tagq">do</span>Choose the turns of a coil, a change of field and the time it takes, and find the voltage; then halve the time and find it again.</div>
+  <div class="chq"><span class="chid">13·eng12.6.2</span><span class="tagq">make</span>Make up a generator for a lamp: choose its turns, its field and its speed so the average voltage suits the lamp.</div>
+  <div class="chq"><span class="chid">13·eng12.6.3</span><span class="tagq">converse</span>A coil shows no voltage. Decide whether there can be no field through it, and give a reason.</div>
+  <div class="chq"><span class="chid">13·eng12.6.4</span><span class="tagq">edge</span>Say what happens to a swirling-current brake’s drag and to the heat it makes as the motion slows to a stop.</div>
+  <div class="chq"><span class="chid">13·eng12.6.5</span><span class="tagq">open</span>Pick a machine that makes a current from motion. Say what keeps the field through its coil changing, and where the push back is felt.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r13eng11.html">← 13·eng11 · how should control loops be arranged?</a><a href="r13concl.html">13·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="8ca2ec">A voltage made by a changing field through a coil is an <b>induced electromotive force</b>, and the rule V = N Φ′ is <b>Faraday’s law of induction</b>; the field through one turn is the <b>magnetic flux</b>, and N Φ the <b>flux linkage</b>. That the induced current pushes against the change that made it is <b>Lenz’s law</b>, and its drag on a machine the <b>back torque</b> or <b>counter torque</b>. A spinning machine that makes a current is a <b>generator</b>; one whose output reverses is an <b>alternator</b>, a one-way machine with a turning switch a <b>dynamo</b>, and the switch a <b>commutator</b>; feeding its own output back to its field is <b>self-excitation</b>. Swirling currents in metal are <b>eddy currents</b>, and a brake made of them an <b>eddy current brake</b> or <b>retarder</b>; heating by them is <b>induction heating</b>. A speed generator is a <b>tachogenerator</b>, and a generator and spark coil in one a <b>magneto</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="12e6a0">The worked cases come from sweeps of British and United States patents read by grant year from each patent office’s own record; each rests on that one record, and the sweep’s case lines do not carry the inventors’ names, so each is not yet revisited: an improved magneto-electric battery, GB 2198 (1854); magneto-electric machine, US 120,057 (1871); signals actuated by a passing train by magneto-electricity, a British patent of 1871 whose number is unclear in the scan; hoisting cradle, US 1,509,400 (1924); electromagnetic brake, US 2,353,966 (1944); induction heating method and means, US 3,156,807 (1964); power output accessory unit, US 3,676,694 (1972); battery and generator vehicle lighting system, US 3,894,281 (1975). Older roots: Michael Faraday found that a changing field makes a current in 1831, and Joseph Henry found it about the same time (not yet revisited); Heinrich Lenz stated the push back in 1834 (not yet revisited); Hippolyte Pixii built a hand-turned generator with a commutator in 1832 (not yet revisited); self-excited dynamos were shown by Werner von Siemens and Charles Wheatstone in 1867 (not yet revisited); Léon Foucault studied swirling currents in a spinning disc in 1855 (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<!--gwjs 13eng123--><script>
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const P=plane($('a60gv'),{x:[-0.5,5.3],y:[-1.6,13.5],grid:0,labels:false,aspect:0.62,draw:P=>{ const n=+$('a60gn').value, Rr=+$('a60gr').value;
+  for(let x=1;x<=5;x++){ P.line(x,0,x,13,'--grid',0.7); P.text(String(x),x,-1.2,'--muted','center',11); }
+  for(let y=2;y<=12;y+=2){ P.line(0,y,5.2,y,'--grid',0.7); P.text(String(y),-0.08,y-0.35,'--muted','right',11); }
+  P.line(0,0,5.2,0,'--muted',1.3); P.line(0,0,0,13,'--muted',1.3);
+  P.fn(t=>t>=0?15*t/12:NaN,'--gold',2,[6,4]);
+  P.fn(t=>t>=0?15*t/Rr:NaN,'--teal',2.6);
+  const V=3*n, I=V/Rr, Pw=V*I, sp=0.6*n, F=15*n/Rr;
+  P.dot(n,F,'--ink',5);
+  P.text('N',0.08,12.6,'--muted','left',11); P.text('turns a s',5.2,0.5,'--muted','right',11);
+  $('a60gno').textContent=f(n,1); $('a60gro').textContent=f(Rr,0);
+  let s;
+  if(n<=0) s='Standing still: no change of field, no voltage, no current, no drag.';
+  else s='V = 3 × '+f(n,1)+' = '+f(V,1)+' V, I = '+f(V,1)+' ÷ '+f(Rr,0)+' = '+f(I,2)+' A, power '+f(V,1)+' × '+f(I,2)+' = '+f(Pw,1)+' W. The handle moves 0.6 × '+f(n,1)+' = '+f(sp,2)+' m/s, so the drag is '+f(Pw,1)+' ÷ '+f(sp,2)+' = '+f(F,2)+' N. '+(Rr<12?'A lamp of less resistance draws more current and drags harder.':Rr>12?'A lamp of more resistance draws less current and drags less.':'Twice the speed doubles the drag and gives four times the power.');
+  $('a60gd').textContent=s; }});
+['a60gn','a60gr'].forEach(id=>$(id).oninput=()=>P.redraw()); P.redraw();
+})();
+</script><!--/gwjs 13eng123-->
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>
