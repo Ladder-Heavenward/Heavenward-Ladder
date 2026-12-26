@@ -149,16 +149,59 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
     </ol>
   </section>
 </section>
+<section class="class step" data-step="9auto46">
+  <h2 class="sthead"><span class="stno">9auto46</span>A Door Driven by Air</h2>
+  <p data-pid="1c8814">Mike’s bus has a folding door at the front and a sliding door in the middle, and both are worked by the same air that holds up the floor. Each door has an air cylinder, a tube whose piston pushes a rod out when air fills one end. Its push is its pressure times its area, 9mech1’s shared pressure. The rod drives a short arm on an upright shaft, and the door leaf hangs on a long arm of the same shaft.</p>
+  <p data-pid="eec7ba">From here on, the <i>door drive</i> is the cylinder, its arm and the leaf’s arm together. The short arm and the long arm turn as one, so the edge of the leaf moves further than the rod, and pushes less hard, in the ratio of the two arms, 5eng21’s small push over a long path run the other way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one front door, door air held at 40 N per cm²">
+40 \times 12 = 480 \text{ N} @@ rod’s push, piston 12 cm²
+480 \times 10 \div 60 = 80 \text{ N} @@ at the edge: arms 10 cm and 60 cm
+80 \times 12 \times 10 \div 60 = 160 \text{ N} @@ tank air, 80 N per cm²: too hard
+  </pre>
+  <p data-pid="5b71ad">How fast the door moves is set by how fast air is let out of the far end of the cylinder, 9mech5’s flow sets speed. A small screw valve on that outlet makes the close gentle, and the last centimetres of the stroke run into a trapped cushion of air.</p>
+  <p data-pid="c7848c">Door-drive technique: <b>an air door’s push is the cylinder’s pressure times its area, and the arms trade that push for travel, so the force at the leaf’s edge is the rod’s push times the short arm over the long; hold the door’s air at a lower pressure than the tank to keep that force small, and set the speed by throttling the air let out, not by the pressure.</b> How the arm swings the leaf through its arc, and how a sliding door is carried out and along, waits for rung 21 (21·eng15).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·auto4.6.1</span><span class="ph understand">understand</span>How do the cylinder’s pressure and area and the two arms set the force at a door’s edge, and what sets its speed instead?</li>
+    </ol>
+  </section>
+</section>
+<section class="class step" data-step="9auto47">
+  <h2 class="sthead"><span class="stno">9auto47</span>An Edge That Gives Way to a Hand</h2>
+  <p data-pid="14df1e">Joy’s hand is in the gap as the middle door closes. The door’s leading edge is a soft rubber tube with a sealed channel of air inside. Her hand squeezes it, the air in the channel is pushed into a smaller space, its pressure rises, and a small pressure switch at the end of the channel closes. The door stops and opens again.</p>
+  <p data-pid="10f7f6">From here on, the <i>soft edge</i> is the rubber edge, its air channel and its switch. The door’s controller is a function from the door’s state and the edge to an act, defined by cases as 7e8 defines by cases:</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>door</th><th>soft edge</th><th>act</th></tr>
+    <tr><th>closing</th><td>pressed</td><td>stop and open again</td></tr>
+    <tr><th>closing</th><td>not pressed</td><td>go on closing</td></tr>
+    <tr><th>closing, too long</th><td>not pressed</td><td>open again: something thin is caught</td></tr>
+    <tr><th>shut</th><td>any</td><td>hold shut, report shut</td></tr>
+  </table></div>
+  <p data-pid="91a0c5">The door does not stop the instant the edge is pressed. The switch and the valves take a moment, and in that moment the edge keeps moving at its closing speed, so the rubber must be soft over at least that much travel.</p>
+  <pre class="lines" data-k="ember" data-label="this page: closing speed 30 cm per second">
+30 \times 0.1 = 3 \text{ cm} @@ travel while the switch and valve act
+\htmlClass{new}{\text{soft rubber deeper than } 3 \text{ cm}} @@ or a slower close
+  </pre>
+  <p data-pid="7bd706">A bus must not move off with a door open. Each door has a switch that closes only when that door is shut, and the drive is allowed only when every door switch and the driver’s release are closed together: contacts in a row, 7elec25’s and. A door opened while the bus stands holds the brakes on.</p>
+  <p data-pid="b69478">Soft-edge technique: <b>give a closing door an edge that turns a squeeze into a signal, and define its act by cases: pressed while closing, open again; still not shut after its time, open again; the edge must stay soft over the travel the door makes while its switch and valves act, its closing speed times their time; and wire every door’s shut switch in a row with the drive, so the vehicle moves only when all are shut.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·auto4.7.1</span><span class="ph understand">understand</span>How does a soft edge reopen a closing door, why must it stay soft over the travel made while the switch acts, and how are the doors tied to the drive?</li>
+    </ol>
+  </section>
+</section>
 
 <section class="challenge themeend">
   <div class="eyebrow">Standing questions · there if you want them</div>
   <h2>Standing questions</h2>
   <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
-  <div class="chq"><span class="chid">9·auto4.6.1</span><span class="tagq">do</span>For a bus whose floor height, kneel depth and stop’s kerb height are given, find the step with and without kneeling, and the least ramp length under a rule given by cases.</div>
-  <div class="chq"><span class="chid">9·auto4.6.2</span><span class="tagq">make</span>Lay out the floor of a low-floor bus from front to back, saying where the axles, the engine and the wheel arches go, and which seats sit on plinths.</div>
-  <div class="chq"><span class="chid">9·auto4.6.3</span><span class="tagq">converse</span>A height valve keeps the floor at one height. Decide whether a bus whose floor stays at one height must be carrying the same load, and say what reading would tell the loads apart.</div>
-  <div class="chq"><span class="chid">9·auto4.6.4</span><span class="tagq">edge</span>Say what happens to a ramp’s rise and slope at a stop with no kerb at all, and at a stop whose kerb is higher than the knelt floor.</div>
-  <div class="chq"><span class="chid">9·auto4.6.5</span><span class="tagq">open</span>Stops with higher kerbs and buses with lower floors could make ramps unneeded. Say what you would measure, on the bus and at the stop, to decide how close to level boarding a city should aim.</div>
+  <div class="chq"><span class="chid">9·auto4.8.1</span><span class="tagq">do</span>For a bus whose floor height, kneel depth and stop’s kerb height are given, find the step with and without kneeling, and the least ramp length under a rule given by cases.</div>
+  <div class="chq"><span class="chid">9·auto4.8.2</span><span class="tagq">make</span>Lay out the floor of a low-floor bus from front to back, saying where the axles, the engine and the wheel arches go, and which seats sit on plinths.</div>
+  <div class="chq"><span class="chid">9·auto4.8.3</span><span class="tagq">converse</span>A height valve keeps the floor at one height. Decide whether a bus whose floor stays at one height must be carrying the same load, and say what reading would tell the loads apart.</div>
+  <div class="chq"><span class="chid">9·auto4.8.4</span><span class="tagq">edge</span>Say what happens to a ramp’s rise and slope at a stop with no kerb at all, and at a stop whose kerb is higher than the knelt floor.</div>
+  <div class="chq"><span class="chid">9·auto4.8.5</span><span class="tagq">open</span>Stops with higher kerbs and buses with lower floors could make ramps unneeded. Say what you would measure, on the bus and at the stop, to decide how close to level boarding a city should aim.</div>
 </section>
 <div class="themecert themeend"></div>
 <nav class="nextrung"><a href="r09auto3.html">← 9·auto3 · how much can a truck carry over a bridge?</a><a href="r09auto5.html">9·auto5 · how do tracks spread a machine over soft ground? →</a></nav>
