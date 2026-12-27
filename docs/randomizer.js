@@ -30045,6 +30045,290 @@ T('4·math3.bridge','4·math3','minutes','minutes','the compare-plans technique'
   p=>'that is how long the slowest of four friends takes to cross a narrow bridge at night with one torch; the others take '+p.a+', '+p.b+' and '+p.c+' minutes, at most two cross at once at the slower one’s pace, and someone must bring the torch back; plan one has the fastest walk each friend across and come back, plan two sends the two slowest together: find the better plan’s time in minutes',
   (p,x)=>{ const d=x.p; return Q(Math.min(2*p.a+p.b+p.c+d,p.a+3*p.b+d)); },
   (p,x)=>{ const d=x.p, one=2*p.a+p.b+p.c+d, two=p.a+3*p.b+d, best=Math.min(one,two); return V_r04math3(Q(best),[[Q(Math.max(one,two)),'the plans’ minutes are not compared, and the slower plan is taken'],[Q(p.a+p.b+p.c+d),'each walker is counted once and nobody brings the torch back'],[Q(best+d),'the slowest walker’s time is counted twice'],[Q(best+p.a),'one more return of the torch is counted']]); },{par:1});
+/* -- r05auto.js -- */
+/* even-gap: the crank's turns a minute to firings a second, k cylinders each firing once in two turns */
+T('5·auto.hz','5·auto','turns a minute','hertz','the even-gap technique',
+  (q,c)=>{ if(q.v.q!==1||q.v.p<300||q.v.p>12000) return null; const k=pk([2,4,6,8,12].filter(k=>(q.v.p*k)%120===0)); return k?{k}:null; },
+  p=>'that is how fast the crank of a '+p.k+'-cylinder engine turns, each cylinder firing once in two turns, and a minute is 60 seconds: find the firings each second, in hertz',
+  (p,x)=>qm(x,Q(p.k,120)),
+  (p,x)=>{ const r=qm(x,Q(p.k,120)), o=[]; [[qm(x,Q(p.k,60)),'each cylinder is taken to fire every turn'],[qm(x,Q(p.k,2)),'the minute is not turned into seconds'],[qd(x,Q(120)),'only one cylinder is counted'],[qd(x,Q(60)),'the turns a second are given, not the firings'],[qm(r,Q(2)),'the cylinders are taken to fire twice in two turns'],[qm(x,Q(p.k)),'the turns a minute are multiplied by the cylinders and nothing else']].forEach(([v,why])=>{ if(o.length<3&&v.q===1&&v.p>0&&!qe(v,r)&&!o.some(z=>qe(z[0],v))) o.push([v,why]); }); return o; });
+/* bank-angle: a V-twin on one throw, the second firing the bank angle and a turn after the first */
+T('5·auto.vtwin','5·auto','degrees of angle','degrees of angle','the bank-angle technique',
+  (q,c)=>q.v.q===1&&q.v.p>=1&&q.v.p<=180?{}:null,
+  ()=>'that is the bank angle of a V-twin whose two cylinders share one throw, each firing once in two turns; the second fires the bank angle and a whole turn of 360 degrees after the first: find that gap in degrees',
+  (p,x)=>qa(x,Q(360)),
+  (p,x)=>[[x,'the whole turn is left out'],[qa(x,Q(720)),'two turns are added, not one'],[Q(360),'the bank angle is left out, as if the twin fired evenly']],{par:1});
+/* bank-angle: the other gap of a two-cylinder cycle is what is left of 720 */
+T('5·auto.rest','5·auto','degrees of angle','degrees of angle','the bank-angle technique',
+  (q,c)=>q.v.q===1&&q.v.p>360&&q.v.p<720?{}:null,
+  ()=>'that is the gap from the first firing of a two-cylinder engine to the second, and both fire once in a cycle of 720 degrees: find the gap from the second firing back round to the first, in degrees',
+  (p,x)=>Q(720-x.p),
+  (p,x)=>{ const r=720-x.p, o=[]; [[1080-x.p,'the gap is taken from three turns, 1080'],[x.p-360,'one turn is taken off the gap'],[360,'the second gap is taken as half the cycle'],[x.p,'the gaps are taken as equal'],[x.p+360,'a turn is added to the gap']].forEach(([v,why])=>{ if(o.length<3&&v>0&&v!==r&&!o.some(z=>z[0].p===v)) o.push([Q(v),why]); }); return o; },{par:1});
+/* -- r05auto2.js -- */
+/* gearbox: engine turns a minute to output shaft turns a minute, through the always-meshed pair and the chosen pair */
+const GB_r05auto2=[['first',18,42,Q(7,2),'3.5'],['second',24,36,Q(9,4),'2.25'],['third',30,30,Q(3,2),'1.5'],['fifth',40,20,Q(3,4),'0.75']];
+const V_r05auto2=(r,c)=>{ const o=[]; for(const [v,why] of c.concat([[qm(r,Q(2)),'the answer is doubled at the end'],[qd(r,Q(2)),'the answer is halved at the end'],[qm(r,Q(10)),'a place is slipped']])){ if(!v||!(v.p>0)||v.q!==1||v.p>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+T('5·auto2.box','5·auto2','turns a minute','turns a minute','the gearbox technique',
+  (q,c)=>{ if(q.v.q!==1) return null; const g=pk(GB_r05auto2.filter(g=>{ const v=qd(q.v,g[3]); return v.q===1&&v.p>=100&&v.p<=12000; })); return g?{g:g[0],a:g[1],b:g[2],k:g[3],s:g[4]}:null; },
+  p=>'that is how fast an engine turns, driving a layshaft gearbox in '+p.g+' gear: the always-meshed pair has 24 teeth driving 36, the chosen pair '+p.a+' driving '+p.b+', and the two multiply to a ratio of '+p.s+' engine turns for one turn of the output shaft: find how fast the output shaft turns, in turns a minute',
+  (p,x)=>qd(x,p.k),
+  (p,x)=>V_r05auto2(qd(x,p.k),[[qm(x,p.k),'the engine’s turns are multiplied by the ratio, not divided'],[qd(x,Q(p.b,p.a)),'only the chosen pair is used, the always-meshed pair left out'],[qd(x,Q(3,2)),'only the always-meshed pair is used'],[x,'the box is taken as locked straight through, as in fourth'],[qm(x,Q(2)),'the shaft is taken to turn twice as fast as the engine']]));
+/* final-drive: output shaft turns a minute to wheel turns a minute, a pinion of 10 on a crown wheel of 39 */
+T('5·auto2.axle','5·auto2','turns a minute','turns a minute','the final-drive technique',
+  (q,c)=>{ if(q.v.q!==1||q.v.p<100||q.v.p>12000) return null; const c2=pk([39,40].filter(c=>(q.v.p*10)%c===0)); return c2?{c:c2,s:c2===39?'3.9':'4'}:null; },
+  p=>'that is how fast a gearbox’s output shaft turns, driving the axle pair: a pinion of 10 teeth turning a crown wheel of '+p.c+', a ratio of '+p.s+': find how fast the driving wheels turn, in turns a minute',
+  (p,x)=>qm(x,Q(10,p.c)),
+  (p,x)=>V_r05auto2(qm(x,Q(10,p.c)),[[qm(x,Q(p.c,10)),'the shaft’s turns are multiplied by the ratio'],[x,'the axle pair is left out'],[qd(x,Q(p.c)),'the pinion’s 10 teeth are left out'],[qd(x,Q(p.c===39?3:5)),p.c===39?'the ratio is rounded down to 3':'the ratio is taken as 5'],[qd(x,Q(2)),'the ratio is taken as 2']]));
+/* speed: wheel turns a minute to road speed, 2 m a turn, 60 minutes an hour, 1000 m a kilometre */
+T('5·auto2.roll','5·auto2','turns a minute','kilometres an hour','the speed technique',
+  (q,c)=>q.v.q===1&&q.v.p%25===0&&q.v.p>=25&&q.v.p<=2000?{}:null,
+  ()=>'that is how fast a car’s driving wheels turn, on tyres listed at 500 turns a kilometre, so each turn rolls 2 m; there are 60 minutes in an hour and 1000 m in a kilometre: find the road speed in kilometres an hour',
+  (p,x)=>qm(x,Q(3,25)),
+  (p,x)=>V_r05auto2(qm(x,Q(3,25)),[[qm(x,Q(2)),'the metres a minute are given'],[qm(x,Q(120)),'the metres are not turned into kilometres'],[qd(x,Q(5)),'the hour is taken as 100 minutes'],[qm(x,Q(3,50)),'a turn is taken to roll 1 m, half the listed roll']]));
+/* pull: power at one engine speed over road speed, kilowatts over metres a second giving kilonewtons */
+T('5·auto2.pull','5·auto2','kilowatts','kilonewtons','the pull technique',
+  (q,c)=>{ if(q.v.q!==1) return null; const v=pk([4,5,8,10,15,20,25,30,40].filter(v=>q.v.p%v===0&&q.v.p/v>=1&&q.v.p/v<=40)); return v?{v}:null; },
+  p=>'that is the power a car’s engine sends to its driving wheels, rubbing in the gears left out, while the car runs at '+p.v+' metres a second; power is pull times speed: find the pull at the tyres in kilonewtons',
+  (p,x)=>qd(x,Q(p.v)),
+  (p,x)=>V_r05auto2(qd(x,Q(p.v)),[[qm(x,Q(p.v)),'the power is multiplied by the speed'],[x,'the power is read as the pull'],[qd(qm(x,Q(1000)),Q(p.v)),'the kilowatts are turned into watts but the answer is still read in kilonewtons'],[qd(x,Q(2*p.v)),'the speed is counted twice']]));
+/* pull: the most pull the driving wheels pass is the weight on them times the grip share */
+T('5·auto2.grip','5·auto2','kilonewtons','kilonewtons','the pull technique',
+  (q,c)=>{ if(q.v.q!==1||q.v.p<5||q.v.p%5!==0||q.v.p>200) return null; const g=pk([['dry',Q(4,5),'0.8'],['wet',Q(2,5),'0.4']]); return {road:g[0],k:g[1],s:g[2]}; },
+  p=>'that is the weight pressing a car’s driving wheels onto a '+p.road+' road, where the grip share is about '+p.s+'; the most pull the tyres pass is that weight times the grip share: find the most pull in kilonewtons',
+  (p,x)=>qm(x,p.k),
+  (p,x)=>V_r05auto2(qm(x,p.k),[[x,'the whole weight is taken as the pull'],[qm(x,p.road==='dry'?Q(2,5):Q(4,5)),'the grip share for a '+(p.road==='dry'?'wet':'dry')+' road is used'],[qd(qm(x,Q(5)),Q(4)),'the weight is divided by the share 0.8'],[qd(qm(x,Q(5)),Q(2)),'the weight is divided by the share 0.4'],[qm(x,Q(1,5)),'the share is taken off the whole, leaving a fifth']]));
+/* -- r05bio2.js -- */
+const V3_r05bio2=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(typeof v!=='number'||!Number.isInteger(v)||v<=0||v>99999||v===r||o.some(z=>z[0].p===v)) continue; o.push([Q(v),why]); } return o.slice(0,3); };
+SING['hectares']='hectare';
+/* footprint: kilograms of wheat used in a year to hectares of wheat field, at about 3,000 kg a hectare a year */
+const C_land_r05bio2=n=>[[n/1000,'the kilograms are turned into tonnes and taken as hectares'],[n/300,'a nought is dropped from the yield'],[n/6000,'the yield is counted twice, as if a field gave two harvests'],[n/1500,'the yield is halved']];
+T('5·bio2.land','5·bio2','kilograms','hectares','the footprint technique',
+  q=>{ if(q.v.q!==1) return null; const n=q.v.p; return n>=3000&&n<=60000&&n%3000===0&&V3_r05bio2(n/3000,C_land_r05bio2(n)).length===3?{}:null; },
+  ()=>'that is the wheat a household or a village eats in a year, and an average hectare of wheat field gives about 3,000 kg a year; the amount over the yield is the land it takes: find that land in hectares',
+  (p,x)=>qd(x,Q(3000)),
+  (p,x)=>V3_r05bio2(x.p/3000,C_land_r05bio2(x.p)));
+/* footprint: hectares to square metres, a hectare being a square 100 metres a side */
+T('5·bio2.sqm','5·bio2','hectares','square metres','the footprint technique',
+  q=>q.v.q===1&&q.v.p>=1&&q.v.p<=9?{}:null,
+  ()=>'that is an area of land, and a hectare is a square 100 metres a side, which is 10,000 square metres: find the area in square metres',
+  (p,x)=>qm(x,Q(10000)),
+  (p,x)=>V3_r05bio2(x.p*10000,[[x.p*1000,'a nought is dropped from the 10,000'],[x.p*100,'only one side of the square is counted'],[x.p*400,'the four sides are added round the square, not multiplied']]));
+/* -- r05bio3.js -- */
+const V3_r05bio3=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(typeof v!=='number'||!Number.isInteger(v)||v<=0||v>99999||v===r||o.some(z=>z[0].p===v)) continue; o.push([Q(v),why]); } return o.slice(0,3); };
+/* merit: a bull's rated passed-on merit and the cow's give the calf half their sum (added, so no walk back) */
+const C_merit_r05bio3=(n,c)=>[[n+c,'the sum is not halved'],[n/2,'the cow’s merit is left out'],[n/2+c,'only the bull’s merit is halved'],[n,'the bull’s merit is taken as the calf’s']];
+T('5·bio3.merit','5·bio3','kilograms','kilograms','the merit technique',
+  (q,c0)=>{ if(q.v.q!==1) return null; const n=q.v.p; if(!(n>=2&&n<=200&&n%2===0)) return null; const c=pk([10,20,30].filter(c=>V3_r05bio3((n+c)/2,C_merit_r05bio3(n,c)).length===3)); return c?{c}:null; },
+  p=>'that is the merit a breed society rates a bull at, the kilograms by which his calves are expected to beat the breed’s average calf at weaning; the cow he is put to is rated at '+p.c+' kg, and each parent hands on half its genes: find the calf’s expected merit in kilograms',
+  (p,x)=>Q((x.p+p.c)/2),
+  (p,x)=>V3_r05bio3((x.p+p.c)/2,C_merit_r05bio3(x.p,p.c)),{par:1});
+/* -- r05bio5.js -- */
+const V3_r05bio5=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(typeof v!=='number'||!Number.isInteger(v)||v<=0||v>99999||v===r||o.some(z=>z[0].p===v)) continue; o.push([Q(v),why]); } return o.slice(0,3); };
+SING['pieces of backward strand']='piece of backward strand';
+SING['cell divisions']='cell division';
+/* forks: letters of DNA to seconds, two forks from one starting point, length over speed times forks */
+const FK_r05bio5=[[1000,'a closed loop of bacterial DNA, copied from one starting point both ways round, each fork at about 1,000 letters a second'],[30,'a stretch of a human chromosome copied from one starting point both ways out, each fork at about 30 letters a second']];
+const C_fork_r05bio5=(n,s)=>[[n/s,'one fork is counted, not two'],[n/(4*s),'each fork is counted twice, once for each strand'],[2*n/s,'the stretch is counted twice, once for each way round']];
+T('5·bio5.forks','5·bio5','letters','seconds','the forks technique',
+  q=>{ if(q.v.q!==1) return null; const n=q.v.p; const c=pk(FK_r05bio5.filter(([s])=>n%(2*s)===0&&n/(2*s)>=1&&V3_r05bio5(n/(2*s),C_fork_r05bio5(n,s)).length===3)); return c?{s:c[0],what:c[1]}:null; },
+  p=>'that is the length of '+p.what+', the length counted in letters along one strand: find the copying time in seconds',
+  (p,x)=>qd(x,Q(2*p.s)),
+  (p,x)=>V3_r05bio5(x.p/(2*p.s),C_fork_r05bio5(x.p,p.s)));
+/* piece: letters of a whole copy to pieces of backward strand, the genome's length over one piece's length */
+const PC_r05bio5=[[1500,'a bacterium, where each piece is about 1,500 letters'],[150,'a human cell, where each piece is about 150 letters']];
+const C_piece_r05bio5=(n,L)=>[[2*n/L,'both new strands are taken as built in pieces'],[n/(2*L),'the pieces are shared out between the two forks of each starting point'],[n/(L===1500?150:1500),'the other kind of cell’s piece length is used']];
+T('5·bio5.pieces','5·bio5','letters','pieces of backward strand','the piece technique',
+  q=>{ if(q.v.q!==1) return null; const n=q.v.p; const c=pk(PC_r05bio5.filter(([L])=>n%L===0&&V3_r05bio5(n/L,C_piece_r05bio5(n,L)).length===3)); return c?{L:c[0],what:c[1]}:null; },
+  p=>'that is the length of DNA copied in '+p.what+'; at every fork one new strand is built backwards in pieces, so the backward strands of a whole copy add up to the length copied: find the number of pieces',
+  (p,x)=>qd(x,Q(p.L)),
+  (p,x)=>V3_r05bio5(x.p/p.L,C_piece_r05bio5(x.p,p.L)));
+/* countdown: an end cap's length in letters to the divisions left, (cap − 5,000) ÷ 100 (not a plain factor, so no walk back) */
+const C_cap_r05bio5=n=>[[n/100,'the length where the cells stop is not taken off'],[n-5000,'the loss at each division is left out'],[(n+5000)/100,'the stopping length is added, not taken off']];
+T('5·bio5.caps','5·bio5','letters','cell divisions','the countdown technique',
+  (q,c)=>{ if(q.v.q!==1) return null; const n=q.v.p; return n>5000&&n<=30000&&(n-5000)%100===0&&V3_r05bio5((n-5000)/100,C_cap_r05bio5(n)).length===3?{}:null; },
+  ()=>'that is the length of a chromosome’s end cap in human skin cells grown in a dish, counted in letters; each division loses about 100 of them, and the cells stop dividing when the caps are down to about 5,000: find the number of divisions left',
+  (p,x)=>Q((x.p-5000)/100),
+  (p,x)=>V3_r05bio5((x.p-5000)/100,C_cap_r05bio5(x.p)));
+/* forks: cell divisions of a gut bacterium in rich broth to minutes, one division every 20 minutes */
+T('5·bio5.broth','5·bio5','cell divisions','minutes','the forks technique',
+  q=>q.v.q===1&&q.v.p>=1&&q.v.p<=999?{}:null,
+  ()=>'those are divisions of a gut bacterium growing in rich broth, where a cell divides every 20 minutes, starting the next copy before the last one ends: find their time in minutes',
+  (p,x)=>qm(x,Q(20)),
+  (p,x)=>V3_r05bio5(x.p*20,[[x.p*38,'each division is taken to wait for a whole copy of the loop, about 38 minutes'],[x.p*60,'the 20 is read as hours and turned into minutes again'],[x.p+20,'the 20 minutes are added once, not for each division']]));
+/* reading: codons of a message to the seconds one reader takes, about 20 amino acids a second, one for each codon */
+T('5·bio5.read','5·bio5','codons','seconds','the reading technique',
+  q=>q.v.q===1&&q.v.p>=20&&q.v.p%20===0&&q.v.p<=60000?{}:null,
+  ()=>'those codons make a message, and a reader runs along it joining one amino acid for each codon, about 20 a second: find the time for one protein in seconds',
+  (p,x)=>qd(x,Q(20)),
+  (p,x)=>V3_r05bio5(x.p/20,[[3*x.p/20,'the letters are counted, not the codons'],[x.p*20,'the codons are multiplied by the speed'],[x.p/80,'the spacing between readers, 80, is used for the speed']]));
+/* -- r05bio6.js -- */
+const V3_r05bio6=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(typeof v!=='number'||!Number.isInteger(v)||v<=0||v>99999||v===r||o.some(z=>z[0].p===v)) continue; o.push([Q(v),why]); } return o.slice(0,3); };
+SING['square kilometres']='square kilometre';
+/* swarm: a swarm's speed to its length, speed times the hours it takes to pass */
+const C_slen_r05bio6=(n,h)=>[[n+h,'the hours are added, not multiplied'],[n,'the speed is taken as the length'],[n*h*60,'the hours are turned into minutes first'],[n*h*2,'the swarm is counted there and back']];
+T('5·bio6.length','5·bio6','kilometres an hour','kilometres','the swarm technique',
+  q=>{ if(q.v.q!==1) return null; const n=q.v.p, h=pk([5,8,10,12]); return n>=1&&n<=200&&V3_r05bio6(n*h,C_slen_r05bio6(n,h)).length===3?{h}:null; },
+  p=>'that is the speed of a swarm of locusts crossing a farm, and it takes '+p.h+' hours to pass over: find the swarm’s length from front to back, in kilometres',
+  (p,x)=>qm(x,Q(p.h)),
+  (p,x)=>V3_r05bio6(x.p*p.h,C_slen_r05bio6(x.p,p.h)));
+/* swarm: a swarm's length to the ground it covers, length times the width of its front */
+const C_sarea_r05bio6=(n,w)=>[[n+w,'the length and width are added'],[2*(n+w),'the way round is found, not the area'],[n*w*1000,'the kilometres are turned into metres on one side only'],[n*w/2,'the swarm is taken as a triangle']];
+T('5·bio6.area','5·bio6','kilometres','square kilometres','the swarm technique',
+  q=>{ if(q.v.q!==1) return null; const n=q.v.p; const w=pk([2,5,10,20,40,160].filter(w=>n*w<=99999&&V3_r05bio6(n*w,C_sarea_r05bio6(n,w)).length===3)); return w?{w}:null; },
+  p=>'that is the length of a swarm of locusts from front to back, and its front is '+p.w+' km wide: find the ground it covers, in square kilometres',
+  (p,x)=>qm(x,Q(p.w)),
+  (p,x)=>V3_r05bio6(x.p*p.w,C_sarea_r05bio6(x.p,p.w)));
+/* swarm: square kilometres of swarm to tonnes eaten a day, 50 million locusts a square kilometre at 2 g each, 100 tonnes */
+T('5·bio6.eat','5·bio6','square kilometres','tonnes','the swarm technique',
+  q=>q.v.q===1&&q.v.p>=1&&q.v.p<=999?{}:null,
+  ()=>'that is the ground a swarm of locusts covers, at about 50 million locusts to a square kilometre, each eating its own 2 grams a day, which comes to 100 tonnes a day on every square kilometre: find the swarm’s food for a day, in tonnes',
+  (p,x)=>qm(x,Q(100)),
+  (p,x)=>V3_r05bio6(x.p*100,[[x.p*2,'the grams each locust eats are taken as the tonnes'],[x.p*50,'the millions of locusts are counted, not the grams they eat'],[x.p*1000,'a tonne is taken as a hundred thousand grams']]));
+/* marker: milligrams of protein in a litre of one sample to milligrams a day, over creatinine at about 1,000 mg a day */
+const C_mark_r05bio6=(n,c)=>[[n,'the litre is taken as a day’s output'],[c*1000/n,'the ratio is turned upside down'],[n*c/1000,'the protein is multiplied by the creatinine'],[n+c,'the two figures are added']];
+T('5·bio6.marker','5·bio6','milligrams','milligrams','the marker technique',
+  (q,c0)=>{ if(q.v.q!==1) return null; const n=q.v.p; const c=pk([500,600,1200,2000].filter(c=>(n*1000)%c===0&&n*1000/c<=99999&&V3_r05bio6(n*1000/c,C_mark_r05bio6(n,c)).length===3)); return c?{c}:null; },
+  p=>'that is the protein in a litre of one urine sample, and the same litre holds '+p.c.toLocaleString('en-US')+' mg of creatinine, a waste that leaves the body at a nearly steady 1,000 mg a day; protein over creatinine, times the creatinine’s daily rate, estimates the day’s protein: find the day’s protein in milligrams',
+  (p,x)=>Q(x.p*1000/p.c),
+  (p,x)=>V3_r05bio6(x.p*1000/p.c,C_mark_r05bio6(x.p,p.c)));
+/* dose: dark cells among 2,000 read to vials, a share of 5,000 mL of blood over 30 mL a vial, rounded up (no walk back) */
+const C_dose_r05bio6=n=>[[Math.floor(n/12),'the vials are rounded down, leaving part of the blood unprotected'],[Math.ceil(5*n/2),'the millilitres that crossed are given, not the vials'],[Math.ceil(n/30),'the dark cells are taken as the millilitres that crossed'],[n,'each dark cell is taken as a vial']];
+T('5·bio6.dose','5·bio6','cells','vials','the dose technique',
+  (q,c)=>{ if(q.v.q!==1) return null; const n=q.v.p; return n>=2&&n<=400&&n%12!==0&&V3_r05bio6(Math.ceil(n/12),C_dose_r05bio6(n)).length===3?{}:null; },
+  ()=>'those cells are the dark ones, the baby’s, found among 2,000 read on an acid-washed slide of a new mother’s blood; she holds about 5,000 mL of blood, so every 2 dark cells stand for 5 mL that crossed, and one vial of protecting antibody covers 30 mL, and half a vial protects nobody, so the count is rounded up: find the number of vials',
+  (p,x)=>Q(Math.ceil(x.p/12)),
+  (p,x)=>V3_r05bio6(Math.ceil(x.p/12),C_dose_r05bio6(x.p)));
+/* -- r05bio7.js -- */
+const V3_r05bio7=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(typeof v!=='number'||!Number.isInteger(v)||v<=0||v>99999||v===r||o.some(z=>z[0].p===v)) continue; o.push([Q(v),why]); } return o.slice(0,3); };
+SING['pieces of record']='piece of record';
+/* sleep: hours in bed to 30-second pieces of the record, two to a minute */
+T('5·bio7.pieces','5·bio7','hours','pieces of record','the sleep technique',
+  q=>q.v.q===1&&q.v.p>=1&&q.v.p<=48?{}:null,
+  ()=>'that is a stretch of time spent in bed in a sleep lab, and the record of brain waves, eyes, muscles and breathing is cut into pieces of 30 seconds, two to a minute, each given one stage: find the number of pieces',
+  (p,x)=>qm(x,Q(120)),
+  (p,x)=>V3_r05bio7(x.p*120,[[x.p*60,'one piece a minute is counted'],[x.p*2,'two pieces an hour are counted, not two a minute'],[x.p*30,'the 30 seconds are taken as the pieces in an hour']]));
+/* -- r05bio8.js -- */
+const V3_r05bio8=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.q!==1||v.p>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* nitrogen: grams of protein to grams of nitrogen, about 16 in every 100 by mass */
+T('5·bio8.nitro','5·bio8','grams','grams','the nitrogen technique',
+  (q,c)=>q.v.q===1&&q.v.p%25===0&&q.v.p<=20000?{}:null,
+  ()=>'that is protein eaten in a day, and protein is about 16 parts in every 100 nitrogen by mass: find the nitrogen it brings, in grams',
+  (p,x)=>qm(x,Q(16,100)),
+  (p,x)=>V3_r05bio8(qm(x,Q(16,100)),[[x,'the protein is taken to be all nitrogen'],[qm(x,Q(84,100)),'the part that is not nitrogen is given'],[qm(x,Q(16,10)),'16 in every 100 is read as 16 in every 10']]));
+/* nitrogen: grams of nitrogen to moles of urea, 14 grams a mole of nitrogen and two nitrogens a urea */
+T('5·bio8.urea','5·bio8','grams','moles','the nitrogen technique',
+  (q,c)=>q.v.q===1&&q.v.p%28===0&&q.v.p<=20000?{}:null,
+  ()=>'that is nitrogen leaving the body; at 14 grams a mole of nitrogen, each turn of the disposal wheel sends out two nitrogens as one urea: find the urea made, in moles',
+  (p,x)=>qd(x,Q(28)),
+  (p,x)=>V3_r05bio8(qd(x,Q(28)),[[qd(x,Q(14)),'each nitrogen is taken to make a urea of its own'],[qm(qd(x,Q(28)),Q(60)),'the urea’s grams are given, not its moles'],[qm(qd(x,Q(28)),Q(4)),'the tokens spent are given, not the urea'],[qd(x,Q(56)),'the two nitrogens a turn are counted twice']]));
+/* nitrogen: moles of urea to moles of tokens spent, four a turn */
+T('5·bio8.bill','5·bio8','moles','moles','the nitrogen technique',
+  (q,c)=>q.v.q===1&&q.v.p<=20000?{}:null,
+  ()=>'that is urea made by the disposal wheel, one urea a turn; each turn spends three ATP, one of them down two steps, so the ledger counts four tokens a turn: find the tokens spent, in moles',
+  (p,x)=>qm(x,Q(4)),
+  (p,x)=>V3_r05bio8(qm(x,Q(4)),[[qm(x,Q(3)),'the three ATP are counted, not the four tokens'],[qm(x,Q(2)),'one token is counted for each nitrogen'],[x,'one token is counted a turn']]));
+/* nitrogen: moles of urea to grams, CO(NH₂)₂ at 12 + 16 + 2 · 14 + 4 = 60 grams a mole */
+T('5·bio8.ureag','5·bio8','moles','grams','the nitrogen technique',
+  (q,c)=>q.v.q===1&&q.v.p<=1500?{}:null,
+  ()=>'that is urea, CO(NH₂)₂, sent out by the disposal wheel, and a mole of it weighs 12 + 16 + 2 · 14 + 4 = 60 grams: find its mass in grams',
+  (p,x)=>qm(x,Q(60)),
+  (p,x)=>V3_r05bio8(qm(x,Q(60)),[[qm(x,Q(56)),'the four hydrogens are left out'],[qm(x,Q(28)),'only the nitrogen is weighed'],[qm(x,Q(44)),'one NH₂ is counted, not two']]));
+/* -- r05chem10.js -- */
+const V3_r05chem10=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.q!==1||v.p>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* box: kilograms of juice to kilograms of concentrate, the sugar in equal to the sugar out */
+T('5·chem10.evap','5·chem10','kilograms','kilograms','the box technique',
+  (q,c)=>{ if(q.v.q!==1||q.v.p>50000) return null; const b=pk([40,50].filter(b=>(q.v.p*10)%b===0)); return b?{b}:null; },
+  p=>'that is fresh juice fed to an evaporator, 10 parts in every 100 sugar by mass, and it leaves as a concentrate of '+p.b+' parts in every 100; no sugar is made or lost, so the sugar in equals the sugar out: find the concentrate made, in kilograms',
+  (p,x)=>qd(qm(x,Q(10)),Q(p.b)),
+  (p,x)=>{ const r=qd(qm(x,Q(10)),Q(p.b)); return V3_r05chem10(r,[[qm(x,Q(p.b-10,p.b)),'the water boiled off is given, not the concentrate'],[qd(qm(x,Q(p.b)),Q(10)),'the two shares are turned round'],[qm(x,Q(p.b-10,100)),'the difference of the shares is taken as a share of the juice'],[qm(x,Q(10,100)),'the sugar alone is given'],[x,'nothing is taken to boil off']]); });
+/* cycle: moles of soda ash to moles of salt, by the added steps CaCO₃ + 2 NaCl → Na₂CO₃ + CaCl₂ */
+T('5·chem10.soda','5·chem10','moles','moles','the cycle technique',
+  (q,c)=>q.v.q===1&&q.v.p<=20000?{}:null,
+  ()=>'that is soda ash, Na₂CO₃, made from salt and limestone; its five steps, each scaled so the middle products cancel, add up to CaCO₃ + 2 NaCl → Na₂CO₃ + CaCl₂: find the salt taken in, in moles',
+  (p,x)=>qm(x,Q(2)),
+  (p,x)=>V3_r05chem10(qm(x,Q(2)),[[x,'one salt is taken for each soda ash, as step b is written'],[qm(x,Q(4)),'the doubled step b is doubled again'],[qd(x,Q(2)),'the salt is halved, not doubled'],[qm(x,Q(3)),'the salt of step b is added to the two of the whole']]));
+/* cook: kilograms of dry chips to kilograms of pulp, 47 in every 100 */
+T('5·chem10.cook','5·chem10','kilograms','kilograms','the cook technique',
+  (q,c)=>q.v.q===1&&q.v.p%100===0&&q.v.p<=50000?{}:null,
+  ()=>'that is dry spruce chips cooked for paper; a box round the cook shows that of every 100 kilograms of wood, 47 kilograms come out as pulp and the rest dissolves: find the pulp, in kilograms',
+  (p,x)=>qm(x,Q(47,100)),
+  (p,x)=>V3_r05chem10(qm(x,Q(47,100)),[[qm(x,Q(53,100)),'the part that dissolves is given'],[qm(x,Q(42,100)),'the cellulose in the wood is taken as the pulp'],[x,'the whole of the wood is taken to come out as pulp']]));
+/* loop: moles of sodium carbonate to moles of sodium hydroxide got back, Na₂CO₃ + Ca(OH)₂ → 2 NaOH + CaCO₃ */
+T('5·chem10.lime','5·chem10','moles','moles','the loop technique',
+  (q,c)=>q.v.q===1&&q.v.p<=20000?{}:null,
+  ()=>'that is sodium carbonate in a mill’s green liquor, and lime turns it back into white liquor by Na₂CO₃ + Ca(OH)₂ → 2 NaOH + CaCO₃: find the sodium hydroxide got back, in moles',
+  (p,x)=>qm(x,Q(2)),
+  (p,x)=>V3_r05chem10(qm(x,Q(2)),[[x,'one NaOH is taken for each carbonate, as for the lime'],[qd(x,Q(2)),'the two is used to divide'],[qm(x,Q(4)),'the two sodiums are counted again on top of the two NaOH']]));
+/* split-feed: moles of hydrogen sulfide to moles of oxygen, one third burned, so half a mole of oxygen for each */
+T('5·chem10.burn','5·chem10','moles','moles','the split-feed technique',
+  (q,c)=>q.v.q===1&&q.v.p%2===0&&q.v.p<=20000?{}:null,
+  ()=>'that is hydrogen sulfide fed to a sulfur unit; one third of it is burned by 2 H₂S + 3 O₂ → 2 SO₂ + 2 H₂O and the rest meets the SO₂, so overall each mole of H₂S needs half a mole of oxygen: find the oxygen, in moles',
+  (p,x)=>qd(x,Q(2)),
+  (p,x)=>V3_r05chem10(qd(x,Q(2)),[[qm(x,Q(3,2)),'all of the H₂S is burned'],[x,'one oxygen is taken for each H₂S'],[qm(x,Q(2)),'the half is turned round'],[qd(x,Q(3)),'the share burned is given, not the oxygen']]));
+/* flue: grams of methane to moles of oxygen, 16 grams a mole and CH₄ + 2 O₂ → CO₂ + 2 H₂O */
+T('5·chem10.flue','5·chem10','grams','moles','the flue technique',
+  (q,c)=>q.v.q===1&&q.v.p%8===0&&q.v.p<=40000?{}:null,
+  ()=>'that is methane, CH₄, burned in a boiler, at 16 grams a mole; the balanced burning is CH₄ + 2 O₂ → CO₂ + 2 H₂O: find the oxygen it uses, in moles',
+  (p,x)=>qd(x,Q(8)),
+  (p,x)=>V3_r05chem10(qd(x,Q(8)),[[qd(x,Q(16)),'the mole ratio of two is forgotten'],[qd(x,Q(4)),'the oxygen atoms are counted, not the O₂'],[qm(x,Q(2)),'the grams are not turned into moles']]));
+/* -- r05chem7.js -- */
+/* weighing-solid: grams of dried silver chloride to grams of the salt it came from, one multiplier, 117 for every 287 */
+T('5·chem7.salt','5·chem7','grams','grams','the weighing-solid technique',
+  q=>q.v.q===1&&q.v.p>0&&q.v.p%287===0&&q.v.p<=28700?{}:null,
+  ()=>'that is the mass of a dried weighing solid, silver chloride at 143.5 grams a mole, made from all the salt in a sample; each mole of it came from one mole of salt at 58.5 grams a mole, so every 287 grams of solid stand for 117 grams of salt: find the grams of salt',
+  (p,x)=>qm(x,Q(117,287)),
+  (p,x)=>[[x,'the grams of solid are taken as grams of salt'],[qm(x,Q(71,287)),'only the chlorine is weighed, not the salt it came from'],[qm(x,Q(2,287)),'the moles of solid are given, not the grams of salt']]);
+/* crystal-water: moles of dry copper sulfate left to grams of crystal water driven off, five waters of 18 grams for each */
+T('5·chem7.water','5·chem7','moles','grams of water','the crystal-water technique',
+  q=>q.v.q===1&&q.v.p>0&&q.v.p<=600?{}:null,
+  ()=>'that is the dry copper sulfate left when blue crystals are heated until two weighings agree; the crystals held 5 waters for each, and water is 18 grams a mole: find the grams of crystal water driven off',
+  (p,x)=>qm(x,Q(90)),
+  (p,x)=>[[qm(x,Q(18)),'one water is counted for each, not five'],[qm(x,Q(5)),'the moles of water are given, not their grams'],[qm(x,Q(80)),'each water is weighed as its oxygen alone, 16 grams']]);
+/* group-count: litres of methane freed to moles, about 24 litres a mole at 20 °C and open-air pressure */
+T('5·chem7.gas','5·chem7','litres of gas','moles of gas','the group-count technique',
+  q=>q.v.q===1&&q.v.p>0&&q.v.p%24===0&&q.v.p<=2400?{}:null,
+  ()=>'that is the methane a weighed sample gives with a magnesium reagent, one methane for each hydrogen joined to an oxygen or a nitrogen, measured at 20 °C and open-air pressure, where a mole of any gas fills about 24 litres: find the moles of methane, which are the moles of such hydrogens',
+  (p,x)=>qd(x,Q(24)),
+  (p,x)=>[[qm(x,Q(24)),'the litres are multiplied by 24, not divided'],[x,'the litres are taken as moles'],[qd(x,Q(6)),'each methane’s four hydrogens are all counted as freed']]);
+/* -- r05chem8.js -- */
+/* waste-ratio: kilograms of medicine to kilograms of waste, at the page's waste ratio of 49 */
+T('5·chem8.waste','5·chem8','kilograms','kilograms','the waste-ratio technique',
+  q=>q.v.q===1&&q.v.p>0&&q.v.p<=1500?{}:null,
+  ()=>'that is the medicine a plant makes in batches that each take 12 kilograms of starting chemicals and 88 of solvents to give 2 of medicine, a waste ratio of 49, everything that goes in and does not come out as product counted as waste: find the kilograms of waste',
+  (p,x)=>qm(x,Q(49)),
+  (p,x)=>[[qm(x,Q(50)),'the product is counted as waste too'],[qm(x,Q(5)),'the solvent is left out of the waste'],[qm(x,Q(44)),'only the solvent is counted as waste']]);
+/* tree: moles of phenol to grams of its twin, acetone, one of each by moles */
+T('5·chem8.twin','5·chem8','moles','grams','the tree technique',
+  q=>q.v.q===1&&q.v.p>0&&q.v.p<=1000?{}:null,
+  ()=>'that is the phenol, 94 grams a mole, a plant makes from cumene and oxygen, which give one phenol and one acetone, 58 grams a mole, each time: find the grams of acetone it makes with it',
+  (p,x)=>qm(x,Q(58)),
+  (p,x)=>[[qm(x,Q(94)),'one of each by moles is read as one of each by mass, so the phenol’s grams are given'],[x,'the moles are given, not the grams of acetone'],[qm(x,Q(36)),'the difference of the two molar masses is used']]);
+/* ester-swap: moles of fat to grams of methanol fed, three for each fat at 32 grams a mole, at twice the balance */
+T('5·chem8.methanol','5·chem8','moles','grams','the ester-swap technique',
+  q=>q.v.q===1&&q.v.p>0&&q.v.p<=300?{}:null,
+  ()=>'that is the fat, C₅₇H₁₀₄O₆, in a batch of used cooking oil; the swap takes one methanol, 32 grams a mole, for each of a fat’s three chains, and the methanol is fed at twice that balance: find the grams of methanol to feed',
+  (p,x)=>qm(x,Q(192)),
+  (p,x)=>[[qm(x,Q(96)),'the balance alone is fed, with no excess'],[qm(x,Q(64)),'one methanol is taken for each fat, not for each chain'],[qm(x,Q(384)),'the excess is doubled twice']]);
+/* -- r05chem9.js -- */
+/* batch: grams of lime a glass must hold to grams of limestone to weigh in, 100 for every 56 */
+T('5·chem9.lime','5·chem9','grams','grams','the batch technique',
+  q=>q.v.q===1&&q.v.p>0&&q.v.p%14===0&&q.v.p<=19600?{}:null,
+  ()=>'that is the lime, CaO at 56 grams a mole, a glass batch must leave; it is bought as limestone, CaCO₃ at 100 grams a mole, which gives off carbon dioxide in the furnace and leaves one lime for each: find the grams of limestone to weigh in',
+  (p,x)=>qm(x,Q(100,56)),
+  (p,x)=>[[x,'the limestone is weighed in as the lime it leaves'],[qm(x,Q(44,56)),'only the carbon dioxide is counted'],[qm(x,Q(144,56)),'the gas is added on top of the limestone again']]);
+/* gas: moles of starch units to moles of gas, 3 methanes and 3 carbon dioxides for each */
+T('5·chem9.gas','5·chem9','moles','moles of gas','the gas technique',
+  q=>q.v.q===1&&q.v.p>0&&q.v.p<=2000?{}:null,
+  ()=>'that is the plant waste fed to a digester, counted in units of C₆H₁₀O₅, the repeating unit of starch and cellulose; with one water the microbes split each unit into 3 methanes and 3 carbon dioxides: find the moles of gas made, methane and carbon dioxide together',
+  (p,x)=>qm(x,Q(6)),
+  (p,x)=>[[qm(x,Q(3)),'only the methane is counted'],[x,'one molecule of gas is taken for each unit'],[qm(x,Q(7)),'the water taken in is counted as gas too']]);
+/* -- r05chme.js -- */
+/* anchor: kilograms of water a dryer drives off to kilograms of dry air, the dry air passing through and picking up 4 in every 100 */
+T('5·chme.air','5·chme','kilograms of water','kilograms','the anchor technique',
+  q=>q.v.q===1&&q.v.p>0&&q.v.p<=999?{}:null,
+  ()=>'that is the water a dryer drives out of a wet cake; the dry air passes through unchanged, coming in with 1 kilogram of water for every 100 kilograms of dry air and leaving with 5, so every 100 kilograms of dry air pick up 4: find the kilograms of dry air needed',
+  (p,x)=>qm(x,Q(25)),
+  (p,x)=>[[qm(x,Q(20)),'only the water the air leaves with is used, 5 in 100'],[qm(x,Q(100)),'only the water the air comes in with is used, 1 in 100'],[qm(x,Q(4)),'the water is multiplied by the 4 picked up, not divided into 100']]);
 /* -- r05chme10.js -- */
 /* raw meal: kilograms of limestone to kilograms of carbon dioxide driven off, 44 in every 100 */
 T('5·chme10.gas','5·chme10','kilograms','kilograms','the raw meal technique',
@@ -30094,6 +30378,256 @@ T('5·chme10.tank','5·chme10','tonnes','days','the melting technique',
   p=>'that is the melted glass a furnace tank holds, and it gives out '+p.o+' tonnes a day: find the days a part of the glass spends in the tank',
   (p,x)=>qd(x,Q(p.o)),
   (p,x)=>[[qd(Q(p.o),x),'the output is divided by what the tank holds'],[qm(x,Q(24,p.o)),'the days are written as hours'],[x,'the tonnes the tank holds are read as days'],[qd(x,Q(2*p.o)),'the glass is taken to be melted and formed each day, counting the output twice']].filter(a=>nice(a[0])).slice(0,3));
+/* -- r05chme11.js -- */
+/* sulfur-cleaning: kilograms of sulfur to the least kilograms of hydrogen, one H₂ of 2 for each sulfur of 32 */
+T('5·chme11.clean','5·chme11','kilograms','kilograms','the sulfur-cleaning technique',
+  q=>q.v.q===1&&q.v.p>0&&q.v.p%32===0&&q.v.p<=32000?{}:null,
+  ()=>'that is the sulfur bound in a batch of diesel, sulfur at 32 grams a mole; a sulfur cleaner pulls each sulfur off as hydrogen sulfide, H₂S, which takes at least one hydrogen molecule, H₂ at 2 grams a mole, for each sulfur: find the least kilograms of hydrogen',
+  (p,x)=>qd(x,Q(16)),
+  (p,x)=>[[qd(x,Q(32)),'one hydrogen atom, 1 gram a mole, is taken for each sulfur'],[qm(x,Q(17,16)),'the hydrogen sulfide is weighed, not the hydrogen'],[qm(x,Q(2)),'the 2 is multiplied in without turning the sulfur into moles']]);
+/* reforming: moles of ring naphtha to the most grams of hydrogen, three H₂ of 2 grams for each ring */
+T('5·chme11.reform','5·chme11','moles','grams','the reforming technique',
+  q=>q.v.q===1&&q.v.p>0&&q.v.p<=1000?{}:null,
+  ()=>'that is a naphtha taken as pure ring molecules, C₇H₁₄ at 98 grams a mole; over platinum each gives up three hydrogen molecules, H₂ at 2 grams a mole, and becomes toluene, C₇H₈ at 92: find the most grams of hydrogen it can give',
+  (p,x)=>qm(x,Q(6)),
+  (p,x)=>[[qm(x,Q(2)),'one hydrogen molecule is taken for each ring, not three'],[qm(x,Q(92)),'the toluene left is weighed, not the hydrogen'],[qm(x,Q(3)),'the three hydrogen molecules are weighed as three atoms']]);
+/* -- r05chme12.js -- */
+const V3_r05chme12=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.q!==1||v.p>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* richness: tonnes of sand fed to tonnes of product, from two balances: C = F (f − t) ÷ (c − t) */
+const RW_r05chme12=(x,f,c,t)=>V3_r05chme12(qm(x,Q(f-t,c-t)),[[qm(x,Q(f,100)),'the mineral in the feed is given, not the product'],[qa(x,qn(qm(x,Q(f-t,c-t)))),'the leftover is given, not the product'],[qm(x,Q(c,100)),'the feed is multiplied by the product’s richness'],[qm(x,Q(f,c)),'the mineral in the leftover is forgotten']]);
+T('5·chme12.rich','5·chme12','tonnes','tonnes','the richness technique',
+  q=>{ if(q.v.q!==1||q.v.p<=0||q.v.p>20000) return null; const c=pk([[3,51,1],[4,61,1],[6,51,1],[11,51,1]].filter(([f,c,t])=>RW_r05chme12(q.v,f,c,t).length===3&&qm(q.v,Q(f-t,c-t)).q===1)); return c?{f:c[0],c:c[1],t:c[2]}:null; },
+  p=>'that is the sand fed to a bank of spirals at '+p.f+' per cent tin mineral; assays give the product at '+p.c+' per cent and the leftover at '+p.t+' per cent, and two balances, one for all the sand and one for the tin mineral, fix the product: find the tonnes of product',
+  (p,x)=>qm(x,Q(p.f-p.t,p.c-p.t)),
+  (p,x)=>RW_r05chme12(x,p.f,p.c,p.t));
+/* magnet: moles of magnetite to grams of iron, three irons of 56 in each Fe₃O₄, which caps a product's richness */
+T('5·chme12.iron','5·chme12','moles','grams','the magnet technique',
+  q=>q.v.q===1&&q.v.p>0&&q.v.p<=400?{}:null,
+  ()=>'that is the magnetite, Fe₃O₄, in a sample off a magnet drum, three irons at 56 grams a mole and four oxygens at 16 in each, 232 grams a mole in all: find the grams of iron in it',
+  (p,x)=>qm(x,Q(168)),
+  (p,x)=>[[qm(x,Q(56)),'only one iron is counted in each Fe₃O₄'],[qm(x,Q(232)),'the magnetite is taken as all iron'],[qm(x,Q(64)),'the oxygen is weighed, not the iron']]);
+/* -- r05chme13.js -- */
+const V_r05chme13=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.q!==1||v.p>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* water: kilograms of hydrogen to kilograms of water made, 9 for each */
+T('5·chme13.water','5·chme13','kilograms','kilograms','the water technique',
+  (q,c)=>q.v.q===1&&q.v.p>=1&&q.v.p<=5000?{}:null,
+  ()=>'that is the hydrogen a low-warmth fuel cell stack uses, and each kilogram of hydrogen joins 8 kilograms of oxygen to make 9 kilograms of water, all on the air side: find the water it makes, in kilograms',
+  (p,x)=>qm(x,Q(9)),
+  (p,x)=>V_r05chme13(qm(x,Q(9)),[[qm(x,Q(8)),'the oxygen it takes is given, not the water it makes'],[qm(x,Q(18)),'water’s 18 is used for each kilogram of hydrogen, as if hydrogen weighed 1 a mole, not 2'],[x,'the water is taken to weigh what the hydrogen weighed'],[qm(x,Q(10)),'the hydrogen is added on top of the water']]));
+/* water: kilograms of hydrogen to kilograms of oxygen taken, one oxygen for two hydrogens, 8 for each */
+T('5·chme13.oxygen','5·chme13','kilograms','kilograms','the water technique',
+  (q,c)=>q.v.q===1&&q.v.p>=1&&q.v.p<=5000?{}:null,
+  ()=>'that is the hydrogen a low-warmth fuel cell stack uses, and one oxygen joins two hydrogens, so each kilogram of hydrogen takes 8 kilograms of oxygen: find the oxygen it takes, in kilograms',
+  (p,x)=>qm(x,Q(8)),
+  (p,x)=>V_r05chme13(qm(x,Q(8)),[[qm(x,Q(9)),'the water made is given, not the oxygen taken'],[qm(x,Q(16)),'one oxygen is taken for each hydrogen, not for two'],[qm(x,Q(32)),'a whole oxygen molecule, 32, is taken for each kilogram of hydrogen'],[qm(x,Q(4)),'the oxygen is halved twice']]));
+/* water: kilograms of air the oxygen needs to kilograms blown, the air ratio times that */
+T('5·chme13.air','5·chme13','kilograms','kilograms','the water technique',
+  (q,c)=>{ if(q.v.q!==1||q.v.p<1||q.v.p>20000) return null; return {r:pk([2,2,3])}; },
+  p=>'that is the air whose oxygen a low-warmth stack needs, and the stack blows air at an air ratio of '+p.r+', the extra air sweeping water vapour out: find the air blown, in kilograms',
+  (p,x)=>qm(x,Q(p.r)),
+  (p,x)=>V_r05chme13(qm(x,Q(p.r)),[[x,'the air blown is taken to be just the air the oxygen needs'],[qa(x,Q(p.r)),'the air ratio is added, not multiplied'],[qm(x,Q(p.r+1)),'the air needed is added on top of '+p.r+' times itself'],[qm(x,Q(p.r-1)),'only the extra air is counted']]));
+/* heat: kilograms of hydrogen to megajoules of heat, 120 MJ a kilogram, half as work */
+T('5·chme13.heat','5·chme13','kilograms','megajoules','the heat technique',
+  (q,c)=>q.v.q===1&&q.v.p>=1&&q.v.p<=1000?{}:null,
+  ()=>'that is the hydrogen a low-warmth stack uses; each kilogram gives about 120 megajoules, and the stack turns about half of it into electrical work and the rest into heat inside the cells: find the heat the coolant must carry away, in megajoules',
+  (p,x)=>qm(x,Q(60)),
+  (p,x)=>V_r05chme13(qm(x,Q(60)),[[qm(x,Q(120)),'the whole energy is taken as heat'],[qm(x,Q(30)),'the half is taken off twice'],[qm(x,Q(180)),'the work is added to the energy in, not taken from it'],[Q(60),'the kilograms are left out, one kilogram’s heat given']]));
+/* hot-ceramic: megajoules of mains gas to megajoules put to use, 55 as work and 30 as hot water in every 100 */
+T('5·chme13.use','5·chme13','megajoules','megajoules','the hot-ceramic technique',
+  (q,c)=>q.v.q===1&&q.v.p>=20&&q.v.p<=50000&&q.v.p%20===0?{}:null,
+  ()=>'that is the mains gas a solid oxide cabinet burns, and of every 100 megajoules about 55 come out as electrical work, 30 as hot water and 15 go up the flue: find the energy put to use, in megajoules',
+  (p,x)=>qm(x,Q(85,100)),
+  (p,x)=>V_r05chme13(qm(x,Q(85,100)),[[qm(x,Q(55,100)),'only the work is counted as put to use'],[qm(x,Q(15,100)),'the flue loss is given'],[x,'all the gas is taken as put to use'],[qm(x,Q(30,100)),'only the hot water is counted']]));
+/* -- r05chme14.js -- */
+const V_r05chme14=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.q!==1||v.p>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* dissolve-and-settle: tonnes of alumina in the bauxite to tonnes dissolved, 90% */
+T('5·chme14.dissolve','5·chme14','tonnes','tonnes','the dissolve-and-settle technique',
+  (q,c)=>q.v.q===1&&q.v.p>=10&&q.v.p<=60000&&q.v.p%10===0?{}:null,
+  ()=>'that is the alumina in the bauxite fed to a refinery’s digesters, and hot caustic dissolves 90 parts in every 100 of it, the iron oxide and the rest left solid: find the alumina dissolved, in tonnes',
+  (p,x)=>qm(x,Q(9,10)),
+  (p,x)=>V_r05chme14(qm(x,Q(9,10)),[[x,'all the alumina in the rock is taken to dissolve'],[qm(x,Q(1,10)),'the alumina left in the mud is given'],[qm(x,Q(9,20)),'the alumina is halved again, as if it were the bauxite'],[qa(x,Q(-90)),'90 tonnes are taken off, not 90 in every 100']]));
+/* dissolve-and-settle: tonnes of bauxite to tonnes of dry red mud, what is not dissolved */
+T('5·chme14.mud','5·chme14','tonnes','tonnes','the dissolve-and-settle technique',
+  (q,c)=>q.v.q===1&&q.v.p>=20&&q.v.p<=50000&&q.v.p%20===0?{}:null,
+  ()=>'that is the bauxite fed to a refinery’s digesters; the bauxite is about half alumina, hot caustic dissolves 90 parts in every 100 of that alumina, and everything not dissolved settles out as red mud: find the dry red mud, in tonnes',
+  (p,x)=>qm(x,Q(11,20)),
+  (p,x)=>V_r05chme14(qm(x,Q(11,20)),[[qm(x,Q(1,2)),'the alumina left undissolved is forgotten in the mud'],[qm(x,Q(9,20)),'the alumina dissolved is given, not the mud'],[qm(x,Q(1,20)),'only the alumina left behind is counted as mud'],[qm(x,Q(1,10)),'the 10 parts in 100 left behind are taken of the whole rock']]));
+/* seed: tonnes of alumina dissolved in the liquor to tonnes grown onto seed in one pass, about 45 in every 100 */
+T('5·chme14.seed','5·chme14','tonnes','tonnes','the seed technique',
+  (q,c)=>q.v.q===1&&q.v.p>=20&&q.v.p<=50000&&q.v.p%20===0?{}:null,
+  ()=>'that is the alumina dissolved in the clear liquor reaching the precipitators, and about 45 parts in every 100 of it grow onto the seed as the liquor cools, the rest going back round with the caustic: find the alumina grown out in one pass, in tonnes',
+  (p,x)=>qm(x,Q(45,100)),
+  (p,x)=>V_r05chme14(qm(x,Q(45,100)),[[qm(x,Q(55,100)),'the part that goes back round is given'],[x,'all the dissolved alumina is taken out in one pass'],[qa(x,Q(-45)),'45 tonnes are taken off, not 45 in every 100'],[qm(x,Q(1,2)),'half is taken to grow out']]));
+/* ageing: moles of crystals bound with water to grams of alumina after firing, 2 Al(OH)₃ → Al₂O₃ + 3 H₂O, alumina 102 grams a mole */
+T('5·chme14.fire','5·chme14','moles','grams','the ageing technique',
+  (q,c)=>q.v.q===1&&q.v.p>=2&&q.v.p<=1000&&q.v.p%2===0?{}:null,
+  ()=>'that is the amount of Al(OH)₃ crystals, counted in moles, that goes to the calciner, and firing drives off the bound water by 2 Al(OH)₃ → Al₂O₃ + 3 H₂O, alumina weighing 102 grams a mole: find the alumina left, in grams',
+  (p,x)=>qm(x,Q(51)),
+  (p,x)=>V_r05chme14(qm(x,Q(51)),[[qm(x,Q(102)),'one mole of alumina is taken for each mole of crystals, not for two'],[qm(x,Q(78)),'the crystals’ own 78 grams a mole is used'],[qm(x,Q(27)),'the water driven off is given'],[qd(x,Q(2)),'the moles of alumina are given, not the grams']]));
+/* metal-swap: moles of titanium to grams of magnesium chloride made, two moles of 95 grams for each */
+T('5·chme14.salt','5·chme14','moles','grams','the metal-swap technique',
+  (q,c)=>q.v.q===1&&q.v.p>=1&&q.v.p<=500?{}:null,
+  ()=>'that is the titanium a steel pot makes, counted in moles, by TiCl₄ + 2 Mg → Ti + 2 MgCl₂, and magnesium chloride weighs 95 grams a mole: find the magnesium chloride made, in grams',
+  (p,x)=>qm(x,Q(190)),
+  (p,x)=>V_r05chme14(qm(x,Q(190)),[[qm(x,Q(95)),'one mole of salt is taken for each mole of titanium, not two'],[qm(x,Q(48)),'titanium’s own 48 grams a mole is used'],[qm(x,Q(2)),'the moles of salt are given, not the grams'],[qm(x,Q(380)),'the two moles of salt are counted twice']]));
+/* -- r05chme15.js -- */
+const V_r05chme15=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.q!==1||v.p>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* coke-oven: tonnes of dry coal to tonnes of coke, 75 in every 100 */
+T('5·chme15.coke','5·chme15','tonnes','tonnes','the coke-oven technique',
+  (q,c)=>q.v.q===1&&q.v.p>=4&&q.v.p<=50000&&q.v.p%4===0?{}:null,
+  ()=>'that is the dry coal charged to a battery of coke ovens, and every 100 tonnes baked without air give about 75 tonnes of coke, 17 of gas, 5 of tar and light oil and 3 of water, ammonia and the rest: find the coke, in tonnes',
+  (p,x)=>qm(x,Q(3,4)),
+  (p,x)=>V_r05chme15(qm(x,Q(3,4)),[[x,'the coal is taken to come out all as coke'],[qm(x,Q(1,4)),'the gas, tar and the rest are given, not the coke'],[qa(x,Q(-75)),'75 tonnes are taken as the coke, whatever the charge'],[qm(x,Q(3,2)),'the 75 is read out of 50']]));
+/* coke-oven: tonnes of cleaned oven gas to tonnes sent back to fire the ovens, two fifths */
+T('5·chme15.fuel','5·chme15','tonnes','tonnes','the coke-oven technique',
+  (q,c)=>q.v.q===1&&q.v.p>=5&&q.v.p<=50000&&q.v.p%5===0?{}:null,
+  ()=>'that is the cleaned gas from a coke oven battery, and about two fifths of it goes back to fire the ovens, the rest to furnaces and boilers across the works: find the gas that fires the ovens, in tonnes',
+  (p,x)=>qm(x,Q(2,5)),
+  (p,x)=>V_r05chme15(qm(x,Q(2,5)),[[qm(x,Q(3,5)),'the gas sent across the works is given'],[qm(x,Q(1,5)),'only one fifth is counted'],[qm(x,Q(5,2)),'the gas is divided by two fifths'],[qd(x,Q(2)),'two fifths is read as a half']]));
+/* sinter: tonnes of lumps the furnace takes to tonnes of cake the strand makes, return fines 25% of the cake */
+T('5·chme15.cake','5·chme15','tonnes','tonnes','the sinter technique',
+  (q,c)=>q.v.q===1&&q.v.p>=3&&q.v.p<=50000&&q.v.p%3===0?{}:null,
+  ()=>'that is the sinter lumps a blast furnace takes, and 25 parts in every 100 of the broken cake are fines sent back to the mixer, so the furnace gets the other 75: find the cake the strand must make, in tonnes',
+  (p,x)=>qm(x,Q(4,3)),
+  (p,x)=>V_r05chme15(qm(x,Q(4,3)),[[qm(x,Q(5,4)),'25% of the lumps is added on, not the lumps divided by 75%'],[x,'the strand is taken to make just what it sends'],[qm(x,Q(3,4)),'the fines are taken off what the furnace needs'],[qm(x,Q(1,3)),'the return fines are given, not the cake'],[qa(x,Q(25)),'25 tonnes are added, not 25 in every 100']]));
+/* oxygen-blowing: kilograms of molten iron to kilograms of carbon to burn off, 4.5% */
+T('5·chme15.carbon','5·chme15','kilograms','kilograms','the oxygen-blowing technique',
+  (q,c)=>q.v.q===1&&q.v.p>=200&&q.v.p<=50000&&q.v.p%200===0?{}:null,
+  ()=>'that is the molten iron poured into an oxygen converter, iron that holds 45 parts of carbon in every 1000, nearly all to be burned off as gas: find the carbon in it, in kilograms',
+  (p,x)=>qm(x,Q(45,1000)),
+  (p,x)=>V_r05chme15(qm(x,Q(45,1000)),[[qm(x,Q(45,100)),'45 in every 1000 is read as 45 in every 100'],[qm(x,Q(955,1000)),'the iron left is given, not the carbon'],[qm(x,Q(4,100)),'the half part is dropped, so 4 in every 100'],[qm(x,Q(5,100)),'the 4.5 is rounded up to 5 in every 100']]));
+/* oxygen-blowing: tonnes of molten iron to tonnes of scrap charged with it, for the scrap's share p of the whole charge */
+T('5·chme15.scrap','5·chme15','tonnes','tonnes','the oxygen-blowing technique',
+  (q,c)=>{ if(q.v.q!==1||q.v.p<3||q.v.p>60000) return null; const s=pk([20,20,25,10].filter(s=>(q.v.p*s)%(100-s)===0)); return s?{s}:null; },
+  p=>'that is the molten iron poured into an oxygen converter, and scrap dropped in first is to make '+p.s+' parts in every 100 of the whole charge, iron and scrap together, to soak up the surplus heat: find the scrap, in tonnes',
+  (p,x)=>Q(x.p*p.s,100-p.s),
+  (p,x)=>V_r05chme15(Q(x.p*p.s,100-p.s),[[Q(x.p*p.s,100),'the share is taken of the iron alone, not the whole charge'],[Q(x.p*100,100-p.s),'the whole charge is given, not the scrap'],[x,'as much scrap is taken as iron'],[Q(p.s),'the share’s '+p.s+' is read as tonnes']]));
+/* arc-furnace: kilograms of steel tapped to megajoules of electrical work, about 1500 a tonne, so 3 for every 2 kilograms */
+T('5·chme15.arc','5·chme15','kilograms','megajoules','the arc-furnace technique',
+  (q,c)=>q.v.q===1&&q.v.p>=2&&q.v.p<=60000&&q.v.p%2===0?{}:null,
+  ()=>'that is the steel tapped from an arc furnace melting scrap, and each tonne, 1000 kilograms, takes about 1500 megajoules of electrical work: find the work, in megajoules',
+  (p,x)=>qm(x,Q(3,2)),
+  (p,x)=>V_r05chme15(qm(x,Q(3,2)),[[qm(x,Q(1500)),'the kilograms are taken as tonnes'],[qm(x,Q(2,3)),'the kilograms are divided by 1.5, not multiplied'],[x,'a megajoule is taken for each kilogram'],[qm(x,Q(15)),'a nought too few is put on the 1000 kilograms']]));
+/* arc-furnace: tonnes of charge to tonnes of clean iron mixed in, so the copper the scrap brings stays under the limit */
+T('5·chme15.dilute','5·chme15','tonnes','tonnes','the arc-furnace technique',
+  (q,c)=>{ if(q.v.q!==1||q.v.p<2||q.v.p>50000) return null; const k=pk([[30,15],[40,10],[40,20],[30,10],[50,20]].filter(([a,b])=>(q.v.p*(a-b))%a===0&&(q.v.p*b)%a===0)); return k?{a:k[0],b:k[1]}:null; },
+  p=>'that is the whole charge of an arc furnace, scrap that holds '+p.a+' parts of copper in every 10,000 mixed with clean iron that holds none, and the steel may hold at most '+p.b+' parts in 10,000; oxygen cannot burn copper out: find the least clean iron in the charge, in tonnes',
+  (p,x)=>qm(x,Q(p.a-p.b,p.a)),
+  (p,x)=>V_r05chme15(qm(x,Q(p.a-p.b,p.a)),[[qm(x,Q(p.b,p.a)),'the most scrap is given, not the clean iron'],[x,'the charge is taken to be all clean iron'],[qa(x,Q(-p.b)),'the limit’s '+p.b+' parts are taken off as tonnes'],[qm(x,Q(p.a-p.b,100)),'the parts are read in every 100, not shared']]));
+/* gas-shaft: moles of iron wanted to grams of pure oxide fed, Fe₂O₃ 160 grams a mole holding two irons */
+T('5·chme15.oxide','5·chme15','moles','grams','the gas-shaft technique',
+  (q,c)=>q.v.q===1&&q.v.p>=1&&q.v.p<=1000?{}:null,
+  ()=>'that is the iron, counted in moles, that a gas shaft is to free, the ore taken as pure Fe₂O₃, 160 grams a mole, each holding two irons: find the oxide that must be fed, in grams',
+  (p,x)=>qm(x,Q(80)),
+  (p,x)=>V_r05chme15(qm(x,Q(80)),[[qm(x,Q(160)),'one iron is counted in the oxide, not two'],[qm(x,Q(56)),'the iron’s own 56 grams a mole is used'],[qm(x,Q(320)),'the two irons are multiplied in, not shared'],[qm(x,Q(24)),'only the oxygen taken off is given']]));
+/* hydrogen-shaft: moles of iron to grams of hydrogen, three hydrogens for two irons, hydrogen gas 2 grams a mole */
+T('5·chme15.h2','5·chme15','moles','grams','the hydrogen-shaft technique',
+  (q,c)=>q.v.q===1&&q.v.p>=1&&q.v.p<=5000?{}:null,
+  ()=>'that is the iron, counted in moles, freed in a shaft fed with hydrogen alone, by Fe₂O₃ + 3 H₂ → 2 Fe + 3 H₂O, hydrogen gas weighing 2 grams a mole: find the hydrogen used, in grams',
+  (p,x)=>qm(x,Q(3)),
+  (p,x)=>V_r05chme15(qm(x,Q(3)),[[qm(x,Q(27)),'the water made is given, not the hydrogen'],[qm(x,Q(2)),'one hydrogen is taken for each iron'],[qm(x,Q(6)),'three hydrogens are taken for each iron, not for two'],[qd(qm(x,Q(3)),Q(2)),'the moles of hydrogen are given, not the grams']]));
+/* -- r05chme16.js -- */
+const V_r05chme16=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.q!==1||v.p>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* blend: litres of a two-part blend to litres of the higher component, from the shares adding to the whole and the octanes to the target */
+T('5·chme16.share','5·chme16','litres','litres','the blend technique',
+  (q,c)=>{ if(q.v.q!==1||q.v.p<2||q.v.p>99999) return null; const k=pk([[98,'reformate',92,'cracked petrol',95],[98,'reformate',70,'light naphtha',91],[98,'reformate',88,'isomerate',93],[95,'alkylate',70,'light naphtha',90],[98,'reformate',88,'isomerate',96]].filter(([h,hn,l,ln,t])=>(q.v.p*(t-l))%(h-l)===0)); return k?{h:k[0],hn:k[1],l:k[2],ln:k[3],t:k[4]}:null; },
+  p=>'that is a blend of '+p.hn+', blending octane '+p.h+', and '+p.ln+', blending octane '+p.l+', mixed to '+p.t+', the blend’s octane being the mean weighted by volume: find the '+p.hn+' in it, in litres',
+  (p,x)=>Q(x.p*(p.t-p.l),p.h-p.l),
+  (p,x)=>V_r05chme16(Q(x.p*(p.t-p.l),p.h-p.l),[[Q(x.p*(p.h-p.t),p.h-p.l),'the share of the other component is given'],[Q(x.p,2),'the two are taken half and half whatever the target'],[x,'the blend is taken as all '+p.hn],[Q(x.p*(p.t-p.l),p.h),'the gap is divided by the higher octane, not the gap between the two']]));
+/* alkylation: moles of light pieces an hour to moles of isobutane sent back round, the excess times the fresh feed */
+T('5·chme16.excess','5·chme16','moles','moles','the alkylation technique',
+  (q,c)=>{ if(q.v.q!==1||q.v.p<1) return null; const r=pk([8,8,6,10,12].filter(r=>q.v.p*(r-1)<=60000)); return r?{r}:null; },
+  p=>'that is the amount of light pieces with a double bond fed to an alkylation reactor, all of them joined one for one to isobutane, and isobutane is fed at '+p.r+' to 1 so the pieces meet isobutane and not each other: find the isobutane the column sends back round, in moles',
+  (p,x)=>qm(x,Q(p.r-1)),
+  (p,x)=>V_r05chme16(qm(x,Q(p.r-1)),[[qm(x,Q(p.r)),'the isobutane fed to the reactor is given, not the recycle'],[x,'the isobutane used is given'],[qm(x,Q(p.r+1)),'the isobutane used is added to the feed, not taken off'],[Q(p.r-1),'the fresh pieces are left out']]));
+/* ring-extraction: litres of petrol to litres of benzene, the reformate's share times its benzene share */
+T('5·chme16.benzene','5·chme16','litres','litres','the ring-extraction technique',
+  (q,c)=>{ if(q.v.q!==1||q.v.p<10) return null; const k=pk([[3,4],[2,5],[5,2],[4,3],[1,4]].filter(([s,b])=>(q.v.p*s*b)%1000===0&&(q.v.p*b)%100===0&&(q.v.p*s)%10===0)); return k?{s:k[0],b:k[1]}:null; },
+  p=>'that is a petrol blend that is '+p.s+' tenth'+(p.s===1?'':'s')+' reformate, and the reformate is '+p.b+' parts benzene in every 100: find the benzene in the blend, in litres',
+  (p,x)=>Q(x.p*p.s*p.b,1000),
+  (p,x)=>V_r05chme16(Q(x.p*p.s*p.b,1000),[[Q(x.p*p.b,100),'the reformate’s share is left out, as if the blend were all reformate'],[Q(x.p*p.s,10),'the reformate is given, not its benzene'],[Q(x.p,100),'the 1% limit is taken for the benzene'],[Q(x.p*p.s*p.b,100),'the shares are multiplied but the tenths left as whole parts']]));
+/* cracking: kilograms of ethane to kilograms of steam mixed with it, 0.3 kg a kilogram */
+T('5·chme16.steam','5·chme16','kilograms','kilograms','the cracking technique',
+  (q,c)=>q.v.q===1&&q.v.p>=10&&q.v.p<=60000&&q.v.p%10===0?{}:null,
+  ()=>'that is the ethane fed to a cracking furnace, thinned with about 3 kilograms of steam for every 10 kilograms of ethane: find the steam, in kilograms',
+  (p,x)=>qm(x,Q(3,10)),
+  (p,x)=>V_r05chme16(qm(x,Q(3,10)),[[qm(x,Q(3)),'3 for every 10 is read as 3 for every 1'],[qm(x,Q(13,10)),'the ethane is added to the steam'],[qm(x,Q(10,3)),'the ethane is divided by the share, not multiplied'],[qm(x,Q(7,10)),'the share left after the steam is taken']]));
+/* cold-train: tonnes of fresh ethane to tonnes of ethylene with the unbroken ethane sent round, 80% of all that breaks */
+T('5·chme16.ethylene','5·chme16','tonnes','tonnes','the cold-train technique',
+  (q,c)=>q.v.q===1&&q.v.p>=5&&q.v.p<=60000&&q.v.p%5===0?{}:null,
+  ()=>'that is the fresh ethane fed to a cracker; each pass breaks 65 parts in every 100 of the ethane entering the furnace, 80 parts in every 100 of what breaks becomes ethylene, and the unbroken ethane is sent back round until all of it breaks: find the ethylene made, in tonnes',
+  (p,x)=>qm(x,Q(4,5)),
+  (p,x)=>V_r05chme16(qm(x,Q(4,5)),[[qm(x,Q(52,100)),'only one pass is counted, as if nothing were sent round'],[qm(x,Q(65,100)),'the share broken each pass is taken as the ethylene'],[x,'all the ethane is taken to become ethylene'],[qm(x,Q(1,5)),'the part that does not become ethylene is given']]));
+/* -- r05chme17.js -- */
+const V_r05chme17=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.q!==1||v.p>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* amine: moles of field gas to moles of acid gas to take, 2% H₂S and 3% carbon dioxide */
+T('5·chme17.acid','5·chme17','moles','moles','the amine technique',
+  (q,c)=>q.v.q===1&&q.v.p>=20&&q.v.p<=99999&&q.v.p%20===0?{}:null,
+  ()=>'that is the field gas a sweetening plant takes in, gas that is 2 parts H₂S and 3 parts carbon dioxide in every 100, both taken up by the amine: find the acid gas to take, in moles',
+  (p,x)=>qm(x,Q(5,100)),
+  (p,x)=>V_r05chme17(qm(x,Q(5,100)),[[qm(x,Q(2,100)),'only the H₂S is counted, though the amine takes the carbon dioxide too'],[qm(x,Q(3,100)),'only the carbon dioxide is counted'],[qm(x,Q(95,100)),'the sweet gas is given, not the acid gas'],[qm(x,Q(6,100)),'the two shares are multiplied, not added']]));
+/* amine: moles of acid gas to moles of amine that must circulate, the acid gas over the pick-up */
+T('5·chme17.amine','5·chme17','moles','moles','the amine technique',
+  (q,c)=>{ if(q.v.q!==1||q.v.p<1) return null; const k=pk([[35,100],[35,100],[1,4],[1,2]].filter(([a,b])=>(q.v.p*b)%a===0&&q.v.p*b/a<=99999&&(q.v.p*a)%b===0)); return k?{a:k[0],b:k[1]}:null; },
+  p=>'that is the acid gas an amine loop must take from sour gas, and the pick-up is '+p.a+' mole'+(p.a===1?'':'s')+' of acid gas for every '+p.b+' moles of amine, carried away more than the amine brought: find the amine that must circulate, in moles',
+  (p,x)=>Q(x.p*p.b,p.a),
+  (p,x)=>V_r05chme17(Q(x.p*p.b,p.a),[[Q(x.p*p.a,p.b),'the acid gas is multiplied by the pick-up, not divided'],[x,'one mole of amine is taken for each mole of acid gas'],[Q(x.p*p.b,p.a*2),'the amine is halved, as if it carried acid gas both ways'],[Q(x.p*p.b),'the pick-up’s '+p.b+' is used without its '+p.a]]));
+/* amine: kilograms of amine to kilograms of solution, 30% amine by mass */
+T('5·chme17.solution','5·chme17','kilograms','kilograms','the amine technique',
+  (q,c)=>q.v.q===1&&q.v.p>=3&&q.v.p<=20000&&q.v.p%3===0?{}:null,
+  ()=>'that is the amine an amine loop must carry round, made up as a watery solution that is 30 parts amine in every 100 by mass: find the solution that must circulate, in kilograms',
+  (p,x)=>qm(x,Q(10,3)),
+  (p,x)=>V_r05chme17(qm(x,Q(10,3)),[[qm(x,Q(3,10)),'the amine is multiplied by its share, not divided'],[x,'the solution is taken to be all amine'],[qm(x,Q(7,3)),'only the water is counted'],[qa(x,Q(70)),'70 kilograms of water are added, not shared out']]));
+/* sour-water: tonnes of sour water to kilograms of ammonia in it, 3000 parts per million by mass */
+T('5·chme17.ammonia','5·chme17','tonnes','kilograms','the sour-water technique',
+  (q,c)=>q.v.q===1&&q.v.p>=1&&q.v.p<=30?{}:null,
+  ()=>'that is the sour water a stripper cleans, water holding 3000 parts per million of ammonia by mass, and a tonne is a million grams: find the ammonia in it, in kilograms',
+  (p,x)=>qm(x,Q(3)),
+  (p,x)=>V_r05chme17(qm(x,Q(3)),[[qm(x,Q(3000)),'the 3000 grams in a tonne are taken as kilograms'],[qm(x,Q(30)),'a million is taken as a hundred thousand'],[x,'one kilogram a tonne is taken'],[qm(x,Q(300)),'parts per million are read as parts per ten thousand']]));
+/* sour-water: tonnes of sour water to kilograms of steam, 0.12 kg for each kg of water */
+T('5·chme17.strip','5·chme17','tonnes','kilograms','the sour-water technique',
+  (q,c)=>q.v.q===1&&q.v.p>=1&&q.v.p<=500?{}:null,
+  ()=>'that is the sour water run down a stripping tower, and the steam that breaks its salt and carries the gases off is 12 kilograms for every 100 kilograms of water: find the steam, in kilograms',
+  (p,x)=>qm(x,Q(120)),
+  (p,x)=>V_r05chme17(qm(x,Q(120)),[[qm(x,Q(12)),'the tonnes are not turned into kilograms'],[qm(x,Q(1200)),'12 for every 100 is read as 12 for every 10'],[qm(x,Q(1000)),'a kilogram of steam is taken for each kilogram of water'],[qm(x,Q(100)),'12 for every 100 is read as 1 for every 10']]));
+/* tail-gas: kilograms of sulphur in a Claus train's tail gas to kilograms lost up the stack, 1 in every 100 */
+T('5·chme17.loss','5·chme17','kilograms','kilograms','the tail-gas technique',
+  (q,c)=>q.v.q===1&&q.v.p>=100&&q.v.p<=99999&&q.v.p%100===0?{}:null,
+  ()=>'that is the sulphur left in the tail gas after the last Claus converter; it is all turned back into H₂S, and a selective amine loop takes back 99 parts in every 100 of it to the front of the furnace: find the sulphur lost up the stack, in kilograms',
+  (p,x)=>qm(x,Q(1,100)),
+  (p,x)=>V_r05chme17(qm(x,Q(1,100)),[[qm(x,Q(99,100)),'the sulphur sent back is given, not the loss'],[x,'nothing is taken to be caught'],[qm(x,Q(1,10)),'99 in every 100 is read as 9 in every 10'],[qa(x,Q(-99)),'99 kilograms are taken off, not 99 in every 100']]));
+/* thiol: moles of thiol to moles of oxygen, 4 RSH + O₂ → 2 RSSR + 2 H₂O */
+T('5·chme17.oxygen','5·chme17','moles','moles','the thiol technique',
+  (q,c)=>q.v.q===1&&q.v.p>=4&&q.v.p<=99999&&q.v.p%4===0?{}:null,
+  ()=>'that is the thiol taken out of a fuel into caustic, and the oxidiser joins the thiols in pairs by 4 RSH + O₂ → 2 RSSR + 2 H₂O: find the oxygen it needs, in moles',
+  (p,x)=>qm(x,Q(1,4)),
+  (p,x)=>V_r05chme17(qm(x,Q(1,4)),[[qm(x,Q(4)),'the thiol is multiplied by 4, not divided'],[qm(x,Q(1,2)),'one oxygen is taken for each pair of thiols'],[x,'one oxygen is taken for each thiol'],[qm(x,Q(2,4)),'the water’s 2 is used for the oxygen']]));
+/* -- r05chme18.js -- */
+const V_r05chme18=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.q!==1||v.p>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* flow: kilowatts wanted for h hours to the kilowatt-hours the tanks must hold */
+T('5·chme18.energy','5·chme18','kilowatts','kilowatt-hours','the flow technique',
+  (q,c)=>{ if(q.v.q!==1||q.v.p<1) return null; const h=pk([2,4,4,6,8].filter(h=>q.v.p*h<=60000)); return h?{h}:null; },
+  p=>'that is the power a flow battery must give each evening, for '+p.h+' hours; its stack’s area sets the power and its tanks set the energy: find the energy the tanks must hold, in kilowatt-hours',
+  (p,x)=>qm(x,Q(p.h)),
+  (p,x)=>V_r05chme18(qm(x,Q(p.h)),[[x,'one hour is taken'],[qa(x,Q(p.h)),'the hours are added, not multiplied'],[qm(x,Q(p.h*60)),'the hours are turned to minutes'],[qm(x,Q(p.h-1)),'one hour too few is counted']]));
+/* flow: kilowatt-hours to litres of liquid in both tanks, 20 watt-hours a litre */
+T('5·chme18.tanks','5·chme18','kilowatt-hours','litres','the flow technique',
+  (q,c)=>q.v.q===1&&q.v.p>=1&&q.v.p<=1999?{}:null,
+  ()=>'that is the energy a vanadium flow battery must store, a kilowatt-hour being 1000 watt-hours, and each litre of liquid, counting both tanks, stores 20 watt-hours: find the liquid in both tanks, in litres',
+  (p,x)=>qm(x,Q(50)),
+  (p,x)=>V_r05chme18(qm(x,Q(50)),[[qm(x,Q(20)),'the energy is multiplied by 20, not divided'],[qm(x,Q(25)),'each tank is counted alone, half the liquid'],[qm(x,Q(100)),'both tanks are counted twice'],[qm(x,Q(5)),'a kilowatt-hour is taken as 100 watt-hours']]));
+/* brine: tonnes of brine to tonnes left when the ponds have carried it from 15 parts of lithium in 10,000 to c parts; the lithium is unchanged */
+T('5·chme18.ponds','5·chme18','tonnes','tonnes','the brine technique',
+  (q,c)=>{ if(q.v.q!==1||q.v.p<10||q.v.p>99999) return null; const k=pk([[600,40],[600,40],[300,20],[150,10]].filter(([cc,f])=>q.v.p%f===0)); return k?{c:k[0],f:k[1]}:null; },
+  p=>'that is the brine pumped into a chain of sun-heated ponds at 15 parts of lithium in every 10,000, and the ponds take off water until the lithium is '+p.c+' parts in every 10,000'+(p.c===600?', the end of the chain':', partway along the chain')+', the lithium itself unchanged: find the brine left, in tonnes',
+  (p,x)=>qm(x,Q(1,p.f)),
+  (p,x)=>V_r05chme18(qm(x,Q(1,p.f)),[[x,'taking off water is taken to leave the mass as it was'],[qm(x,Q(p.f-1,p.f)),'the water taken off is given'],[qm(x,Q(p.f)),'the brine is multiplied by '+p.f+', not divided'],[qa(x,Q(-p.f)),p.f+' tonnes are taken off, not shared']]));
+/* brine: tonnes of brine to kilograms of lithium kept, 1.5 kg a tonne and half of it kept */
+T('5·chme18.lithium','5·chme18','tonnes','kilograms','the brine technique',
+  (q,c)=>q.v.q===1&&q.v.p>=4&&q.v.p<=60000&&q.v.p%4===0?{}:null,
+  ()=>'that is the brine pumped from under a salt flat, 15 parts of lithium in every 10,000 by mass, and a tonne is 1000 kilograms; the ponds lose about half the lithium in salts that drop out with the others: find the lithium kept, in kilograms',
+  (p,x)=>qm(x,Q(3,4)),
+  (p,x)=>V_r05chme18(qm(x,Q(3,4)),[[qm(x,Q(3,2)),'the half lost in salts is forgotten'],[qm(x,Q(15,2)),'15 in every 10,000 is read as 15 in every 1000'],[qm(x,Q(3,8)),'the half is taken off twice'],[qm(x,Q(15)),'the tonnes are taken as 10,000 kilograms and the half forgotten']]));
 /* -- r05eng3.js -- */
 /* balance: heat brought in over a stretch to what leaves unused, from the books' shares */
 T('5·eng3.waste','5·eng3','kilojoules of heat','kilojoules of waste heat','the balance technique',
@@ -31119,9 +31653,95 @@ S('4·inde2.s_plan','4·inde2','hours','a machine run to a plan',()=>{ const n=p
 /* -- r04math3.js -- */
 S('4·math3.s_bridge','4·math3','minutes','a slow walker on a footbridge',()=>{ const n=pk([8,10,12,15,20]), w=pk(WHO); return {v:Q(n),story:w+' times the slowest walker of a group crossing a narrow footbridge at '+AT()+': '+n+' minutes.'}; });
 
+/* -- r05auto.js -- */
+S('5·auto.s_rev','5·auto','turns a minute','an engine on a rev counter',()=>{ const n=pk([1200,1800,2400,3000,3600,4800,6000]), w=pk(WHO); return {v:Q(n),story:w+' reads the rev counter of an engine running at '+AT()+': '+n.toLocaleString('en-US')+' turns a minute.'}; });
+S('5·auto.s_bank','5·auto','degrees of angle','a V-twin’s bank angle',()=>{ const n=pk([45,45,60,90]), w=pk(WHO); return {v:Q(n),story:w+' looks at a V-twin motorcycle at '+AT()+': its two cylinders are set '+n+' degrees apart.'}; });
+
+/* -- r05auto2.js -- */
+S('5·auto2.s_engine','5·auto2','turns a minute','an engine in gear',()=>{ const n=pk([2730,2925,3510,5850,3900,4680]), w=pk(WHO); return {v:Q(n),story:w+' holds a car’s engine steady in gear at '+AT()+': the rev counter reads '+n.toLocaleString('en-US')+' turns a minute.'}; });
+S('5·auto2.s_power','5·auto2','kilowatts','an engine’s power',()=>{ const n=pk([40,60,80,80,100,120]), w=pk(WHO); return {v:Q(n),story:w+' reads off a test sheet at '+AT()+' that a car’s engine gives '+n+' kilowatts at the wheels.'}; });
+S('5·auto2.s_load','5·auto2','kilonewtons','weight on the driving wheels',()=>{ const n=pk([5,6,7,8,10]), w=pk(WHO); return {v:Q(n),story:w+' weighs the front of a car on a pad scale at '+AT()+': its driving wheels press down with '+n+' kilonewtons.'}; });
+
+/* -- r05bio2.js -- */
+S('5·bio2.s_wheat','5·bio2','kilograms','wheat eaten in a year',()=>{ const n=pk([3000,6000,9000,12000,15000,30000]), w=pk(WHO); return {v:Q(n),story:w+' totals the wheat a village bakery uses in a year at '+AT()+': '+n.toLocaleString('en-US')+' kilograms.'}; });
+S('5·bio2.s_site','5·bio2','hectares','meadow to be built on',()=>{ const n=pk([2,3,4,5,6,8]), w=pk(WHO); return {v:Q(n),story:w+' maps a meadow a firm will build on at '+AT()+': it covers '+n+' hectares.'}; });
+
+/* -- r05bio3.js -- */
+S('5·bio3.s_bull','5·bio3','kilograms','a bull’s rating',()=>{ const n=pk([20,30,40,50,60]), w=pk(WHO); return {v:Q(n),story:w+' reads a bull’s rating in a breed society’s book at '+AT()+': his calves are expected to weigh '+n+' kilograms more than the breed’s average at weaning.'}; });
+
+/* -- r05bio5.js -- */
+S('5·bio5.s_loop','5·bio5','letters','a small loop of DNA',()=>{ const n=pk([6000,12000,30000,60000,90000]), w=pk(WHO); return {v:Q(n),story:w+' reads the length of a small loop of DNA from a lab’s records at '+AT()+': '+n.toLocaleString('en-US')+' letters along one strand.'}; });
+S('5·bio5.s_cap','5·bio5','letters','end caps in a dish of cells',()=>{ const n=pk([8000,9000,10000,12000]), w=pk(WHO); return {v:Q(n),story:w+' measures the end caps of the chromosomes in a dish of human skin cells at '+AT()+': about '+n.toLocaleString('en-US')+' letters long.'}; });
+S('5·bio5.s_msg','5·bio5','codons','a gene’s message',()=>{ const n=pk([120,240,300,600,900,1200]), w=pk(WHO); return {v:Q(n),story:w+' reads a message copied from a gene at '+AT()+': it is '+n.toLocaleString('en-US')+' codons long.'}; });
+
+/* -- r05bio6.js -- */
+S('5·bio6.s_swarm','5·bio6','kilometres an hour','a swarm on the move',()=>{ const n=pk([10,12,15,20]), w=pk(WHO); return {v:Q(n),story:w+' hears at '+AT()+' that a swarm of locusts is moving at '+n+' kilometres an hour.'}; });
+S('5·bio6.s_urine','5·bio6','milligrams','protein in one sample',()=>{ const n=pk([300,600,900,1200]), w=pk(WHO); return {v:Q(n),story:w+'’s clinic at '+AT()+' finds '+n.toLocaleString('en-US')+' milligrams of protein in a litre of one urine sample.'}; });
+S('5·bio6.s_slide','5·bio6','cells','dark cells on a slide',()=>{ const n=pk([10,20,30,40,50,70]), w=pk(WHO); return {v:Q(n),story:w+' counts the dark cells on an acid-washed slide of blood at '+AT()+': '+n+' cells.'}; });
+
+/* -- r05bio7.js -- */
+S('5·bio7.s_night','5·bio7','hours','a night in a sleep lab',()=>{ const n=pk([6,7,8,9]), w=pk(WHO); return {v:Q(n),story:w+' spends a night in a sleep lab at '+AT()+': '+n+' hours in bed.'}; });
+
+/* -- r05bio8.js -- */
+S('5·bio8.s_meal','5·bio8','grams','protein eaten in a day',()=>{ const n=pk([175,200,350,525,700,875]), w=pk(WHO); return {v:Q(n),story:w+' eats steak and beans at '+AT()+' and takes in '+n+' grams of protein in the day.'}; });
+
+/* -- r05chem10.js -- */
+S('5·chem10.s_juice','5·chem10','kilograms','fresh juice for an evaporator',()=>{ const n=pk([100,200,400,500,1000,2000]), w=pk(WHO); return {v:Q(n),story:w+' feeds fresh juice to an evaporator at '+AT()+': '+n.toLocaleString('en-US')+' kilograms in an hour.'}; });
+S('5·chem10.s_chips','5·chem10','kilograms','wood chips for a trial cook',()=>{ const n=pk([100,200,300,500,800,1000]), w=pk(WHO); return {v:Q(n),story:w+' weighs dry spruce chips for a trial cook at '+AT()+': '+n.toLocaleString('en-US')+' kilograms.'}; });
+S('5·chem10.s_gas','5·chem10','moles','hydrogen sulfide from a refinery',()=>{ const n=pk([10,20,50,100,200,400]), w=pk(WHO); return {v:Q(n),story:w+' reads the hydrogen sulfide stripped from fuel at '+AT()+': '+n+' moles in a minute.'}; });
+
+/* -- r05chem7.js -- */
+S('5·chem7.s_solid','5·chem7','grams','a weighing solid off a filter',()=>{ const n=pk([287,574,861,1435,2870]), w=pk(WHO); return {v:Q(n),story:w+' filters, dries and weighs the white solid caught from a large batch of brine at '+AT()+': '+n.toLocaleString('en-US')+' grams.'}; });
+S('5·chem7.s_gas','5·chem7','litres of gas','gas from a weighed sample',()=>{ const n=pk([24,48,72,96,120,240]), w=pk(WHO); return {v:Q(n),story:w+' collects the gas a large weighed sample gives off at '+AT()+': '+n+' litres.'}; });
+
+/* -- r05chem8.js -- */
+S('5·chem8.s_phenol','5·chem8','moles','phenol off a plant',()=>{ const n=pk([10,20,50,100,200]), w=pk(WHO); return {v:Q(n),story:w+' reads the hour’s phenol made at a test plant at '+AT()+': '+(n*94).toLocaleString('en-US')+' grams, which is '+n+' moles at 94 grams a mole.'}; });
+S('5·chem8.s_med','5·chem8','kilograms','a medicine shipped',()=>{ const n=pk([2,4,10,20,50,100]), w=pk(WHO); return {v:Q(n),story:w+' ships a month’s medicine from a plant at '+AT()+': '+n+' kilograms.'}; });
+
+/* -- r05chem9.js -- */
+S('5·chem9.s_lime','5·chem9','grams','lime for a glass batch',()=>{ const n=pk([56,112,280,560,1120]), w=pk(WHO); return {v:Q(n),story:w+' plans a glass batch at '+AT()+' that must leave '+n.toLocaleString('en-US')+' grams of lime in the glass.'}; });
+S('5·chem9.s_feed','5·chem9','moles','plant waste for a digester',()=>{ const n=pk([2,5,10,20,50,100]), w=pk(WHO); return {v:Q(n),story:w+' weighs dry plant waste into a small test digester at '+AT()+': '+(n*162).toLocaleString('en-US')+' grams, which is '+n+' moles of the unit C₆H₁₀O₅ at 162 grams a mole.'}; });
+
+/* -- r05chme.js -- */
+S('5·chme.s_water','5·chme','kilograms of water','water driven off a cake',()=>{ const n=pk([10,20,50,100,200,300,500]), w=pk(WHO); return {v:Q(n),story:w+' works out the water a rotary dryer at '+AT()+' drives off one batch of wet cake: '+n+' kilograms.'}; });
+
 /* -- r05chme10.js -- */
 S('5·chme10.s_lime','5·chme10','kilograms','limestone for a raw meal',()=>{ const n=pk([25,50,75,100,200,500]), w=pk(WHO); return {v:Q(n),story:w+' weighs '+n+' kilograms of crushed limestone into a raw mill at '+AT()+'.'}; });
 S('5·chme10.s_load','5·chme10','tonnes','a load on a weighbridge',()=>{ const n=pk([50,100,200,300,600,1200,1800]), w=pk(WHO); return {v:Q(n),story:w+' reads a weighbridge at '+AT()+': '+n.toLocaleString('en-US')+' tonnes have crossed it today.'}; });
+/* -- r05chme11.js -- */
+S('5·chme11.s_sulfur','5·chme11','kilograms','sulfur in a batch of diesel',()=>{ const n=pk([320,640,960,1200,1600,3200]), w=pk(WHO); return {v:Q(n),story:w+' works out from an assay at '+AT()+' the sulfur bound in a batch of diesel: '+n.toLocaleString('en-US')+' kilograms.'}; });
+S('5·chme11.s_naph','5·chme11','moles','naphtha for a reformer',()=>{ const n=pk([5,10,20,50,100]), w=pk(WHO); return {v:Q(n),story:w+' meters ring naphtha into a test reformer at '+AT()+': '+(n*98).toLocaleString('en-US')+' grams, which is '+n+' moles of C₇H₁₄ at 98 grams a mole.'}; });
+
+/* -- r05chme12.js -- */
+S('5·chme12.s_sand','5·chme12','tonnes','sand fed to spirals',()=>{ const n=pk([100,200,300,500,1000]), w=pk(WHO); return {v:Q(n),story:w+' reads the belt scale feeding the spirals at a tin mine near '+AT()+': '+n.toLocaleString('en-US')+' tonnes in a shift.'}; });
+S('5·chme12.s_mag','5·chme12','moles','magnetite off the drums',()=>{ const n=pk([2,5,10,20,50]), w=pk(WHO); return {v:Q(n),story:w+' takes a sample of clean magnetite off the drums at '+AT()+': '+(n*232).toLocaleString('en-US')+' grams, which is '+n+' moles of Fe₃O₄.'}; });
+
+/* -- r05chme13.js -- */
+S('5·chme13.s_h2','5·chme13','kilograms','hydrogen for a fuel cell stack',()=>{ const n=pk([1,2,3,4,5,10,20]), w=pk(WHO); return {v:Q(n),story:w+' reads the hydrogen a forklift stack used over a week at '+AT()+': '+n+' kilogram'+(n===1?'':'s')+'.'}; });
+S('5·chme13.s_gas','5·chme13','megajoules','mains gas to a cell cabinet',()=>{ const n=pk([100,200,300,500,1000,2000]), w=pk(WHO); return {v:Q(n),story:w+' reads the gas meter of a fuel cell cabinet at '+AT()+': '+n.toLocaleString('en-US')+' megajoules of mains gas in a morning.'}; });
+
+/* -- r05chme14.js -- */
+S('5·chme14.s_baux','5·chme14','tonnes','bauxite for a refinery',()=>{ const n=pk([20,40,100,200,400,1000,2000]), w=pk(WHO); return {v:Q(n),story:w+' reads a weighbridge at '+AT()+': '+n.toLocaleString('en-US')+' tonnes of bauxite have come in for the digesters.'}; });
+S('5·chme14.s_ti','5·chme14','moles','a batch of titanium',()=>{ const n=pk([10,20,24,40,50,100,200]), w=pk(WHO); return {v:Q(n),story:w+' meters titanium chloride into a steel pot at '+AT()+', enough to make '+n+' moles of titanium.'}; });
+S('5·chme14.s_liquor','5·chme14','tonnes','alumina in a refinery’s liquor',()=>{ const n=pk([20,40,60,100,200,400]), w=pk(WHO); return {v:Q(n),story:w+' reads the alumina dissolved in the clear liquor sent to the precipitators at '+AT()+' in a shift: '+n+' tonnes.'}; });
+S('5·chme14.s_cake','5·chme14','moles','washed crystals for the calciner',()=>{ const n=pk([2,4,10,20,50,100,200]), w=pk(WHO); return {v:Q(n),story:w+' counts the washed Al(OH)₃ crystals sent to the calciner at '+AT()+': '+n+' moles.'}; });
+
+/* -- r05chme15.js -- */
+S('5·chme15.s_coal','5·chme15','tonnes','coal for the coke ovens',()=>{ const n=pk([100,200,400,600,1000,2000]), w=pk(WHO); return {v:Q(n),story:w+' reads the coal charged to a battery of coke ovens at '+AT()+' in a day: '+n.toLocaleString('en-US')+' tonnes.'}; });
+S('5·chme15.s_iron','5·chme15','moles','iron to free from ore',()=>{ const n=pk([10,20,50,100,200,500,1000]), w=pk(WHO); return {v:Q(n),story:w+' plans a test run of a hydrogen shaft at '+AT()+' to free '+n+' moles of iron.'}; });
+
+/* -- r05chme16.js -- */
+S('5·chme16.s_tank','5·chme16','litres','a tank of blended petrol',()=>{ const n=pk([1000,2000,5000,10000,20000,50000]), w=pk(WHO); return {v:Q(n),story:w+' reads the meter on a blend header at a tank farm at '+AT()+': '+n.toLocaleString('en-US')+' litres of petrol.'}; });
+S('5·chme16.s_ethane','5·chme16','tonnes','ethane for a cracker',()=>{ const n=pk([50,100,200,250,500,1000]), w=pk(WHO); return {v:Q(n),story:w+' reads the fresh ethane piped to a cracker at '+AT()+' in a day: '+n.toLocaleString('en-US')+' tonnes.'}; });
+
+/* -- r05chme17.js -- */
+S('5·chme17.s_field','5·chme17','moles','field gas to sweeten',()=>{ const n=pk([1000,2000,4000,5000,10000,20000]), w=pk(WHO); return {v:Q(n),story:w+' reads the field gas coming into a sweetening plant at '+AT()+' in an hour: '+n.toLocaleString('en-US')+' moles.'}; });
+S('5·chme17.s_water','5·chme17','tonnes','sour water to strip',()=>{ const n=pk([5,10,20,25,30]), w=pk(WHO); return {v:Q(n),story:w+' reads the sour water sent to a stripper at '+AT()+' in an hour: '+n+' tonnes.'}; });
+
+/* -- r05chme18.js -- */
+S('5·chme18.s_town','5·chme18','kilowatts','a town’s evening power',()=>{ const n=pk([100,200,250,500,1000,2000]), w=pk(WHO); return {v:Q(n),story:w+' reads the evening load a town wants from storage at '+AT()+': '+n.toLocaleString('en-US')+' kilowatts.'}; });
+S('5·chme18.s_brine','5·chme18','tonnes','brine from under a salt flat',()=>{ const n=pk([400,800,1200,2000,4000,8000]), w=pk(WHO); return {v:Q(n),story:w+' reads the brine pumped into the first pond at '+AT()+' in a day: '+n.toLocaleString('en-US')+' tonnes.'}; });
+
 /* -- r05eng3.js -- */
 S('5·eng3.s_gas','5·eng3','kilojoules of heat','gas burnt in a heater',()=>{ const n=pk([9000,18000,27000,36000,54000]), w=pk(WHO); return {v:Q(n),story:w+'’s water heater at '+AT()+' burns gas that brings in '+n.toLocaleString('en-US')+' kilojoules of heat in an hour.'}; });
 S('5·eng3.s_drain','5·eng3','°C','a hot drain',()=>{ const n=pk([50,60,70,80,90]), w=pk(WHO); return {v:Q(n),story:'The hot drain from the boiler in '+w+'’s workshop at '+AT()+' leaves its flash pot at '+n+' °C.'}; });
@@ -34702,6 +35322,919 @@ nl('4·math5.nuts',{cite:'the shift technique',mk:()=>({n:pick([2,3])}),
   ln:(x,p,r)=>{ const k=wh(x); return qs(x)+' to the power '+p.n+' = '+Math.pow(k,p.n)+', less '+(k-1)+' = '+r; }});
 sd('4·math5.counts','4·math5','discs, children and toothpicks',()=>pick([pick([3,4,5,6,7,8]),pick([13,7,11,43,15]),pick([6,24,10,12]),pick([3,4,5])]));
 
+/* -- r04math6.js -- */
+const W_r04math6=(r,c)=>{ const o=[]; for(const [why,v] of c.concat([['one too many is counted at the end',r+1],['one too few is counted',r-1],['the count is doubled',2*r],['two too many are counted',r+2]])){ if(typeof v!=='number'||!Number.isInteger(v)||v<1||v>99999||v===r||o.some(z=>z[1].p===v)) continue; o.push([why,Q(v)]); } return o.slice(0,3); };
+const C_r04math6=(n,k)=>{ if(k<0||n<k) return 0; let c=1; for(let i=1;i<=k;i++) c=c*(n-k+i)/i; return Math.round(c); };
+const F_r04math6=n=>{ let f=1; for(let i=2;i<=n;i++) f*=i; return f; };
+const B_r04math6=b=>b+(b===1?' bar':' bars');
+/* bar-row: n alike things among k boxes, any may be empty: choose the k − 1 bar places among n + k − 1 */
+nl('4·math6.bars',{cite:'the bar-row technique',mk:()=>({k:pick([2,3,3,4])}),
+  say:(p,x,nm)=>'toffees, all alike and '+nm+' of them, are shared among '+p.k+' children, and a child may get none; give how many sharings there are, by counting bar rows',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=2&&n<=40&&C_r04math6(n+p.k-1,p.k-1)<=99999?Q(C_r04math6(n+p.k-1,p.k-1)):null; },
+  w:(x,p)=>{ const n=wh(x), k=p.k; return W_r04math6(C_r04math6(n+k-1,k-1),[['the toffees alone are chosen among, as many as there are children, with no bars',C_r04math6(n,k)],['one bar is laid for each child, not one fewer',C_r04math6(n+k,k)],['every child is made to get at least one',C_r04math6(n-1,k-1)],['the bars are left out of the places',C_r04math6(n,k-1)],['the bar places are counted in order',(n+k-1)*(n+k-2)]]); },
+  ln:(x,p,r)=>qs(x)+' stars and '+B_r04math6(p.k-1)+' make '+(wh(x)+p.k-1)+' places; choose the '+(p.k-1)+' for the bars: '+r});
+/* bar-row: every box at least one: one each first, then a bar row for the rest */
+nl('4·math6.each',{cite:'the bar-row technique',mk:()=>({k:pick([2,3,3,4])}),
+  say:(p,x,nm)=>'toffees, all alike and '+nm+' of them, are shared among '+p.k+' children, and every child must get at least one; give how many sharings there are',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>p.k&&n<=40&&C_r04math6(n-1,p.k-1)<=99999?Q(C_r04math6(n-1,p.k-1)):null; },
+  w:(x,p)=>{ const n=wh(x), k=p.k; return W_r04math6(C_r04math6(n-1,k-1),[['a child is still let get none',C_r04math6(n+k-1,k-1)],['only one toffee in all is handed out first',C_r04math6(n+k-2,k-1)],['the toffees alone are chosen among, as many as there are children',C_r04math6(n,k)],['one toffee too many is handed out first',C_r04math6(n-2,k-1)]]); },
+  ln:(x,p,r)=>'one each leaves '+(wh(x)-p.k)+'; '+(wh(x)-p.k)+' stars and '+B_r04math6(p.k-1)+': choose '+(p.k-1)+' of '+(wh(x)-1)+' places = '+r});
+/* twelve-cell: labelled parcels into numbered lockers, any number a locker, or at most one */
+nl('4·math6.cells',{cite:'the twelve-cell technique',mk:()=>({n:pick([2,3]),one:pick([0,1])}),
+  say:(p,x,nm)=>p.n+' parcels with labels are sorted into '+nm+' numbered lockers, '+(p.one?'at most one parcel a locker':'any number of parcels a locker')+'; give how many sortings there are',
+  f:(x,p)=>{ const k=wh(x); if(k===null||k<p.n||k>12) return null; const r=p.one?F_r04math6(k)/F_r04math6(k-p.n):Math.pow(k,p.n); return k>=2?Q(r):null; },
+  w:(x,p)=>{ const k=wh(x), n=p.n, fall=F_r04math6(k)/F_r04math6(k-n), pw=Math.pow(k,n);
+    return W_r04math6(p.one?fall:pw,p.one?[['a locker is let hold any number',pw],['the parcels are taken as alike, so only the lockers used are chosen',C_r04math6(k,n)],['the lockers are taken to the power of the parcels the wrong way round',Math.pow(n,k)],['the parcels are taken as alike, any number a locker',C_r04math6(k+n-1,n)]]
+      :[['the power is turned round, parcels to the lockers',Math.pow(n,k)],['a locker is held to one parcel',fall],['the parcels are taken as alike, so a bar row is counted',C_r04math6(k+n-1,n)],['the lockers are multiplied by the parcels',k*n]]); },
+  ln:(x,p,r)=>{ const k=wh(x), n=p.n; if(!p.one) return qs(x)+' to the '+n+' = '+r; const f=[]; for(let i=0;i<n;i++) f.push(k-i); return 'stages: '+f.join(' · ')+' = '+r; }});
+/* grid: a blocks east and b blocks north, a + b choose b routes */
+nl('4·math6.grid',{cite:'the grid technique',mk:()=>({b:pick([1,2,3,4])}),
+  say:(p,x,nm)=>'a walk crosses a street grid '+nm+' blocks east and '+p.b+(p.b===1?' block':' blocks')+' north, each block east or north; give how many routes there are',
+  f:(x,p)=>{ const a=wh(x); return a!==null&&a>=1&&a<=30&&C_r04math6(a+p.b,p.b)<=99999?Q(C_r04math6(a+p.b,p.b)):null; },
+  w:(x,p)=>{ const a=wh(x), b=p.b; return W_r04math6(C_r04math6(a+b,b),[['the routes from west and south are multiplied, not added',a*b],['the blocks are added',a+b],['each block is taken as a free choice of two',Math.pow(2,a+b)],['the corner one block short is read',C_r04math6(a+b-1,b)],['the corner one block further is read',C_r04math6(a+b+1,b)]]); },
+  ln:(x,p,r)=>'choose which '+p.b+' of the '+(wh(x)+p.b)+' blocks go north: '+r});
+/* coin-table: ways to make an amount from 1p and 2p, or 1p, 2p and 5p, order not counting */
+const CT_r04math6=(n,ks)=>{ if(n<0) return 0; const t=Array(n+1).fill(0); t[0]=1; ks.forEach(c=>{ for(let a=c;a<=n;a++) t[a]+=t[a-c]; }); return t[n]; };
+nl('4·math6.coins',{cite:'the coin-table technique',mk:()=>({ks:pick([[1,2],[1,2,5],[1,2,5]])}),
+  say:(p,x,nm)=>'an amount of '+nm+' pence is made from '+(p.ks.length===2?'1p and 2p coins':'1p, 2p and 5p coins')+', as many of each as wanted and the order not counting; give how many ways there are, filling the table one coin kind at a time',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=3&&n<=40?Q(CT_r04math6(n,p.ks)):null; },
+  w:(x,p)=>{ const n=wh(x), r=CT_r04math6(n,p.ks); return W_r04math6(r,[p.ks.length===3?['the 5p coin is left out of the table',CT_r04math6(n,[1,2])]:['the 5p coin is let in too',CT_r04math6(n,[1,2,5])],['the newest coin is let be used only once',CT_r04math6(n,p.ks.slice(0,-1))+(n>=p.ks[p.ks.length-1]?CT_r04math6(n-p.ks[p.ks.length-1],p.ks.slice(0,-1)):0)],['one way is counted for each penny',n],['the way with no newest coin is missed',r-1]]); },
+  ln:(x,p,r)=>{ const n=wh(x), c=p.ks[p.ks.length-1], a=CT_r04math6(n,p.ks.slice(0,-1)), b=CT_r04math6(n-c,p.ks); return 'without the '+c+'p coin '+a+', with one set aside the ways to make '+(n-c)+': '+b+'; '+a+' + '+b+' = '+r; }});
+/* round-table: n round a table, turning changing nothing, (n − 1)! */
+nl('4·math6.round',{cite:'the round-table technique',mk:()=>({}),
+  say:(p,x,nm)=>'friends, '+nm+' of them, sit round a table, and two seatings are the same when everyone moves round together; give how many seatings there are',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=8?Q(F_r04math6(n-1)):null; },
+  w:x=>{ const n=wh(x); return W_r04math6(F_r04math6(n-1),[['every turn is counted as a new seating, as in a row',F_r04math6(n)],['two seats are fixed, not one',F_r04math6(n-2)],['the friends are multiplied by one fewer',n*(n-1)],['a seating and its mirror are taken as the same too',F_r04math6(n-1)/2]]); },
+  ln:(x,p,r)=>'fix one seat, arrange '+(wh(x)-1)+' in a row: '+(wh(x)-1)+'! = '+r});
+/* circle: an even count of players meets every pair in one round fewer than the players; an odd count adds an empty place */
+nl('4·math6.circle',{cite:'the circle technique',mk:()=>({}),
+  say:(p,x,nm)=>'a club of '+nm+' players plans evenings in which everyone plays one game at once, or rests, by fixing one and turning a circle of the rest, so that every pair plays exactly once; give how many evenings it takes',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=60?Q(n%2?n:n-1):null; },
+  w:x=>{ const n=wh(x), r=n%2?n:n-1; return W_r04math6(r,[n%2?['no empty place is added, as if the count were even',n-1]:['one evening is counted for each player',n],['the games an evening are given',Math.floor((n+1)/2)],['the pairs are counted, not the evenings',n*(n-1)/2],['two evenings are taken for each place round the circle',2*r]]); },
+  ln:(x,p,r)=>wh(x)%2?qs(x)+' is odd: add an empty place, '+(wh(x)+1)+' − 1 = '+r:qs(x)+' is even: one fewer than the players, '+qs(x)+' − 1 = '+r});
+/* ruler: k marks, k choose 2 pairs, so at most that many distances */
+nl('4·math6.ruler',{cite:'the ruler technique',mk:()=>({}),
+  say:(p,x,nm)=>'a strip of wood carries '+nm+' marks; give the most different distances between two marks it can show, one for each pair',
+  f:x=>{ const k=wh(x); return k!==null&&k>=3&&k<=60?Q(k*(k-1)/2):null; },
+  w:x=>{ const k=wh(x); return W_r04math6(k*(k-1)/2,[['each pair is counted twice, once from each end',k*(k-1)],['only the distances from the first mark are counted',k-1],['one distance is taken for each mark',k],['the marks are squared',k*k]]); },
+  ln:(x,p,r)=>qs(x)+' choose 2 = '+qs(x)+' · '+(wh(x)-1)+' ÷ 2 = '+r});
+/* menu: m options at each of n places, m to the n */
+nl('4·math6.menu',{cite:'the menu technique',mk:()=>({m:pick([2,2,3])}),
+  say:(p,x,nm)=>'a thing is built by a choice at each of '+nm+' places, with '+p.m+' options at every place; give how many things can be built',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=2&&Math.pow(p.m,n)<=60000?Q(Math.pow(p.m,n)):null; },
+  w:(x,p)=>{ const n=wh(x), m=p.m; return W_r04math6(Math.pow(m,n),[['the options are multiplied by the places, not taken to their power',m*n],['the power is turned round',Math.pow(n,m)],['the options at each place are added',m+n],['one place too few is counted',Math.pow(m,n-1)]]); },
+  ln:(x,p,r)=>p.m+' to the '+qs(x)+' = '+r});
+/* numbering-plan: a code of d digits whose first digit may not be 0 or 1 */
+nl('4·math6.plan',{cite:'the numbering-plan technique',mk:()=>({}),
+  say:(p,x,nm)=>'a numbering plan gives codes whose first digit may not be 0 or 1, followed by '+nm+' more digits that may be anything; give how many codes it allows',
+  f:x=>{ const d=wh(x); return d!==null&&d>=1&&d<=4?Q(8*Math.pow(10,d)):null; },
+  w:x=>{ const d=wh(x); return W_r04math6(8*Math.pow(10,d),[['the first digit is let be anything',Math.pow(10,d+1)],['only 0 is kept off the first place',9*Math.pow(10,d)],['every place is held to eight digits',Math.pow(8,d+1)],['the choices at each place are added',8+10*d],['the first digit is left out of the count',Math.pow(10,d)]]); },
+  ln:(x,p,r)=>'8'+' · 10'.repeat(wh(x))+' = '+r});
+sd('4·math6.counts','4·math6','counts of toffees, players, marks and places',()=>pick([pick([2,3,4,5]),pick([5,6,7,8,9,10]),pick([6,7,10,12,15,20])]));
+
+/* -- r04math7.js -- */
+const W_r04math7=(r,c)=>{ const o=[]; for(const [why,v] of c.concat([['one too many is counted at the end',r+1],['one too few is counted',r-1],['the count is doubled',2*r],['two too many are counted',r+2]])){ if(typeof v!=='number'||!Number.isInteger(v)||v<1||v>9999||v===r||o.some(z=>z[1].p===v)) continue; o.push([why,Q(v)]); } return o.slice(0,3); };
+/* box: the lone king's box, files wide times ranks tall */
+nl('4·math7.box',{cite:'the box technique',mk:()=>({r:pick([2,3,4,5])}),
+  say:(p,x,nm)=>'a lone king is shut by a rook’s lines into a box '+nm+' files wide and '+p.r+' ranks tall; give the squares in its box',
+  f:(x,p)=>{ const a=wh(x); return a!==null&&a>=1&&a<=7?Q(a*p.r):null; },
+  w:(x,p)=>{ const a=wh(x), b=p.r; return W_r04math7(a*b,[['the files and ranks are added',a+b],['the squares round the edge of the box are counted twice',2*(a+b)],['the rook’s own file and rank are counted in',(a+1)*(b+1)],['one rank is left out',a*(b-1)]]); },
+  ln:(x,p,r)=>qs(x)+' · '+p.r+' = '+r});
+/* square: a king's count of steps to a square is the larger of its file gap and rank gap */
+nl('4·math7.steps',{cite:'the square technique',mk:()=>({g:rint(2,7)}),
+  say:(p,x,nm)=>'a king is '+nm+(' files from a square and '+p.g+(p.g===1?' rank':' ranks'))+' from it, on an empty board; give its count of steps to the square, a diagonal step closing both gaps',
+  f:(x,p)=>{ const a=wh(x); return a!==null&&a>=1&&a<=7?Q(Math.max(a,p.g)):null; },
+  w:(x,p)=>{ const a=wh(x), g=p.g, r=Math.max(a,g); return W_r04math7(r,[['the file gap and the rank gap are added',a+g],['the smaller gap is taken',Math.min(a,g)],['the gaps are taken off each other',Math.abs(a-g)],['one step is added for turning off the diagonal',r+1],['the larger gap is doubled',2*r]]); },
+  ln:(x,p,r)=>'the larger of '+qs(x)+' and '+p.g+' = '+r});
+/* square: the most king steps that still catch a running pawn, one more when the king's side moves first */
+nl('4·math7.race',{cite:'the square technique',mk:()=>({first:pick([0,1])}),
+  say:(p,x,nm)=>'a white pawn on the rank whose number is '+nm+' runs for rank 8 with nothing in its way, and '+(p.first?'it is the defending king’s move':'it is the pawn’s move')+'; give the most steps the king may be from the pawn’s last square and still catch it',
+  f:(x,p)=>{ const r=wh(x); if(r===null||r<2||r>6) return null; const m=r===2?5:8-r; return Q(m+p.first); },
+  w:(x,p)=>{ const r=wh(x), m=r===2?5:8-r, R=m+p.first; return W_r04math7(R,[p.first?['the king’s first move is not counted',m]:['the king is given a move first that it does not have',m+1],['the pawn’s rank is taken as its count of moves',r],r===2?['the square is drawn from the starting rank, forgetting the two-square step',6+p.first]:['the pawn’s moves are counted only to rank 7',m-1+p.first],['the king is given two steps more',m+2]]); },
+  ln:(x,p,r)=>(wh(x)===2?'from rank 2 the pawn may step two, so draw from rank 3: 5 moves':'8 − '+qs(x)+' = '+(8-wh(x))+' moves')+(p.first?', and one more for the king’s first move: ':', the king not moving first: ')+r});
+/* two-jobs: captures on one square go in turns; the attacker makes the last when it has more pieces bearing */
+nl('4·math7.swap',{cite:'the two-jobs technique',mk:()=>({d:pick([1,2,3])}),
+  say:(p,x,nm)=>'a square holding an enemy piece is guarded by '+p.d+(p.d===1?' defender':' defenders')+' and attacked by '+nm+' attackers, and every capture there is made in turn while a side has a piece to make it; give how many captures are made',
+  f:(x,p)=>{ const a=wh(x); return a!==null&&a>=1&&a<=6?Q(a>p.d?2*p.d+1:2*a):null; },
+  w:(x,p)=>{ const a=wh(x), d=p.d, r=a>p.d?2*d+1:2*a; return W_r04math7(r,[['every piece on both sides is taken to capture once',a+d],['only the attackers’ captures are counted',Math.min(a,d+1)],['the side with more is taken to make one capture fewer',r-1],['the side with more is taken to capture twice running at the end',r+1]]); },
+  ln:(x,p,r)=>qs(x)+(wh(x)>p.d?' attackers against '+p.d+': the attacker makes the last capture, 2 · '+p.d+' + 1 = ':' attackers, no more than the '+p.d+' defending: the defender takes last, 2 · '+qs(x)+' = ')+r});
+/* checks-only: c checks, each with a answers, give c · a lines to search at the first level */
+nl('4·math7.tree',{cite:'the checks-only technique',mk:()=>({a:pick([2,3,4])}),
+  say:(p,x,nm)=>'in a checks-only puzzle the attacker has '+nm+' checks at the first turn, and each check has '+p.a+' answers; give how many lines the search must look at after the first answer, the stages multiplied',
+  f:(x,p)=>{ const c=wh(x); return c!==null&&c>=2&&c<=12?Q(c*p.a):null; },
+  w:(x,p)=>{ const c=wh(x), a=p.a; return W_r04math7(c*a,[['the checks and answers are added',c+a],['only the checks are counted',c],['the answers are taken to the power of the checks',Math.pow(a,c)],['one answer too many is counted for each check',c*(a+1)]]); },
+  ln:(x,p,r)=>qs(x)+' · '+p.a+' = '+r});
+/* line: count material by the values pawn 1, knight 3, bishop 3, rook 5, queen 9 */
+nl('4·math7.points',{cite:'the line technique',mk:()=>pick([{s:'a rook and a bishop',v:8,o:'a rook',ov:5},{s:'a queen and a knight',v:12,o:'a queen',ov:9},{s:'two rooks',v:10,o:'one rook',ov:5},{s:'a queen and a rook',v:14,o:'a rook',ov:5}]),
+  say:(p,x,nm)=>'a side has '+nm+' pawns and '+p.s+', counting pawn 1, knight 3, bishop 3, rook 5 and queen 9; give its count of material',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=1&&n<=8?Q(n+p.v):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r04math7(n+p.v,[['the pieces are counted one each',n+p.s.split(' and ').length+(p.s==='two rooks'?1:0)],['the pawns are left out',p.v],['only '+p.o+' is counted with the pawns',n+p.ov],['the pawns are counted as 3 each, like a knight',3*n+p.v]]); },
+  ln:(x,p,r)=>qs(x)+' + '+p.v+' = '+r});
+sd('4·math7.counts','4·math7','counts of files, ranks, pieces and checks',()=>pick([pick([2,3,4,5]),pick([3,4,5,6]),pick([1,2,3,6,7])]));
+
+/* -- r04math8.js -- */
+const W_r04math8=(r,c)=>{ const o=[]; for(const [why,v] of c.concat([['one too many is counted at the end',r+1],['one too few is counted',r-1],['the count is doubled',2*r],['two too many are counted',r+2]])){ if(typeof v!=='number'||!Number.isInteger(v)||v<1||v>99999||v===r||o.some(z=>z[1].p===v)) continue; o.push([why,Q(v)]); } return o.slice(0,3); };
+/* remainder-column: a digit added to itself with a carry in, the digit written is the remainder by ten */
+nl('4·math8.column',{cite:'the remainder-column technique',mk:()=>({c:pick([0,1])}),
+  say:(p,x,nm)=>'in a letter sum a column adds the digit '+nm+' to itself'+(p.c?' with a carry of 1 coming in':' with no carry coming in')+'; give the digit written below that column',
+  f:(x,p)=>{ const d=wh(x); if(d===null||d<1||d>9) return null; const r=(2*d+p.c)%10; return r>0?Q(r):null; },
+  w:(x,p)=>{ const d=wh(x), s=2*d+p.c, r=s%10; return W_r04math8(r,[['the whole sum is written, not its remainder by ten',s],p.c?['the carry coming in is forgotten',(2*d)%10]:['a carry of 1 is added that is not there',(s+1)%10],['the digit is added once, not twice',(d+p.c)%10],['the carry going out is written as the digit',Math.floor(s/10)],['the digit is taken away from ten',10-d]]); },
+  ln:(x,p,r)=>qs(x)+' + '+qs(x)+(p.c?' + 1':'')+' = '+(2*wh(x)+p.c)+', remainder by 10: '+r});
+/* line-sum: twice the line sum of a same-sum square of side n is n · (n² + 1) */
+nl('4·math8.line',{cite:'the line-sum technique',mk:()=>({}),
+  say:(p,x,nm)=>'a same-sum square has side '+nm+' and holds the numbers 1 up to its side squared, each once; give what every row, column and corner line adds to',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=12?Q(n*(n*n+1)/2):null; },
+  w:x=>{ const n=wh(x); return W_r04math8(n*(n*n+1)/2,[['the doubled line sum is not halved',n*(n*n+1)],['the whole square’s total is given, not one row’s share',n*n*(n*n+1)/2],['the one is left out of n² + 1',n*n*n/2],['the middle number is given',n%2?(n*n+1)/2:null],['the side is cubed',n*n*n]]); },
+  ln:(x,p,r)=>'2 · L = '+qs(x)+' · ('+(wh(x)*wh(x))+' + 1) = '+(wh(x)*(wh(x)*wh(x)+1))+', so L = '+r});
+/* line-sum (the side-4 fill): a number's partner adds to it to make n² + 1 */
+nl('4·math8.partner',{cite:'the line-sum technique',mk:()=>({n:pick([4,8])}),
+  say:(p,x,nm)=>'a same-sum square of side '+p.n+' is filled by writing 1 to '+(p.n*p.n)+' in order and swapping the corner-line cells for their partners, numbers that add to one more than the side squared; give the partner of '+nm,
+  f:(x,p)=>{ const v=wh(x); return v!==null&&v>=1&&v<=p.n*p.n?Q(p.n*p.n+1-v):null; },
+  w:(x,p)=>{ const v=wh(x), N=p.n*p.n; return W_r04math8(N+1-v,[['the partners are taken to add to the side squared, without the one',N-v],['the partners are taken to add to one more than the side',p.n+1-v],['the number is added to the side squared',N+v],['the number’s place in its row is mirrored',v+p.n-1-2*((v-1)%p.n)]]); },
+  ln:(x,p,r)=>p.n+'² + 1 − '+qs(x)+' = '+(p.n*p.n+1)+' − '+qs(x)+' = '+r});
+/* remainder-check: a number and its digit sum leave the same remainder by 9 */
+nl('4·math8.nine',{cite:'the remainder-check technique',mk:()=>({}),
+  say:(p,x,nm)=>'the digits of '+nm+' are added, and the sum added again until one digit is left; give the remainder the number leaves by 9',
+  f:x=>{ const n=wh(x); if(n===null||n<10||n>99999) return null; const r=n%9; return r>0?Q(r):null; },
+  w:x=>{ const n=wh(x), ds=String(n).split('').reduce((a,b)=>a+ +b,0); return W_r04math8(n%9,[['the digit sum is given once, not its remainder',ds],['the last digit is read, the test for 10',n%10],['the remainder by 3 is given',n%3],['the digits are counted, not added',String(n).length],['the remainder is taken from 9',9-n%9]]); },
+  ln:(x,p,r)=>{ const n=wh(x); return 'digit sum of '+qs(x)+' is '+String(n).split('').reduce((a,b)=>a+ +b,0)+', remainder by 9: '+r; }});
+/* picture: the square in column x and row r of a picture h squares tall sits at place h · x + r */
+nl('4·math8.place',{cite:'the picture technique',mk:()=>{ const h=pick([3,5,17]); return {h,r:rint(1,h-1)}; },
+  say:(p,x,nm)=>'a picture '+p.h+' squares tall is read column by column, bottom to top, its places counted from 0; give the place of the square in row '+p.r+' of the column whose number is '+nm+', rows and columns counted from 0',
+  f:(x,p)=>{ const c=wh(x); return c!==null&&c>=1&&c<=60?Q(p.h*c+p.r):null; },
+  w:(x,p)=>{ const c=wh(x), h=p.h, r=p.r; return W_r04math8(h*c+r,[['the column and the row are swapped',h*r+c],['the column and the row are multiplied',c*r],['the columns are counted from 1',h*(c+1)+r],['the row is left out',h*c],['each column is taken as one place',c+r]]); },
+  ln:(x,p,r)=>p.h+' · '+qs(x)+' + '+p.r+' = '+r});
+sd('4·math8.digits','4·math8','digits, sides and numbers',()=>pick([pick([1,2,3,4,5,6,7,8,9]),pick([3,4,5,6,7,8]),pick([1260,1468,734,938,7718,3816])]));
+
+/* -- r04math9.js -- */
+const W_r04math9=(r,c)=>{ const o=[]; for(const [why,v] of c.concat([['one too many is counted at the end',r+1],['one too few is counted',r-1],['the count is doubled',2*r],['two too many are counted',r+2]])){ if(typeof v!=='number'||!Number.isInteger(v)||v<1||v>99999||v===r||o.some(z=>z[1].p===v)) continue; o.push([why,Q(v)]); } return o.slice(0,3); };
+const RUNS_r04math9=s=>{ const o=[]; for(const ch of s){ if(o.length&&o[o.length-1][1]===ch) o[o.length-1][0]++; else o.push([1,ch]); } return o; };
+/* describe: split the line into runs and write each as its length then its digit */
+nl('4·math9.describe',{cite:'the describe technique',mk:()=>({}),
+  say:(p,x,nm)=>'a line of a describing sequence reads '+nm+'; give the next line, each run of one repeated digit written as its length followed by its digit',
+  f:x=>{ const n=wh(x); if(n===null||n<1||n>99999) return null; const r=+RUNS_r04math9(String(n)).map(([c,d])=>c+d).join(''); return r<=99999?Q(r):null; },
+  w:x=>{ const s=String(wh(x)), R=RUNS_r04math9(s), r=+R.map(([c,d])=>c+d).join(''); const seen=[]; s.split('').forEach(d=>{ if(!seen.includes(d)) seen.push(d); });
+    return W_r04math9(r,[['each digit’s total in the line is counted, not its runs',+seen.map(d=>s.split('').filter(e=>e===d).length+d).join('')],['each run is written digit first, then its length',+R.map(([c,d])=>d+c).join('')],['the whole line is read as one run',+(s.length+s[0])],['only the lengths of the runs are written',+R.map(([c])=>c).join('')],['the line is copied with a 1 in front',+('1'+s)]]); },
+  ln:(x,p,r)=>'runs of '+qs(x)+': '+RUNS_r04math9(String(wh(x))).map(([c,d])=>c+' × '+d).join(', ')+'; so '+r});
+/* self-defining: each whole number n written as many times as the entry at place n says: 1, 2, 2, 3, 3, 4, 4, 4, 5, … */
+const G_r04math9=(()=>{ const g=[0,1,2,2]; for(let n=3;g.length<=400;n++){ for(let i=0;i<g[n]&&g.length<=400;i++) g.push(n); } return g; })();
+nl('4·math9.row',{cite:'the self-defining technique',mk:()=>({}),
+  say:(p,x,nm)=>'a row writes each whole number n as many times as its own entry at place n says, starting 1, 2, 2, 3, 3, 4, 4, 4, 5, 5, 5, 6; give the entry whose place, counting from 1, is '+nm,
+  f:x=>{ const n=wh(x); return n!==null&&n>=4&&n<=400?Q(G_r04math9[n]):null; },
+  w:x=>{ const n=wh(x), r=G_r04math9[n]; return W_r04math9(r,[['the place is given, not the entry',n],['the entry one place on is read',G_r04math9[n+1]],['the entry one place back is read',G_r04math9[n-1]],['each number is taken to be written twice',Math.ceil(n/2)],['one more is taken than the entry',r+1],['one less is taken than the entry',r-1]]); },
+  ln:(x,p,r)=>'run the row out to place '+qs(x)+': '+r});
+/* self-defining: start at 0, at step n go back n if that lands on a number not below 0 and not yet seen, otherwise forward n */
+const A_r04math9=(()=>{ const a=[0], s=new Set([0]); for(let n=1;n<=80;n++){ const b=a[n-1]-n, v=b>=0&&!s.has(b)?b:a[n-1]+n; a.push(v); s.add(v); } return a; })();
+nl('4·math9.back',{cite:'the self-defining technique',mk:()=>({}),
+  say:(p,x,nm)=>'a row starts at 0, and at step n goes back n if that lands on a number not below 0 and not yet seen, and otherwise forward n: 0, 1, 3, 6, 2, 7, 13, 20, 12, 21; give the entry after as many steps as '+nm,
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=80?Q(A_r04math9[n]):null; },
+  w:x=>{ const n=wh(x), r=A_r04math9[n]; return W_r04math9(r,[['every step is taken forward',n*(n+1)/2],['the entry after the step before is given',A_r04math9[n-1]],['the entry after the next step is given',A_r04math9[n+1]],['the step is taken the other way',r>A_r04math9[n-1]?A_r04math9[n-1]-n:A_r04math9[n-1]+n],['a number already seen is not ruled out',A_r04math9[n-1]-n]]); },
+  ln:(x,p,r)=>'step '+qs(x)+' from '+A_r04math9[wh(x)-1]+': '+(r<A_r04math9[wh(x)-1]?A_r04math9[wh(x)-1]+' − '+qs(x):A_r04math9[wh(x)-1]+' + '+qs(x))+' = '+r});
+/* flip: the digit at place n is the parity of the count of 1s in n written in twos; the count is what is found */
+nl('4·math9.ones',{cite:'the flip technique',mk:()=>({}),
+  say:(p,x,nm)=>'the doubling-and-flip word is read at the place numbered '+nm+', and its digit there is the parity of the 1s of the place written in twos; give how many 1s that numeral in twos has',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=4095?Q(n.toString(2).split('').filter(c=>c==='1').length):null; },
+  w:x=>{ const n=wh(x), b=n.toString(2), r=b.split('').filter(c=>c==='1').length; return W_r04math9(r,[['every digit in twos is counted',b.length],['the 0s are counted',b.length-r],['the 1s of the place written in tens are counted',String(n).split('').filter(c=>c==='1').length],['one 1 is taken off for the place counted from 0',r-1],['the 1s are doubled with the word',2*r],['the place itself is given',n]]); },
+  ln:(x,p,r)=>qs(x)+' in twos is '+wh(x).toString(2)+': '+r+(r===1?' one':' ones')});
+/* equal-powers: the numbers below 2ᵏ split by the word, each group's sum half the whole: 2ᵏ · (2ᵏ − 1) ÷ 4 */
+nl('4·math9.halves',{cite:'the equal-powers technique',mk:()=>({}),
+  say:(p,x,nm)=>'the numbers from 0 up to one less than 2 to the power '+nm+' are split into two groups by the doubling-and-flip word; give the sum of one group',
+  f:x=>{ const k=wh(x); if(k===null||k<2||k>9) return null; const t=Math.pow(2,k); return Q(t*(t-1)/4); },
+  w:x=>{ const k=wh(x), t=Math.pow(2,k); return W_r04math9(t*(t-1)/4,[['the whole sum is given, not one group’s',t*(t-1)/2],['the numbers in one group are counted, not added',t/2],['the numbers are taken to run up to 2ᵏ itself',t*(t+1)/4],['the sum is taken of 1 to k',k*(k+1)/2]]); },
+  ln:(x,p,r)=>'0 + 1 + … + '+(Math.pow(2,wh(x))-1)+' = '+(Math.pow(2,wh(x))*(Math.pow(2,wh(x))-1)/2)+', halved: '+r});
+/* folding: n folds give 2ⁿ − 1 turns, old turns, the middle crease, old turns reversed */
+nl('4·math9.folds',{cite:'the folding technique',mk:()=>({}),
+  say:(p,x,nm)=>'a strip is folded in half '+nm+' times over and opened so that each crease makes a right angle; give how many turns the opened strip has',
+  f:x=>{ const n=wh(x); return n!==null&&n>=2&&n<=16?Q(Math.pow(2,n)-1):null; },
+  w:x=>{ const n=wh(x); return W_r04math9(Math.pow(2,n)-1,[['the layers are counted, not the creases',Math.pow(2,n)],['each fold is taken to add two turns',2*n-1],['one turn is taken for each fold',n],['the old turns are counted once, with no reversed copy',Math.pow(2,n-1)]]); },
+  ln:(x,p,r)=>'each fold doubles the turns and adds the middle one: 2 to the '+qs(x)+', less 1 = '+r});
+/* cross-and-sum: the running sum of the first n odd numbers is n² */
+nl('4·math9.odd',{cite:'the cross-and-sum technique',mk:()=>({}),
+  say:(p,x,nm)=>'every second whole number is crossed out, leaving the odd numbers 1, 3, 5, …, and these are added up; give the running sum of as many of them as '+nm,
+  f:x=>{ const n=wh(x); return n!==null&&n>=2&&n<=300?Q(n*n):null; },
+  w:x=>{ const n=wh(x); return W_r04math9(n*n,[['the last odd number is given, not the sum',2*n-1],['the even numbers are added instead',n*(n+1)],['the count is doubled',2*n],['one odd number too many is added',(n+1)*(n+1)]]); },
+  ln:(x,p,r)=>'1 + 3 + … + '+(2*wh(x)-1)+' = '+qs(x)+'² = '+r});
+/* cross-and-sum: the running sums of 1, 7, 19, 37, 61, … are the cubes */
+nl('4·math9.cube',{cite:'the cross-and-sum technique',mk:()=>({}),
+  say:(p,x,nm)=>'every third whole number is crossed out, running sums are taken, every second is crossed out and running sums taken again, leaving 1, 7, 19, 37, 61, …; give the running sum of as many of these as '+nm,
+  f:x=>{ const n=wh(x); return n!==null&&n>=4&&n<=40?Q(n*n*n):null; },
+  w:x=>{ const n=wh(x); return W_r04math9(n*n*n,[['the last number added is given, not the sum',3*n*n-3*n+1],['only the first pass is made, so the squares come out',n*n],['the running sum one place on is read',(n+1)*(n+1)*(n+1)],['the running sum one place back is read',(n-1)*(n-1)*(n-1)]]); },
+  ln:(x,p,r)=>'1 + 7 + 19 + … to place '+qs(x)+' = '+qs(x)+'³ = '+r});
+sd('4·math9.places','4·math9','places, steps and lines',()=>pick([pick([1,11,21,1211,111221,12,2]),pick([4,5,6,7,8,10,12,15,20]),pick([2,3,4,5,6])]));
+
+/* -- r05auto.js -- */
+const W_r05auto=(r,c)=>{ const o=[]; for(const [why,v] of c.concat([['one too many is counted at the end',r+1],['one too few is counted',r-1],['the count is doubled',2*r],['two too many are counted',r+2]])){ if(typeof v!=='number'||!Number.isInteger(v)||v<1||v>99999||v===r||o.some(z=>z[1].p===v)) continue; o.push([why,Q(v)]); } return o.slice(0,3); };
+/* even-gap: n cylinders each firing once in 720 degrees fire 720 ÷ n apart */
+nl('5·auto.gap',{cite:'the even-gap technique',mk:()=>({}),
+  say:(p,x,nm)=>'an engine has '+nm+' cylinders, each firing once in two turns of the crank; give the even firing gap in degrees',
+  f:x=>{ const n=wh(x); return n!==null&&n>=2&&n<=24&&720%n===0?Q(720/n):null; },
+  w:x=>{ const n=wh(x); return W_r05auto(720/n,[['the cylinders are taken to fire every turn, 360 ÷ n',360/n],['one gap fewer than the cylinders is shared out',720/(n-1)],['two turns are taken as 360 degrees each, counted twice',1440/n],['the count is multiplied by 90, as for an eight',90*n]]); },
+  ln:(x,p,r)=>'720 ÷ '+qs(x)+' = '+r});
+/* crank: pairs of throws pointing the same way; cylinder 1 starts, each later pair chooses which of its two fires first */
+nl('5·auto.orders',{cite:'the crank technique',mk:()=>({}),
+  say:(p,x,nm)=>'a straight engine’s crank pairs its cylinders by throws that point the same way, '+nm+' pairs, each pair coming to the top at its own gap; starting from cylinder 1, give how many firing orders the crank allows',
+  f:x=>{ const n=wh(x); return n!==null&&n>=2&&n<=8?Q(Math.pow(2,n-1)):null; },
+  w:x=>{ const n=wh(x); return W_r05auto(Math.pow(2,n-1),[['the pair with cylinder 1 is given a choice too',Math.pow(2,n)],['the choices are added, not multiplied in stages',2*(n-1)],['every order of the pairs is counted',[1,1,2,6,24,120,720,5040,40320][n]],['one order is counted for each pair',n]]); },
+  ln:(x,p,r)=>'two choices at each of '+(wh(x)-1)+' pairs after cylinder 1’s: 2 to the '+(wh(x)-1)+' = '+r});
+/* ring: fire every other cylinder; an odd ring is all reached, an even ring only half */
+nl('5·auto.ring',{cite:'the ring technique',mk:()=>({}),
+  say:(p,x,nm)=>'a ring of '+nm+' cylinders round one throw is fired every other one, starting from cylinder 1; give how many cylinders fire before the step comes back to cylinder 1',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=40?Q(n%2?n:n/2):null; },
+  w:x=>{ const n=wh(x), r=n%2?n:n/2; return W_r05auto(r,[n%2?['only every other cylinder is taken to be reached',(n+1)/2]:['every cylinder is taken to be reached, as in an odd ring',n],['the first cylinder is counted again on the way back',r+1],['the step of two is counted, not the cylinders',2],['one cylinder is left out',r-1]]); },
+  ln:(x,p,r)=>wh(x)%2?qs(x)+' is odd: stepping by two reaches all '+r:qs(x)+' is even: stepping by two reaches only the odd cylinders, '+r});
+/* ring: cylinder k of a ring of n on one throw fires (k − 1) · 360 ÷ n after cylinder 1, and a turn later if k is even */
+nl('5·auto.when',{cite:'the ring technique',mk:()=>({n:pick([5,9])}),
+  say:(p,x,nm)=>'a ring of '+p.n+' cylinders on one throw is fired every other one, starting from cylinder 1, the throw passing under the cylinders '+(360/p.n)+' degrees apart; give how many degrees after cylinder 1 fires the cylinder whose number is '+nm+' fires',
+  f:(x,p)=>{ const k=wh(x); return k!==null&&k>=2&&k<=p.n?Q((k-1)*360/p.n+(k%2?0:360)):null; },
+  w:(x,p)=>{ const k=wh(x), g=360/p.n, r=(k-1)*g+(k%2?0:360); return W_r05auto(r,[k%2?['the turn is added though the cylinder is odd',r+360]:['the extra turn for an even cylinder is left out',r-360],['the cylinders are counted from 1, not from 0',k*g+(k%2?0:360)],['the even gap of the whole engine is used for each cylinder',(k-1)*720/p.n],['the firing order is taken as round the ring',(k-1)*720/p.n+(k%2?360:0)]]); },
+  ln:(x,p,r)=>'('+qs(x)+' − 1) · '+(360/p.n)+(wh(x)%2?'':' + 360')+' = '+r});
+sd('5·auto.counts','5·auto','counts of cylinders and pairs',()=>pick([pick([2,3,4]),pick([3,4,5,6,8,9,12]),pick([5,7,8,9,14])]));
+/* -- r05auto2.js -- */
+const W_r05auto2=(r,c)=>{ const o=[]; for(const [why,v] of c.concat([['one too many is counted at the end',r+1],['one too few is counted',r-1],['the count is doubled',2*r],['two too many are counted',r+2]])){ if(typeof v!=='number'||!Number.isInteger(v)||v<1||v>99999||v===r||o.some(z=>z[1].p===v)) continue; o.push([why,Q(v)]); } return o.slice(0,3); };
+/* gearbox: every pair spans the same gap between the shafts, so its teeth add to 60 */
+nl('5·auto2.mate',{cite:'the gearbox technique',mk:()=>({}),
+  say:(p,x,nm)=>'in a layshaft gearbox every pair of gears spans the same gap between the two shafts, so each pair’s teeth add to 60; one gear of a pair has '+nm+' teeth: give the teeth of the other',
+  f:x=>{ const n=wh(x); return n!==null&&n>=12&&n<=48?Q(60-n):null; },
+  w:x=>{ const n=wh(x); return W_r05auto2(60-n,[['the two gears are taken as the same size',n],['the 60 is shared out evenly',30],['the teeth are added to 60, not taken from it',60+n],['the gap is taken as 50 teeth',50-n]]); },
+  ln:(x,p,r)=>'60 − '+qs(x)+' = '+r});
+/* final-drive: a pinion of p teeth on a crown wheel of c; each pinion tooth meets c ÷ gcd(p, c) crown wheel teeth */
+const G_r05auto2=(a,b)=>b?G_r05auto2(b,a%b):a;
+nl('5·auto2.hunt',{cite:'the final-drive technique',mk:()=>({p:pick([9,10,11,12])}),
+  say:(p,x,nm)=>'an axle pair has a pinion of '+p.p+' teeth turning a crown wheel of '+nm+' teeth; give how many different crown wheel teeth each pinion tooth meets as they run',
+  f:(x,p)=>{ const c=wh(x); return c!==null&&c>=p.p+2&&c<=120?Q(c/G_r05auto2(p.p,c)):null; },
+  w:(x,p)=>{ const c=wh(x), g=G_r05auto2(p.p,c), r=c/g; return W_r05auto2(r,[['each pinion tooth is taken to meet every crown wheel tooth',c],['the shared factor of the two counts is given',g],['the pinion’s own teeth are counted',p.p],['the crown wheel’s teeth are divided by the pinion’s, any part dropped',Math.floor(c/p.p)],['the two counts are multiplied',p.p*c]]); },
+  ln:(x,p,r)=>{ const g=G_r05auto2(p.p,wh(x)); return 'the counts '+p.p+' and '+qs(x)+' share '+g+'; '+qs(x)+' ÷ '+g+' = '+r; }});
+/* speed: road speed is in direct proportion to engine speed in one gear */
+nl('5·auto2.per',{cite:'the speed technique',mk:()=>({k:pick([2,3,4,5,6])}),
+  say:(p,x,nm)=>'a car gives '+nm+' km/h in one gear for each thousand turns a minute of its engine; give its road speed in that gear at '+(p.k*1000).toLocaleString('en-US')+' turns a minute',
+  f:(x,p)=>{ const s=wh(x); return s!==null&&s>=5&&s<=60?Q(s*p.k):null; },
+  w:(x,p)=>{ const s=wh(x), k=p.k; return W_r05auto2(s*k,[['the thousands are added, not multiplied',s+k],['one thousand too few is counted',s*(k-1)],['one thousand too many is counted',s*(k+1)],['the speed is kept as at a thousand',s]]); },
+  ln:(x,p,r)=>qs(x)+' × '+p.k+' = '+r});
+sd('5·auto2.counts','5·auto2','teeth and speeds',()=>pick([pick([18,20,24,30,36,40,42]),pick([8,9,10,12,15,20]),pick([39,40,45,50])]));
+/* -- r05bio2.js -- */
+const W3_r05bio2=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(typeof v!=='number'||!Number.isInteger(v)||v<=0||v>999||v===r||o.some(z=>z[1]===v)) continue; o.push([why,v]); } return o.slice(0,3); };
+const OK_r05bio2=(r,c)=>W3_r05bio2(r,c).length===3?r:null;
+/* scorecard: criteria scored 0 to 3, so the most the card can give is 3 times the sum of the weights */
+const C_most_r05bio2=n=>[['the weights are added and not multiplied by the top score',n],['the scale 0 to 3 is taken as four points',4*n],['the top score is added to the weights, not multiplied',n+3],['the top score is taken as 2',2*n]];
+nl('5·bio2.most',{cite:'the scorecard technique',mk:()=>({}),
+  say:(p,x,nm)=>'a scorecard scores each criterion from 0 to 3 and multiplies each score by its weight, and its weights add to '+nm+'; give the most the card could give, the number every total is divided by',
+  f:x=>{ const n=wh(x); return n>=2&&n<=99?OK_r05bio2(3*n,C_most_r05bio2(n)):null; },
+  w:x=>{ const n=wh(x); return W3_r05bio2(3*n,C_most_r05bio2(n)); },
+  ln:(x,p,r)=>'3 × '+qs(x)+' = '+r});
+/* scorecard, reference built in: each kind adds the smaller of its share now and its share in the reference */
+const C_small_r05bio2=(n,r)=>[['the larger share is taken, so a kind past the reference earns extra',Math.max(n,r)],['the two shares are added',n+r],['the gap between the shares is taken',Math.abs(n-r)],['the reference share is taken whatever the range holds',r]];
+nl('5·bio2.smaller',{cite:'the scorecard technique',mk:()=>({r:pick([10,20,30,40,50])}),
+  say:(p,x,nm)=>'a plant kind makes up '+nm+' percent of a range now, and '+p.r+' percent of the reference an ungrazed range of that soil settles to; give what it adds to the range’s condition score',
+  f:(x,p)=>{ const n=wh(x); if(!(n>=1&&n<=100)||n===p.r) return null; const r=Math.min(n,p.r); return OK_r05bio2(r,C_small_r05bio2(n,p.r)); },
+  w:(x,p)=>{ const n=wh(x); return W3_r05bio2(Math.min(n,p.r),C_small_r05bio2(n,p.r)); },
+  ln:(x,p,r)=>'the smaller of '+qs(x)+' and '+p.r+' = '+r});
+/* wetland: each kind adds its cover times its rank to the sum that the total cover later divides */
+const C_rank_r05bio2=(n,k)=>[['the cover and the rank are added',n+k],['the rank is left out',n],['the list is read from the dry end, as if 1 meant almost never in a wetland',(6-k)*n],['every kind is taken as rank 5',5*n]];
+nl('5·bio2.rank',{cite:'the wetland technique',mk:()=>({k:pick([2,3,4,5])}),
+  say:(p,x,nm)=>'a plant kind of rank '+p.k+' on the wetland list, the list running from 1, almost only in wetlands, to 5, almost never, covers '+nm+' percent of a plot; give what it adds to the plot’s sum of cover times rank',
+  f:(x,p)=>{ const n=wh(x); return n>=1&&n<=100?OK_r05bio2(n*p.k,C_rank_r05bio2(n,p.k)):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r05bio2(n*p.k,C_rank_r05bio2(n,p.k)); },
+  ln:(x,p,r)=>qs(x)+' × '+p.k+' = '+r});
+/* found-over-expected: only the families on the reference list count as found */
+const C_found_r05bio2=(n,k)=>[['every family in the net is counted, listed or not',n],['the unlisted families are counted instead of the listed',k],['the unlisted families are added again',n+k]];
+nl('5·bio2.found',{cite:'the found-over-expected technique',mk:()=>({k:pick([1,2,3])}),
+  say:(p,x,nm)=>'kicking a stream bed washes '+nm+' families of small animals into the net, and '+p.k+' of them '+(p.k===1?'is':'are')+' not on the list of families expected there; give the number found that is set against the number expected',
+  f:(x,p)=>{ const n=wh(x); return n>p.k&&n<=60?OK_r05bio2(n-p.k,C_found_r05bio2(n,p.k)):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r05bio2(n-p.k,C_found_r05bio2(n,p.k)); },
+  ln:(x,p,r)=>qs(x)+' − '+p.k+' = '+r});
+/* threshold: the loss test is at least 70% of the original plant cover; a margin on the other test makes up nothing */
+const C_loss_r05bio2=n=>[['“at least 70” is read as “more than 70”',71-n],['the cover still standing is counted',100-n],['the loss already there is given',n],['the loss is added to the 70',70+n]];
+nl('5·bio2.loss',{cite:'the threshold technique',mk:()=>({}),
+  say:(p,x,nm)=>'a region holds far more than the 1,500 kinds found nowhere else that the hotspot rule asks, and has lost '+nm+' percent of its original plant cover; the rule also asks a loss of at least 70 percent, and the two tests are joined by “and”: give how many more percent it must lose before it qualifies',
+  f:x=>{ const n=wh(x); return n>=1&&n<70?OK_r05bio2(70-n,C_loss_r05bio2(n)):null; },
+  w:x=>{ const n=wh(x); return W3_r05bio2(70-n,C_loss_r05bio2(n)); },
+  ln:(x,p,r)=>'70 − '+qs(x)+' = '+r});
+/* rarity: a kind counts one over its range in each square it grows in, so 1 in all, however wide its range */
+const C_rare_r05bio2=n=>[['the kind is counted a full 1 in every square, as plain counting does',n],['the kind is weighted by its range instead of one over it',n*n],['the square being scored is left out of the range',n-1]];
+nl('5·bio2.rare',{cite:'the rarity technique',mk:()=>({}),
+  say:(p,x,nm)=>'a plant kind grows in '+nm+' squares of a map, and each square’s rarity score counts it as one over the number of squares it grows in; give what it counts in all, added over every square it grows in',
+  f:x=>{ const n=wh(x); return n>=3&&n<=31?OK_r05bio2(1,C_rare_r05bio2(n)):null; },
+  w:x=>{ const n=wh(x); return W3_r05bio2(1,C_rare_r05bio2(n)); },
+  ln:(x,p,r)=>qs(x)+' squares, each counting one over '+qs(x)+': '+r});
+sd('5·bio2.counts','5·bio2','weights, shares, ranges and covers',()=>pick([4,8,10,15,20,30,35,40,50]));
+/* -- r05bio3.js -- */
+const W3_r05bio3=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(typeof v!=='number'||!Number.isInteger(v)||v<=0||v>999||v===r||o.some(z=>z[1]===v)) continue; o.push([why,v]); } return o.slice(0,3); };
+const OK_r05bio3=(r,c)=>W3_r05bio3(r,c).length===3?r:null;
+/* masking: when n offspring fall in each sixteenth of the grid, the merged class holds k times n */
+const PAT_r05bio3=[
+  {how:'a double recessive form of one gene hides the other gene',parts:'9 : 3 : 4',k:4,w:[[1,'only the 1 is counted, not the 3 merged with it'],[3,'only the 3 is counted, not the 1 merged with it'],[9,'the largest class is read instead']]},
+  {how:'a colour needs a dominant form of both genes',parts:'9 : 7',k:7,w:[[9,'the coloured class is read instead'],[3,'only one of the 3s is counted'],[4,'only one 3 and the 1 are merged']]},
+  {how:'a dominant form of one gene hides the other gene',parts:'12 : 3 : 1',k:12,w:[[9,'only the 9 is counted, not the 3 merged with it'],[3,'the middle class is read instead'],[15,'the other 3 is merged in too']]},
+  {how:'a dominant form of either gene is enough',parts:'15 : 1',k:15,w:[[1,'the 1 is read instead'],[12,'one of the 3s is left out'],[9,'only the 9 is counted']]}];
+const C_merge_r05bio3=(n,P)=>P.w.map(([k,why])=>[why,n*k]);
+nl('5·bio3.merged',{cite:'the masking technique',mk:()=>({i:rint(0,3)}),
+  say:(p,x,nm)=>{ const P=PAT_r05bio3[p.i]; return 'two parents each carry two genes in mixed form, and '+P.how+', so the sixteen equally likely cells of the grid merge into '+P.parts+'; among many offspring, '+nm+' are expected in each sixteenth, so give how many are expected in the merged class of '+P.k+' sixteenths'; },
+  f:(x,p)=>{ const n=wh(x), P=PAT_r05bio3[p.i]; return n>=1&&n*P.k<=999?OK_r05bio3(n*P.k,C_merge_r05bio3(n,P)):null; },
+  w:(x,p)=>{ const n=wh(x), P=PAT_r05bio3[p.i]; return W3_r05bio3(n*P.k,C_merge_r05bio3(n,P)); },
+  ln:(x,p,r)=>PAT_r05bio3[p.i].k+' sixteenths × '+qs(x)+' = '+r});
+/* adding-genes: n genes, each copy adding a unit or not, give 0 to 2n units: 2n + 1 shades */
+const C_shade_r05bio3=n=>[['the genes are counted, not their copies',n+1],['the shade with no adding copy is forgotten',2*n],['each gene is taken as one shade',n],['the copies are taken as one more than twice the genes, then doubled',4*n+2]];
+nl('5·bio3.shades',{cite:'the adding-genes technique',mk:()=>({}),
+  say:(p,x,nm)=>'a trait is set by '+nm+' genes, each in a form that adds one unit and a form that adds none, and every plant has two copies of each gene; give how many shades the trait can show',
+  f:x=>{ const n=wh(x); return n>=2&&n<=40?OK_r05bio3(2*n+1,C_shade_r05bio3(n)):null; },
+  w:x=>{ const n=wh(x); return W3_r05bio3(2*n+1,C_shade_r05bio3(n)); },
+  ln:(x,p,r)=>'0 to 2 × '+qs(x)+' adding copies: 2 × '+qs(x)+' + 1 = '+r});
+/* X-row: a patched mother (one orange X, one black X, Ss) and a black tom (ss): patched daughters one in 4, with white one in 8 */
+const C_patch_r05bio3=(n,wt)=>wt?[['the white gene’s stage is left out',n/4],['the X stage is taken as a half',n/2],['the white stage is halved twice',n/16],['the two chances are added, not multiplied',3*n/4]]
+  :[['every daughter is taken as patched',n/2],['the white gene’s half is multiplied in, though white was not asked',n/8],['sons are counted as patched too',3*n/4]];
+nl('5·bio3.patched',{cite:'the X-row technique',mk:()=>({wt:pick([0,1])}),
+  say:(p,x,nm)=>'a cat patched orange and black, with one orange X and one black X and one gene for white patches, Ss, is mated to a black tom, ss; of '+nm+' kittens, give how many are expected to be patched daughters'+(p.wt?' with white patches':''),
+  f:(x,p)=>{ const n=wh(x); return n>=8&&n<=999&&n%(p.wt?8:4)===0?OK_r05bio3(p.wt?n/8:n/4,C_patch_r05bio3(n,p.wt)):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r05bio3(p.wt?n/8:n/4,C_patch_r05bio3(n,p.wt)); },
+  ln:(x,p,r)=>qs(x)+(p.wt?' × ¼ × ½ = ':' × ¼ = ')+r});
+/* matching: a brother or sister matches both marker sets one time in four */
+const C_match_r05bio3=n=>[['the chance of a half match, one in two, is used',n/2],['the chance of no full match, three in four, is used',3*n/4],['full, half and none are taken as equally likely',n/3],['every brother and sister is taken to match',n]];
+nl('5·bio3.match',{cite:'the matching technique',mk:()=>({}),
+  say:(p,x,nm)=>'a register holds '+nm+' brothers and sisters of people who need a kidney, each tested against their own brother or sister; give how many are expected to match both marker sets fully',
+  f:x=>{ const n=wh(x); return n>=4&&n<=999&&n%4===0?OK_r05bio3(n/4,C_match_r05bio3(n)):null; },
+  w:x=>{ const n=wh(x); return W3_r05bio3(n/4,C_match_r05bio3(n)); },
+  ln:(x,p,r)=>qs(x)+' × ¼ = '+r});
+/* set-letter: a hybrid's count is half each parent's count added; a cabbage has 18, two sets of 9 */
+const C_hyb_r05bio3=n=>[['the whole body-cell counts are added, as in the doubled plant',n+18],['only the first parent’s count is halved',n/2+18],['the cabbage’s set is left out',n/2],['only the cabbage’s count is halved',n+9]];
+nl('5·bio3.hybrid',{cite:'the set-letter technique',mk:()=>({}),
+  say:(p,x,nm)=>'a plant species has '+nm+' chromosomes in a body cell, two full sets, and is crossed with a cabbage, 18, two sets of 9; give the hybrid’s count',
+  f:x=>{ const n=wh(x); return n>=4&&n<=200&&n%2===0?OK_r05bio3(n/2+9,C_hyb_r05bio3(n)):null; },
+  w:x=>{ const n=wh(x); return W3_r05bio3(n/2+9,C_hyb_r05bio3(n)); },
+  ln:(x,p,r)=>qs(x)+' ÷ 2 + 18 ÷ 2 = '+r});
+/* set-letter: a seedless hybrid's cell doubles its count, so every chromosome has a partner */
+const C_dbl_r05bio3=n=>[['the count is left as it was',n],['one chromosome is added to give the odd one a partner',n+1],['the count is halved, as for a gamete',n%2===0?n/2:null],['the count is doubled twice',4*n]];
+nl('5·bio3.double',{cite:'the set-letter technique',mk:()=>({}),
+  say:(p,x,nm)=>'a hybrid plant has '+nm+' chromosomes, one set from each parent, none with a partner of its own set, so it sets almost no seed; give the count of the fertile plant made when a cell doubles its count',
+  f:x=>{ const n=wh(x); return n>=5&&n<=120?OK_r05bio3(2*n,C_dbl_r05bio3(n)):null; },
+  w:x=>{ const n=wh(x); return W3_r05bio3(2*n,C_dbl_r05bio3(n)); },
+  ln:(x,p,r)=>'2 × '+qs(x)+' = '+r});
+/* crossing-back: each generation of selfing halves the share of genes still mixed: one in 2ⁿ */
+const C_self_r05bio3=n=>[['the halvings are added, not multiplied',2*n],['one generation too many is halved',Math.pow(2,n+1)],['the first generation is not counted',Math.pow(2,n-1)],['the generations are squared',n*n]];
+nl('5·bio3.selfed',{cite:'the crossing-back technique',mk:()=>({c:pick([0,1]),g:pick([2,3,4])}),
+  say:(p,x,nm)=>p.c?'a plant mixed in '+nm+' of its genes fertilises itself for '+p.g+' generations, and its line is followed down; give about how many of those genes are still mixed':'a plant mixed in every gene fertilises itself for '+nm+' generations; give one gene in how many is still mixed',
+  f:(x,p)=>{ const n=wh(x); if(p.c){ const k=Math.pow(2,p.g); return n>=k&&n%k===0&&n<=999?OK_r05bio3(n/k,C_selfn_r05bio3(n,p.g)):null; } return n>=2&&n<=9?OK_r05bio3(Math.pow(2,n),C_self_r05bio3(n)):null; },
+  w:(x,p)=>{ const n=wh(x); return p.c?W3_r05bio3(n/Math.pow(2,p.g),C_selfn_r05bio3(n,p.g)):W3_r05bio3(Math.pow(2,n),C_self_r05bio3(n)); },
+  ln:(x,p,r)=>p.c?qs(x)+' halved '+p.g+' times = '+r:'one in 2 to the power '+qs(x)+' = one in '+r});
+const C_selfn_r05bio3=(n,g)=>[['the share is halved once only',n/2],['one generation too many is halved',n/Math.pow(2,g+1)],['the genes that became pure are counted instead',n-n/Math.pow(2,g)],['the share is halved one generation too few',n/Math.pow(2,g-1)]];
+/* crossing-back: after the first cross, each cross back halves the wild share: one in 2ⁿ⁺¹ after n crosses back */
+const C_cb_r05bio3=n=>[['the first cross is not counted',Math.pow(2,n)],['one cross too many is counted',Math.pow(2,n+2)],['the halves are added, not multiplied',2*(n+1)],['the share from the best strain is given as one in how many',null]];
+nl('5·bio3.crossback',{cite:'the crossing-back technique',mk:()=>({}),
+  say:(p,x,nm)=>'a best strain is crossed with a wild strain, and the offspring are crossed back to the best strain '+nm+' times in a row; give one gene in how many still comes from the wild strain',
+  f:x=>{ const n=wh(x); return n>=1&&n<=8?OK_r05bio3(Math.pow(2,n+1),C_cb_r05bio3(n)):null; },
+  w:x=>{ const n=wh(x); return W3_r05bio3(Math.pow(2,n+1),C_cb_r05bio3(n)); },
+  ln:(x,p,r)=>'one in 2 to the power '+qs(x)+' + 1 = one in '+r});
+sd('5·bio3.counts','5·bio3','offspring, genes, crosses and chromosomes',()=>pick([2,3,4,5,6,16,32,48,64,20,36,38]));
+/* -- r05bio4.js -- */
+const W3_r05bio4=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(typeof v!=='number'||!Number.isInteger(v)||v<=0||v>999||v===r||o.some(z=>z[1]===v)) continue; o.push([why,v]); } return o.slice(0,3); };
+const OK_r05bio4=(r,c)=>W3_r05bio4(r,c).length===3?r:null;
+/* degree: the full count is the sum of the two depths */
+const C_full_r05bio4=(a,b)=>[['the long-side count, the larger depth, is given',Math.max(a,b)],['the difference of the depths, how far removed, is given',Math.abs(a-b)],['the common ancestor is counted as a step too',a+b+1],['the depths are multiplied',a*b]];
+nl('5·bio4.full',{cite:'the degree technique',mk:()=>({d:pick([1,2,3,4])}),
+  say:(p,x,nm)=>'two relatives are '+nm+' and '+p.d+' step'+(p.d===1?'':'s')+' below their nearest common ancestor; give how near they are by the full count, every step up and down',
+  f:(x,p)=>{ const n=wh(x); return n>=1&&n<=40?OK_r05bio4(n+p.d,C_full_r05bio4(n,p.d)):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r05bio4(n+p.d,C_full_r05bio4(n,p.d)); },
+  ln:(x,p,r)=>qs(x)+' + '+p.d+' = '+r});
+/* degree: the long-side count is the larger depth */
+const C_long_r05bio4=(a,b)=>[['the full count, the sum of the depths, is given',a+b],['the smaller depth is taken',Math.min(a,b)],['the difference of the depths is given',Math.abs(a-b)],['the common ancestor is counted as a step too',Math.max(a,b)+1]];
+nl('5·bio4.long',{cite:'the degree technique',mk:()=>({d:pick([2,3,4,5])}),
+  say:(p,x,nm)=>'two relatives are '+nm+' and '+p.d+' steps below their nearest common ancestor; give how near they are by the long-side count',
+  f:(x,p)=>{ const n=wh(x); return n>=1&&n<=40&&n!==p.d?OK_r05bio4(Math.max(n,p.d),C_long_r05bio4(n,p.d)):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r05bio4(Math.max(n,p.d),C_long_r05bio4(n,p.d)); },
+  ln:(x,p,r)=>'the larger of '+qs(x)+' and '+p.d+' = '+r});
+/* degree: cousins of rank one less than the smaller depth, removed by the difference */
+const C_cous_r05bio4=(a,b,rk)=>rk?[['the smaller depth is taken without taking 1 off',Math.min(a,b)],['the larger depth is used',Math.max(a,b)-1],['the difference of the depths is given',Math.abs(a-b)],['the full count is given',a+b]]
+  :[['the rank, one less than the smaller depth, is given',Math.min(a,b)-1],['the depths are added',a+b],['one is taken off the difference as well',Math.abs(a-b)-1],['the larger depth is given',Math.max(a,b)]];
+nl('5·bio4.cousin',{cite:'the degree technique',mk:()=>({d:pick([2,3,4,5]),rk:pick([0,1])}),
+  say:(p,x,nm)=>'two cousins are '+nm+' and '+p.d+' steps below their nearest common ancestor; give '+(p.rk?'their rank as cousins (1 for first cousins, 2 for second)':'how many times they are removed'),
+  f:(x,p)=>{ const n=wh(x); if(!(n>=2&&n<=30)) return null; const r=p.rk?Math.min(n,p.d)-1:Math.abs(n-p.d); return r>0?OK_r05bio4(r,C_cous_r05bio4(n,p.d,p.rk)):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r05bio4(p.rk?Math.min(n,p.d)-1:Math.abs(n-p.d),C_cous_r05bio4(n,p.d,p.rk)); },
+  ln:(x,p,r)=>p.rk?'the smaller of '+qs(x)+' and '+p.d+', less 1 = '+r:'the difference of '+qs(x)+' and '+p.d+' = '+r});
+/* road-counting: a road of n steps carries a copy one time in 2ⁿ; two roads of the same length add, so one in 2ⁿ⁻¹ */
+const C_road_r05bio4=(n,k)=>[['the halves are added, not multiplied',2*n],['one step too many is halved',Math.pow(2,n+1)/k],k===2?['the second road is not added',Math.pow(2,n)]:['the first step is not counted',Math.pow(2,n-1)],k===2?['the two roads are multiplied, not added',Math.pow(2,2*n)]:['the steps are squared',n*n]];
+const C_roadn_r05bio4=(n,s)=>[['the copies are divided by twice the steps, not halved once a step',n/(2*s)],['one step too many is halved',n/Math.pow(2,s+1)],['one step is not counted',n/Math.pow(2,s-1)],['the share is taken as what is not shared',n-n/Math.pow(2,s)]];
+nl('5·bio4.road',{cite:'the road-counting technique',mk:()=>({k:pick([1,2]),c:pick([0,1]),s:pick([1,2,3])}),
+  say:(p,x,nm)=>p.c?'an ancestor carries '+nm+' gene copies that are followed down one road of '+p.s+' step'+(p.s===1?'':'s')+', each step handing a given copy on with chance one half; give about how many of them reach the end of the road':(p.k===2?'two relatives are joined by two roads, one through each of a couple who are both common ancestors, each road ':'two relatives are joined by one road through one common ancestor, ')+nm+' steps long, up from one and down to the other; give their shared share as one gene copy in how many',
+  f:(x,p)=>{ const n=wh(x); if(p.c){ const k=Math.pow(2,p.s); return n>=k&&n%k===0&&n<=999?OK_r05bio4(n/k,C_roadn_r05bio4(n,p.s)):null; } return n>=p.k&&n<=9?OK_r05bio4(Math.pow(2,n)/p.k,C_road_r05bio4(n,p.k)):null; },
+  w:(x,p)=>{ const n=wh(x); return p.c?W3_r05bio4(n/Math.pow(2,p.s),C_roadn_r05bio4(n,p.s)):W3_r05bio4(Math.pow(2,n)/p.k,C_road_r05bio4(n,p.k)); },
+  ln:(x,p,r)=>p.c?qs(x)+' halved '+p.s+' time'+(p.s===1?'':'s')+' = '+r:(p.k===2?'2 roads of one in 2 to the power '+qs(x)+' each: one in ':'one in 2 to the power '+qs(x)+' = one in ')+r});
+/* road-counting: a child's doubling chance is its parents' kinship, half their shared share */
+const C_dbl_r05bio4=n=>[['the shared share is taken as the doubling chance',n],['the share is halved twice',4*n],['the share is doubled, not halved',n%2===0?n/2:null],['one is added, not doubled',n+1]];
+nl('5·bio4.inbred',{cite:'the road-counting technique',mk:()=>({}),
+  say:(p,x,nm)=>'two parents share one gene copy in '+nm+' by descent; give their child’s doubling chance, that both its copies of a gene are one ancestral copy, as one in how many',
+  f:x=>{ const n=wh(x); return n>=2&&n<=400?OK_r05bio4(2*n,C_dbl_r05bio4(n)):null; },
+  w:x=>{ const n=wh(x); return W3_r05bio4(2*n,C_dbl_r05bio4(n)); },
+  ln:(x,p,r)=>'half of one in '+qs(x)+' = one in '+r});
+/* fold: n generations back a family tree has 2ⁿ slots */
+const C_slot_r05bio4=n=>[['the ancestors are taken to grow by 2 a generation, not double',2*n],['one generation too many is doubled',Math.pow(2,n+1)],['the parents are not counted as a generation',Math.pow(2,n-1)],['the generations are squared',n*n]];
+nl('5·bio4.slots',{cite:'the fold technique',mk:()=>({}),
+  say:(p,x,nm)=>'a family tree is drawn back '+nm+' generations, 2 parents, 4 grandparents and so on; give the slots it has in that generation',
+  f:x=>{ const n=wh(x); return n>=3&&n<=9?OK_r05bio4(Math.pow(2,n),C_slot_r05bio4(n)):null; },
+  w:x=>{ const n=wh(x); return W3_r05bio4(Math.pow(2,n),C_slot_r05bio4(n)); },
+  ln:(x,p,r)=>'2 to the power '+qs(x)+' = '+r});
+/* kin-help: helping pays when the share times the benefit is more than the cost; with a share of one in k, the benefit must pass k × cost */
+const REL_r05bio4={2:'brothers and sisters, who share one copy in 2 with it',4:'half-brothers and half-sisters, who share one copy in 4',8:'first cousins, who share one copy in 8'};
+const C_help_r05bio4=(n,k)=>[['an even trade is taken as paying',k*n],['the shared share is left out',n+1],['the share is added to the cost, not multiplied',n+k],['the cost is divided by the share',n%k===0?n/k+1:null]];
+nl('5·bio4.help',{cite:'the kin-help technique',mk:()=>({k:pick([2,4,8])}),
+  say:(p,x,nm)=>'a bird that calls a warning risks '+nm+' young it would have raised, and the birds it warns are its '+REL_r05bio4[p.k]+'; give the fewest young saved among them for a gene for calling to spread',
+  f:(x,p)=>{ const n=wh(x); return n>=1&&n<=100?OK_r05bio4(p.k*n+1,C_help_r05bio4(n,p.k)):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r05bio4(p.k*n+1,C_help_r05bio4(n,p.k)); },
+  ln:(x,p,r)=>'more than '+p.k+' × '+qs(x)+': '+r});
+sd('5·bio4.counts','5·bio4','depths, steps and generations',()=>pick([1,2,3,4,5,6,8,10]));
+
+/* -- r05bio5.js -- */
+const W3_r05bio5=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(typeof v!=='number'||!Number.isInteger(v)||v<=0||v>999||v===r||o.some(z=>z[1]===v)) continue; o.push([why,v]); } return o.slice(0,3); };
+const OK_r05bio5=(r,c)=>W3_r05bio5(r,c).length===3?r:null;
+/* reading: the readers on a message at once are its length over the spacing, a new one every 80 letters, to the nearest whole */
+const RD_r05bio5=v=>Math.round(v);
+const C_rdr_r05bio5=n=>[['the letters are turned into codons first and then divided by 80',RD_r05bio5(n/240)],['the reading speed, 20 a second, is used for the spacing',RD_r05bio5(n/20)],['the spacing is taken as 40 letters',RD_r05bio5(n/40)],['the letters are turned into codons and taken as the readers',RD_r05bio5(n/3)]];
+nl('5·bio5.readers',{cite:'the reading technique',mk:()=>({}),
+  say:(p,x,nm)=>'a message '+nm+' letters long has a new reader climb on each time the last has moved about 80 letters along; give about how many readers are on it at once, to the nearest whole reader',
+  f:x=>{ const n=wh(x); return n>=80&&n%80!==40&&n<=9999?OK_r05bio5(RD_r05bio5(n/80),C_rdr_r05bio5(n)):null; },
+  w:x=>{ const n=wh(x); return W3_r05bio5(RD_r05bio5(n/80),C_rdr_r05bio5(n)); },
+  ln:(x,p,r)=>qs(x)+' ÷ 80 ≈ '+r});
+/* reading: each amino acid joined costs about four high-energy bonds, two to load it and two to move the reader on */
+const C_cost_r05bio5=n=>[['only the two bonds to load it are counted',2*n],['four bonds are added once, not for each amino acid',n+4],['one bond is counted for each letter of its codon',3*n],['the bonds are counted for each letter, not each amino acid',12*n]];
+nl('5·bio5.cost',{cite:'the reading technique',mk:()=>({}),
+  say:(p,x,nm)=>'a protein is '+nm+' amino acids long, and joining each costs about four high-energy bonds, two to load it onto its carrier and two to move the reader on; give the bonds the protein costs',
+  f:x=>{ const n=wh(x); return n>=2&&n<=240?OK_r05bio5(4*n,C_cost_r05bio5(n)):null; },
+  w:x=>{ const n=wh(x); return W3_r05bio5(4*n,C_cost_r05bio5(n)); },
+  ln:(x,p,r)=>'4 × '+qs(x)+' = '+r});
+/* band: under halves kept, 2 old strands ride in 2ⁿ molecules after n divisions: one molecule in 2ⁿ⁻¹ is halfway */
+const C_band_r05bio5=n=>[['one old strand is counted, not two',Math.pow(2,n)],['the molecules are taken to grow by 2 a division, not double',2*n],['one division too many is counted',Math.pow(2,n+1)],['the divisions are squared',n*n]];
+const C_bandn_r05bio5=(n,d)=>[['one old strand is counted, not two',n/Math.pow(2,d)],['the old strands are counted as the halfway molecules',2],['the halfway molecules are taken as half of them at every division',n/2],['the light molecules are counted instead',n-n/Math.pow(2,d-1)]];
+nl('5·bio5.band',{cite:'the band technique',mk:()=>({c:pick([0,1]),d:pick([2,3,4])}),
+  say:(p,x,nm)=>p.c?'bacteria whose DNA is all heavy are moved to ordinary food, each new molecule keeping one old strand, and after '+p.d+' divisions a sample holds '+nm+' molecules; give how many are halfway, one heavy strand and one light':'bacteria whose DNA is all heavy are moved to ordinary food, each new molecule keeping one old strand, and divide '+nm+' times; give one molecule in how many is halfway, one heavy strand and one light',
+  f:(x,p)=>{ const n=wh(x); if(p.c){ const k=Math.pow(2,p.d-1); return n>=2*k&&n%(2*k)===0&&n<=999?OK_r05bio5(n/k,C_bandn_r05bio5(n,p.d)):null; } return n>=2&&n<=9?OK_r05bio5(Math.pow(2,n-1),C_band_r05bio5(n)):null; },
+  w:(x,p)=>{ const n=wh(x); return p.c?W3_r05bio5(n/Math.pow(2,p.d-1),C_bandn_r05bio5(n,p.d)):W3_r05bio5(Math.pow(2,n-1),C_band_r05bio5(n)); },
+  ln:(x,p,r)=>p.c?qs(x)+' × 2 ÷ 2 to the power '+p.d+' = '+r:'2 old strands in 2 to the power '+qs(x)+' molecules: one in '+r});
+/* weighing: the expected gene count is the length in thousands of pairs over the thousand pairs a gene */
+const GN_r05bio5=[['baker’s yeast',2],['a fruit fly',10]];
+const C_gene_r05bio5=(n,k)=>[['the length is multiplied by the thousand pairs a gene',n*k],['one gene a thousand pairs is used, as in a bacterium',n],['each pair is taken as two letters, so the length is halved again',n/(2*k)],['the other living thing’s figure is used',n/(k===2?10:2)]];
+nl('5·bio5.genes',{cite:'the weighing technique',mk:()=>({i:pick([0,1])}),
+  say:(p,x,nm)=>{ const [who,k]=GN_r05bio5[p.i]; return 'a genome is '+nm+' thousand pairs long and is guessed to carry genes as '+who+'’s does, about one gene in every '+k+' thousand pairs; give the expected number of genes'; },
+  f:(x,p)=>{ const n=wh(x), k=GN_r05bio5[p.i][1]; return n>=k*2&&n%k===0&&n<=9990?OK_r05bio5(n/k,C_gene_r05bio5(n,k)):null; },
+  w:(x,p)=>{ const n=wh(x), k=GN_r05bio5[p.i][1]; return W3_r05bio5(n/k,C_gene_r05bio5(n,k)); },
+  ln:(x,p,r)=>qs(x)+' ÷ '+GN_r05bio5[p.i][1]+' = '+r});
+sd('5·bio5.counts','5·bio5','divisions, lengths and proteins',()=>pick([2,3,4,5,6,20,40,100,160,240,480,800]));
+/* -- r05bio6.js -- */
+const W3_r05bio6=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(typeof v!=='number'||!Number.isInteger(v)||v<=0||v>999||v===r||o.some(z=>z[1]===v)) continue; o.push([why,v]); } return o.slice(0,3); };
+const OK_r05bio6=(r,c)=>W3_r05bio6(r,c).length===3?r:null;
+/* plate: colonies from 0.1 mL of the last tube, so ten times as many in a millilitre of it */
+const C_plate_r05bio6=n=>[['the 0.1 mL spread is taken as a whole millilitre',n],['the count is multiplied by 0.1, not divided by it',n/10],['the count is divided by 0.01, as if the plate held a hundredth',100*n],['10 is added, not multiplied',n+10],['the 9 mL of water in each tenfold step is used for the factor',9*n]];
+nl('5·bio6.plate',{cite:'the plate technique',mk:()=>({}),
+  say:(p,x,nm)=>'0.1 mL from the last tube of a dilution row is spread on a dish of food jelly and grows '+nm+' colonies'+(wh(x)>=30?', a count labs trust':', fewer than the 30 labs trust, though the sum is the same')+'; give the live cells in a millilitre of that last tube',
+  f:x=>{ const n=wh(x); return n>=1&&n<=99?OK_r05bio6(10*n,C_plate_r05bio6(n)):null; },
+  w:x=>{ const n=wh(x); return W3_r05bio6(10*n,C_plate_r05bio6(n)); },
+  ln:(x,p,r)=>qs(x)+' in 0.1 mL: '+qs(x)+' × 10 = '+r});
+/* chamber: a square holds a ten-thousandth of a millilitre and the dye doubled the volume, so 20 thousand a millilitre for each cell a square */
+const C_chm_r05bio6=n=>[['the dye’s doubling of the volume is forgotten',10*n],['the dye is taken to halve the count, not double it',5*n],['the dye’s doubling is counted twice',40*n],['the ten thousand squares a millilitre are left out',2*n]];
+nl('5·bio6.chamber',{cite:'the chamber technique',mk:()=>({}),
+  say:(p,x,nm)=>'cells mixed half and half with a dye fill a counting chamber whose large squares each hold a ten-thousandth of a millilitre, and the mean count of clear, live cells is '+nm+' a square; give the live cells in a millilitre of the flask, in thousands',
+  f:x=>{ const n=wh(x); return n>=1&&n<=49?OK_r05bio6(20*n,C_chm_r05bio6(n)):null; },
+  w:x=>{ const n=wh(x); return W3_r05bio6(20*n,C_chm_r05bio6(n)); },
+  ln:(x,p,r)=>qs(x)+' × 10,000 × 2 = '+r+' thousand'});
+/* chamber: cells that double once a day are split one to 2ⁿ to fill the flask again in n days */
+const C_split_r05bio6=n=>[['the doublings are added, not multiplied',2*n],['one doubling too many is counted',Math.pow(2,n+1)],['the days are taken as the split',n],['the days are squared',n*n]];
+nl('5·bio6.split',{cite:'the chamber technique',mk:()=>({}),
+  say:(p,x,nm)=>'cells in a flask double about once a day, and the flask is to be full again in '+nm+' days; give the split, one part put back in how many',
+  f:x=>{ const n=wh(x); return n>=2&&n<=7?OK_r05bio6(Math.pow(2,n),C_split_r05bio6(n)):null; },
+  w:x=>{ const n=wh(x); return W3_r05bio6(Math.pow(2,n),C_split_r05bio6(n)); },
+  ln:(x,p,r)=>'2 to the power '+qs(x)+' = '+r});
+/* egg: eggs counted in a known mass of stool times the grams over that mass: 24 for the plug, 50 for the floating chambers */
+const EG_r05bio6=[[24,'a fixed plug of about one twenty-fourth of a gram'],[50,'two floating chambers that hold 0.02 g of stool between them']];
+const C_egg_r05bio6=(n,k)=>k===24?[['the plug is taken as a gram',n],['24 is added, not multiplied',n+24],['the plug’s 41.7 mg are taken as 40 to a gram',40*n],['the plug is taken as one twelfth of a gram',12*n]]
+  :[['the eggs are counted for one chamber’s stool, though both were read',100*n],['the 60 mL over 4 g are used as the factor',15*n],['the chambers are taken as a gram',n],['50 is added, not multiplied',n+50]];
+nl('5·bio6.eggs',{cite:'the egg technique',mk:()=>({i:pick([0,1])}),
+  say:(p,x,nm)=>{ const [k,what]=EG_r05bio6[p.i]; return 'a stool sample shows '+nm+' worm eggs in '+what+'; give the eggs a gram'; },
+  f:(x,p)=>{ const n=wh(x), k=EG_r05bio6[p.i][0]; return n>=1&&n<=40?OK_r05bio6(k*n,C_egg_r05bio6(n,k)):null; },
+  w:(x,p)=>{ const n=wh(x), k=EG_r05bio6[p.i][0]; return W3_r05bio6(k*n,C_egg_r05bio6(n,k)); },
+  ln:(x,p,r)=>qs(x)+' × '+EG_r05bio6[p.i][0]+' = '+r});
+/* companion: parasites counted by the time 200 white cells are counted, blood holding about 8,000 white cells a cubic millimetre */
+const C_comp_r05bio6=n=>[['the parasites counted are given as the number in the blood',n],['a nought is dropped from the 8,000',4*n],['the white cells counted are taken as 400',20*n],['the white cells counted are taken as 100',80*n]];
+nl('5·bio6.companion',{cite:'the companion technique',mk:()=>({}),
+  say:(p,x,nm)=>'in a thick drop of blood of unknown volume, '+nm+' malaria parasites are counted by the time 200 white cells are counted, and blood holds about 8,000 white cells a cubic millimetre; give the parasites in a cubic millimetre',
+  f:x=>{ const n=wh(x); return n>=1&&n<=24?OK_r05bio6(40*n,C_comp_r05bio6(n)):null; },
+  w:x=>{ const n=wh(x); return W3_r05bio6(40*n,C_comp_r05bio6(n)); },
+  ln:(x,p,r)=>qs(x)+' ÷ 200 × 8,000 = '+r});
+/* snapshot: the share of 600 cells caught dividing, times a cycle of c hours, in minutes: x × c × 60 ÷ 600 */
+const C_snap_r05bio6=(n,c)=>[['the count is taken as the minutes',n],['the count is read as a share of 100 cells, not 600',6*n*c/10],['the 600 cells are left out and the hours not turned into minutes',n*c],['the cells not dividing are counted',(600-n)*c/10]];
+nl('5·bio6.snap',{cite:'the snapshot technique',mk:()=>({c:pick([20,30])}),
+  say:(p,x,nm)=>'of 600 cells in a root tip, spread evenly through a cycle of about '+p.c+' hours, '+nm+' are caught dividing; give the minutes a cell spends dividing',
+  f:(x,p)=>{ const n=wh(x); return n>=1&&n<=60?OK_r05bio6(n*p.c/10,C_snap_r05bio6(n,p.c)):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r05bio6(n*p.c/10,C_snap_r05bio6(n,p.c)); },
+  ln:(x,p,r)=>qs(x)+' ÷ 600 × '+p.c+' × 60 = '+r});
+/* halving-row: the first clear tube places the true value above the next tube down, half as strong */
+const C_mic_r05bio6=n=>[['the first clear tube is taken as the true value',n],['the next tube up is read',2*n],['one is taken off, as if the tubes went up by ones',n-1],['the row is taken to go down by quarters',n/4]];
+nl('5·bio6.mic',{cite:'the halving-row technique',mk:()=>({}),
+  say:(p,x,nm)=>'in a row of tubes each with half the drug of the one before, the weakest that stays clear holds '+nm+' mg a litre; give the strength of the next tube down, the one the true value lies above',
+  f:x=>{ const n=wh(x); return n>=4&&n<=512&&n%2===0?OK_r05bio6(n/2,C_mic_r05bio6(n)):null; },
+  w:x=>{ const n=wh(x); return W3_r05bio6(n/2,C_mic_r05bio6(n)); },
+  ln:(x,p,r)=>qs(x)+' ÷ 2 = '+r});
+sd('5·bio6.counts','5·bio6','counts of cells, eggs and colonies',()=>pick([3,4,8,9,12,15,16,30,32,48,50,64]));
+/* -- r05bio7.js -- */
+const W3_r05bio7=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(typeof v!=='number'||!Number.isInteger(v)||v<=0||v>999||v===r||o.some(z=>z[1]===v)) continue; o.push([why,v]); } return o.slice(0,3); };
+const OK_r05bio7=(r,c)=>W3_r05bio7(r,c).length===3?r:null;
+/* check: five checks, each 2 if met and 0 if not, added */
+const C_chk_r05bio7=n=>[['each check met is given 1 point, not 2',n],['the checks not met are counted',10-2*n],['the checks not met are counted, 1 point each',5-n],['the heart trace is counted twice',2*n+2]];
+nl('5·bio7.checks',{cite:'the check technique',mk:()=>({}),
+  say:(p,x,nm)=>'a baby near birth is checked five ways, a heart trace and four things seen by ultrasound, each scoring 2 if met and 0 if not, and '+nm+' of the checks are met; give the total out of 10',
+  f:x=>{ const n=wh(x); return n>=1&&n<=5?OK_r05bio7(2*n,C_chk_r05bio7(n)):null; },
+  w:x=>{ const n=wh(x); return W3_r05bio7(2*n,C_chk_r05bio7(n)); },
+  ln:(x,p,r)=>'2 × '+qs(x)+' = '+r});
+/* stain: the finer score, each strength (3, 2, 1) times the percent of cells stained at it, added */
+const C_stn_r05bio7=(s,m,w)=>[['the strengths are left out and the percents added',s+m+w],['every stained cell is taken as strong',3*(s+m+w)],['only the strong cells are counted',3*s],['the strengths are read the wrong way round, weak as 3',s+2*m+3*w]];
+nl('5·bio7.stain',{cite:'the stain technique',mk:()=>({m:pick([10,20,30]),w:pick([10,20])}),
+  say:(p,x,nm)=>'a stained slice has '+nm+' percent of its cells stained strong, '+p.m+' percent moderate and '+p.w+' percent weak; give the finer stain score, each strength, 3, 2 or 1, times the percent of cells at that strength, added',
+  f:(x,p)=>{ const n=wh(x); return n>=1&&n+p.m+p.w<=100?OK_r05bio7(3*n+2*p.m+p.w,C_stn_r05bio7(n,p.m,p.w)):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r05bio7(3*n+2*p.m+p.w,C_stn_r05bio7(n,p.m,p.w)); },
+  ln:(x,p,r)=>'3 × '+qs(x)+' + 2 × '+p.m+' + 1 × '+p.w+' = '+r});
+/* square-and-share: the worst injury grades of the three worst regions squared and added; a 6 anywhere sets the score to 75 */
+const C_iss_r05bio7=(g,a,b)=>[['the grades are added, not squared',g+a+b],['only the worst grade is squared',g*g+a+b],['the sum of the grades is squared',(g+a+b)*(g+a+b)],['the grades are doubled, not squared',2*(g+a+b)]];
+nl('5·bio7.iss',{cite:'the square-and-share technique',mk:()=>({a:pick([1,2,3]),b:pick([1,2,3])}),
+  say:(p,x,nm)=>'an injured patient’s worst injuries in the three worst body regions are graded '+nm+', '+p.a+' and '+p.b+', on the scale from 1, minor, to 6, beyond saving; give the injury score',
+  f:(x,p)=>{ const g=wh(x); if(!(g>=1&&g<=6)) return null; return OK_r05bio7(g===6?75:g*g+p.a*p.a+p.b*p.b,C_iss_r05bio7(g,p.a,p.b)); },
+  w:(x,p)=>{ const g=wh(x); return W3_r05bio7(g===6?75:g*g+p.a*p.a+p.b*p.b,C_iss_r05bio7(g,p.a,p.b)); },
+  ln:(x,p,r)=>wh(x)===6?'a 6 sets the score to its top: '+r:qs(x)+'² + '+p.a+'² + '+p.b+'² = '+r});
+/* square-and-share: the share of the checked problems present, as a percent */
+const C_shr_r05bio7=(n,L)=>[['the count is given as the share',n],['the problems absent are counted',100-100*n/L],['the problems absent are counted, not as a share',L-n],['the list is taken as 100 problems long, then scaled the wrong way',n*L/100]];
+nl('5·bio7.share',{cite:'the square-and-share technique',mk:()=>({L:pick([20,40,50])}),
+  say:(p,x,nm)=>'a check of wear across the whole body runs down a list of '+p.L+' health problems, and '+nm+' are present; give the share present, as a percent',
+  f:(x,p)=>{ const n=wh(x); return n>=1&&n<p.L&&(100*n)%p.L===0?OK_r05bio7(100*n/p.L,C_shr_r05bio7(n,p.L)):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r05bio7(100*n/p.L,C_shr_r05bio7(n,p.L)); },
+  ln:(x,p,r)=>qs(x)+' ÷ '+p.L+' × 100 = '+r});
+/* area: a region's signs (redness, thickness, scaling, 0 to 4 each) times its area score (0 to 6) */
+const C_reg_r05bio7=(n,a)=>[['the signs and the area score are added',n+a],['the area score is left out',n],['the signs are left out',a],['the signs are counted once more for each region',2*n*a]];
+nl('5·bio7.region',{cite:'the area technique',mk:()=>({a:pick([1,2,3,4,5,6])}),
+  say:(p,x,nm)=>'in one body region of a patient with scaly patches, redness, thickness and scaling are graded 0 to 4 each and add to '+nm+', and the area score is '+p.a+'; give the region’s signs times its area, before its share of the body’s skin weights it',
+  f:(x,p)=>{ const n=wh(x); return n>=1&&n<=12?OK_r05bio7(n*p.a,C_reg_r05bio7(n,p.a)):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r05bio7(n*p.a,C_reg_r05bio7(n,p.a)); },
+  ln:(x,p,r)=>qs(x)+' × '+p.a+' = '+r});
+/* pair: n ratings make n(n − 1) ÷ 2 pairs, and the weights, wins in those pairs, add to that */
+const C_pair_r05bio7=n=>[['each pair is counted twice, once each way round',n*(n-1)],['each rating is paired with itself as well',n*n],['each rating is compared only with the next',n-1],['each rating is paired with itself and counted once',n*(n+1)/2]];
+nl('5·bio7.pairs',{cite:'the pair technique',mk:()=>({}),
+  say:(p,x,nm)=>'a person rates '+nm+' kinds of load and is then shown every pair of them, picking the one that weighed more; give how many pairs there are, the number the weights add to',
+  f:x=>{ const n=wh(x); return n>=3&&n<=40?OK_r05bio7(n*(n-1)/2,C_pair_r05bio7(n)):null; },
+  w:x=>{ const n=wh(x); return W3_r05bio7(n*(n-1)/2,C_pair_r05bio7(n)); },
+  ln:(x,p,r)=>qs(x)+' × '+(wh(x)-1)+' ÷ 2 = '+r});
+/* sleep: breathing stops are divided by the hours asleep, not the hours in bed */
+const C_ahi_r05bio7=(n,h)=>[['the hours in bed are used, not the hours asleep',n/(h+1)],['the stops are multiplied by the hours',n*h],['the stops are given as the rate',n],['the stops are divided by the 30-second pieces of one hour',n/120],['the stops are divided by the hours in bed and rounded',Math.round(n/(h+1))],['each stop is counted twice, once as it starts and once as it ends',2*n/h]];
+const H_r05bio7=(x,o)=>{ const n=wh(x), L=[4,5,6,7,8]; for(let i=0;i<5;i++){ const h=L[(i+o)%5]; if(n>=h&&n%h===0) return h; } return 4; };
+nl('5·bio7.stops',{cite:'the sleep technique',mk:()=>({o:rint(0,4)}),
+  say:(p,x,nm)=>'a night’s record shows '+nm+' breathing stops of 10 seconds or more, over '+H_r05bio7(x,p.o)+' hours asleep and '+(H_r05bio7(x,p.o)+1)+' hours in bed; give the stops an hour, the rate read against the cut-offs',
+  f:(x,p)=>{ const n=wh(x), h=H_r05bio7(x,p.o); return n>=h&&n%h===0&&n<=999?OK_r05bio7(n/h,C_ahi_r05bio7(n,h)):null; },
+  w:(x,p)=>{ const n=wh(x), h=H_r05bio7(x,p.o); return W3_r05bio7(n/h,C_ahi_r05bio7(n,h)); },
+  ln:(x,p,r)=>qs(x)+' ÷ '+H_r05bio7(x,p.o)+' = '+r});
+/* reading: the share of words read right, as a percent */
+const C_acc_r05bio7=(n,N)=>[['the errors’ share is given',100*n/N],['the words read right are counted, not their share',N-n],['each error is taken as one word in a hundred',100-n],['the errors are added, not taken off',N===100?null:100+100*n/N]];
+nl('5·bio7.right',{cite:'the reading technique',mk:()=>({N:pick([50,100,200])}),
+  say:(p,x,nm)=>'a child reads a passage of '+p.N+' words aloud, and '+nm+' errors stay uncorrected; give the percent of words read right',
+  f:(x,p)=>{ const n=wh(x); return n>=1&&n<p.N/2&&(100*n)%p.N===0?OK_r05bio7(100-100*n/p.N,C_acc_r05bio7(n,p.N)):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r05bio7(100-100*n/p.N,C_acc_r05bio7(n,p.N)); },
+  ln:(x,p,r)=>'('+p.N+' − '+qs(x)+') ÷ '+p.N+' × 100 = '+r});
+/* reading: errors and fixes over fixes, the self-correction ratio */
+const C_fix_r05bio7=(e,f)=>[['the fixes are left out of the top',e/f],['the sum is not divided by the fixes',e+f],['the fixes are divided by the errors',f%e===0?f/e:null],['the errors are divided by errors and fixes',null],['the errors and fixes are multiplied',e*f]];
+const E_r05bio7=(x,o)=>{ const n=wh(x), L=[4,6,8,12,16]; for(let i=0;i<5;i++){ const e=L[(i+o)%5]; if(n>=1&&e%n===0) return e; } return 4; };
+nl('5·bio7.fixes',{cite:'the reading technique',mk:()=>({o:rint(0,4)}),
+  say:(p,x,nm)=>'a child reading aloud makes '+E_r05bio7(x,p.o)+' errors that stay, and fixes '+nm+' more without help; give the self-correction ratio, errors and fixes over fixes, as one fix in every how many',
+  f:(x,p)=>{ const n=wh(x); return n>=1&&E_r05bio7(x,p.o)%n===0?OK_r05bio7((E_r05bio7(x,p.o)+n)/n,C_fix_r05bio7(E_r05bio7(x,p.o),n)):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r05bio7((E_r05bio7(x,p.o)+n)/n,C_fix_r05bio7(E_r05bio7(x,p.o),n)); },
+  ln:(x,p,r)=>'('+E_r05bio7(x,p.o)+' + '+qs(x)+') ÷ '+qs(x)+' = '+r});
+sd('5·bio7.counts','5·bio7','checks, grades, counts and errors',()=>pick([2,3,4,5,6,8,10,12,20,30]));
+/* -- r05bio8.js -- */
+const W3_r05bio8=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!Number.isInteger(v)||v<0||v>99999||v===wh(r)||o.some(z=>wh(z[1])===v)) continue; o.push([why,Q(v)]); } return o.slice(0,3); };
+const EV_r05bio8=x=>{ const n=wh(x); return n&&n>0&&n%2===0&&n>=4&&n<=30?n/2:null; };
+/* fat-chain: a chain of 2n carbons is cut into n two-carbon pieces in n − 1 cuts */
+nl('5·bio8.cuts',{cite:'the fat-chain technique',mk:()=>({}),
+  say:(p,x,nm)=>'a fat chain of '+nm+' carbons is cut two carbons at a time, and the last cut leaves two pieces at once; give how many cuts it takes',
+  f:x=>{ const n=EV_r05bio8(x); return n?Q(n-1):null; },
+  w:x=>{ const n=EV_r05bio8(x); return W3_r05bio8(Q(n-1),[['one cut is counted for every two-carbon piece',n],['every join between two carbons is taken to be cut',2*n-1],['the carbons are counted, not the cuts',2*n],['a cut is added for the end piece',n+1]]); },
+  ln:(x,p,r)=>qs(x)+' carbons make '+(wh(x)/2)+' pieces; cuts = '+(wh(x)/2)+' − 1 = '+r});
+/* fat-chain: the tokens a chain yields, the cuts' carriers plus the pieces round the wheel less the start */
+nl('5·bio8.fat',{cite:'the fat-chain technique',mk:()=>({}),
+  say:(p,x,nm)=>'a fat chain of '+nm+' carbons is cut two carbons at a time; each cut loads carriers worth 4 tokens together, each two-carbon piece yields 10 tokens round the wheel, and starting the chain costs 2 tokens: give the tokens it yields',
+  f:x=>{ const n=EV_r05bio8(x); return n?Q(4*(n-1)+10*n-2):null; },
+  w:x=>{ const n=EV_r05bio8(x); return W3_r05bio8(Q(14*n-6),[['a cut is counted for every piece, though the last cut leaves two',14*n-2],['the cost of starting the chain is left out',14*n-4],['the carriers loaded by cutting are forgotten',10*n-2],['the start cost is added, not taken away',14*n-2]]); },
+  ln:(x,p,r)=>{ const n=wh(x)/2; return (n-1)+' cuts · 4 + '+n+' pieces · 10 − 2 = '+(4*(n-1))+' + '+(10*n)+' − 2 = '+r; }});
+/* fat-chain: building a chain costs one token to ferry each piece out and one for each piece added after the first */
+nl('5·bio8.build',{cite:'the fat-chain technique',mk:()=>({}),
+  say:(p,x,nm)=>'a cell builds a fat chain of '+nm+' carbons from two-carbon pieces, paying one token to ferry each piece out to where fat is built and one more for each piece added after the first; give the tokens it pays',
+  f:x=>{ const n=EV_r05bio8(x); return n?Q(2*n-1):null; },
+  w:x=>{ const n=EV_r05bio8(x); return W3_r05bio8(Q(2*n-1),[['only the ferrying is counted',n],['the first piece is taken to be added too',2*n],['only the pieces added are counted',n-1],['a token is counted for every carbon',2*n+1]]); },
+  ln:(x,p,r)=>{ const n=wh(x)/2; return n+' pieces ferried + '+(n-1)+' added = '+r; }});
+/* ferry: glucose burned all the way to CO₂, 32 tokens each by the heart's ferry, 30 by the leg's */
+nl('5·bio8.burn',{cite:'the ferry technique',mk:()=>pick([{w:'heart',k:32,o:30,old:38},{w:'leg muscle',k:30,o:32,old:36}]),
+  say:(p,x,nm)=>'cells of the '+p.w+' burn '+nm+' glucose all the way to CO₂, and their ferry brings the sugar route’s loads in so that each glucose earns '+p.k+' tokens; give the tokens earned',
+  f:(x,p)=>{ const n=wh(x); return n&&n>0&&n<=2000?Q(n*p.k):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r05bio8(Q(n*p.k),[['the other ferry’s total is used',n*p.o],['the older worths of the carriers are used',n*p.old],['only the sugar route’s 2 tokens are counted',n*2]]); },
+  ln:(x,p,r)=>qs(x)+' · '+p.k+' = '+r});
+/* backwards: one turn of the muscle to liver loop, +2 in the muscle and −6 in the liver, loses 4 tokens */
+nl('5·bio8.loop',{cite:'the backwards technique',mk:()=>({}),
+  say:(p,x,nm)=>'a glucose goes round the loop between muscle and liver '+nm+' times; each turn the muscle makes 2 tokens splitting it to lactate and the liver spends 6 building it back: give the tokens lost',
+  f:x=>{ const n=wh(x); return n&&n>0&&n<=5000?Q(4*n):null; },
+  w:x=>{ const n=wh(x); return W3_r05bio8(Q(4*n),[['the way back is taken to cost what the way forwards made',0],['only the liver’s cost is counted',6*n],['the muscle’s 2 are added to the liver’s 6',8*n],['the way back is taken to cost 2, so a turn loses 2 more than it makes',2*n]]); },
+  ln:(x,p,r)=>'(6 − 2) · '+qs(x)+' = '+r});
+/* carbon-column: the seed's shortcut makes one four-carbon piece from two two-carbon pieces, losing no carbon */
+nl('5·bio8.seed',{cite:'the carbon-column technique',mk:()=>({}),
+  say:(p,x,nm)=>'a sprouting seed has '+nm+' two-carbon pieces from its oil, and its shortcut joins two two-carbon pieces into one four-carbon piece without losing carbon; give how many four-carbon pieces it can make for new sugar',
+  f:x=>{ const n=wh(x); return n&&n>0&&n%2===0&&n<=20000?Q(n/2):null; },
+  w:x=>{ const n=wh(x); return W3_r05bio8(Q(n/2),[['each piece is fed round the wheel, which sends its two carbons off as CO₂',0],['one four-carbon piece is taken for each two-carbon piece',n],['the carbons are counted, not the pieces',2*n]]); },
+  ln:(x,p,r)=>qs(x)+' ÷ 2 = '+r});
+/* loss-chain: four hydrogens a carbon, two photons each, one at each light station */
+nl('5·bio8.photons',{cite:'the loss-chain technique',mk:()=>({}),
+  say:(p,x,nm)=>'a leaf fixes '+nm+' carbons from CO₂ into sugar; each carbon needs four hydrogens’ worth loaded onto carriers, and each of the four needs two photons, one at each of two light stations: give the photons needed',
+  f:x=>{ const n=wh(x); return n&&n>0&&n<=5000?Q(8*n):null; },
+  w:x=>{ const n=wh(x); return W3_r05bio8(Q(8*n),[['one photon is counted for each hydrogen',4*n],['two photons are counted for each carbon, one at each station',2*n],['the 48 photons of a whole glucose are taken for each carbon',48*n]]); },
+  ln:(x,p,r)=>'4 · 2 · '+qs(x)+' = '+r});
+sd('5·bio8.counts','5·bio8','carbons in fat chains, glucoses and turns',()=>pick([pick([12,14,16,18,20,22]),pick([1,2,3,4,5,6,10])]));
+/* -- r05chem10.js -- */
+const W3_r05chem10=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!Number.isInteger(v)||v<=0||v>99999||v===wh(r)||o.some(z=>wh(z[1])===v)) continue; o.push([why,Q(v)]); } return o.slice(0,3); };
+/* recycle: the idle gas's only exit is the purge, so with the loop held at one part in ten the purge is ten times the idle gas fed */
+nl('5·chem10.purge',{cite:'the recycle technique',mk:()=>({}),
+  say:(p,x,nm)=>'a reactor loop is fed '+nm+' kilomoles an hour of an idle gas, whose only way out is the purge, and the loop is held at one part idle gas in ten; give the purge, in kilomoles an hour',
+  f:x=>{ const n=wh(x); return n&&n>0&&n<=5000?Q(10*n):null; },
+  w:x=>{ const n=wh(x); return W3_r05chem10(Q(10*n),[['the purge is taken to be the idle gas alone',n],['the other gas in the purge is given, not the whole purge',9*n],['one in ten is read as one in a hundred',100*n]]); },
+  ln:(x,p,r)=>'idle gas: '+qs(x)+' = purge ÷ 10, so purge = '+r});
+/* recycle: a quarter of the A entering turns over on each pass, so the A entering the reactor is four times the A turned over */
+nl('5·chem10.pass',{cite:'the recycle technique',mk:()=>({}),
+  say:(p,x,nm)=>'a reactor turns '+nm+' kilomoles an hour of gas A into product, and only a quarter of the A entering turns over on each pass; give the A entering the reactor, fresh and recycled together, in kilomoles an hour',
+  f:x=>{ const n=wh(x); return n&&n>0&&n<=10000?Q(4*n):null; },
+  w:x=>{ const n=wh(x); return W3_r05chem10(Q(4*n),[['the A that passes through unturned is given',3*n],['all the A entering is taken to turn over',n],['a quarter is read as a half',2*n]]); },
+  ln:(x,p,r)=>'¼ · A in = '+qs(x)+', so A in = 4 · '+qs(x)+' = '+r});
+/* loop: salt cake matches the sulfur lost, and NaOH makes up the rest of the sodium, seven sodiums lost to each sulfur */
+nl('5·chem10.makeup',{cite:'the loop technique',mk:()=>({}),
+  say:(p,x,nm)=>'a pulp mill’s liquor loses '+nm+' kilomoles of sulfur an hour and seven times as much sodium; salt cake, Na₂SO₄, replaces the sulfur and NaOH the rest of the sodium: give the NaOH needed, in kilomoles an hour',
+  f:x=>{ const n=wh(x); return n&&n>0&&n<=5000?Q(5*n):null; },
+  w:x=>{ const n=wh(x); return W3_r05chem10(Q(5*n),[['the salt cake’s sodium is forgotten',7*n],['the salt cake is taken to bring one sodium for each sulfur',6*n],['the sodium the salt cake brings is given instead',2*n]]); },
+  ln:(x,p,r)=>'salt cake s = '+qs(x)+'; NaOH = 7 · '+qs(x)+' − 2 · '+qs(x)+' = '+r});
+sd('5·chem10.flows','5·chem10','flows in kilomoles an hour',()=>pick([1,2,3,4,5,8,10,20,90]));
+/* -- r05chem3.js -- */
+const W3_r05chem3=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!Number.isInteger(v)||v<=0||v>99999||v===wh(r)||o.some(z=>wh(z[1])===v)) continue; o.push([why,Q(v)]); } return o.slice(0,3); };
+/* eight: the top count +g and the size of the lowest count add to eight */
+nl('5·chem3.eight',{cite:'the eight technique',mk:()=>({}),
+  say:(p,x,nm)=>'an atom stands in main column '+nm+' of the chart, counting columns 1 to 8, so its highest charge count is that column number; give the size of its lowest charge count, the one below zero',
+  f:x=>{ const g=wh(x); return g&&g>=4&&g<=7?Q(8-g):null; },
+  w:x=>{ const g=wh(x); return W3_r05chem3(Q(8-g),[['the lowest count is taken to be as big as the highest',g],['eight is given whole',8],['the column is added to eight, not taken from it',8+g],['the columns are counted from 0',9-g]]); },
+  ln:(x,p,r)=>'8 − '+qs(x)+' = '+r});
+/* eight: an acid with four oxygens and h hydrogens; the counts add to 0, so the central atom counts 8 − h */
+nl('5·chem3.central',{cite:'the eight technique',mk:()=>({}),
+  say:(p,x,nm)=>'an acid molecule has one central atom, four oxygens and '+nm+' hydrogens; hydrogen counts +1, oxygen −2, and a molecule’s charge counts add to 0: give the central atom’s count',
+  f:x=>{ const h=wh(x); return h&&h>=1&&h<=4?Q(8-h):null; },
+  w:x=>{ const h=wh(x); return W3_r05chem3(Q(8-h),[['the hydrogens are left out',8],['the hydrogens are added, as if they counted −1',8+h],['each oxygen is taken to count −1',4-h],['two hydrogens are counted, whatever the formula',6]]); },
+  ln:(x,p,r)=>qs(x)+' · (+1) + c + 4 · (−2) = 0, so c = 8 − '+qs(x)+' = '+r});
+/* same-count: an ion with an extra negative charge of c has c more electrons than its atoms bring */
+nl('5·chem3.count',{cite:'the same-count technique',mk:()=>({c:pick([1,2])}),
+  say:(p,x,nm)=>'the atoms of an ion bring '+nm+' electrons when neutral, and the ion carries '+(p.c===1?'one extra negative charge':'two extra negative charges')+'; give its count of electrons, to match it with a molecule built alike',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=2&&n<=200?Q(n+p.c):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r05chem3(Q(n+p.c),[['the charge’s sign is lost, so electrons are taken away',n-p.c],['the charge is left out',n],['each negative charge is counted as two electrons',n+2*p.c]]); },
+  ln:(x,p,r)=>qs(x)+' + '+p.c+' = '+r});
+/* neighbour: a gap's guess is the mean of its four neighbours above, below, left and right */
+nl('5·chem3.mean',{cite:'the neighbour technique',mk:()=>({}),
+  say:(p,x,nm)=>'a gap in the chart has four neighbours, above, below, left and right, whose values of one number add to '+nm+'; give the guess for the gap',
+  f:x=>{ const n=wh(x); return n&&n>=8&&n%4===0&&n<=40000?Q(n/4):null; },
+  w:x=>{ const n=wh(x); return W3_r05chem3(Q(n/4),[['only the boxes above and below are counted, so the sum is halved',n/2],['the sum is given, not the mean',n],['the sum is shared among five, the gap counted too',n/5],['the sum is shared among three',n/3]]); },
+  ln:(x,p,r)=>qs(x)+' ÷ 4 = '+r});
+/* oxygen-count: each further hydrogen an acid gives up scores about 5 higher than the last */
+nl('5·chem3.next',{cite:'the oxygen-count technique',mk:()=>({k:pick([1,2])}),
+  say:(p,x,nm)=>'an acid’s first hydrogen has a strength score of '+nm+'; give the score of its '+(p.k===1?'second':'third')+' hydrogen, each further hydrogen being held harder than the last',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=1&&n<=40?Q(n+5*p.k):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r05chem3(Q(n+5*p.k),[['the later hydrogen is taken to go more readily, so 5 comes off',n-5*p.k],['every hydrogen is taken to score the same',n],[p.k===1?'the 5 is added twice':'the 5 is added once, not once for each step',p.k===1?n+10:n+5],['the first score is taken as 8, as for an acid with no bare oxygen',8+5*p.k]]); },
+  ln:(x,p,r)=>qs(x)+' + '+(p.k===1?'5':'5 + 5')+' = '+r});
+sd('5·chem3.counts','5·chem3','columns, hydrogens, electrons and sums',()=>pick([pick([4,5,6,7]),pick([1,2,3]),pick([14,10,18,26]),pick([100,120,200,240,280])]));
+
+/* -- r05chem4.js -- */
+const W3_r05chem4=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!Number.isInteger(v)||v<=0||v>99999||v===wh(r)||o.some(z=>wh(z[1])===v)) continue; o.push([why,Q(v)]); } return o.slice(0,3); };
+/* ladder: a unit in a chain is one water lighter than the free amino acid */
+nl('5·chem4.unit',{cite:'the ladder technique',mk:()=>({}),
+  say:(p,x,nm)=>'a free amino acid weighs '+nm+' daltons, and a water weighs 18; give what one unit of it weighs inside a chain, the gap it makes in a ladder of pieces',
+  f:x=>{ const n=wh(x); return n&&n>=60&&n<=300?Q(n-18):null; },
+  w:x=>{ const n=wh(x); return W3_r05chem4(Q(n-18),[['the free amino acid’s mass is used as the gap',n],['the water is added, not taken away',n+18],['the charge’s 1 is taken off instead of the water',n-1]]); },
+  ln:(x,p,r)=>qs(x)+' − 18 = '+r});
+/* ladder: the first front piece is one unit and the charge-carrying hydrogen's 1 */
+nl('5·chem4.first',{cite:'the ladder technique',mk:()=>({}),
+  say:(p,x,nm)=>'the lightest front piece of a broken ion, one unit long, weighs '+nm+' daltons, a front piece weighing its units and 1 for the hydrogen that carries the charge; give the mass of its unit',
+  f:x=>{ const n=wh(x); return n&&n>=40&&n<=300?Q(n-1):null; },
+  w:x=>{ const n=wh(x); return W3_r05chem4(Q(n-1),[['the piece is read as the unit with nothing taken off',n],['the end water is taken off, as for a back piece',n-18],['both the end water and the 1 are taken off',n-19]]); },
+  ln:(x,p,r)=>qs(x)+' − 1 = '+r});
+/* ladder: the last unit is the whole ion less the longest front piece and the end water */
+nl('5·chem4.last',{cite:'the ladder technique',mk:()=>({f:pick([72,159,306,405])}),
+  say:(p,x,nm)=>'a broken ion weighs '+nm+' daltons in all, and its longest front piece, every unit but the last, weighs '+p.f+'; the back end keeps the chain’s end water of 18: give the mass of the last unit',
+  f:(x,p)=>{ const n=wh(x); return n&&n-p.f-18>=50&&n-p.f-18<=200?Q(n-p.f-18):null; },
+  w:(x,p)=>{ const n=wh(x), r=n-p.f-18; return W3_r05chem4(Q(r),[['the end water is forgotten',r+18],['the charge’s 1 is taken off as well',r-1],['the end water is taken off twice',r-18]]); },
+  ln:(x,p,r)=>qs(x)+' − '+p.f+' − 18 = '+r});
+/* gap-filling: a front piece and its back partner weigh the whole ion and 1 more */
+nl('5·chem4.partner',{cite:'the gap-filling technique',mk:()=>({M:pick([531,579])}),
+  say:(p,x,nm)=>'an ion of '+p.M+' daltons breaks into a front piece and a back piece of '+nm+' daltons; partners hold every unit once, the end water and two charge-carrying hydrogens, so together they weigh the whole ion and 1 more: give the front partner’s mass',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=19&&n<p.M?Q(p.M+1-n):null; },
+  w:(x,p)=>{ const n=wh(x), r=p.M+1-n; return W3_r05chem4(Q(r),[['the extra 1 is forgotten',r-1],['the end water is taken off again',r-18],['the 1 is taken away, not added',r-2]]); },
+  ln:(x,p,r)=>p.M+' + 1 − '+qs(x)+' = '+r});
+/* overlap: the pieces of one cut, jumbled, can stand in n! orders */
+nl('5·chem4.orders',{cite:'the overlap technique',mk:()=>({}),
+  say:(p,x,nm)=>'one cut breaks a chain into '+nm+' pieces and jumbles them; give how many orders they could stand in before a second cut’s overlap pieces rule them out',
+  f:x=>{ const n=wh(x); if(!(n>=3&&n<=7)) return null; let f=1; for(let i=2;i<=n;i++) f*=i; return Q(f); },
+  w:x=>{ const n=wh(x); let f=1; for(let i=2;i<n;i++) f*=i; return W3_r05chem4(Q(f*n),[['the count of pieces is squared',n*n],['the joins between the pieces are counted',n-1],['the first piece is taken as fixed',f],['each piece is given two places',2*n]]); },
+  ln:(x,p,r)=>{ const n=wh(x), a=[]; for(let i=n;i>=1;i--) a.push(i); return qs(x)+'! = '+a.join(' · ')+' = '+r; }});
+/* rebuild: counting from the acid carbon, a middle piece of m carbons puts the second double bond at the acid piece's length plus m */
+nl('5·chem4.rebuild',{cite:'the rebuild technique',mk:()=>({m:pick([3,3,4,6])}),
+  say:(p,x,nm)=>'an ozone cut leaves an acid piece of '+nm+' carbons, its cut mark on its last carbon, and a middle piece of '+p.m+' carbons with a cut mark at each end; counting from the acid carbon as 1, give the carbon at which the second double bond starts',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=3&&n<=40?Q(n+p.m):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r05chem4(Q(n+p.m),[['the first double bond’s far carbon is given',n+1],['the bond is placed one carbon too far along',n+p.m+1],['the middle piece’s cut-mark carbons are counted once too few',n+p.m-1],['the middle piece is left out',n]]); },
+  ln:(x,p,r)=>qs(x)+' + '+p.m+' = '+r});
+sd('5·chem4.masses','5·chem4','masses in daltons and counts of pieces',()=>pick([pick([75,89,105,117,131,147,165,174,181]),pick([72,88,100,114,130]),pick([3,4,5,9]),pick([175,304,361,418,600,620,700])]));
+
+/* -- r05chem5.js -- */
+const W3_r05chem5=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!Number.isInteger(v)||v<=0||v>99999||v===wh(r)||o.some(z=>wh(z[1])===v)) continue; o.push([why,Q(v)]); } return o.slice(0,3); };
+/* several-part: one member from each list, so the products are the product of the lists' sizes */
+nl('5·chem5.parts',{cite:'the several-part technique',mk:()=>pick([{b:8,c:5},{b:5,c:3},{b:8,c:3}]),
+  say:(p,x,nm)=>'a reaction joins one member from each of three lists, with '+nm+', '+p.b+' and '+p.c+' members, and different choices give different products; give how many products it can make',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=1&&n*p.b*p.c<=99999?Q(n*p.b*p.c):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r05chem5(Q(n*p.b*p.c),[['the lists’ sizes are added',n+p.b+p.c],['the last list is left out',n*p.b],['one more member is counted on the first list',(n+1)*p.b*p.c],['the first list is left out',p.b*p.c]]); },
+  ln:(x,p,r)=>qs(x)+' · '+p.b+' · '+p.c+' = '+r});
+/* split-and-pool: k rounds of n piles make n to the power k chains */
+nl('5·chem5.pool',{cite:'the split-and-pool technique',mk:()=>({k:pick([2,3])}),
+  say:(p,x,nm)=>'beads are split into '+nm+' piles, one building block added to each pile, then pooled, '+p.k+' rounds in all; give how many different chains the beads carry',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=2&&n<=20?Q(Math.pow(n,p.k)):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r05chem5(Q(Math.pow(n,p.k)),[['the additions are counted, not the chains',p.k*n],['the power is turned round',Math.pow(p.k,n)],['one round too few is counted',Math.pow(n,p.k-1)],['the piles and rounds are added',n+p.k]]); },
+  ln:(x,p,r)=>qs(x)+(p.k===2?'²':'³')+' = '+r});
+/* lettered-drawing: two places alike by symmetry, each from a list of n, give n same fillings and n(n − 1)/2 mixed pairs */
+nl('5·chem5.alike',{cite:'the lettered-drawing technique',mk:()=>({}),
+  say:(p,x,nm)=>'a drawing has two places that the molecule’s symmetry makes alike, each filled from the same list of '+nm+' parts, and swapping their fillings gives the same compound; give how many compounds it covers',
+  f:x=>{ const n=wh(x); return n&&n>=2&&n<=100?Q(n*(n+1)/2):null; },
+  w:x=>{ const n=wh(x); return W3_r05chem5(Q(n*(n+1)/2),[['every drawing is counted as its own compound',n*n],['the drawings with the same filling twice are left out',n*(n-1)/2],['all the drawings are halved',n%2===0?n*n/2:null],['the two lists’ sizes are added',2*n]]); },
+  ln:(x,p,r)=>{ const n=wh(x); return n+' alike + '+(n*(n-1))+' ÷ 2 mixed = '+n+' + '+(n*(n-1)/2)+' = '+r; }});
+/* lettered-drawing: R₁ from a list holding Cl, R₂ of 3 holding Cl, R₃ of 2, and R₁ and R₂ not both Cl */
+nl('5·chem5.claim',{cite:'the lettered-drawing technique',mk:()=>({}),
+  say:(p,x,nm)=>'a patent drawing fills R₁ from a list of '+nm+' parts that holds Cl, R₂ from F, Cl or Br, and R₃ from OH or OCH₃, but R₁ and R₂ may not both be Cl; give how many compounds it claims',
+  f:x=>{ const n=wh(x); return n&&n>=2&&n<=2000?Q(6*n-2):null; },
+  w:x=>{ const n=wh(x); return W3_r05chem5(Q(6*n-2),[['the rule is left out',6*n],['the barred pair is taken out once, not once for each R₃',6*n-1],['every R₂ is barred when R₁ is Cl',6*n-6]]); },
+  ln:(x,p,r)=>'1 · 2 · 2 + '+(wh(x)-1)+' · 3 · 2 = 4 + '+(6*(wh(x)-1))+' = '+r});
+/* share: a kind of hydrogen's weight is its count times how easily it is taken */
+nl('5·chem5.weight',{cite:'the share technique',mk:()=>({e:pick([4,5])}),
+  say:(p,x,nm)=>'a molecule has '+nm+' hydrogens of one kind, each taken '+p.e+' times as easily as an end hydrogen by a chlorine atom; give that kind’s weight, the count times the ease, to set against the end hydrogens’',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=1&&n<=10000?Q(n*p.e):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r05chem5(Q(n*p.e),[['the count alone is used, as if every hydrogen were taken equally',n],['the ease is added, not multiplied',n+p.e],['the ease alone is used',p.e]]); },
+  ln:(x,p,r)=>qs(x)+' · '+p.e+' = '+r});
+/* weighed-version: k alike atoms of two masses give k + 1 versions, by how many are heavy */
+nl('5·chem5.versions',{cite:'the weighed-version technique',mk:()=>({}),
+  say:(p,x,nm)=>'a molecule holds '+nm+' chlorine atoms in alike places, each weighing 35 or 37; give how many weighed versions it has',
+  f:x=>{ const n=wh(x); return n&&n>=3&&n<=12?Q(n+1):null; },
+  w:x=>{ const n=wh(x); return W3_r05chem5(Q(n+1),[['every ordered choice is counted, as if no places were alike',Math.pow(2,n)],['the all-light version is forgotten',n],['two versions are counted for each atom',2*n]]); },
+  ln:(x,p,r)=>'none to '+qs(x)+' heavy: '+qs(x)+' + 1 = '+r});
+/* hidden-compound: of three chlorides, silver catches only those outside the bracket */
+nl('5·chem5.caught',{cite:'the hidden-compound technique',mk:()=>({}),
+  say:(p,x,nm)=>'a chromium compound written CrCl₃·6H₂O holds '+nm+' of its three chlorides inside the bracket; give how many silver catches from a solution of it',
+  f:x=>{ const n=wh(x); return n&&n>=1&&n<=2?Q(3-n):null; },
+  w:x=>{ const n=wh(x); return W3_r05chem5(Q(3-n),[['the chlorides inside are taken as the ones caught',n],['silver is taken to catch every chloride',3],['the inside chlorides are added, not taken away',3+n]]); },
+  ln:(x,p,r)=>'3 − '+qs(x)+' = '+r});
+sd('5·chem5.counts','5·chem5','list sizes, piles and atoms',()=>pick([pick([3,4,5,10,20]),pick([1,2]),pick([2,3,6,9])]));
+
+/* -- r05chem6.js -- */
+const W3_r05chem6=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!Number.isInteger(v)||v<=0||v>99999||v===wh(r)||o.some(z=>wh(z[1])===v)) continue; o.push([why,Q(v)]); } return o.slice(0,3); };
+/* pair-balance: a boron hydride's electrons, 3 a boron and 1 a hydrogen, halved into the pairs its bonds share */
+nl('5·chem6.pairs',{cite:'the pair-balance technique',mk:()=>({b:pick([2,4,5,6,10])}),
+  say:(p,x,nm)=>'a boron hydride has '+p.b+' borons and '+nm+' hydrogens, boron bringing 3 outer electrons and hydrogen 1; give how many electron pairs its bonds must share',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=2&&n<=40&&(3*p.b+n)%2===0?Q((3*p.b+n)/2):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r05chem6(Q((3*p.b+n)/2),[['the electrons are not halved into pairs',3*p.b+n],['boron is taken to bring 4, as carbon does',(4*p.b+n)/2],['one bond is drawn for each pair of neighbours, as in a carbon chain',p.b-1+n],['the hydrogens are left out',3*p.b/2]]); },
+  ln:(x,p,r)=>'('+p.b+' · 3 + '+qs(x)+') ÷ 2 = '+r});
+/* cage-pair: two cage electrons from each BH unit, one from each further hydrogen or extra electron, halved */
+nl('5·chem6.cage',{cite:'the cage-pair technique',mk:()=>({e:pick([2,4,6])}),
+  say:(p,x,nm)=>'a boron cluster has '+nm+' BH units, each pointing one hydrogen outward, and '+p.e+' further hydrogens and extra electrons; give its cage pairs',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=3&&n<=40?Q(n+p.e/2):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r05chem6(Q(n+p.e/2),[['all four electrons of each BH unit go to the cage',2*n+p.e/2],['the further hydrogens and extra electrons are forgotten',n],['the cage electrons are not halved',2*n+p.e]]); },
+  ln:(x,p,r)=>'('+qs(x)+' · 2 + '+p.e+') ÷ 2 = '+r});
+/* cage-pair: from the cage pairs, the corners of a closed cage, a nest or a web */
+nl('5·chem6.corners',{cite:'the cage-pair technique',mk:()=>pick([{d:1,s:'a closed cage'},{d:2,s:'a nest'},{d:3,s:'a web'}]),
+  say:(p,x,nm)=>'a boron cluster has '+nm+' cage pairs, and it is known to be '+p.s+'; give its number of corners',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=p.d+4&&n<=60?Q(n-p.d):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r05chem6(Q(n-p.d),[1,2,3].filter(d=>d!==p.d).map(d=>['the shape is read as '+(d===1?'a closed cage':d===2?'a nest':'a web'),n-d]).concat([['the cage pairs are taken as the corners',n],['the extra pair is added, not taken away',n+p.d]])); },
+  ln:(x,p,r)=>qs(x)+' − '+p.d+' = '+r});
+/* same-shortfall: a metal fragment's electrons, its own and 2 from each CO, against the full count of 18 */
+nl('5·chem6.short',{cite:'the same-shortfall technique',mk:()=>({c:pick([3,4,5])}),
+  say:(p,x,nm)=>'a metal of the long rows brings '+nm+' electrons and holds '+p.c+' CO molecules, each bringing 2; give the fragment’s shortfall against the full count of 18',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=4&&n<=10&&n+2*p.c<18?Q(18-n-2*p.c):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r05chem6(Q(18-n-2*p.c),[['each CO is taken to bring 1',18-n-p.c],['the COs are left out',18-n],['the electrons it has are given, not those it lacks',n+2*p.c],['carbon’s full count of 8 is used',8-n-2*p.c]]); },
+  ln:(x,p,r)=>'18 − '+qs(x)+' − '+p.c+' · 2 = '+r});
+/* closing: layer n round a centre in the twelve-round-one shape holds 10n² + 2 atoms */
+nl('5·chem6.layer',{cite:'the closing technique',mk:()=>({}),
+  say:(p,x,nm)=>'a clump of atoms grows in layers of the twenty-faced shape round one centre atom; give how many atoms layer '+nm+' holds',
+  f:x=>{ const n=wh(x); return n&&n>=1&&n<=20?Q(10*n*n+2):null; },
+  w:x=>{ const n=wh(x); let t=1; for(let i=1;i<=n;i++) t+=10*i*i+2; return W3_r05chem6(Q(10*n*n+2),[['the faces are taken to fill as the layer number, not its square',10*n+2],['the 12 corners’ 2 is left off',10*n*n],['the whole clump is counted, not the layer',t],['each layer is taken to hold 12 more',12*n],['the next layer is read',10*(n+1)*(n+1)+2]]); },
+  ln:(x,p,r)=>'10 · '+qs(x)+'² + 2 = '+r});
+/* closing: electrons a clump brings, short of the next closing number */
+nl('5·chem6.close',{cite:'the closing technique',mk:()=>pick([{e:1,s:'sodium'},{e:3,s:'aluminium'}]),
+  say:(p,x,nm)=>'a clump of '+nm+' '+p.s+' atoms, each bringing '+p.e+' outer '+(p.e===1?'electron':'electrons')+'; shells close at 2, 8, 20, 40, 58 and 92 electrons: give how many electrons the clump is short of the next closing',
+  f:(x,p)=>{ const n=wh(x); if(!(n>=1)) return null; const t=n*p.e, c=[2,8,20,40,58,92].find(c=>c>t); return c?Q(c-t):null; },
+  w:(x,p)=>{ const n=wh(x), t=n*p.e, C=[2,8,20,40,58,92], c=C.find(c=>c>t), b=C.filter(c=>c<=t).pop(); return W3_r05chem6(Q(c-t),[['each atom is taken to bring one electron',p.e>1&&C.find(c=>c>n)?C.find(c=>c>n)-n:null],['the overflow past the last closing is given',b?t-b:null],['the electrons are given, not the shortfall',t],['the closing number itself is given',c]]); },
+  ln:(x,p,r)=>{ const t=wh(x)*p.e, c=[2,8,20,40,58,92].find(c=>c>t); return qs(x)+' · '+p.e+' = '+t+'; '+c+' − '+t+' = '+r; }});
+/* layered-series: a repeat of n blocks of SrTiO₃ and one SrO holds 5n + 2 atoms */
+nl('5·chem6.series',{cite:'the layered-series technique',mk:()=>({}),
+  say:(p,x,nm)=>'a layered crystal repeats '+nm+' blocks of SrTiO₃ and one spacer layer of SrO; give how many atoms one repeat holds',
+  f:x=>{ const n=wh(x); return n&&n>=1&&n<=2000?Q(5*n+2):null; },
+  w:x=>{ const n=wh(x); return W3_r05chem6(Q(5*n+2),[['the spacer is left out',5*n],['the spacer is taken as one atom',5*n+1],['only the oxygens are counted',3*n+1],['the spacer is counted once for each block',7*n]]); },
+  ln:(x,p,r)=>'('+qs(x)+' + 1) + '+qs(x)+' + (3 · '+qs(x)+' + 1) = '+r});
+sd('5·chem6.counts','5·chem6','counts of atoms, units and layers',()=>pick([pick([1,2,3,4]),pick([5,6,7,8,9]),pick([10,12,13,20])]));
+
+/* -- r05chem7.js -- */
+const W3_r05chem7=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!Number.isInteger(v)||v<=0||v>99999||v===r||o.some(z=>z[1]===v)) continue; o.push([why,v]); } return o.slice(0,3); };
+/* fixed-share: masses of oxygen joining a fixed mass of one metal in two compounds stand in a small whole-number ratio */
+const RC_r05chem7=(a,b)=>W3_r05chem7(a/b,[['the masses are taken away, not divided',a-b],['the first mass is read as the ratio',a],['the masses are added, not divided',a+b]]);
+nl('5·chem7.ratio',{cite:'the fixed-share technique',mk:()=>({b:pick([2,3,4,5,8])}),
+  say:(p,x,nm)=>'two compounds of the same metal and oxygen are weighed: in one, a fixed mass of the metal takes '+nm+' grams of oxygen, in the other '+p.b+' grams; give how many times as much oxygen the first takes, the small whole number the fixed-share technique expects',
+  f:(x,p)=>{ const a=wh(x); if(!(a>0)||a%p.b) return null; const r=a/p.b; return r>=2&&r<=6&&RC_r05chem7(a,p.b).length===3?Q(r):null; },
+  w:(x,p)=>RC_r05chem7(wh(x),p.b),
+  ln:(x,p,r)=>qs(x)+' ÷ '+p.b+' = '+r});
+/* crystal-water: moles of water driven off over moles of dry substance left is the count of crystal water for each formula */
+const RW_r05chem7=(a,d)=>W3_r05chem7(a/d,[['the moles of water are taken as the count',a],['the moles are multiplied, not divided',a*d],['the dry moles are taken away, not divided into the water',a-d],['the dry moles are given as the count',d]]);
+nl('5·chem7.count',{cite:'the crystal-water technique',mk:()=>({d:pick([2,3,4,5,10])}),
+  say:(p,x,nm)=>'heating crystals until two weighings agree drives off '+nm+' moles of water and leaves '+p.d+' moles of dry substance; give the count of crystal water for each formula',
+  f:(x,p)=>{ const a=wh(x); if(!(a>0)||a%p.d) return null; const r=a/p.d; return r>=1&&r<=10&&RW_r05chem7(a,p.d).length===3?Q(r):null; },
+  w:(x,p)=>RW_r05chem7(wh(x),p.d),
+  ln:(x,p,r)=>'waters for each formula = '+qs(x)+' ÷ '+p.d+' = '+r});
+/* count-by-solid: moles of one element caught in a weighing solid over moles of sample are its atoms in each molecule */
+const RS_r05chem7=(a,d)=>W3_r05chem7(a/d,[['each silver chloride is taken as a whole molecule of the sample',a],['the moles are multiplied, not divided',a*d],['the moles of sample are given',d],['the moles are added',a+d]]);
+nl('5·chem7.atoms',{cite:'the count-by-solid technique',mk:()=>({d:pick([2,3,4,5])}),
+  say:(p,x,nm)=>'a sample of '+p.d+' moles of a carbon compound is destroyed so that every chlorine in it ends in silver chloride, one chlorine for each, and the solid holds '+nm+' moles; give the chlorines in each molecule',
+  f:(x,p)=>{ const a=wh(x); if(!(a>0)||a%p.d) return null; const r=a/p.d; return r>=1&&r<=6&&RS_r05chem7(a,p.d).length===3?Q(r):null; },
+  w:(x,p)=>RS_r05chem7(wh(x),p.d),
+  ln:(x,p,r)=>'chlorines in each molecule = '+qs(x)+' ÷ '+p.d+' = '+r});
+/* assay: gold in twenty-four to gold in a thousand, the same share scaled */
+const RA_r05chem7=a=>{ const r=a*1000/24; return W3_r05chem7(r,[['the silver and copper are counted, not the gold',1000-r],['the twenty-four is read as a hundred',10*a],['the twenty-fourths are multiplied by 24, not divided',24*a],['the stamp is multiplied by a thousand and not divided by 24',1000*a]]); };
+nl('5·chem7.carat',{cite:'the assay technique',mk:()=>({}),
+  say:(p,x,nm)=>'a metal is stamped '+nm+' in twenty-four, its gold share counted in twenty-fourths; give its gold in a thousand, the grams of gold in every 1000 grams',
+  f:x=>{ const a=wh(x); return a>0&&a<24&&a%3===0&&RA_r05chem7(a).length===3?Q(a*1000/24):null; },
+  w:x=>RA_r05chem7(wh(x)),
+  ln:(x,p,r)=>qs(x)+' ÷ 24 × 1000 = '+r});
+sd('5·chem7.counts','5·chem7','moles caught, grams of oxygen, gold in twenty-four',()=>pick([pick([4,6,8,10,12,15,20]),pick([16,24,32,48,80,160,240]),pick([9,12,14,18,21,22])]));
+/* -- r05chem8.js -- */
+const W3_r05chem8=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!Number.isInteger(v)||v<=0||v>99999||v===r||o.some(z=>z[1]===v)) continue; o.push([why,v]); } return o.slice(0,3); };
+/* chain-yield: the route's yield so far times the next step's yield */
+const RY_r05chem8=(a,y)=>W3_r05chem8(a*y/100,[['the step yields are added',a+y],['the points each step loses are taken off the route',a-(100-y)],['the weakest step is taken as the route’s yield',Math.min(a,y)],['the two yields are averaged',(a+y)/2]]);
+nl('5·chem8.chain',{cite:'the chain-yield technique',mk:()=>({y:pick([50,60,75,80,90])}),
+  say:(p,x,nm)=>'a route’s yield over its steps so far is '+nm+' per cent, and its next step yields '+p.y+' per cent; give the route’s yield after that step, in per cent',
+  f:(x,p)=>{ const a=wh(x); if(!(a>0)||a>100||(a*p.y)%100) return null; return RY_r05chem8(a,p.y).length===3?Q(a*p.y/100):null; },
+  w:(x,p)=>RY_r05chem8(wh(x),p.y),
+  ln:(x,p,r)=>qs(x)+' per cent × '+p.y+' ÷ 100 = '+r});
+/* product-share: the wanted product's mass over the mass of everything on the left of the balanced change, in per cent */
+const RP_r05chem8=(a,m)=>{ const r=100*m/a; return W3_r05chem8(r,[['the share thrown away is given',100-r],['the product’s grams are given as the share',m],['the left side is divided by the product',100*a/m],['the left side’s grams are given as the share',a]]); };
+nl('5·chem8.pshare',{cite:'the product-share technique',mk:()=>({m:pick([11,22,25,44,50])}),
+  say:(p,x,nm)=>'the molar masses on the left of a balanced change add to '+nm+' grams, and the wanted product on its right weighs '+p.m+' grams; give the product share, in per cent',
+  f:(x,p)=>{ const a=wh(x); if(!(a>0)||a<p.m||(100*p.m)%a) return null; return RP_r05chem8(a,p.m).length===3?Q(100*p.m/a):null; },
+  w:(x,p)=>RP_r05chem8(wh(x),p.m),
+  ln:(x,p,r)=>p.m+' ÷ '+qs(x)+' × 100 = '+r});
+/* waste-ratio: the least waste ratio, one over the product share, less one */
+nl('5·chem8.floor',{cite:'the waste-ratio technique',mk:()=>({}),
+  say:(p,x,nm)=>'a balanced change keeps '+nm+' per cent of its mass in the wanted product; give the least waste ratio a process using it can reach, one over the product share, less one',
+  f:x=>{ const a=wh(x); return a>=2&&a<100&&100%a===0?Q(100/a-1):null; },
+  w:x=>{ const a=wh(x); return [['the one is not taken off',100/a],['the share wasted, in per cent, is given',100-a],['one is added instead of taken off',100/a+1]]; },
+  ln:(x,p,r)=>'100 ÷ '+qs(x)+' − 1 = '+r});
+sd('5·chem8.shares','5·chem8','yields and shares in per cent, and masses on the left of a change',()=>pick([pick([50,60,80,90,100]),pick([2,4,5,10,20,25,50]),pick([44,55,88,100,110,176,200,220])]));
+/* -- r05chem9.js -- */
+const W3_r05chem9=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!Number.isInteger(v)||v<=0||v>99999||v===r||o.some(z=>z[1]===v)) continue; o.push([why,v]); } return o.slice(0,3); };
+/* shared-oxide: the lime wanted less what the dolomite already brings is the limestone's share */
+const RD_r05chem9=(a,d)=>W3_r05chem9(a-d,[['the limestone is found from the lime alone, as if the dolomite brought none',a],['the dolomite’s lime is added, not taken away',a+d],['the dolomite’s moles are given',d],['the dolomite is taken to bring two limes for each magnesia',a-2*d]]);
+nl('5·chem9.shared',{cite:'the shared-oxide technique',mk:()=>({d:pick([2,3,5,7,10])}),
+  say:(p,x,nm)=>'a glass batch must bring '+nm+' moles of lime, and dolomite, which brings one lime with each magnesia, already brings '+p.d+' moles of it to meet the magnesia; give the moles of limestone that must bring the rest',
+  f:(x,p)=>{ const a=wh(x); return a>p.d&&a<=999&&RD_r05chem9(a,p.d).length===3?Q(a-p.d):null; },
+  w:(x,p)=>RD_r05chem9(wh(x),p.d),
+  ln:(x,p,r)=>'limestone = lime wanted − lime from dolomite = '+qs(x)+' − '+p.d+' = '+r});
+/* unity: a glaze's silica over its melters' total is its silica in the one-melter formula */
+const RU_r05chem9=(a,m)=>W3_r05chem9(a/m,[['the silica is left undivided',a],['the silica is multiplied by the melters’ total',a*m],['the melters’ total is taken away',a-m],['the melters’ total is added',a+m]]);
+nl('5·chem9.unity',{cite:'the unity technique',mk:()=>({m:pick([2,4,5,10])}),
+  say:(p,x,nm)=>'in a glaze batch the melters add to '+p.m+' moles and the silica to '+nm+' moles; give the silica in the one-melter formula',
+  f:(x,p)=>{ const a=wh(x); if(!(a>0)||a%p.m||a>999) return null; return RU_r05chem9(a,p.m).length===3?Q(a/p.m):null; },
+  w:(x,p)=>RU_r05chem9(wh(x),p.m),
+  ln:(x,p,r)=>'silica ÷ melters = '+qs(x)+' ÷ '+p.m+' = '+r});
+/* norm: the silica left as quartz once every feldspar has taken its silica */
+const RN_r05chem9=(a,f,l)=>W3_r05chem9(a-6*f-2*l,[['quartz is handed the silica first, so it takes it all',a],['the lime feldspar’s silica is forgotten',a-6*f],['the lime feldspar is given six silicas too',a-6*(f+l)],['each feldspar is given one silica',a-f-l]]);
+nl('5·chem9.quartz',{cite:'the norm technique',mk:()=>({f:pick([5,6,8,10,11]),l:pick([2,3,4,5])}),
+  say:(p,x,nm)=>'a rock’s analysis holds '+nm+' hundredths of a mole of silica, and its oxides make '+p.f+' hundredths of potash and soda feldspar, which take 6 silicas each, and '+p.l+' hundredths of lime feldspar, which takes 2 each; give the hundredths of silica left as quartz',
+  f:(x,p)=>{ const a=wh(x); if(!(a>0)||a>999) return null; const r=a-6*p.f-2*p.l; return r>0&&RN_r05chem9(a,p.f,p.l).length===3?Q(r):null; },
+  w:(x,p)=>RN_r05chem9(wh(x),p.f,p.l),
+  ln:(x,p,r)=>qs(x)+' − 6 × '+p.f+' − 2 × '+p.l+' = '+r});
+sd('5·chem9.moles','5·chem9','moles of oxide in a batch, a glaze or a rock',()=>pick([pick([90,100,120,126,150]),pick([12,15,20,24,30,40]),pick([8,10,12,20])]));
+/* -- r05chme.js -- */
+const W3_r05chme=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!Number.isInteger(v)||v<=0||v>99999||v===r||o.some(z=>z[1]===v)) continue; o.push([why,v]); } return o.slice(0,3); };
+/* flowsheet-count: unknowns listed once less the units' own balances is the free count */
+const RF_r05chme=(a,b)=>W3_r05chme(a-b,[['the balances are not taken off',a],['the two whole-plant balances are counted on top of the units’ own',a-b-2],['the balances are added, not taken off',a+b],['the balances are given',b]]);
+nl('5·chme.free',{cite:'the flowsheet-count technique',mk:()=>({b:pick([2,3,4,5,6])}),
+  say:(p,x,nm)=>'a process of several units lists '+nm+' unknown flows and shares, each once, and its units give '+p.b+' balances of their own; give how many more readings or choices it needs before every stream can be found',
+  f:(x,p)=>{ const a=wh(x); return a>p.b&&a<=60&&RF_r05chme(a,p.b).length===3?Q(a-p.b):null; },
+  w:(x,p)=>RF_r05chme(wh(x),p.b),
+  ln:(x,p,r)=>'free count = unknowns − balances = '+qs(x)+' − '+p.b+' = '+r});
+/* anchor: a chosen batch of 100 kg of wet cake, the dry solid passing through, to the kilograms of product at o per cent water */
+const RA_r05chme=(a,o)=>{ const r=(100-a)*100/(100-o); return W3_r05chme(r,[['the dry solid alone is given',100-a],['the two water shares are taken from each other',100-(a-o)],['the solid is divided by the share of water, not by the share of solid',(100-a)*100/o],['the water driven off is given',100-r]]); };
+nl('5·chme.dry',{cite:'the anchor technique',mk:()=>({o:pick([10,20,50])}),
+  say:(p,x,nm)=>'a chosen batch of 100 kilograms of wet cake is '+nm+' per cent water and leaves the dryer at '+p.o+' per cent water, the dry solid passing through unchanged; give the kilograms of dried product',
+  f:(x,p)=>{ const a=wh(x); return a>p.o&&a<100&&((100-a)*100)%(100-p.o)===0&&RA_r05chme(a,p.o).length===3?Q((100-a)*100/(100-p.o)):null; },
+  w:(x,p)=>RA_r05chme(wh(x),p.o),
+  ln:(x,p,r)=>'solid = 100 − '+qs(x)+' = '+(100-wh(x))+' kilograms, which is '+(100-p.o)+' per cent of the product: '+(100-wh(x))+' × 100 ÷ '+(100-p.o)+' = '+r});
+/* run-count: hydrogen out from the run counts of reforming (3 each run) and the shift (1 each run) */
+const RH_r05chme=(a,s)=>W3_r05chme(3*a+s,[['one hydrogen is counted for each run of the reforming too',a+s],['the shift reaction is forgotten',3*a],['three hydrogens are counted for each run of both',3*(a+s)],['the shift’s hydrogen is taken away',3*a-s]]);
+nl('5·chme.h2',{cite:'the run-count technique',mk:()=>({s:pick([10,20,30,40])}),
+  say:(p,x,nm)=>'in a hydrogen plant the reforming, CH₄ + H₂O → CO + 3 H₂, runs '+nm+' kilomoles an hour and the shift, CO + H₂O → CO₂ + H₂, runs '+p.s+' kilomoles an hour; give the kilomoles of hydrogen made an hour',
+  f:(x,p)=>{ const a=wh(x); return a>=p.s&&a<=300&&RH_r05chme(a,p.s).length===3?Q(3*a+p.s):null; },
+  w:(x,p)=>RH_r05chme(wh(x),p.s),
+  ln:(x,p,r)=>'3 × '+qs(x)+' + '+p.s+' = '+r});
+sd('5·chme.counts','5·chme','unknowns, waters in per cent and run counts',()=>pick([pick([4,5,6,7,8,9,10,12]),pick([28,40,55,60,64,75,80]),pick([30,40,60,90,100])]));
 /* -- r05chme10.js -- */
 /* raw meal: of every 100 kg of meal, the kilograms left after the gas and water leave */
 nl('5·chme10.left',{cite:'the raw meal technique',mk:()=>({}),
@@ -34717,6 +36250,91 @@ nl('5·chme10.per',{cite:'the raw meal technique',mk:()=>({}),
   ln:(x,p,r)=>'meal needed = product ÷ share that stays: 100 ÷ '+qs(x)+' = '+r});
 sd('5·chme10.lost','5·chme10','kilograms lost as gas and water per 100 kg of meal',()=>pick([20,25,40,50]));
 sd('5·chme10.kept','5·chme10','kilograms kept as burned lumps per 100 kg of meal',()=>pick([50,60,75,80]));
+/* -- r05chme11.js -- */
+const W3_r05chme11=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!Number.isInteger(v)||v<=0||v>99999||v===r||o.some(z=>z[1]===v)) continue; o.push([why,v]); } return o.slice(0,3); };
+/* coker: of N carbons, light at 2 hydrogens each and coke at 1 for every 2, so coke = (4N − 2·H) ÷ 3 */
+const RK_r05chme11=(a,N)=>{ const r=(4*N-2*a)/3; return W3_r05chme11(r,[['the light products’ carbons are given, not the coke’s',N-r],['the coke is taken to keep no hydrogen',(2*N-a)/2],['the hydrogen short is taken as the coke’s carbons',2*N-a],['the coke’s hydrogens are given, not its carbons',r/2]]); };
+nl('5·chme11.coke',{cite:'the coker technique',mk:()=>({N:pick([10,100])}),
+  say:(p,x,nm)=>'a heavy oil holds '+nm+' hydrogens for every '+p.N+' carbons; cracked by heat alone, its light products keep 2 hydrogens for each carbon and its coke 1 hydrogen for every 2 carbons; give how many of the '+p.N+' carbons are left as coke',
+  f:(x,p)=>{ const a=wh(x); return a>p.N&&a<2*p.N&&(4*p.N-2*a)%3===0&&RK_r05chme11(a,p.N).length===3?Q((4*p.N-2*a)/3):null; },
+  w:(x,p)=>RK_r05chme11(wh(x),p.N),
+  ln:(x,p,r)=>'2('+p.N+' − c) + c ÷ 2 = '+qs(x)+', so c = (4 × '+p.N+' − 2 × '+qs(x)+') ÷ 3 = '+r});
+/* hydrocracking: hydrogen molecules added to bring 100 carbons to 2 hydrogens each */
+const RC_r05chme11=a=>{ const r=(200-a)/2; return W3_r05chme11(r,[['the hydrogen atoms are given, not the molecules',200-a],['the molecules are doubled instead of halved',2*(200-a)],['the feed’s own hydrogen is counted, not what is added',a/2],['the hydrogen already there is given',a]]); };
+nl('5·chme11.add',{cite:'the hydrocracking technique',mk:()=>({}),
+  say:(p,x,nm)=>'a gas oil holds '+nm+' hydrogens for every 100 carbons, and the light fuels it is cracked into hold 2 for each carbon; give how many hydrogen molecules, H₂, must be added for every 100 carbons',
+  f:x=>{ const a=wh(x); return a>100&&a<200&&a%2===0&&RC_r05chme11(a).length===3?Q((200-a)/2):null; },
+  w:x=>RC_r05chme11(wh(x)),
+  ln:(x,p,r)=>'(200 − '+qs(x)+') ÷ 2 = '+r});
+sd('5·chme11.counts','5·chme11','hydrogens for every 10 or 100 carbons',()=>pick([11,14,17,140,146,152,158,164,170,176,182]));
+/* -- r05chme12.js -- */
+const W3_r05chme12=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!Number.isInteger(v)||v<=0||v>99999||v===r||o.some(z=>z[1]===v)) continue; o.push([why,v]); } return o.slice(0,3); };
+/* heft: (heavy − 1) over (light − 1) */
+const RH_r05chme12=(a,l)=>W3_r05chme12((a-1)/(l-1),[['the water’s heft is not taken away',a/l],['the hefts are taken away, not divided',a-l],['the water is taken off the heavy one only',(a-1)/l],['the water is taken off the light one only',a/(l-1)]]);
+nl('5·chme12.heft',{cite:'the heft technique',mk:()=>({l:pick([2,3,4])}),
+  say:(p,x,nm)=>'in water, a heavy mineral of heft '+nm+' tonnes a cubic metre is to be parted from a light one of heft '+p.l+', water being 1; give the ratio of what drives each down, heavy over light',
+  f:(x,p)=>{ const a=wh(x); if(!(a>p.l)||a>25||(a-1)%(p.l-1)) return null; return RH_r05chme12(a,p.l).length===3?Q((a-1)/(p.l-1)):null; },
+  w:(x,p)=>RH_r05chme12(wh(x),p.l),
+  ln:(x,p,r)=>'('+qs(x)+' − 1) ÷ ('+p.l+' − 1) = '+r});
+/* richness: the catch, tonnes of mineral in the product over tonnes of mineral fed, in per cent */
+const RR_r05chme12=(a,c,m)=>{ const r=a*c/m; return W3_r05chme12(r,[['the product’s richness is given for the catch',c],['the tonnes of mineral in the product are given, not their share',a*c/100],['the share lost is given',100-r],['the product’s tonnes are taken as all mineral',100*a/m]]); };
+nl('5·chme12.catch',{cite:'the richness technique',mk:()=>({c:pick([40,50,60,80]),m:pick([2,3,4,5])}),
+  say:(p,x,nm)=>'a plant’s product comes off at '+nm+' tonnes an hour and is '+p.c+' per cent wanted mineral, from a feed that brings '+p.m+' tonnes of that mineral an hour; give the catch, the share of the mineral reaching the product, in per cent',
+  f:(x,p)=>{ const a=wh(x); if(!(a>0)) return null; const r=a*p.c/p.m; return Number.isInteger(r)&&r<100&&RR_r05chme12(a,p.c,p.m).length===3?Q(r):null; },
+  w:(x,p)=>RR_r05chme12(wh(x),p.c,p.m),
+  ln:(x,p,r)=>'catch = tonnes of product × richness ÷ tonnes of mineral fed = '+qs(x)+' × '+p.c+' ÷ '+p.m+' = '+r});
+sd('5·chme12.counts','5·chme12','hefts and tonnes an hour',()=>pick([pick([5,7,9,11,13]),pick([1,2,3,4,5])]));
+/* -- r05chme16.js -- */
+const W_r05chme16=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||v.q!==1||v.p>99999||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* blend: equal volumes of two components, one from the refinery's table: the volume-weighted mean */
+nl('5·chme16.mean',{cite:'the blend technique',mk:()=>pick([{h:98,hn:'reformate'},{h:95,hn:'alkylate'},{h:92,hn:'cracked petrol'},{h:88,hn:'isomerate'}]),
+  say:(p,x,nm)=>'a blender mixes equal volumes of '+p.hn+', blending octane '+p.h+', and a component whose blending octane is '+nm+'; give the blend’s octane, the mean weighted by volume',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=50&&n<=100&&n!==p.h&&(n+p.h)%2===0?Q((p.h+n)/2):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r05chme16(Q((p.h+n)/2),[['the two octanes are added and not shared',Q(p.h+n)],['the higher octane is taken for the blend',Q(Math.max(p.h,n))],['the lower octane is taken for the blend',Q(Math.min(p.h,n))],['the gap is halved but not added to the lower',Q(Math.abs(p.h-n)/2)]]); },
+  ln:(x,p,r)=>p.h+' × ½ + '+qs(x)+' × ½ = '+r});
+/* isomerization: fresh feed n, each pass bends 1 in k of the straight chains reaching it; all are bent in the end, so the recycle is (k − 1)n */
+nl('5·chme16.recycle',{cite:'the isomerization technique',mk:()=>({k:pick([2,2,3,4])}),
+  say:(p,x,nm)=>'an isomerization unit takes a fresh feed of '+nm+' parts of straight chains, every one bent in the end, and each pass bends '+(p.k===2?'half':p.k===3?'a third':'a quarter')+' of the straight chains that reach it; give the parts sent back round',
+  f:(x,p)=>{ const n=wh(x); return n&&n<=5000?Q((p.k-1)*n):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r05chme16(Q((p.k-1)*n),[['the reactor feed is given, not the recycle',Q(p.k*n)],['the recycle is taken as the fresh feed',p.k===2?null:Q(n)],['the fresh feed is added to the reactor feed, not taken off it',Q(p.k*n+n)],['nothing is taken to be sent back',null],['the fresh feed is taken off twice',p.k>2?Q((p.k-2)*n):Q(2*n)],['one pass’s bent chains are taken as the recycle',n%p.k===0?Q(n/p.k):null]]); },
+  ln:(x,p,r)=>'reactor feed = '+qs(x)+' × '+p.k+' = '+(wh(x)*p.k)+'; recycle = '+(wh(x)*p.k)+' − '+qs(x)+' = '+r});
+sd('5·chme16.counts','5·chme16','blending octanes and fresh feeds',()=>pick([pick([70,88,92,90,80,94,96]),pick([70,88,92]),pick([50,100,200,300])]));
+/* -- r05chme17.js -- */
+const W_r05chme17=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||v.q!==1||v.p>99999||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* Claus-train: parts of sulphur reaching a converter stage to the parts still in the gas after it, 3 in every 10 */
+nl('5·chme17.stage',{cite:'the Claus-train technique',mk:()=>({}),
+  say:(p,x,nm)=>'a Claus train’s gas carries '+nm+' parts of sulphur into a stage of reheater, converter and condenser, and each such stage leaves 3 parts in every 10 still in the gas; give the parts left after it',
+  f:x=>{ const n=wh(x); return n&&n>=10&&n%10===0&&n<=60000?Q(3*n/10):null; },
+  w:x=>{ const n=wh(x); return W_r05chme17(Q(3*n/10),[['the sulphur taken out is given, not what is left',Q(7*n/10)],['3 parts are taken off, not 3 in every 10 left',Q(n-3)],['the furnace’s third is used for the stage',n%3===0?Q(n/3):null],['3 in every 10 is read as 3 in every 100',n%100===0?Q(3*n/100):null],['the stage is taken to take nothing out',Q(n)]]); },
+  ln:(x,p,r)=>qs(x)+' × 3 ÷ 10 = '+r});
+/* Claus-train: parts of sulphur fed to the furnace to the parts left in the gas after it, a third */
+nl('5·chme17.furnace',{cite:'the Claus-train technique',mk:()=>({}),
+  say:(p,x,nm)=>'acid gas carrying '+nm+' parts of sulphur is fired in a Claus furnace that burns a third of the H₂S and makes two thirds of the sulphur; give the parts of sulphur still in the gas after the furnace and its condenser',
+  f:x=>{ const n=wh(x); return n&&n>=3&&n%3===0&&n<=60000?Q(n/3):null; },
+  w:x=>{ const n=wh(x); return W_r05chme17(Q(n/3),[['the sulphur made is given, not what is left',Q(2*n/3)],['each converter’s 3 in 10 is used for the furnace',n%10===0?Q(3*n/10):null],['3 parts are taken off, not a third',Q(n-3)],['nothing is taken to be made in the furnace',Q(n)]]); },
+  ln:(x,p,r)=>qs(x)+' ÷ 3 = '+r});
+sd('5·chme17.parts','5·chme17','parts of sulphur in the gas',()=>pick([30,60,90,100,300,900,1000,3000]));
+/* -- r05chme18.js -- */
+const W_r05chme18=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||v.q!==1||v.p>99999||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* coating: grams of active powder in a positive coating to the mAh it holds, 180 mAh a gram */
+nl('5·chme18.coat',{cite:'the coating technique',mk:()=>({}),
+  say:(p,x,nm)=>'the dry positive coating on an electrode holds '+nm+' grams of active powder, the carbon and binder already left out, and each gram of the powder holds 180 milliamp-hours; give the milliamp-hours it holds',
+  f:x=>{ const n=wh(x); return n&&n<=500?Q(n*180):null; },
+  w:x=>{ const n=wh(x); return W_r05chme18(Q(n*180),[['the 96 in every 100 that is active is taken off again, though the powder is already counted',n%5===0?Q(n*96*180/100):null],['the grams are added to the 180, not multiplied',Q(n+180)],['the graphite’s 350 a gram is used for the positive side',Q(n*350)],['the 180 is taken for the whole coating',Q(180)],['the grams are given',Q(n)]]); },
+  ln:(x,p,r)=>qs(x)+' × 180 = '+r});
+/* match: what the positive side sends to what the negative side must hold, 11 for every 10 */
+nl('5·chme18.match',{cite:'the match technique',mk:()=>({}),
+  say:(p,x,nm)=>'the positive side of a cell sends '+nm+' units of charge, area for area, and the plant runs at a match ratio of 11 for every 10; give the units the graphite opposite must hold',
+  f:x=>{ const n=wh(x); return n&&n%10===0&&n<=60000?Q(n*11/10):null; },
+  w:x=>{ const n=wh(x); return W_r05chme18(Q(n*11/10),[['the negative side is made to hold just what is sent',Q(n)],['the match ratio is put upside down',n%11===0?Q(n*10/11):null],['the margin is taken as one unit',Q(n+1)],['the margin is taken as 11 units',Q(n+11)],['the ratio is read as 11 for every 1',Q(n*11)]]); },
+  ln:(x,p,r)=>qs(x)+' × 11 ÷ 10 = '+r});
+/* formation: what is sent on the first charge to what the user gets, 8 in every 100 locked in the skin */
+nl('5·chme18.skin',{cite:'the formation technique',mk:()=>({}),
+  say:(p,x,nm)=>'a new cell sends '+nm+' units of charge on its first slow charge, and 8 parts in every 100 are locked in the skin for good; give the units the user gets',
+  f:x=>{ const n=wh(x); return n&&n%25===0&&n<=60000?Q(n*92/100):null; },
+  w:x=>{ const n=wh(x); return W_r05chme18(Q(n*92/100),[['the part locked in the skin is given',Q(n*8/100)],['nothing is taken to be lost',Q(n)],['8 units are taken off, not 8 in every 100',Q(n-8)],['8 in every 100 is read as 8 in every 10',n%5===0?Q(n*2/10):null]]); },
+  ln:(x,p,r)=>qs(x)+' × 92 ÷ 100 = '+r});
+sd('5·chme18.units','5·chme18','grams of coating and units of charge',()=>pick([5,10,20,25,50,100,200,300,500]));
 /* -- r05eng3.js -- */
 /* cascade: the kilograms boiled from each kilogram of steam, by the number of chambers, each handing on a share */
 nl('5·eng3.stages',{cite:'the cascade technique',mk:()=>({r:pick([Q(1,2),Q(9,10)])}),
