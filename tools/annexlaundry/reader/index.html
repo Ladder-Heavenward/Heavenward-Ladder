@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ladder web reader</title>
+<meta name="claude:search" content="A reader for the word problem web of The Ladder curriculum: every unit is a node and every technique a link. Search an annex or a unit, see the links in and out with their sentences, which annexes have no Laundry yet, dead ends and islands, and sample cards from the pilot. A ruled, table-led page in stone, black and brick.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--pan:light-dark(#fff,#211e1b);--ink:light-dark(#111,#eee9e2);--mut:light-dark(#5d5750,#a79f95);--rule:light-dark(#cfc9c0,#3a352f);--acc:#c8371e;--acc2:light-dark(#c8371e,#ef6a4f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Schibsted Grotesk',system-ui,sans-serif;overflow-x:clip}
+header,main{max-width:1240px;margin:0 auto;padding:0 16px}
+header{padding-top:22px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 6px;font-weight:700}
+h2{font-size:22px;margin:26px 0 8px}
+.sub{color:var(--mut);margin:0 0 14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:14px 0}
+.figs div{background:var(--pan);padding:12px 14px}.figs b{display:block;font-size:30px;line-height:1.1}.figs span{color:var(--mut);font-size:14px}
+.figs .hot b{color:var(--acc2)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+nav a,button{font:inherit;font-size:15px;color:var(--ink);background:var(--pan);border:1px solid var(--rule);padding:9px 14px;min-height:44px;border-radius:2px;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
+nav a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+input,select{font:inherit;font-size:16px;padding:9px 10px;min-height:44px;border:1px solid var(--rule);background:var(--pan);color:var(--ink);border-radius:2px}
+input[type=search]{flex:1 1 240px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+table{width:100%;border-collapse:collapse;background:var(--pan);font-size:15px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--mut);border-bottom:2px solid var(--ink)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+td.z{color:var(--acc2);font-weight:600}
+a.u,a.l{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px;cursor:pointer}
+a.u{font-weight:600}
+.tag{font-size:13px;color:var(--mut)}
+.say{color:var(--mut);font-size:14px}
+.node{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr);gap:16px;align-items:start}
+.node .me{background:var(--ink);color:var(--bg);padding:18px 22px;font-size:22px;font-weight:700;text-align:center;align-self:center;border-radius:2px}
+.node .me small{display:block;font-size:13px;font-weight:400;opacity:.8}
+.col h3{font-size:14px;color:var(--mut);margin:0 0 6px}
+.lk{background:var(--pan);border:1px solid var(--rule);border-left:4px solid var(--rule);padding:8px 10px;margin:0 0 6px;font-size:14px}
+.lk.s{border-left-color:var(--ink)}.lk.b{border-left-color:var(--mut)}.lk.j{border-left-color:var(--acc)}
+.card{background:var(--pan);border:1px solid var(--rule);padding:12px 14px;margin:0 0 10px;font-size:14px}
+.card ol{margin:6px 0;padding-left:22px}.card .r{color:var(--acc2);font-weight:600}
+.card svg{max-width:100%;height:auto}
+.note{font-size:13px;color:var(--mut)}
+.scroll{overflow-x:auto}
+@media(max-width:700px){.node{grid-template-columns:minmax(0,1fr)}.node .me{order:-1}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header>
+<h1 id="hd">The word problem web, as it stands on the branch</h1>
+<p class="sub" id="made">Loading the web…</p>
+<div class="figs" id="figs"></div>
+<nav id="nav"><a href="#annexes">Annexes</a><a href="#units">Units</a><a href="#gaps">Gaps</a><a href="#pilot">Pilot cards</a></nav>
+</header>
+<main id="main"></main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D=null, U={}, BYSTEP={}, comp={}, VIEW={q:'',tag:'',only:'new',unit:'',annex:''};
+try{ Object.assign(VIEW,JSON.parse(localStorage.getItem('webreader')||'{}')); }catch(e){}
+const save=()=>{ try{ localStorage.setItem('webreader',JSON.stringify({q:VIEW.q,tag:VIEW.tag,only:VIEW.only})); }catch(e){} };
+const K={s:'station',b:'walked back',j:'join'};
+function index(){
+  U={}; BYSTEP={};
+  const u=n=>U[n]=U[n]||{name:n,in:[],out:[],src:[]};
+  D.links.forEach(l=>{ const [id,st,a,b]=l; u(a).out.push(l); u(b).in.push(l); (BYSTEP[st]=BYSTEP[st]||{links:[],nls:[],srcs:[],rgs:[],seeds:[]}).links.push(l); });
+  D.srcs.forEach(s=>{ u(s[2]).src.push(s); (BYSTEP[s[1]]=BYSTEP[s[1]]||{links:[],nls:[],srcs:[],rgs:[],seeds:[]}).srcs.push(s); });
+  const put=(k,st,x)=>(BYSTEP[st]=BYSTEP[st]||{links:[],nls:[],srcs:[],rgs:[],seeds:[]})[k].push(x);
+  D.nls.forEach(n=>put('nls',n[1],n)); D.rgs.forEach(r=>put('rgs',r[1],r)); D.seeds.forEach(s=>put('seeds',s[1],s));
+  /* islands: units joined by any link, either way */
+  const par={}, f=x=>par[x]===x?x:(par[x]=f(par[x])); Object.keys(U).forEach(n=>par[n]=n); D.links.forEach(l=>{ par[f(l[2])]=f(l[3]); });
+  comp={}; Object.keys(U).forEach(n=>{ const r=f(n); (comp[r]=comp[r]||[]).push(n); });
+}
+const cnt=a=>{ const b=BYSTEP[a[1]]||{links:[],nls:[],srcs:[],rgs:[]}; return {s:b.links.filter(l=>l[5]==='s').length,b:b.links.filter(l=>l[5]!=='s').length,n:b.nls.length,src:b.srcs.length,rg:b.rgs.length}; };
+const has=a=>{ const c=cnt(a); return c.s+c.n+c.rg>0; };
+function figs(){
+  const nw=D.ann.filter(a=>a[5]), done=nw.filter(has), comps=Object.values(comp).sort((a,b)=>b.length-a.length), dead=Object.values(U).filter(u=>!u.out.length).length;
+  $('figs').innerHTML=[[D.links.length.toLocaleString(),'unit links'],[Object.keys(U).length.toLocaleString(),'units (nodes)'],[D.nls.length.toLocaleString(),'number links'],[done.length+' of '+nw.length.toLocaleString(),'new annexes with Laundry','hot'],[comps.length-1,'islands off the mainland'],[dead,'units with no way out']]
+    .map(([b,s,c])=>'<div class="'+(c||'')+'"><b>'+E(b)+'</b><span>'+E(s)+'</span></div>').join('');
+}
+const ulink=n=>'<a class="u" data-unit="'+E(n)+'">'+E(n)+'</a>';
+const alink=(lab)=>'<a class="l" data-annex="'+E(lab)+'">'+E(lab)+'</a>';
+const lk=l=>'<div class="lk '+l[5]+'"><b>'+E(l[0])+'</b> <span class="tag">'+K[l[5]]+' · '+E(l[4])+'</span><br>'+ulink(l[2])+' → '+ulink(l[3])+(l[6]?'<div class="say">'+E(l[6])+'</div>':'')+'</div>';
+function vAnnexes(){
+  const tags=[...new Set(D.ann.map(a=>a[4]))];
+  let rows=D.ann.filter(a=>(VIEW.only!=='new'||a[5])&&(VIEW.only!=='none'||(a[5]&&!has(a)))&&(!VIEW.tag||a[4]===VIEW.tag));
+  const q=VIEW.q.trim().toLowerCase(); if(q) rows=rows.filter(a=>(a[1]+' '+a[2]).toLowerCase().includes(q));
+  rows.sort((a,b)=>a[3]-b[3]||a[1].localeCompare(b[1]));
+  const shown=rows.slice(0,400);
+  return '<div class="bar"><input type="search" id="q" placeholder="Search annexes: 9·strc2, fibre, orbit" value="'+E(VIEW.q)+'"><select id="tag"><option value="">every subject</option>'+tags.map(t=>'<option'+(t===VIEW.tag?' selected':'')+'>'+E(t)+'</option>').join('')+'</select><select id="only"><option value="new"'+(VIEW.only==='new'?' selected':'')+'>added since the sweep</option><option value="none"'+(VIEW.only==='none'?' selected':'')+'>added, still without Laundry</option><option value="all"'+(VIEW.only==='all'?' selected':'')+'>every annex</option></select></div>'
+   +'<p class="note">'+rows.length.toLocaleString()+' annexes'+(rows.length>400?', first 400 shown: search or pick a subject to narrow':'')+'. A red 0 is a gap. Click an annex for its links.</p>'
+   +'<div class="scroll"><table class="stack"><thead><tr><th>Annex</th><th>Title</th><th>Rung</th><th>Links</th><th>Back, joins</th><th>Number links</th><th>Sources</th><th>Read Graph</th></tr></thead><tbody>'
+   +shown.map(a=>{ const c=cnt(a); return '<tr><td>'+alink(a[1])+'</td><td>'+E(a[2])+'</td><td class="n">'+a[3]+'</td><td class="n'+(c.s?'':' z')+'">'+c.s+'</td><td class="n">'+c.b+'</td><td class="n">'+c.n+'</td><td class="n">'+c.src+'</td><td class="n">'+c.rg+'</td></tr>'; }).join('')+'</tbody></table></div>';
+}
+function vAnnex(lab){
+  const a=D.ann.find(x=>x[1]===lab)||[,lab,'',''], b=BYSTEP[lab]||{links:[],nls:[],srcs:[],rgs:[],seeds:[]};
+  const units=[...new Set(b.links.flatMap(l=>[l[2],l[3]]).concat(b.srcs.map(s=>s[2])))];
+  return '<h2>'+E(lab)+' · '+E(a[2])+'</h2><p class="note">Rung '+E(a[3])+'. '+(a[0]?'Page: '+E(a[0])+'.html. ':'')+'Units it touches: '+(units.map(ulink).join(', ')||'none')+'.</p>'
+   +'<h2>Unit links</h2>'+(b.links.map(lk).join('')||'<p class="note">None yet.</p>')
+   +'<h2>Number links</h2>'+(b.nls.map(n=>'<div class="lk s"><b>'+E(n[0])+'</b> <span class="tag">'+E(n[2])+'</span>'+(n[3]?'<div class="say">'+E(n[3])+'</div>':'')+'</div>').join('')||'<p class="note">None yet.</p>')
+   +'<h2>Sources and seeds</h2>'+(b.srcs.map(s=>'<div class="lk"><b>'+E(s[0])+'</b> <span class="tag">gives '+E(s[2])+'</span><div class="say">'+E(s[4])+'</div></div>').join('')+b.seeds.map(s=>'<div class="lk"><b>'+E(s[0])+'</b> <span class="tag">seed: '+E(s[2])+'</span></div>').join('')||'<p class="note">None yet.</p>')
+   +'<h2>Read Graph</h2>'+(b.rgs.map(r=>'<div class="lk"><b>'+E(r[0])+'</b> <span class="tag">'+E(r[2])+'</span></div>').join('')||'<p class="note">None yet.</p>')
+   +(D.samples[lab]?'<h2>Sample cards</h2>'+cards(D.samples[lab]):'');
+}
+function vUnits(){
+  const q=VIEW.q.trim().toLowerCase(); let us=Object.values(U); if(q) us=us.filter(u=>u.name.toLowerCase().includes(q));
+  us.sort((a,b)=>(b.in.length+b.out.length)-(a.in.length+a.out.length));
+  return '<div class="bar"><input type="search" id="q" placeholder="Search units: metres, kilopascals, tests" value="'+E(VIEW.q)+'"></div><p class="note">'+us.length+' units. Click one to stand on it.</p>'
+   +'<div class="scroll"><table class="stack"><thead><tr><th>Unit</th><th>Links in</th><th>Links out</th><th>Sources</th><th>Steps that use it</th></tr></thead><tbody>'
+   +us.slice(0,500).map(u=>'<tr><td>'+ulink(u.name)+'</td><td class="n">'+u.in.length+'</td><td class="n'+(u.out.length?'':' z')+'">'+u.out.length+'</td><td class="n">'+u.src.length+'</td><td>'+E([...new Set(u.in.concat(u.out).map(l=>l[1]))].slice(0,8).join(', '))+'</td></tr>').join('')+'</tbody></table></div>';
+}
+function vUnit(n){
+  const u=U[n]; if(!u) return '<p>No unit called '+E(n)+'.</p>';
+  return '<h2>Standing on '+E(n)+'</h2><div class="node"><div class="col"><h3>'+u.in.length+' links come in</h3>'+u.in.map(lk).join('')+'</div><div class="me">'+E(n)+'<small>'+u.src.length+' sources start here</small></div><div class="col"><h3>'+u.out.length+' links go out</h3>'+(u.out.map(lk).join('')||'<p class="note">A dead end: a walk that reaches this unit stops.</p>')+'</div></div>'
+   +(u.src.length?'<h2>Sources</h2>'+u.src.map(s=>'<div class="lk"><b>'+E(s[0])+'</b> <span class="tag">'+E(s[1])+'</span><div class="say">'+E(s[4])+'</div></div>').join(''):'');
+}
+function vGaps(){
+  const comps=Object.values(comp).sort((a,b)=>b.length-a.length), isl=comps.slice(1), dead=Object.values(U).filter(u=>!u.out.length), lone=Object.values(U).filter(u=>!u.in.length&&u.src.length);
+  const nw=D.ann.filter(a=>a[5]), none=nw.filter(a=>!has(a)), by={}; none.forEach(a=>by[a[4]]=(by[a[4]]||0)+1); const tot={}; nw.forEach(a=>tot[a[4]]=(tot[a[4]]||0)+1);
+  return '<h2>New annexes still without Laundry, by subject</h2><div>'+Object.keys(tot).sort((a,b)=>tot[b]-tot[a]).map(t=>'<div style="display:grid;grid-template-columns:7em minmax(0,1fr) 6em;gap:8px;align-items:center;margin:3px 0"><span>'+E(t)+'</span><span style="background:var(--rule);height:14px"><span style="display:block;height:14px;width:'+(100*(by[t]||0)/tot[t]).toFixed(1)+'%;background:var(--acc)"></span></span><span class="note">'+(by[t]||0)+' of '+tot[t]+'</span></div>').join('')+'</div>'
+   +'<h2>Islands: units cut off from the mainland ('+isl.length+')</h2>'+(isl.map(c=>'<div class="lk j">'+c.map(ulink).join(', ')+'</div>').join('')||'<p class="note">None.</p>')
+   +'<h2>Dead ends: units no link leads out of ('+dead.length+')</h2><p class="note">'+dead.map(u=>ulink(u.name)).join(', ')+'</p>'
+   +'<h2>Units that only a source starts ('+lone.length+')</h2><p class="note">'+lone.map(u=>ulink(u.name)).join(', ')+'</p>';
+}
+function cards(S){ return ['word','work','proof','read'].filter(m=>S[m]).map(m=>S[m].map(q=>'<div class="card"><div class="tag">'+({word:'Word Problems',work:'Work Equations',proof:'Check Proofs',read:'Read Graph'})[m]+'</div>'+(q.fig?'<div>'+q.fig+'</div>':'')+(q.story?'<p>'+E(q.story)+'</p>':'')+(q.lines.length?'<ol>'+q.lines.map(l=>'<li>'+E(l[0])+(l[1]?' <span class="tag">['+E(l[1])+']</span>':'')+'</li>').join('')+'</ol>':'')+'<p><b>'+E(q.ask)+'</b></p><p>'+(q.opts||[]).map(o=>o===q.right?'<span class="r">'+E(o)+'</span>':E(o)).join(' · ')+'</p><p class="say">'+E(q.why)+'</p></div>').join('')).join(''); }
+function vPilot(){ const ks=Object.keys(D.samples).sort((a,b)=>parseInt(a)-parseInt(b)); return '<p class="note">Cards dealt from the branch for the '+ks.length+' pilot annexes, two of each kind where the deal reached them. Right answers in red.</p>'+ks.map(k=>'<h2>'+alink(k)+' · '+E((D.ann.find(a=>a[1]===k)||[])[2]||'')+'</h2>'+cards(D.samples[k])).join(''); }
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1)); let html='', tab='annexes';
+  if(h.startsWith('unit-')){ tab='units'; html=vUnit(VIEW.unit||''); }
+  else if(h.startsWith('annex-')){ tab='annexes'; html=vAnnex(VIEW.annex||''); }
+  else if(h==='units'){ tab='units'; html=vUnits(); } else if(h==='gaps'){ tab='gaps'; html=vGaps(); } else if(h==='pilot'){ tab='pilot'; html=vPilot(); } else html=vAnnexes();
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+tab));
+  $('main').innerHTML=html; bind();
+}
+function bind(){
+  const q=$('q'); if(q){ q.addEventListener('input',()=>{ VIEW.q=q.value; save(); const pos=q.selectionStart; route(); const n=$('q'); n.focus(); n.setSelectionRange(pos,pos); }); }
+  const t=$('tag'); if(t) t.addEventListener('change',()=>{ VIEW.tag=t.value; save(); route(); });
+  const o=$('only'); if(o) o.addEventListener('change',()=>{ VIEW.only=o.value; save(); route(); });
+}
+document.addEventListener('click',e=>{ const u=e.target.closest('[data-unit]'), a=e.target.closest('[data-annex]');
+  if(u){ VIEW.unit=u.dataset.unit; VIEW.q=''; location.hash='unit-'+(Object.keys(U).indexOf(VIEW.unit)); window.scrollTo(0,0); }
+  if(a){ VIEW.annex=a.dataset.annex; location.hash='annex-'+(D.ann.findIndex(x=>x[1]===VIEW.annex)+1); window.scrollTo(0,0); } });
+addEventListener('hashchange',()=>{ const h=location.hash.slice(1); if(h.startsWith('unit-')) VIEW.unit=Object.keys(U)[+h.slice(5)]||VIEW.unit; if(h.startsWith('annex-')) VIEW.annex=(D.ann[+h.slice(6)-1]||[])[1]||VIEW.annex; route(); });
+fetch('data.json').then(r=>r.json()).then(d=>{ D=d; index(); const h=location.hash.slice(1); if(h.startsWith('unit-')) VIEW.unit=Object.keys(U)[+h.slice(5)]; if(h.startsWith('annex-')) VIEW.annex=(D.ann[+h.slice(6)-1]||[])[1];
+  $('made').textContent='Read from branch claude/project-thread-ifenis on top of '+(D.ver||'the live site')+', dumped '+D.made+'. Every unit is a node; every technique is a link from one unit to another.'; figs(); route(); })
+ .catch(()=>{ $('made').textContent='The web data did not load.'; });
+}
+</script>
+</body></html>
