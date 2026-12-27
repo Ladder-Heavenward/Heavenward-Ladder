@@ -64,3 +64,7 @@ learner sees: must be 0) and examples. Every station and nl link should be drawn
 proof deals; if one never is, its mk or f is returning null too often (loosen the cases). Read the SHOW examples as a learner would.
 A syntax error shows as a throw when loading: fix it before anything else (`node -e "new Function(require('fs').readFileSync(F,'utf8'))"`
 on the spliced randomizer.js gives the line).
+
+## Gotchas found in floor 1
+- `qsub` is in scope only in the //@nl section. A station that calls it fails silently and is never dealt: define your own subtract helper in a station file.
+- `tooBig` drops any card whose text holds a number of more than 5 digits. Spell big constants in words and keep wrong answers at or below 99,999.
