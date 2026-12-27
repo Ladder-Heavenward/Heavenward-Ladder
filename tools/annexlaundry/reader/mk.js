@@ -16,6 +16,30 @@ const ann=[]; Object.entries(A.subj).forEach(([tag,v])=>v.forEach(a=>ann.push([a
 const samples={};
 if(PRE){ for(const [mode,n] of [['word',20000],['work',6000],['proof',6000],['read',6000]]) for(let i=0;i<n;i++){ let q; try{ q=R.build(mode); }catch(e){ continue; } if(!q||!q.index) continue;
   const m=q.index.match(/(\d+·[a-z]+\d*)\./g)||[]; for(const x of new Set(m)){ const a=x.slice(0,-1); if(!PRE.test(a)) continue; const S=samples[a]=samples[a]||{}; const L=S[mode]=S[mode]||[]; if(L.length<2) L.push({story:q.story||'',lines:(q.lines||[]).map(l=>Array.isArray(l)?l:[String(l),'']),ask:q.ask,right:q.right,opts:q.opts,why:q.why,fig:q.fig||''}); } } }
-const ver=(fs.readFileSync(path.join(D,'index.html'),'utf8').match(/\d+\.\d+\.\d+/)||[''])[0];
-fs.writeFileSync(path.join(OUT,'data.json'),JSON.stringify({made:new Date().toISOString().slice(0,16).replace('T',' ')+' UTC',ver,links,nls,srcs,rgs,seeds,ann,samples}));
+
+/* node map: a force layout of the units, worked out here so the page only draws it */
+function layout(){
+  const names=[...new Set(links.flatMap(l=>[l[2],l[3]]).concat(srcs.map(s=>s[2])))], ix={}; names.forEach((n,i)=>ix[n]=i);
+  const N=names.length, x=new Float64Array(N), y=new Float64Array(N), dx=new Float64Array(N), dy=new Float64Array(N);
+  let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  for(let i=0;i<N;i++){ x[i]=rnd()*1000-500; y[i]=rnd()*1000-500; }
+  const E=[]; const seen=new Set(); links.forEach(l=>{ const a=ix[l[2]], b=ix[l[3]]; if(a===b) return; const k=a<b?a+','+b:b+','+a; if(seen.has(k)) return; seen.add(k); E.push([a,b]); });
+  const deg=new Float64Array(N); E.forEach(([a,b])=>{ deg[a]++; deg[b]++; });
+  const k=22, IT=400; let t=60;
+  for(let it=0;it<IT;it++){
+    dx.fill(0); dy.fill(0);
+    /* repulsion on a grid: only near cells push */
+    const C=5*k, sx=rnd()*C, sy=rnd()*C, G={}; for(let i=0;i<N;i++){ const g=Math.floor((x[i]+sx)/C)+','+Math.floor((y[i]+sy)/C); (G[g]=G[g]||[]).push(i); }
+    for(let i=0;i<N;i++){ const gx=Math.floor((x[i]+sx)/C), gy=Math.floor((y[i]+sy)/C);
+      for(let a=-1;a<=1;a++) for(let b=-1;b<=1;b++){ const L=G[(gx+a)+','+(gy+b)]; if(!L) continue; for(const j of L){ if(j===i) continue; let ex=x[i]-x[j], ey=y[i]-y[j], d2=ex*ex+ey*ey||0.01; const f=k*k/d2; dx[i]+=ex*f; dy[i]+=ey*f; } } }
+    for(const [a,b] of E){ const ex=x[a]-x[b], ey=y[a]-y[b], d=Math.sqrt(ex*ex+ey*ey)||0.01, f=d/k; dx[a]-=ex*f/Math.max(1,Math.sqrt(deg[a])); dy[a]-=ey*f/Math.max(1,Math.sqrt(deg[a])); dx[b]+=ex*f/Math.max(1,Math.sqrt(deg[b])); dy[b]+=ey*f/Math.max(1,Math.sqrt(deg[b])); }
+    for(let i=0;i<N;i++){ dx[i]-=x[i]*0.012; dy[i]-=y[i]*0.012; const d=Math.sqrt(dx[i]*dx[i]+dy[i]*dy[i])||1, m=Math.min(d,t); x[i]+=dx[i]/d*m; y[i]+=dy[i]/d*m; }
+    t=Math.max(1.5,t*0.985);
+  }
+  const pos={}; names.forEach((n,i)=>pos[n]=[Math.round(x[i]),Math.round(y[i])]); return pos;
+}
+const pos=process.env.NOLAYOUT?{}:layout();
+module.exports={layout};
+const ver=(fs.readFileSync(path.join(D,'index.html'),'utf8').match(/version (\d+\.\d+\.\d+)/)||['',''])[1];
+fs.writeFileSync(path.join(OUT,'data.json'),JSON.stringify({made:new Date().toISOString().slice(0,16).replace('T',' ')+' UTC',ver,links,nls,srcs,rgs,seeds,ann,samples,pos,mine:Object.keys(samples)}));
 console.log('links',links.length,'number links',nls.length,'sources',srcs.length,'rg',rgs.length,'seeds',seeds.length,'annexes',ann.length,'sampled annexes',Object.keys(samples).length);

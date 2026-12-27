@@ -41,6 +41,11 @@ a.u{font-weight:600}
 .card{background:var(--pan);border:1px solid var(--rule);padding:12px 14px;margin:0 0 10px;font-size:14px}
 .card ol{margin:6px 0;padding-left:22px}.card .r{color:var(--acc2);font-weight:600}
 .card svg{max-width:100%;height:auto}
+#mapw{position:relative;background:var(--pan);border:1px solid var(--rule);touch-action:none}
+#map{display:block;width:100%;cursor:grab}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin:6px 0}.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+svg.mini{width:100%;height:auto;background:var(--pan);border:1px solid var(--rule);display:block;margin:6px 0 10px}
+svg.mini text{font:12px 'Schibsted Grotesk',system-ui,sans-serif;fill:var(--ink)}svg.mini [data-unit]{cursor:pointer}
 .note{font-size:13px;color:var(--mut)}
 .scroll{overflow-x:auto}
 @media(max-width:700px){.node{grid-template-columns:minmax(0,1fr)}.node .me{order:-1}}
@@ -50,7 +55,7 @@ a.u{font-weight:600}
 <h1 id="hd">The word problem web, as it stands on the branch</h1>
 <p class="sub" id="made">Loading the web…</p>
 <div class="figs" id="figs"></div>
-<nav id="nav"><a href="#annexes">Annexes</a><a href="#units">Units</a><a href="#gaps">Gaps</a><a href="#pilot">Pilot cards</a></nav>
+<nav id="nav"><a href="#annexes">Annexes</a><a href="#map">Node map</a><a href="#units">Units</a><a href="#gaps">Gaps</a><a href="#pilot">Pilot cards</a></nav>
 </header>
 <main id="main"></main>
 <script>
@@ -97,7 +102,7 @@ function vAnnex(lab){
   const a=D.ann.find(x=>x[1]===lab)||[,lab,'',''], b=BYSTEP[lab]||{links:[],nls:[],srcs:[],rgs:[],seeds:[]};
   const units=[...new Set(b.links.flatMap(l=>[l[2],l[3]]).concat(b.srcs.map(s=>s[2])))];
   return '<h2>'+E(lab)+' · '+E(a[2])+'</h2><p class="note">Rung '+E(a[3])+'. '+(a[0]?'Page: '+E(a[0])+'.html. ':'')+'Units it touches: '+(units.map(ulink).join(', ')||'none')+'.</p>'
-   +'<h2>Unit links</h2>'+(b.links.map(lk).join('')||'<p class="note">None yet.</p>')
+   +'<h2>Unit links</h2>'+miniAnnex(lab)+(b.links.map(lk).join('')||'<p class="note">None yet.</p>')
    +'<h2>Number links</h2>'+(b.nls.map(n=>'<div class="lk s"><b>'+E(n[0])+'</b> <span class="tag">'+E(n[2])+'</span>'+(n[3]?'<div class="say">'+E(n[3])+'</div>':'')+'</div>').join('')||'<p class="note">None yet.</p>')
    +'<h2>Sources and seeds</h2>'+(b.srcs.map(s=>'<div class="lk"><b>'+E(s[0])+'</b> <span class="tag">gives '+E(s[2])+'</span><div class="say">'+E(s[4])+'</div></div>').join('')+b.seeds.map(s=>'<div class="lk"><b>'+E(s[0])+'</b> <span class="tag">seed: '+E(s[2])+'</span></div>').join('')||'<p class="note">None yet.</p>')
    +'<h2>Read Graph</h2>'+(b.rgs.map(r=>'<div class="lk"><b>'+E(r[0])+'</b> <span class="tag">'+E(r[2])+'</span></div>').join('')||'<p class="note">None yet.</p>')
@@ -112,7 +117,7 @@ function vUnits(){
 }
 function vUnit(n){
   const u=U[n]; if(!u) return '<p>No unit called '+E(n)+'.</p>';
-  return '<h2>Standing on '+E(n)+'</h2><div class="node"><div class="col"><h3>'+u.in.length+' links come in</h3>'+u.in.map(lk).join('')+'</div><div class="me">'+E(n)+'<small>'+u.src.length+' sources start here</small></div><div class="col"><h3>'+u.out.length+' links go out</h3>'+(u.out.map(lk).join('')||'<p class="note">A dead end: a walk that reaches this unit stops.</p>')+'</div></div>'
+  return '<h2>Standing on '+E(n)+'</h2>'+miniUnit(n)+'<div class="node"><div class="col"><h3>'+u.in.length+' links come in</h3>'+u.in.map(lk).join('')+'</div><div class="me">'+E(n)+'<small>'+u.src.length+' sources start here</small></div><div class="col"><h3>'+u.out.length+' links go out</h3>'+(u.out.map(lk).join('')||'<p class="note">A dead end: a walk that reaches this unit stops.</p>')+'</div></div>'
    +(u.src.length?'<h2>Sources</h2>'+u.src.map(s=>'<div class="lk"><b>'+E(s[0])+'</b> <span class="tag">'+E(s[1])+'</span><div class="say">'+E(s[4])+'</div></div>').join(''):'');
 }
 function vGaps(){
@@ -125,13 +130,94 @@ function vGaps(){
 }
 function cards(S){ return ['word','work','proof','read'].filter(m=>S[m]).map(m=>S[m].map(q=>'<div class="card"><div class="tag">'+({word:'Word Problems',work:'Work Equations',proof:'Check Proofs',read:'Read Graph'})[m]+'</div>'+(q.fig?'<div>'+q.fig+'</div>':'')+(q.story?'<p>'+E(q.story)+'</p>':'')+(q.lines.length?'<ol>'+q.lines.map(l=>'<li>'+E(l[0])+(l[1]?' <span class="tag">['+E(l[1])+']</span>':'')+'</li>').join('')+'</ol>':'')+'<p><b>'+E(q.ask)+'</b></p><p>'+(q.opts||[]).map(o=>o===q.right?'<span class="r">'+E(o)+'</span>':E(o)).join(' · ')+'</p><p class="say">'+E(q.why)+'</p></div>').join('')).join(''); }
 function vPilot(){ const ks=Object.keys(D.samples).sort((a,b)=>parseInt(a)-parseInt(b)); return '<p class="note">Cards dealt from the branch for the '+ks.length+' pilot annexes, two of each kind where the deal reached them. Right answers in red.</p>'+ks.map(k=>'<h2>'+alink(k)+' · '+E((D.ann.find(a=>a[1]===k)||[])[2]||'')+'</h2>'+cards(D.samples[k])).join(''); }
+
+/* ---- node map ---- */
+const NEWLAB=()=>NEWLAB.s||(NEWLAB.s=new Set(D.mine||[]));
+const css=v=>{ let p=css.p; if(!p){ p=css.p=document.createElement('i'); p.style.display='none'; document.body.appendChild(p); } p.style.color='var('+v+')'; return getComputedStyle(p).color; };
+function vMap(){ return '<div class="bar"><input type="search" id="mq" placeholder="Find a unit or an annex: metres, 9·strc2" list="mql"><datalist id="mql">'+Object.keys(U).sort().map(n=>'<option value="'+E(n)+'">').join('')+'</datalist><button id="mfit">Whole web</button></div>'
+  +'<div class="key"><span><i style="background:var(--ink)"></i>unit</span><span><i style="background:var(--acc)"></i>touched by the new annex Laundry (pilot and floor 1 so far)</span><span><i style="border:2px solid var(--mut)"></i>dead end (no way out)</span><span>Drag to move, pinch or wheel to zoom, tap a unit to stand on it.</span></div>'
+  +'<div id="mapw"><canvas id="map"></canvas></div><div id="mpick" class="note" style="min-height:3em;margin-top:8px"></div>'; }
+const M={s:1,ox:0,oy:0,sel:null,hi:null};
+function mapFit(names){ const c=$('map'); if(!c) return; const P=names.map(n=>D.pos[n]).filter(Boolean); if(!P.length) return; let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9; P.forEach(([x,y])=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);});
+  const w=c.clientWidth,h=c.clientHeight,pad=40; M.s=Math.min((w-2*pad)/Math.max(x1-x0,60),(h-2*pad)/Math.max(y1-y0,60),6); M.ox=w/2-M.s*(x0+x1)/2; M.oy=h/2-M.s*(y0+y1)/2; mapDraw(); }
+function mapDraw(){
+  const c=$('map'); if(!c) return; const dpr=devicePixelRatio||1, w=c.clientWidth, h=c.clientHeight; if(c.width!==w*dpr){ c.width=w*dpr; c.height=h*dpr; }
+  const g=c.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,w,h);
+  const ink=css('--ink'), mut=css('--mut'), acc=css('--acc'), rule=css('--rule'), NW=NEWLAB(), P=D.pos, X=n=>P[n][0]*M.s+M.ox, Y=n=>P[n][1]*M.s+M.oy;
+  const hiE=M.hi?M.hi.edges:null, hiN=M.hi?M.hi.nodes:null;
+  g.lineWidth=1; g.globalAlpha=hiN?0.18:0.45; g.strokeStyle=mut; g.beginPath();
+  D.links.forEach(l=>{ if(!P[l[2]]||!P[l[3]]) return; g.moveTo(X(l[2]),Y(l[2])); g.lineTo(X(l[3]),Y(l[3])); }); g.stroke();
+  g.globalAlpha=1;
+  if(hiE){ g.lineWidth=2; hiE.forEach(l=>{ const a=l[2],b=l[3]; if(!P[a]||!P[b]) return; const x1=X(a),y1=Y(a),x2=X(b),y2=Y(b); g.strokeStyle=acc; g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2,y2); g.stroke();
+    const an=Math.atan2(y2-y1,x2-x1), r=7; const ex=x2-Math.cos(an)*r, ey=y2-Math.sin(an)*r; g.fillStyle=acc; g.beginPath(); g.moveTo(ex,ey); g.lineTo(ex-Math.cos(an-0.4)*9,ey-Math.sin(an-0.4)*9); g.lineTo(ex-Math.cos(an+0.4)*9,ey-Math.sin(an+0.4)*9); g.fill(); }); }
+  const lab=[];
+  Object.values(U).forEach(u=>{ const n=u.name; if(!P[n]) return; const x=X(n),y=Y(n); if(x<-20||y<-20||x>w+20||y>h+20) return;
+    const d=u.in.length+u.out.length, r=Math.max(2,Math.min(9,1.3*Math.sqrt(d)))*Math.max(0.8,Math.min(1.8,Math.sqrt(M.s))), isNew=u.in.concat(u.out).some(l=>NW.has(l[1]))||u.src.some(s=>NW.has(s[1]));
+    const dim=hiN&&!hiN.has(n); g.globalAlpha=dim?0.25:1;
+    if(!u.out.length){ g.strokeStyle=isNew?acc:mut; g.lineWidth=1.5; g.beginPath(); g.arc(x,y,r,0,7); g.stroke(); }
+    else { g.fillStyle=isNew?acc:ink; g.beginPath(); g.arc(x,y,r,0,7); g.fill(); }
+    if(n===M.sel){ g.strokeStyle=acc; g.lineWidth=3; g.beginPath(); g.arc(x,y,r+4,0,7); g.stroke(); }
+    if((hiN&&hiN.has(n))||(!hiN&&(d>=Math.max(6,40/M.s)))) lab.push([x,y,r,n,d]); });
+  g.globalAlpha=1; g.font='600 12px Schibsted Grotesk, system-ui, sans-serif'; g.textBaseline='middle'; lab.sort((a,b)=>b[4]-a[4]);
+  const boxes=[]; lab.slice(0,160).forEach(([x,y,r,n])=>{ const tw=g.measureText(n).width, bx=x+r+3, by=y-8; if(boxes.some(b=>bx<b[0]+b[2]&&bx+tw>b[0]&&by<b[1]+16&&by+16>b[1])) return; boxes.push([bx,by,tw]);
+    g.lineWidth=3; g.strokeStyle=css('--pan'); g.strokeText(n,bx,y); g.fillStyle=ink; g.fillText(n,bx,y); });
+}
+function mapPick(n){ const u=U[n]; if(!u) return; M.sel=n; const ed=u.in.concat(u.out); M.hi={edges:ed,nodes:new Set([n,...ed.flatMap(l=>[l[2],l[3]])])}; mapDraw();
+  $('mpick').innerHTML='<b style="color:var(--ink);font-size:16px">'+E(n)+'</b>: '+u.in.length+' links in, '+u.out.length+' out, '+u.src.length+' sources. '+ulink(n)+' to read every link.'; }
+function mapAnnex(lab){ const b=BYSTEP[lab]; if(!b) return false; const ed=b.links, ns=new Set(ed.flatMap(l=>[l[2],l[3]]).concat(b.srcs.map(s=>s[2]))); if(!ns.size) return false; M.sel=null; M.hi={edges:ed,nodes:ns}; mapFit([...ns]);
+  $('mpick').innerHTML='<b style="color:var(--ink);font-size:16px">'+E(lab)+'</b>: '+ed.length+' links over '+ns.size+' units. '+alink(lab)+' for its number links and cards.'; return true; }
+function mapInit(){
+  const c=$('map'); c.style.height=Math.round(Math.min(innerHeight*0.72,760))+'px'; M.hi=null; M.sel=null; mapFit(Object.keys(D.pos));
+  const pts=new Map(); let moved=0, pd=0;
+  c.addEventListener('pointerdown',e=>{ c.setPointerCapture(e.pointerId); pts.set(e.pointerId,[e.offsetX,e.offsetY]); moved=0; if(pts.size===2){ const [a,b]=[...pts.values()]; pd=Math.hypot(a[0]-b[0],a[1]-b[1]); } });
+  c.addEventListener('pointermove',e=>{ if(!pts.has(e.pointerId)) return; const p=pts.get(e.pointerId), nx=e.offsetX, ny=e.offsetY;
+    if(pts.size===1){ M.ox+=nx-p[0]; M.oy+=ny-p[1]; moved+=Math.abs(nx-p[0])+Math.abs(ny-p[1]); }
+    pts.set(e.pointerId,[nx,ny]);
+    if(pts.size===2){ const [a,b]=[...pts.values()], d=Math.hypot(a[0]-b[0],a[1]-b[1]); if(pd){ zoom((a[0]+b[0])/2,(a[1]+b[1])/2,d/pd); } pd=d; moved+=10; }
+    mapDraw(); });
+  const up=e=>{ if(pts.size===1&&moved<6){ let best=null,bd=18*18; for(const n in D.pos){ const x=D.pos[n][0]*M.s+M.ox-e.offsetX, y=D.pos[n][1]*M.s+M.oy-e.offsetY, d=x*x+y*y; if(d<bd){bd=d;best=n;} } if(best) mapPick(best); else { M.hi=null; M.sel=null; $('mpick').textContent=''; mapDraw(); } } pts.delete(e.pointerId); if(pts.size<2) pd=0; };
+  c.addEventListener('pointerup',up); c.addEventListener('pointercancel',e=>{ pts.delete(e.pointerId); });
+  c.addEventListener('wheel',e=>{ e.preventDefault(); zoom(e.offsetX,e.offsetY,Math.exp(-e.deltaY*0.0015)); mapDraw(); },{passive:false});
+  const zoom=(cx,cy,f)=>{ const s=Math.max(0.05,Math.min(40,M.s*f)); f=s/M.s; M.ox=cx-(cx-M.ox)*f; M.oy=cy-(cy-M.oy)*f; M.s=s; };
+  $('mfit').addEventListener('click',()=>{ M.hi=null; M.sel=null; $('mpick').textContent=''; mapFit(Object.keys(D.pos)); });
+  $('mq').addEventListener('change',()=>{ const v=$('mq').value.trim(); if(!v) return; if(U[v]){ mapPick(v); const ns=[...M.hi.nodes]; mapFit(ns); return; }
+    const a=D.ann.find(x=>x[1]===v||x[1].toLowerCase()===v.toLowerCase()); if(a&&mapAnnex(a[1])) return;
+    const hit=Object.keys(U).find(n=>n.toLowerCase().includes(v.toLowerCase())); if(hit){ mapPick(hit); mapFit([...M.hi.nodes]); } else $('mpick').textContent='Nothing on the map called '+v+'.'; });
+  addEventListener('resize',()=>{ if($('map')){ $('map').width=0; mapDraw(); } });
+}
+/* small drawn maps for a unit and an annex */
+function miniUnit(n){
+  const u=U[n], ins=[...new Set(u.in.map(l=>l[2]))], outs=[...new Set(u.out.map(l=>l[3]))], cap=12, I=ins.slice(0,cap), O=outs.slice(0,cap), rows=Math.max(I.length,O.length,1), H=Math.max(140,rows*30+40), W=760, cx=W/2, cy=H/2;
+  const yy=(i,k)=>k<=1?cy:30+i*(H-60)/(k-1);
+  let s='<svg class="mini" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Units that lead into and out of '+E(n)+'">';
+  I.forEach((m,i)=>{ const y=yy(i,I.length); s+='<line x1="200" y1="'+y+'" x2="'+(cx-70)+'" y2="'+cy+'" stroke="var(--mut)" stroke-opacity=".6"/><g data-unit="'+E(m)+'"><circle cx="200" cy="'+y+'" r="5" fill="var(--ink)"/><text x="190" y="'+(y+4)+'" text-anchor="end">'+E(m)+'</text></g>'; });
+  O.forEach((m,i)=>{ const y=yy(i,O.length); s+='<line x1="'+(cx+70)+'" y1="'+cy+'" x2="560" y2="'+y+'" stroke="var(--acc)" stroke-opacity=".7"/><g data-unit="'+E(m)+'"><circle cx="560" cy="'+y+'" r="5" fill="var(--acc)"/><text x="570" y="'+(y+4)+'">'+E(m)+'</text></g>'; });
+  s+='<rect x="'+(cx-70)+'" y="'+(cy-18)+'" width="140" height="36" fill="var(--ink)"/><text x="'+cx+'" y="'+(cy+4)+'" text-anchor="middle" style="fill:var(--bg);font-weight:700">'+E(n.length>18?n.slice(0,17)+'…':n)+'</text>';
+  if(ins.length>cap) s+='<text x="200" y="'+(H-6)+'" text-anchor="end" style="fill:var(--mut)">and '+(ins.length-cap)+' more</text>';
+  if(outs.length>cap) s+='<text x="560" y="'+(H-6)+'" style="fill:var(--mut)">and '+(outs.length-cap)+' more</text>';
+  if(!O.length) s+='<text x="560" y="'+(cy+4)+'" style="fill:var(--mut)">no way out</text>';
+  if(!I.length) s+='<text x="190" y="'+(cy+4)+'" text-anchor="end" style="fill:var(--mut)">only sources start here</text>';
+  return '<p class="note">Comes in from the left, goes out to the right. Tap a unit to step onto it.</p>'+s+'</svg>';
+}
+function miniAnnex(lab){
+  const b=BYSTEP[lab]; if(!b) return ''; const ns=[...new Set(b.links.flatMap(l=>[l[2],l[3]]).concat(b.srcs.map(s=>s[2])))].filter(n=>D.pos[n]); if(!ns.length) return '';
+  /* lay its own units out afresh in a circle by the order the links run, so a small annex reads clearly */
+  const W=760, H=Math.max(220,Math.min(520,90+ns.length*26)), cx=W/2, cy=H/2, R=Math.min(W*0.32,H*0.38), at={};
+  ns.forEach((n,i)=>{ const a=-Math.PI/2+2*Math.PI*i/ns.length; at[n]=[cx+R*1.55*Math.cos(a),cy+R*Math.sin(a)]; });
+  let s='<svg class="mini" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="The units this annex links"><defs><marker id="ah" viewBox="0 0 10 10" refX="16" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--acc)"/></marker></defs>';
+  b.links.forEach(l=>{ const p=at[l[2]], q=at[l[3]]; if(!p||!q||l[2]===l[3]) return; s+='<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+q[0].toFixed(1)+'" y2="'+q[1].toFixed(1)+'" stroke="'+(l[5]==='s'?'var(--acc)':'var(--mut)')+'" stroke-width="'+(l[5]==='s'?2:1)+'" marker-end="url(#ah)"><title>'+E(l[0])+'</title></line>'; });
+  b.links.filter(l=>l[2]===l[3]).forEach(l=>{ const p=at[l[2]]; s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+(p[1]-14).toFixed(1)+'" r="10" fill="none" stroke="var(--acc)"><title>'+E(l[0])+'</title></circle>'; });
+  ns.forEach(n=>{ const [x,y]=at[n], right=x>=cx; s+='<g data-unit="'+E(n)+'"><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="6" fill="'+(U[n]&&U[n].out.length?'var(--ink)':'var(--pan)')+'" stroke="var(--ink)" stroke-width="2"/><text x="'+(x+(right?10:-10)).toFixed(1)+'" y="'+(y+4).toFixed(1)+'" text-anchor="'+(right?'start':'end')+'">'+E(n)+'</text></g>'; });
+  return '<p class="note">Its stations in red, walked-back and joined links in grey; a ring is a link from a unit to itself. Hollow units are dead ends. Tap a unit to step onto it.</p>'+s+'</svg>';
+}
 function route(){
   const h=decodeURIComponent(location.hash.slice(1)); let html='', tab='annexes';
   if(h.startsWith('unit-')){ tab='units'; html=vUnit(VIEW.unit||''); }
   else if(h.startsWith('annex-')){ tab='annexes'; html=vAnnex(VIEW.annex||''); }
+  else if(h==='map'){ tab='map'; html=vMap(); }
   else if(h==='units'){ tab='units'; html=vUnits(); } else if(h==='gaps'){ tab='gaps'; html=vGaps(); } else if(h==='pilot'){ tab='pilot'; html=vPilot(); } else html=vAnnexes();
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+tab));
-  $('main').innerHTML=html; bind();
+  $('main').innerHTML=html; bind(); if(tab==='map') mapInit();
 }
 function bind(){
   const q=$('q'); if(q){ q.addEventListener('input',()=>{ VIEW.q=q.value; save(); const pos=q.selectionStart; route(); const n=$('q'); n.focus(); n.setSelectionRange(pos,pos); }); }
