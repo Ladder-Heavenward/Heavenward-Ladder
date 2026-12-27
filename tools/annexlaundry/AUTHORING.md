@@ -71,3 +71,5 @@ on the spliced randomizer.js gives the line).
 - `qlt` is also missing in //@st, and `qf` and `nice` are missing in //@nl: a ReferenceError is caught silently and the link is never dealt. Define local helpers (e.g. `F_<stem>=a=>a.p/a.q`).
 - A number-link answer or slip is dropped unless its numerator is at most 999 and its denominator at most 12. Apply the same limits before cutting slips to three.
 - POWER RULE: a station that takes watts (milli/kilo/mega) and gives power back is shut at build time unless it is a transformer link. Power-to-power steps must be number links or go to another unit (percent, watt hours).
+
+- HANG (round 5 find): a link that returns a value with denominator 0 (e.g. dividing by n+a+b when n is negative) froze the whole walk inside 8·phys.sci. Every link must refuse non-positive counts. splice.py sm() now also drops any value whose denominator is below 1, and sciParts refuses such values.

@@ -29,7 +29,7 @@ const qd=(a,b)=>qm(a,qi(b)), qsub=(a,b)=>qa(a,qn(b)), qlt=(a,b)=>a.p*b.q<b.p*a.q
 const num=v=>({k:'num',v:typeof v==='number'?Q(v):v});
 const toQ=r=>r==null||r===false?null:typeof r==='number'?(Number.isInteger(r)&&Math.abs(r)<=99999?Q(r):null):r;
 const pick=a=>a[Math.floor(Math.random()*a.length)], rint=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-const sm=(a,P,D)=>!!a&&Math.abs(a.p)<=(P||999)&&a.q<=(D||12);
+const sm=(a,P,D)=>!!a&&Number.isInteger(a.p)&&Number.isInteger(a.q)&&a.q>=1&&Math.abs(a.p)<=(P||999)&&a.q<=(D||12);
 /* nl(id,{st:[steps], cite, mk:()=>p, say:(p,x,nm)=>text, f:(x,p)=>value|null, w:(x,p)=>[[why,value]], ln:(x,p,r)=>proof line}) */
 const nl=(id,o)=>L.push({id,from:'num',to:'num',steps:()=>o.st||[id.split('.')[0]],make:o.mk,say:(p,nm,cur)=>o.say(p,cur&&cur.v,nm),
   act:(s,p)=>{ let r=null; try{ r=toQ(o.f(s.v,p)); }catch(e){ r=null; } return r&&sm(r)?num(r):null; },cite:()=>o.cite,

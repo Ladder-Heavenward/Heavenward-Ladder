@@ -35,7 +35,7 @@ nl('8·phys3.ratio',{cite:'the molecule-ratio technique',mk:()=>({k:pick([2,3,4,
 /* straight-rule: the mean hole of a batch of pipe stems, each stem counted once */
 nl('8·phys3.stems',{cite:'the straight-rule technique',mk:()=>({a:pick([2,3,4,6]),b:pick([1,2,3])}),
   say:(p,x,nm)=>'a batch of clay pipe stems has '+nm+' holes of 5 sixty-fourths of an inch, '+p.a+' of 6 and '+p.b+' of 7; give the mean hole, in sixty-fourths of an inch, the size a straight rule turns into a year',
-  f:(x,p)=>{ const n=wh(x); if(!n||n>20) return null; const v=Q(5*n+6*p.a+7*p.b,n+p.a+p.b); return v.q<=12?v:null; },
+  f:(x,p)=>{ const n=wh(x); if(!n||n<1||n>20) return null; const v=Q(5*n+6*p.a+7*p.b,n+p.a+p.b); return v.q<=12?v:null; },
   w:(x,p)=>{ const n=wh(x), t=5*n+6*p.a+7*p.b; return W3_r08phys3(Q(t,n+p.a+p.b),[['the three sizes are averaged, not the stems',6],['the total is divided by the three sizes, not the stems',Q(t,3)],['the stems are counted, not their holes',Q(n+p.a+p.b,3)],['the total is not divided',t]]); },
   ln:(x,p,r)=>'(5 · '+qs(x)+' + 6 · '+p.a+' + 7 · '+p.b+') ÷ '+(wh(x)+p.a+p.b)+' = '+r});
 sd('8·phys3.counts','8·phys3','counts of bone ends, layers and stems',()=>pick([3,4,5,6,7,8,9,10,12]));
