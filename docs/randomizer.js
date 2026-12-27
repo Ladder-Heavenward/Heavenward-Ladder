@@ -4712,6 +4712,22 @@ const R=Math.random, rn=n=>Math.floor(R()*n), pk=a=>a[rn(a.length)], ri=(a,b)=>a
 const card=(k,o)=>Object.assign({index:'g:'+k.id+'['+o.ix+']', a3:['g.'+k.id+'['+o.ix+']',k.step,'–'], step:k.step, steps:k.steps||[k.step], lines:[], kind:'graph'},o);
 const four=(right,c)=>{ const ws=uniq(right,c).slice(0,3); return ws.length<3?null:sh([right,...ws]); };
 const K=k=>G.K(k);
+/* -- r02inde.js -- */
+/* seven-wastes: a bar chart of the waste steps logged in each of the seven classes, one class to each step */
+K({id:'2·inde.wastes',step:'2·inde',title:'waste steps in each class',make(){
+  const names=['overproduction','waiting','transport','over-processing','inventory','motion','defects'], L=['O','W','T','P','I','M','D'];
+  const h=names.map(()=>pk([1,2,3,4,5])), m=pk([0,1,2,3,4,5,6]); h[m]=6;
+  const parts=[{t:'bars',bins:h.map((v,i)=>[i+0.6,i+1.4,v])}].concat(h.map((v,i)=>({t:'text',at:[i+0.9,v+0.4],s:L[i]})));
+  const fig=plot({x:[0,8],y:[0,8],sx:1,sy:1,xl:'class: O, W, T, P, I, M, D',yl:'waste steps logged',parts},'the waste steps logged in each of the seven classes');
+  const key='The bars count the waste steps logged on a line, one class to each step: O overproduction, W waiting, T transport, P over-processing, I inventory, M motion, D defects. ';
+  if(pk([0,1])){ const i=pk([0,1,2,3,4,5,6].filter(j=>j!==m)), right=String(h[i]);
+    const o=four(right,[String(i+1),...h.filter((v,j)=>j!==i).map(String),'7']); if(!o) return null;
+    return card(this,{ix:'n'+i+':'+h.join(''),fig,ask:key+'How many steps were logged as '+names[i]+'?',right,opts:o,
+      why:'Seven-wastes technique: each waste step is sorted by what it is into exactly one class, so each bar counts its own steps and no step stands in two bars. The '+L[i]+' bar, '+names[i]+', stands at '+right+'. '+(i+1)+' is its place in the list, not its height.'}); }
+  const right=names[m], o=four(right,[names[0]===right?names[1]:names[0],names[(m+1)%7],names[(m+3)%7],names[(m+5)%7]]); if(!o) return null;
+  return card(this,{ix:'top'+m+':'+h.join(''),fig,ask:key+'Which class has the most steps logged?',right,opts:o,
+    why:'Seven-wastes technique: the steps are sorted into seven classes that do not overlap, and the tallest bar, '+L[m]+' at 6, is '+right+'. '+(m===0?'Overproduction is also counted the worst waste, because it makes the others; here it is the tallest bar too, but that is the count, not the reason.':'Overproduction is counted the worst waste because it makes the others, but the bars count steps, so the worst class need not be the tallest bar.')}); }});
+
 /* -- r05chme10.js -- */
 /* the length out of the die against the shrinkage, for a fired piece of F mm */
 K({id:'5·chme10.diecurve',step:'5·chme10',title:'sizing a die for shrinkage',make(){
@@ -29761,6 +29777,56 @@ Object.assign(SING,{'tonnes of propellant at the pad':'tonne of propellant at th
 /* --- end magnitude joins --- */
 /* ===== end engweb stations ===== */
 /* ===== annex laundry stations (annexlaundry/splice.py) ===== */
+/* -- r04bio2.js -- */
+/* thinning: cells in a sample to cells reaching the last zone, each zone after the first cutting the count by d */
+const V3_r04bio2=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.q!==1||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const TH_r04bio2=(x,z,d)=>V3_r04bio2(qd(x,Q(Math.pow(d,z-1))),[[qd(x,Q(Math.pow(d,z))),'every zone is counted as a cut, though the first holds the sample itself'],[qd(x,Q(d*(z-1))),'the cuts are added, not multiplied'],[qd(x,Q(d)),'only one cut is made'],[qd(x,Q(Math.pow(d,z-2))),'one cut is missed']]);
+T('4·bio2.thin','4·bio2','cells','cells','the thinning technique',
+  (q,c)=>{ if(q.v.q!==1) return null; const o=[[3,10],[3,100],[4,10],[4,100]].filter(([z,d])=>{ const v=qd(q.v,Q(Math.pow(d,z-1))); return v.q===1&&v.p>=1&&nice(v)&&TH_r04bio2(q.v,z,d).length===3; }); const c0=pk(o); return c0?{z:c0[0],d:c0[1]}:null; },
+  p=>'that many cells are spread over '+p.z+' zones of a plate, each zone starting from what was left at the end of the one before and carrying on about the count before it divided by '+p.d+': find about how many cells reach the last zone',
+  (p,x)=>qd(x,Q(Math.pow(p.d,p.z-1))),
+  (p,x)=>TH_r04bio2(x,p.z,p.d));
+/* -- r04bio3.js -- */
+/* two-base: DNA letters to bits, each letter written in two bits (A 00, C 01, G 10, T 11) */
+T('4·bio3.bits','4·bio3','letters','bits','the two-base technique',
+  q=>q.v.q===1&&q.v.p>=1&&q.v.p<=20000?{}:null,
+  ()=>'each DNA letter is written in two bits as a two-base machine reads it, A as 00, C as 01, G as 10 and T as 11: find the bits those letters take',
+  (p,x)=>qm(x,Q(2)),
+  (p,x)=>[[x,'each letter is taken as one bit'],[qm(x,Q(4)),'the four letters are taken as four bits each'],[qm(x,Q(8)),'each letter is taken as a whole byte of eight bits']]);
+/* -- r04bio4.js -- */
+const V3_r04bio4=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.q!==1||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* site-count: letters of a string to sites, about one in every 4ⁿ places */
+T('4·bio4.sites','4·bio4','letters','sites','the site-count technique',
+  q=>{ if(q.v.q!==1) return null; const n=pk([2,3,4,5,6].filter(n=>{ const v=qd(q.v,Q(Math.pow(4,n))); return v.q===1&&v.p>=1&&v.p<=999; })); return n?{n}:null; },
+  p=>'that is the length of a long string of DNA letters, and a cutting site of '+p.n+' letters turns up by chance about once in every 4 to the power '+p.n+', which is '+Math.pow(4,p.n).toLocaleString('en-US')+', places: find about how many sites it holds',
+  (p,x)=>qd(x,Q(Math.pow(4,p.n))),
+  (p,x)=>V3_r04bio4(qd(x,Q(Math.pow(4,p.n))),[[qd(x,Q(4*p.n)),'the power is taken as times, 4 × '+p.n],[qd(x,Q(Math.pow(2,p.n))),'each place is taken as a yes-or-no'],[qd(x,Q(Math.pow(4,p.n-1))),'one letter of the site is left out of the count'],[x,'every place is taken to start a site']]));
+/* ring-code: letters of a genome to the sites a groove molecule reads, 2ʲ strings each about once in 4ᵏ places */
+T('4·bio4.groove','4·bio4','letters','sites','the ring-code technique',
+  q=>{ if(q.v.q!==1) return null; const o=[]; [3,4,5,6].forEach(k=>[0,1,2].forEach(j=>{ const v=qd(qm(q.v,Q(Math.pow(2,j))),Q(Math.pow(4,k))); if(v.q===1&&v.p>=1&&v.p<=999) o.push([k,j]); })); const c=pk(o); return c?{k:c[0],j:c[1]}:null; },
+  p=>'that is the length of a genome read by a groove molecule of '+p.k+' ring pairs, '+(p.j===0?'none of them P beside P, so it reads one string':p.j+' of them P beside P, so it reads 2 to the power '+p.j+' strings')+', and each string turns up about once in every 4 to the power '+p.k+' places: find about how many sites it reads',
+  (p,x)=>qd(qm(x,Q(Math.pow(2,p.j))),Q(Math.pow(4,p.k))),
+  (p,x)=>V3_r04bio4(qd(qm(x,Q(Math.pow(2,p.j))),Q(Math.pow(4,p.k))),[[qd(x,Q(Math.pow(4,p.k))),'the pairs that cannot tell A from T are taken to read one string'],[qd(x,Q(Math.pow(2,p.k))),'each ring pair is taken as a yes-or-no'],[qd(qm(x,Q(2*p.j)),Q(Math.pow(4,p.k))),'the strings are taken as 2 × '+p.j],[qd(qm(x,Q(Math.pow(2,p.j))),Q(4*p.k)),'the power is taken as times, 4 × '+p.k],[qm(x,Q(Math.pow(2,p.j))),'every place is taken to be read']]));
+/* -- r04comp2.js -- */
+const V3_r04comp2=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.q!==1||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* rollover: a counter's width in bits to the ticks after which it runs out, 2ᵏ */
+T('4·comp2.roll','4·comp2','bits','ticks','the rollover technique',
+  (q,c)=>q.v.q===1&&q.v.p>=2&&q.v.p<=15?{k:q.v.p}:null,
+  p=>'that is the width of a counter that counts ticks from its start, every bit used for the forward count; it names only the numbers below 2 to the power of its width, and one step past the largest it shows 0 again: find after how many ticks it runs out',
+  (p,x)=>Q(Math.pow(2,p.k)),
+  (p,x)=>V3_r04comp2(Q(Math.pow(2,p.k)),[[Q(Math.pow(2,p.k)-1),'the largest number it holds is taken as the run-out'],[Q(2*p.k),'the width is doubled, not two taken to its power'],[Q(Math.pow(2,p.k-1)),'a bit is set aside for moments before the start, though this counter keeps none'],[Q(p.k*p.k),'the power is turned round']]));
+/* packed-fields: ticks to the most messages one machine can name, 2ᶜ a tick for a count field of c bits */
+T('4·comp2.ids','4·comp2','ticks','messages','the packed-fields technique',
+  q=>{ if(q.v.q!==1) return null; const c=pk([4,6,8,10,12].filter(c=>q.v.p*Math.pow(2,c)<=60000)); return c?{c}:null; },
+  p=>'for that many ticks of its clock, one machine names its messages with ids whose count field is '+p.c+' bits wide, so it makes at most 2 to the power '+p.c+', which is '+Math.pow(2,p.c).toLocaleString('en-US')+', ids in one tick: find the most messages it can name',
+  (p,x)=>qm(x,Q(Math.pow(2,p.c))),
+  (p,x)=>[[qm(x,Q(p.c)),'the bits of the count field are taken as the ids'],[qm(x,Q(Math.pow(2,p.c)-1)),'the count is taken to start at 1, so the largest value is taken as the number'],[qa(x,Q(Math.pow(2,p.c))),'the ids a tick are added, not multiplied']]);
+/* mixed-places: disk blocks to bytes, a sector of 512 bytes each */
+T('4·comp2.sectors','4·comp2','blocks','bytes','the mixed-places technique',
+  q=>q.v.q===1&&q.v.p>=1&&q.v.p<=117?{}:null,
+  ()=>'those blocks are sectors of an old disk, named by cylinder, head and sector, each sector holding 512 bytes: find the bytes they hold',
+  (p,x)=>qm(x,Q(512)),
+  (p,x)=>[[x,'each block is taken as one byte'],[qm(x,Q(1024)),'each block is taken as a kilobyte'],[qm(x,Q(4096)),'the bits are counted, not the bytes']]);
 /* -- r04comp5.js -- */
 SING['characters']='character';
 /* regroup: bytes to six-bit signs, 3 bytes to 4 signs */
@@ -30806,6 +30872,19 @@ S('8·elec.s_therm','8·elec','kilohms','a sensing part measured',()=>{ const n=
 S('28·elec2.s_tubes','28·elec2','tubes','tubes in a machine',()=>{ const n=pk([5,8,12,40,150,1500]), w=pk(WHO); return {v:Q(n),story:w+' counts the tubes in an old machine at '+AT()+': '+n.toLocaleString('en-US')+'.'}; });
 /* --- end circuits 2 sources --- */
 /* ===== annex laundry sources (annexlaundry/splice.py) ===== */
+/* -- r04bio2.js -- */
+S('4·bio2.s_cells','4·bio2','cells','a sample sent to the lab',()=>{ const n=pk([10000,20000,30000,50000]), w=pk(WHO); return {v:Q(n),story:w+'’s lab at '+AT()+' is sent a sample said to hold about '+n.toLocaleString('en-US')+' cells.'}; });
+
+/* -- r04bio3.js -- */
+S('4·bio3.s_strand','4·bio3','letters','a short strand to read',()=>{ const n=pk([12,20,50,100,300,600]), w=pk(WHO); return {v:Q(n),story:w+' is handed the read of a short strand of DNA at '+AT()+': '+n+' letters.'}; });
+
+/* -- r04bio4.js -- */
+S('4·bio4.s_dna','4·bio4','letters','a stretch of DNA to search',()=>{ const n=pk([4096,8192,12288,16384,32768,49152]), w=pk(WHO); return {v:Q(n),story:w+' has a stretch of DNA to search for sites at '+AT()+': '+n.toLocaleString('en-US')+' letters.'}; });
+
+/* -- r04comp2.js -- */
+S('4·comp2.s_count','4·comp2','bits','a counter in a program',()=>{ const n=pk([8,10,12,14,15]), w=pk(WHO); return {v:Q(n),story:w+' finds a counter of clock ticks in an old program at '+AT()+': it is held in '+n+' bits.'}; });
+S('4·comp2.s_disk','4·comp2','blocks','a small part of an old disk',()=>{ const n=pk([8,16,20,40,63,100]), w=pk(WHO); return {v:Q(n),story:w+' copies a small part of an old disk at '+AT()+': '+n+' blocks.'}; });
+
 /* -- r04comp5.js -- */
 S('4·comp5.s_pic','4·comp5','bytes','a small file to mail',()=>{ const n=pk([300,600,900,1200,3000,6000,9000,12000]), w=pk(WHO); return {v:Q(n),story:w+' has a small picture to mail from '+AT()+': it is '+n.toLocaleString('en-US')+' bytes.'}; });
 S('4·comp5.s_note','4·comp5','characters','a note in another script',()=>{ const n=pk([10,20,30,40,50,100]), s=pk(['Greek letters','Japanese characters','Japanese characters']), w=pk(WHO); return {v:Q(n),sub:s,story:w+' types a short note at '+AT()+': '+n+' '+s+'.'}; });
@@ -32526,6 +32605,776 @@ const nl=(id,o)=>L.push({id,from:'num',to:'num',steps:()=>o.st||[id.split('.')[0
   slips:(s,p)=>{ let w=[]; try{ w=o.w?o.w(s.v,p)||[]:[]; }catch(e){ w=[]; } return w.map(([why,r])=>({why,k:'num',v:toQ(r)})).filter(x=>x.v&&sm(x.v)); },
   line:(out,p,nm,nx,s)=>o.ln(s.v,p,qs(out.v),nm)});
 const sd=(id,step,label,f)=>SEEDS.push({id,step,label,kind:'num',make(){ const v=f(); if(v==null) return null; const q=typeof v==='number'?Q(v):v; return {val:num(q),ix:qs(q)}; }});
+/* -- r01bio.js -- */
+/* strike: candidates from a sieve, less those closed by absent findings, are the options left */
+nl('1·bio.strike',{cite:'the strike technique',mk:()=>({k:pick([1,2,3,4])}),
+  say:(p,x,nm)=>'a sieve gives '+nm+' candidate causes, written as options of one or, and absent findings clash with the rules of '+p.k+' of them; give how many options are left',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>p.k+1&&n<=40&&n-p.k!==p.k?Q(n-p.k):null; },
+  w:(x,p)=>[['the closed options are counted, not the ones left',Q(p.k)],['an absent finding is taken to close nothing',x],['the closed options are added to the list',Q(x.p+p.k)]],
+  ln:(x,p,r)=>'options left = '+qs(x)+' − '+p.k+' = '+r});
+/* halving: each question strikes half of the suspects still standing; two questions leave a quarter */
+nl('1·bio.halve',{cite:'the halving technique',mk:()=>({}),
+  say:(p,x,nm)=>nm+' suspects are standing, and two yes-or-no questions are asked, each chosen so that either answer strikes half of the suspects still standing; give how many are left after both',
+  f:x=>{ const n=wh(x); return n!==null&&n>=8&&n<=64&&n%4===0?Q(n/4):null; },
+  w:x=>[['only the first question is used to halve',Q(x.p/2)],['each question is taken to strike one suspect',Q(x.p-2)],['the doubling of the rows is used the wrong way round',Q(x.p*4)]],
+  ln:(x,p,r)=>qs(x)+' ÷ 2 ÷ 2 = '+r});
+/* halving: each question added doubles the suspects a list of questions can tell apart */
+nl('1·bio.double',{cite:'the halving technique',mk:()=>({}),
+  say:(p,x,nm)=>'a list of yes-or-no questions, each halving the suspects, can tell apart '+nm+' suspects; give how many it can tell apart with one more such question',
+  f:x=>{ const n=wh(x); return [4,8,16,32].includes(n)?Q(2*n):null; },
+  w:x=>[['a new question is taken to add one suspect',Q(x.p+1)],['the two answers of the new question are added on',Q(x.p+2)],['a new question is taken to tell no more apart',x]],
+  ln:(x,p,r)=>'each question added doubles: '+qs(x)+' × 2 = '+r});
+/* tag: a run of n yes-or-no checks, each with one exit and the last with two, has n + 1 exits, and each person reaches one */
+nl('1·bio.tag',{cite:'the tag technique',mk:()=>({}),
+  say:(p,x,nm)=>'a tag card is a fixed run of '+nm+' yes-or-no checks in order, each with one exit, and the last check with an exit for each answer; give how many exits the card has',
+  f:x=>{ const n=wh(x); return n!==null&&n>=2&&n<=12?Q(n+1):null; },
+  w:x=>[['the last check’s second exit is forgotten',x],['each check is taken to have two exits of its own',Q(2*x.p)],['each person gets one tag, so one exit is counted',Q(1)]],
+  ln:(x,p,r)=>'one exit for each check and one more at the last: '+qs(x)+' + 1 = '+r});
+/* or: in a tree whose every yes gives the same answer, the first yes settles it; the questions after it need not be asked */
+nl('1·bio.firstyes',{cite:'the or technique',mk:()=>({k:pick([1,2,3])}),
+  say:(p,x,nm)=>'a tree asks '+nm+' yes-or-no questions in a fixed order, and every yes gives the same answer; the first yes comes at question '+p.k+'; give how many questions are left unasked',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>p.k&&n<=20&&n-p.k!==p.k?Q(n-p.k):null; },
+  w:(x,p)=>[['the questions asked are counted, not the ones saved',Q(p.k)],['the rest are asked anyway, so none is saved',Q(0)],['the question that gave the yes is counted as saved too',Q(x.p-p.k+1)]],
+  ln:(x,p,r)=>'unasked = '+qs(x)+' − '+p.k+' = '+r});
+sd('1·bio.counts','1·bio','counts of causes, checks, questions and suspects',()=>pick([4,5,6,7,8,8,9,10,12,16,16,32]));
+
+/* -- r01eng.js -- */
+/* go-and-stop: an and of every go condition gives 1 in one row only, so the or of their failures gives 1 in all the rest */
+nl('1·eng.androws',{cite:'the go-and-stop technique',mk:()=>({}),
+  say:(p,x,nm)=>'a machine acts exactly when every one of its go conditions holds, and the table over those conditions has '+nm+' rows; give how many rows forbid the act, the rows where the or of the failures is true',
+  f:x=>{ const n=wh(x); return [4,8,16].includes(n)?Q(n-1):null; },
+  w:x=>[['only the row where every condition holds is counted',Q(1)],['every row is counted',x],['half the rows are taken to forbid it',Q(x.p/2)]],
+  ln:(x,p,r)=>'all but the one row where every go condition holds: '+qs(x)+' − 1 = '+r});
+/* safe-side: with a stop sent as a current, every loss looks like all clear, so the train runs in all clear and in every loss */
+nl('1·eng.losses',{cite:'the safe-side technique',mk:()=>({}),
+  say:(p,x,nm)=>'a list of happenings for a train holds all clear, a danger switch worked and '+nm+' losses, each of power, a wire or a signal; the train is stopped by sending a current, not by a loop kept up; give how many of the happenings let it run on',
+  f:x=>{ const n=wh(x); return n!==null&&n>=2&&n<=12?Q(n+1):null; },
+  w:x=>[['the loop kept up is read, where only all clear runs',Q(1)],['all clear is left out',x],['the danger switch is counted as running too',Q(x.p+2)]],
+  ln:(x,p,r)=>'all clear and every loss run: 1 + '+qs(x)+' = '+r});
+/* memory: a push-push catch latches on one press and lets go on the next, so from let go an odd run of presses latches it on every odd press */
+nl('1·eng.latch',{cite:'the memory technique',mk:()=>({}),
+  say:(p,x,nm)=>'a push-push catch starts let go; one press latches it and the next press of the same kind lets it go; it is pressed '+nm+' times; give how many of those presses latch it',
+  f:x=>{ const n=wh(x); return n!==null&&n>=5&&n<=41&&n%2===1?Q((n+1)/2):null; },
+  w:x=>[['every press is taken to latch it, as if the catch had no held state',x],['the first press is taken to let go',Q((x.p-1)/2)],['the catch is taken to latch once and stay',Q(1)]],
+  ln:(x,p,r)=>'presses 1, 3, 5, … latch: ('+qs(x)+' + 1) ÷ 2 = '+r});
+sd('1·eng.counts','1·eng','rows, losses and presses',()=>pick([4,8,16,3,4,5,6,5,7,9,11]));
+
+/* -- r01eng2.js -- */
+/* silent-fault: a reading that is on only when every part is so is off in every other row, and all those rows look alike */
+nl('1·eng2.dark',{cite:'the silent-fault technique',mk:()=>({}),
+  say:(p,x,nm)=>'a lamp is lit exactly when every one of the statements in its table is true, and the table has '+nm+' rows; give how many rows leave the same dark reading, which no rule on that reading can tell apart',
+  f:x=>{ const n=wh(x); return [4,8,16].includes(n)?Q(n-1):null; },
+  w:x=>[['only the switched-off row is counted as dark',Q(1)],['the lit row is counted as dark too',x],['dark is taken to fall in half the rows',Q(x.p/2)]],
+  ln:(x,p,r)=>'every row but the one where all are true: '+qs(x)+' − 1 = '+r});
+/* resting-alarm: on a plain gauge an empty tank and every cut read no current; a live zero leaves only the faults there */
+nl('1·eng2.none',{cite:'the resting-alarm technique',mk:()=>({}),
+  say:(p,x,nm)=>'a tank gauge can lose its current in '+nm+' different faults; on a plain gauge, with no live zero, an empty tank also sends no current; give how many states read no current',
+  f:x=>{ const n=wh(x); return n!==null&&n>=2&&n<=12?Q(n+1):null; },
+  w:x=>[['the empty tank is forgotten, as if the gauge had a live zero',x],['only the empty tank is counted',Q(1)],['the full tank is counted as reading none too',Q(x.p+2)]],
+  ln:(x,p,r)=>'the empty tank and every fault: 1 + '+qs(x)+' = '+r});
+/* any-one: break signals joined with or stop the machine on the first, so it runs only while every thread is whole */
+nl('1·eng2.whole',{cite:'the any-one technique',mk:()=>({}),
+  say:(p,x,nm)=>'a loom carries '+nm+' threads, each with a resting alarm, and the alarms are joined with or; give how many threads must be whole for the loom to run',
+  f:x=>{ const n=wh(x); return n!==null&&n>=4&&n<=60?x:null; },
+  w:x=>[['the or is read as needing only one thread whole',Q(1)],['one break is taken to be allowed',Q(x.p-1)],['the or is read as stopping only when every thread has broken',Q(0)]],
+  ln:(x,p,r)=>'run ⇔ every thread whole (not-through): all '+r});
+sd('1·eng2.counts','1·eng2','rows, faults and threads',()=>pick([4,8,16,2,3,4,5,6,10,12,20]));
+
+/* -- r01eng3.js -- */
+/* path: in a row every passage must be open, so one shut stops it; side by side one open is enough, so all must shut to stop it */
+nl('1·eng3.path',{cite:'the path technique',mk:()=>({lay:pick(['row','side']),ask:pick(['open','shut'])}),
+  say:(p,x,nm)=>nm+' passages are laid '+(p.lay==='row'?'one after the other':'side by side')+', each open or shut; give the fewest of them that must be '+(p.ask==='open'?'open for a way through':'shut for no way through'),
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=3&&n<=30?((p.lay==='row')===(p.ask==='open')?x:Q(1)):null; },
+  w:(x,p)=>{ const all=(p.lay==='row')===(p.ask==='open'); return [[(p.lay==='row'?'the passages are read as side by side':'the passages are read as one after the other'),all?Q(1):x],['one passage is left out of the count',Q(x.p-1)],['the outlet is counted as a passage too',Q(x.p+1)]]; },
+  ln:(x,p,r)=>(p.lay==='row'?'one after the other is an and: ':'side by side is an or: ')+((p.lay==='row')===(p.ask==='open')?'every one of '+qs(x)+', so ':'any one, so ')+r});
+/* valve-body: each clutch is fed only through its own outlet, so exactly one is fed and all the others are shut */
+nl('1·eng3.shut',{cite:'the valve-body technique',mk:()=>({}),
+  say:(p,x,nm)=>'a block of passages and slides feeds '+nm+' clutches, laid so that the slides open exactly one outlet at a time; give how many clutches are shut off',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=12?Q(n-1):null; },
+  w:x=>[['the clutch that is fed is counted',Q(1)],['every clutch is taken to be shut',x],['every clutch is taken to be fed, as if a slide could open both its outlets',Q(0)]],
+  ln:(x,p,r)=>'exactly one fed: '+qs(x)+' − 1 = '+r});
+/* layout: a turning table with a step at each place works on every mould at once; each place is passed once a turn */
+nl('1·eng3.drum',{cite:'the layout technique',mk:()=>({k:pick([2,3,4,5])}),
+  say:(p,x,nm)=>'a turning table carries '+nm+' moulds, one at each place, and the last place empties its mould and the first fills it again; the table turns '+p.k+' whole times; give how many moulds are emptied',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=3&&n<=12?Q(n*p.k):null; },
+  w:(x,p)=>[['one turn is counted',x],['one mould a turn is counted, as if only one place worked at once',Q(p.k)],['the turns are added to the moulds',Q(x.p+p.k)]],
+  ln:(x,p,r)=>'every mould passes the last place once a turn: '+qs(x)+' × '+p.k+' = '+r});
+/* cast-logic: a rule cast into a block is changed only by a new block */
+nl('1·eng3.cast',{cite:'the cast-logic technique',mk:()=>({}),
+  say:(p,x,nm)=>'a rule cast into one block of passages is changed '+nm+' times; give how many blocks are cast in all, counting the first',
+  f:x=>{ const n=wh(x); return n!==null&&n>=2&&n<=20?Q(n+1):null; },
+  w:x=>[['the first casting is forgotten',x],['one block is taken to serve every rule',Q(1)],['each change is taken to need two castings',Q(2*x.p+1)]],
+  ln:(x,p,r)=>'the first block and one for each change: 1 + '+qs(x)+' = '+r});
+sd('1·eng3.counts','1·eng3','passages, clutches, places and changes',()=>pick([3,4,5,6,8,10,12]));
+
+/* -- r01eng4.js -- */
+/* order: a whole order is a chain of step rules, one for each step after the first */
+nl('1·eng4.rules',{cite:'the order technique',mk:()=>({}),
+  say:(p,x,nm)=>'a machine must do '+nm+' steps in a fixed order, written as a chain of step rules, each an if on the step before it; give how many step rules the chain has',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=30?Q(n-1):null; },
+  w:x=>[['a rule is written for the first step too',x],['each step is given a rule on both its neighbours',Q(2*x.p-2)],['only the first and last steps are tied',Q(1)]],
+  ln:(x,p,r)=>'one rule for each step after the first: '+qs(x)+' − 1 = '+r});
+/* turning-part: one turn of a cam disc carries every phase of the job at its place */
+nl('1·eng4.phases',{cite:'the turning-part technique',mk:()=>({k:pick([3,4,5])}),
+  say:(p,x,nm)=>'a cam disc runs a whole job in '+p.k+' phases, one at each place in its turn, and it turns '+nm+' times; give how many phases are run',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=2&&n<=25?Q(n*p.k):null; },
+  w:(x,p)=>[['the turns are counted, not the phases',x],['the phases of one turn are counted',Q(p.k)],['the phases are added to the turns',Q(x.p+p.k)]],
+  ln:(x,p,r)=>qs(x)+' turns × '+p.k+' phases a turn = '+r});
+/* read-order: a crossing signal reads which detector was passed first; only coming trains, far one first, work it */
+nl('1·eng4.coming',{cite:'the read-order technique',mk:()=>({k:pick([1,2,3,4,5])}),
+  say:(p,x,nm)=>'trains pass two detectors on a track '+nm+' times; the signal keeps a held state set by the far detector and is worked only when the near one is passed after it; '+(p.k===1?'1 of the passes is a train going':p.k+' of the passes are trains going')+', the near one first; give how many times the signal is worked',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>p.k&&n<=40&&n-p.k!==p.k?Q(n-p.k):null; },
+  w:(x,p)=>[['each detector is read alone, so every pass works the signal',x],['the trains going are counted',Q(p.k)],['each detector passed is counted as a working',Q(2*x.p)]],
+  ln:(x,p,r)=>'coming = '+qs(x)+' − '+p.k+' going = '+r});
+sd('1·eng4.counts','1·eng4','steps, turns and passes',()=>pick([3,4,5,6,7,8,10,12]));
+
+/* -- r01eng5.js -- */
+/* choose-then-fire: one common stroke drives every chosen punch, where each hole by its own press took a stroke apiece */
+nl('1·eng5.strokes',{cite:'the choose-then-fire technique',mk:()=>({}),
+  say:(p,x,nm)=>'a card needs '+nm+' holes; light keys choose the punches and one common stroke drives every chosen punch, where before each hole had its own heavy press; give how many heavy strokes the split saves',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=60?Q(n-1):null; },
+  w:x=>[['the common stroke is forgotten, so every stroke is counted as saved',x],['the strokes made are counted, not those saved',Q(1)],['a key press is counted as a heavy stroke too',Q(2*x.p-1)]],
+  ln:(x,p,r)=>qs(x)+' strokes before, 1 now: '+qs(x)+' − 1 = '+r});
+/* preset: the fiddly part is done once and kept, and each later firing brings the whole setting back */
+nl('1·eng5.preset',{cite:'the preset technique',mk:()=>({}),
+  say:(p,x,nm)=>'a favourite setting is wanted '+nm+' times; with a preset the fiddly part is done by hand once and kept, and each later time one press brings it back; give how many searches by hand the preset saves',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=60?Q(n-1):null; },
+  w:x=>[['the search made to set the preset is counted as saved',x],['the preset is taken to save nothing, since it was set by hand',Q(0)],['the press is counted as a search saved as well',Q(x.p+1)]],
+  ln:(x,p,r)=>'one search by hand to set it: '+qs(x)+' − 1 = '+r});
+/* check-first: every setting is checked while nothing moves, and only those with no conflict are fired */
+nl('1·eng5.fired',{cite:'the check-first technique',mk:()=>({k:pick([1,2,3,4])}),
+  say:(p,x,nm)=>nm+' settings are made and each is checked while nothing moves; '+(p.k===1?'1 of them holds':p.k+' of them hold')+' a conflict, a pair that must not be fired together; give how many settings are fired',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>p.k&&n<=40&&n-p.k!==p.k?Q(n-p.k):null; },
+  w:(x,p)=>[['fire, then check: every setting is fired',x],['the refused settings are counted',Q(p.k)],['each conflict is taken to need a second firing',Q(x.p+p.k)]],
+  ln:(x,p,r)=>'fired = '+qs(x)+' − '+p.k+' refused = '+r});
+/* match: a wheel steps one place at a time until it matches the target, and the match ends the run */
+nl('1·eng5.match',{cite:'the match technique',mk:()=>({s:pick([1,2,3,4,5])}),
+  say:(p,x,nm)=>'a target is set at place '+nm+' on a row of numbered places, and a wheel standing at place '+p.s+' steps one place at a time until it matches; give how many steps it takes',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>p.s+1&&n<=60?Q(n-p.s):null; },
+  w:(x,p)=>[['the steps are counted from place 0',x],['the place it stands at is counted as a step',Q(x.p-p.s+1)],['the place it stands at is added, not taken off',Q(x.p+p.s)]],
+  ln:(x,p,r)=>'steps = '+qs(x)+' − '+p.s+' = '+r});
+sd('1·eng5.counts','1·eng5','holes, settings and places',()=>pick([3,4,5,6,8,9,10,12,15,20]));
+
+/* -- r01logic.js -- */
+/* strike: one more speaker, with a letter of their own, doubles the rows of the table (1g1) */
+nl('1·logic.rows',{cite:'the strike technique',mk:()=>({}),
+  say:(p,x,nm)=>'a table of the ways a puzzle of truth-tellers and liars could be has '+nm+' rows; one more speaker, with a letter of their own, joins the puzzle; give the rows of the new table, each new letter doubling the rows',
+  f:x=>{ const n=wh(x); return n&&n>=2&&n<=32&&(n&(n-1))===0?Q(2*n):null; },
+  w:x=>[['one row is added for the new speaker',Q(x.p+1)],['the new speaker is taken to add no rows',x],['the rows are tripled',Q(3*x.p)]],
+  ln:(x,p,r)=>'each new letter doubles the rows: '+qs(x)+' × 2 = '+r});
+/* strike: the rows left are those where no claim's line gives 0 */
+nl('1·logic.left',{cite:'the strike technique',mk:()=>({k:pick([2,3,4,5,6])}),
+  say:(p,x,nm)=>'a table of the ways a puzzle of truth-tellers and liars could be has '+nm+' rows, and some claim’s line gives 0 in '+p.k+' of them; give the rows left standing',
+  f:(x,p)=>{ const n=wh(x); return n&&n>p.k+1&&n<=64&&n-p.k!==p.k?Q(n-p.k):null; },
+  w:(x,p)=>[['the struck rows are counted instead of the rows left',Q(p.k)],['no row is struck',x],['the puzzle is taken as settled, one row left, whatever the clues',Q(1)]],
+  ln:(x,p,r)=>'rows left = '+qs(x)+' − '+p.k+' = '+r});
+/* grid: n people, n things, one each: n crossings hold and the rest are crossed out */
+nl('1·logic.grid',{cite:'the grid technique',mk:()=>({}),
+  say:(p,x,nm)=>'a grid has '+nm+' people along one side and as many pets along the other, a different pet each; once it is solved, give how many crossings are crossed out',
+  f:x=>{ const n=wh(x); return n&&n>=3&&n<=8?Q(n*n-n):null; },
+  w:x=>[['every crossing is counted, the ones that hold too',Q(x.p*x.p)],['the crossings that hold are counted instead',x],['only one crossing is taken to hold',Q(x.p*x.p-1)]],
+  ln:(x,p,r)=>'crossings '+qs(x)+' × '+qs(x)+', less the '+qs(x)+' that hold: '+qs(x)+' × '+qs(x)+' − '+qs(x)+' = '+r});
+/* sheet: each player who cannot answer crosses out both named cards for that player */
+nl('1·logic.cannot',{cite:'the sheet technique',mk:()=>({}),
+  say:(p,x,nm)=>'on one turn a who-card and a where-card are named and '+nm+' players say they cannot show either; give how many crossings that adds to the sheet',
+  f:x=>{ const n=wh(x); return n&&n>=3&&n<=12?Q(2*n):null; },
+  w:x=>[['only one card is crossed out for each player',x],['the two cards are crossed out once in all',Q(2)],['the envelope is crossed out for both cards too',Q(2*x.p+2)]],
+  ln:(x,p,r)=>'two cards for each player who cannot: '+qs(x)+' × 2 = '+r});
+sd('1·logic.counts','1·logic','rows, players and grid sizes',()=>pick([3,4,5,6,8,8,16,16]));
+
+/* -- r01logic2.js -- */
+/* gap: a two-part mark fills one gap and opens two, a letter fills one, ¬ fills one and opens one: so letters = two-part marks + 1 */
+nl('1·logic2.letters',{cite:'the gap technique',mk:()=>({}),
+  say:(p,x,nm)=>'a front-written string has '+nm+' two-part marks, any number of ¬, and nothing else but letters; give how many letters it must have to be a statement',
+  f:x=>{ const n=wh(x); return n&&n>=3&&n<=40?Q(n+1):null; },
+  w:x=>[['each two-part mark is given one letter',x],['each two-part mark is given two letters of its own',Q(2*x.p)],['the start gap is counted as needing a letter of its own as well',Q(x.p+2)]],
+  ln:(x,p,r)=>'each two-part mark adds one open gap to the one at the start, each letter fills one: '+qs(x)+' + 1 = '+r});
+/* gap: the pile after a two-part mark */
+nl('1·logic2.pile',{cite:'the gap technique',mk:()=>({}),
+  say:(p,x,nm)=>'reading a front-written string, the pile holds '+nm+' open gaps, and the next mark is ∧; give the open gaps after it',
+  f:x=>{ const n=wh(x); return n&&n>=2&&n<=40?Q(n+1):null; },
+  w:x=>[['the mark is taken to open two gaps without filling one',Q(x.p+2)],['the mark is read as a letter, which only fills',Q(x.p-1)],['the mark is read as ¬, which fills one and opens one',x]],
+  ln:(x,p,r)=>'∧ fills one gap and opens two: '+qs(x)+' − 1 + 2 = '+r});
+/* leans-on: a line leans on everything the lines it came from lean on */
+nl('1·logic2.leans',{cite:'the leans-on technique',mk:()=>({k:pick([1,2,3,4])}),
+  say:(p,x,nm)=>'a line comes by carry-through from two lines; one leans on '+nm+' givens and the other on '+p.k+' other givens, none shared; give how many givens the new line leans on',
+  f:(x,p)=>{ const n=wh(x); return n&&n<=30&&n!==p.k?Q(n+p.k):null; },
+  w:(x,p)=>[['only the first line’s leans-on is carried',x],['only the second line’s leans-on is carried',Q(p.k)],['the two lines it came from are added to its leans-on as well',Q(x.p+p.k+2)]],
+  ln:(x,p,r)=>'leans-on of both, none shared: '+qs(x)+' + '+p.k+' = '+r});
+/* card: columns that pair off, each pair differing in one condition and sharing an action, merge two into one */
+nl('1·logic2.merge',{cite:'the card technique',mk:()=>({}),
+  say:(p,x,nm)=>'a rule card has '+nm+' columns, and they pair off, each pair sharing an action and differing in one condition only; give the columns after every pair is merged',
+  f:x=>{ const n=wh(x); return n&&n>=4&&n<=64&&n%2===0?Q(n/2):null; },
+  w:x=>[['only one pair is merged',Q(x.p-1)],['all the columns are merged into one at a stroke',Q(1)],['the merge is taken to double the columns, as a new condition does',Q(2*x.p)]],
+  ln:(x,p,r)=>'each pair becomes one column: '+qs(x)+' ÷ 2 = '+r});
+sd('1·logic2.counts','1·logic2','marks, gaps and columns',()=>pick([3,4,5,6,8,8,16]));
+
+/* -- r01logic3.js -- */
+/* clashing-ifs: "if P then Q" and "if P then not Q" together say "not P": they stand in the half of the rows where P is F */
+nl('1·logic3.clash',{cite:'the clashing-ifs technique',mk:()=>({}),
+  say:(p,x,nm)=>'a table over P, Q and some other letters has '+nm+' rows; give how many rows “if P then Q” and “if P then not Q” stand in together',
+  f:x=>{ const n=wh(x); return n&&n>=4&&n<=64&&(n&(n-1))===0?Q(n/2):null; },
+  w:x=>[['the two ifs are taken as a clash that stands in no row',Q(0)],['they are taken to stand in every row',x],['they are taken to stand only where P and Q are both F',Q(x.p/4)]],
+  ln:(x,p,r)=>'together they say not P, so the rows where P is F: '+qs(x)+' ÷ 2 = '+r});
+/* horn: the mirror form's end gives 0 only where B and K are both T, a quarter of the rows */
+nl('1·logic3.horn',{cite:'the horn technique',mk:()=>({}),
+  say:(p,x,nm)=>'the mirror form of a two-horned argument is hunted for a bad row in a table over B, K and other letters with '+nm+' rows; its end gives 0 only where B and K are both T; give how many rows the hunt must look at',
+  f:x=>{ const n=wh(x); return n&&n>=8&&n<=64&&(n&(n-1))===0?Q(n/4):null; },
+  w:x=>[['every row is looked at',x],['only B is fixed to T',Q(x.p/2)],['one row is taken, whatever the other letters',Q(1)]],
+  ln:(x,p,r)=>'B and K both T: a half of a half of the rows: '+qs(x)+' ÷ 4 = '+r});
+sd('1·logic3.rows','1·logic3','rows of a table',()=>pick([4,8,8,16,16,32]));
+
+/* -- r01logic4.js -- */
+/* hunt: of the things a definition lets in, those the word leaves out show it too wide; the rest are rightly let in */
+nl('1·logic4.hunt',{cite:'the hunt technique',mk:()=>({k:pick([1,2,3,4])}),
+  say:(p,x,nm)=>'a definition, tried on many things, lets in '+nm+' of them, and '+p.k+' of those the word itself leaves out; give how many things it rightly lets in',
+  f:(x,p)=>{ const n=wh(x); return n&&n>p.k&&n<=40&&n-p.k!==p.k?Q(n-p.k):null; },
+  w:(x,p)=>[['the things let in wrongly are kept',x],['the things let in wrongly are counted instead',Q(p.k)],['the things let in wrongly are counted twice',Q(x.p+p.k)]],
+  ln:(x,p,r)=>'let in, less too wide: '+qs(x)+' − '+p.k+' = '+r});
+/* empty-statement: a sentence says something by the rows where its column gives 0 */
+nl('1·logic4.rules',{cite:'the empty-statement technique',mk:()=>({k:pick([1,2,3,5,7])}),
+  say:(p,x,nm)=>'a sentence written in letters has a table of '+nm+' rows, and its column gives 1 in '+p.k+' of them; give how many ways things could be it rules out',
+  f:(x,p)=>{ const n=wh(x); return n&&n>p.k&&n<=64&&(n&(n-1))===0&&n-p.k!==p.k?Q(n-p.k):null; },
+  w:(x,p)=>[['the rows where it gives 1 are counted, as if those were what it denies',Q(p.k)],['every row is taken as ruled out',x],['a sentence with any 1 in its column is taken to say nothing',Q(0)]],
+  ln:(x,p,r)=>'rows where it gives 0: '+qs(x)+' − '+p.k+' = '+r});
+sd('1·logic4.counts','1·logic4','things tried and rows',()=>pick([4,6,8,8,10,12,16]));
+
+/* -- r02bio2.js -- */
+/* key: each question is a partition into two, so a key that names n kinds holds n − 1 questions */
+nl('2·bio2.questions',{cite:'the key technique',mk:()=>({}),
+  say:(p,x,nm)=>'a key names '+nm+' kinds, each yes-or-no question sending to a next question or to a name, every name at the end of one chain; give how many questions the key holds',
+  f:x=>{ const n=wh(x); return n&&n>=3&&n<=40?Q(n-1):null; },
+  w:x=>[['a question is counted for every kind',x],['the names are counted with the questions',Q(2*x.p-1)],['the answers are counted, a yes and a no for each question',Q(2*x.p-2)]],
+  ln:(x,p,r)=>'each question splits one open set in two, from one set to '+qs(x)+' names: '+qs(x)+' − 1 = '+r});
+/* key: one more question at the end of every chain at most doubles the names the chains can end in */
+nl('2·bio2.double',{cite:'the key technique',mk:()=>({}),
+  say:(p,x,nm)=>'the chains of a key can end in at most '+nm+' names; one more yes-or-no question is put at the end of every chain; give the most names the chains can now end in',
+  f:x=>{ const n=wh(x); return n&&n>=2&&n<=32?Q(2*n):null; },
+  w:x=>[['one more question is taken to add one name',Q(x.p+1)],['the question is taken to add no names',x],['the old ends are counted as names beside the new ones',Q(3*x.p)]],
+  ln:(x,p,r)=>'each question at most doubles the names: '+qs(x)+' × 2 = '+r});
+/* card: the needle keeps the cards with a whole hole, ruled out; the notched cards fall, the matches */
+nl('2·bio2.needle',{cite:'the card technique',mk:()=>({k:pick([1,2,3,4,5])}),
+  say:(p,x,nm)=>'a deck holds '+nm+' cards, one for each kind; '+p.k+' of them are notched for a feature the twig shows, and a needle through that hole is lifted; give how many cards stay on the needle, the kinds ruled out',
+  f:(x,p)=>{ const n=wh(x); return n&&n>p.k&&n<=40&&n-p.k!==p.k?Q(n-p.k):null; },
+  w:(x,p)=>[['the notched cards, the ones that fall, are counted',Q(p.k)],['every card is taken to stay on the needle',x],['the fallen cards are counted again with those that stay',Q(x.p+p.k)]],
+  ln:(x,p,r)=>'whole holes stay on the needle: '+qs(x)+' − '+p.k+' = '+r});
+sd('2·bio2.kinds','2·bio2','kinds in a key or a deck',()=>pick([3,4,5,6,6,8,10,12]));
+
+/* -- r02bio3.js -- */
+/* take-away: every candidate but the carrier is taken away in turn, and its loss leaves the effect standing */
+nl('2·bio3.away',{cite:'the take-away technique',mk:()=>({}),
+  say:(p,x,nm)=>'a broth holds '+nm+' kinds of molecule that could carry an effect, and one of them does; each kind is destroyed in a fresh portion of its own; give how many portions still show the effect',
+  f:x=>{ const n=wh(x); return n&&n>=3&&n<=20?Q(n-1):null; },
+  w:x=>[['the carrier’s own portion is counted with them',x],['only the carrier’s portion is counted',Q(1)],['an untouched portion is counted as well',Q(x.p+1)]],
+  ln:(x,p,r)=>'every portion but the carrier’s: '+qs(x)+' − 1 = '+r});
+/* swap: each kind of plant in each garden, the cells of a product grid (2i8) */
+nl('2·bio3.swap',{cite:'the swap technique',mk:()=>({k:pick([2,3,4])}),
+  say:(p,x,nm)=>'pieces of '+nm+' kinds of a plant, each kind split so its pieces share one inheritance, are grown so that every kind is in each of '+p.k+' gardens; give how many plantings the grid holds',
+  f:(x,p)=>{ const n=wh(x); if(!n||n<2||n>12) return null; const r=n*p.k, v=[n+p.k,n,n*n]; return v.includes(r)||new Set(v).size<3?null:Q(r); },
+  w:(x,p)=>[['the kinds and the gardens are added',Q(x.p+p.k)],['each kind is grown in one garden only',x],['a garden is counted for every kind of plant',Q(x.p*x.p)]],
+  ln:(x,p,r)=>'kinds × gardens = '+qs(x)+' × '+p.k+' = '+r});
+/* stamp: spots on the full copy less spots on the lacking copy are the mutants */
+nl('2·bio3.stamp',{cite:'the stamp technique',mk:()=>({k:pick([1,2,3,4,5,6,8])}),
+  say:(p,x,nm)=>'one pad stamps a dish onto a full copy, where colonies grow at '+nm+' spots, and onto a copy lacking one food, where '+p.k+' of those spots grow; give how many spots hold mutants that cannot make that food',
+  f:(x,p)=>{ const n=wh(x); return n&&n>p.k&&n<=60&&n-p.k!==p.k?Q(n-p.k):null; },
+  w:(x,p)=>[['the spots on the lacking copy are counted',Q(p.k)],['every spot on the full copy is counted',x],['the spots on the two copies are added',Q(x.p+p.k)]],
+  ln:(x,p,r)=>'f less l: '+qs(x)+' − '+p.k+' = '+r});
+sd('2·bio3.counts','2·bio3','candidates, kinds and spots',()=>pick([3,4,4,5,6,8,10,12,20]));
+
+/* -- r02chem3.js -- */
+/* property: the parts listed against the properties as a grid, one yes-or-no cell for each part and property (2j12) */
+nl('2·chem3.grid',{cite:'the property technique',mk:()=>({m:pick([2,3,4])}),
+  say:(p,x,nm)=>'the parts of a mixture, '+nm+' of them, are listed against '+p.m+' properties as a grid, one cell for each part and each property; give how many yes-or-no cells must be filled',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=2&&n<=12&&n*p.m!==n+p.m?Q(n*p.m):null; },
+  w:(x,p)=>{ const n=wh(x); return n===null?[]:[['the parts and the properties are added, not crossed',Q(n+p.m)],['one cell is filled for each part only',Q(n)],['the row and the column of names are counted as cells too',Q((n+1)*(p.m+1))]]; },
+  ln:(x,p,r)=>'a cell for each part and each property: '+qs(x)+' × '+p.m+' = '+r});
+/* order: a plan is a tree of forks, each a partition into two; n parts each on its own need n − 1 forks */
+nl('2·chem3.forks',{cite:'the order technique',mk:()=>({}),
+  say:(p,x,nm)=>'a mixture holds '+nm+' parts, and a plan is a tree in which each fork sends some of the parts one way and the rest the other; give the fewest forks that leave every part on its own',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=30?Q(n-1):null; },
+  w:x=>{ const n=wh(x); return n===null?[]:[['an operation is counted for every part, the last one alone as well',Q(n)],['the last fork, which parts the final two, is left out',Q(n-2)],['each fork is counted twice, once for each way it sends',Q(2*(n-1))]]; },
+  ln:(x,p,r)=>'each fork parts one group into two, so '+qs(x)+' parts need '+qs(x)+' − 1 = '+r});
+/* wash: each wash charges exactly one compound still in the oil; the compound that answers none is what is left */
+nl('2·chem3.washes',{cite:'the wash technique',mk:()=>({}),
+  say:(p,x,nm)=>'an oily liquid holds '+nm+' dissolved compounds: one answers no wash, and each of the others is charged by a wash of its own that charges nothing else still in the oil; give how many washes put every compound in its own layer',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=8?Q(n-1):null; },
+  w:x=>{ const n=wh(x); return n===null?[]:[['a wash is counted for the compound that is neither, which stays in the oil',Q(n)],['the weak and the strong base washes are made one, which charges both acids and sends them to one layer',Q(n-2)],['each layer’s turning-back wash is counted as well',Q(2*(n-1))]]; },
+  ln:(x,p,r)=>'one wash for each compound but the one left in the oil: '+qs(x)+' − 1 = '+r});
+sd('2·chem3.parts','2·chem3','parts of a mixture',()=>pick([3,4,5,6,7,8]));
+
+/* -- r02eng.js -- */
+/* parts-and-jobs: the parts that must stay separate are a sift S; the members left over, P minus S, are merged (2g8) */
+nl('2·eng.merge',{cite:'the parts-and-jobs technique',mk:()=>({k:pick([2,3,4])}),
+  say:(p,x,nm)=>'a design has '+nm+' parts, and '+p.k+' of them must stay separate because each moves against a neighbour, must be of another stuff or must come apart; give how many parts are left over to merge into a neighbour',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n-p.k>=2&&n!==2*p.k&&n<=40?Q(n-p.k):null; },
+  w:(x,p)=>{ const n=wh(x); return n===null?[]:[['the parts that must stay separate are counted, not the members left over',Q(p.k)],['every part is merged, the separate ones too',Q(n)],['all the parts left over are taken to make one merged piece, and that piece is counted',Q(1)]]; },
+  ln:(x,p,r)=>'merge the members left over: '+qs(x)+' − '+p.k+' = '+r});
+/* two-in-one: two units that share shell, heat or handling become one unit; the set of jobs is unchanged */
+nl('2·eng.units',{cite:'the two-in-one technique',mk:()=>({}),
+  say:(p,x,nm)=>'a plant has '+nm+' units, and two of them, which need the same shell and the same heat, are put into one; give how many units it has after, its jobs unchanged',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=30?Q(n-1):null; },
+  w:x=>{ const n=wh(x); return n===null?[]:[['both units are taken away and the merged one is forgotten',Q(n-2)],['the jobs, which stay the same, are counted in place of the units',Q(n)],['the merged unit is counted as a new one beside the two',Q(n+1)]]; },
+  ln:(x,p,r)=>'two units become one: '+qs(x)+' − 1 = '+r});
+/* shared-part price: the walls that must be strong are the sift of those across which the pressures differ */
+nl('2·eng.walls',{cite:'the shared-part price technique',mk:()=>({k:pick([1,2,3])}),
+  say:(p,x,nm)=>'a deep-diving craft has '+nm+' walls, and across '+p.k+' of them the pressures on the two sides are equal; give how many walls must be strong',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n-2*p.k>=1&&n!==2*p.k&&n!==3*p.k&&n<=40?Q(n-p.k):null; },
+  w:(x,p)=>{ const n=wh(x); return n===null?[]:[['the walls between equal pressures are taken as the ones that must be strong',Q(p.k)],['every wall is made strong, as if a wall always held something back',Q(n)],['each wall between equal pressures is taken off twice, once for each side',Q(n-2*p.k)]]; },
+  ln:(x,p,r)=>'strong walls are those across which the pressures differ: '+qs(x)+' − '+p.k+' = '+r});
+sd('2·eng.counts','2·eng','parts, units and walls',()=>pick([4,5,6,7,8,9,10,12]));
+
+/* -- r02inde.js -- */
+/* seven-wastes: J minus the value steps V, minus the needed steps N, is the waste W */
+nl('2·inde.waste',{cite:'the seven-wastes technique',mk:()=>({v:pick([2,3,4,5,6,7]),k:pick([1,2,3])}),
+  say:(p,x,nm)=>'a job is written down as '+nm+' steps; '+p.v+' of them change the product as the buyer wants, and '+p.k+' more are needed steps the work cannot yet run without; give how many steps are waste',
+  f:(x,p)=>{ const n=wh(x), r=n===null?0:n-p.v-p.k; return n!==null&&r>=1&&n<=60&&r!==p.v+p.k&&n-p.v!==p.v+p.k?Q(r):null; },
+  w:(x,p)=>{ const n=wh(x); return n===null?[]:[['the needed steps are cut as waste along with the rest',Q(n-p.v)],['the value and needed steps are counted, not what is left over',Q(p.v+p.k)],['every step is taken as waste',Q(n)]]; },
+  ln:(x,p,r)=>'waste = every step − value − needed = '+qs(x)+' − '+p.v+' − '+p.k+' = '+r});
+/* spaghetti: once the places are moved, the trips form a chain, each place joined only to the next */
+nl('2·inde.chain',{cite:'the spaghetti technique',mk:()=>({}),
+  say:(p,x,nm)=>'a floor has '+nm+' places, set out so that every trip runs to the next place in the order of the work, a chain; give how many trips the chain holds from start to end',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=30?Q(n-1):null; },
+  w:x=>{ const n=wh(x); return n===null?[]:[['a trip is counted for each place',Q(n)],['each trip is counted with its return, as on the tangled plan',Q(2*(n-1))],['the first and the last places are both left out',Q(n-2)]]; },
+  ln:(x,p,r)=>'a chain joins each place to the next: '+qs(x)+' − 1 = '+r});
+/* four-questions: sieves one under another; a step falls through to the next question only if no earlier one caught it */
+nl('2·inde.ecrs',{cite:'the four-questions technique',mk:()=>({e:pick([1,2,3]),c:pick([1,2])}),
+  say:(p,x,nm)=>'of '+nm+' waste steps, '+p.e+' can be eliminated, and of the rest '+p.c+' can be combined with another; give how many steps go on to be asked whether they can be rearranged',
+  f:(x,p)=>{ const n=wh(x), r=n===null?0:n-p.e-p.c; return n!==null&&r>=1&&n<=60&&r!==p.e+p.c&&n-p.e!==p.e+p.c?Q(r):null; },
+  w:(x,p)=>{ const n=wh(x); return n===null?[]:[['the steps already combined are asked again',Q(n-p.e)],['the steps caught are counted, not those that fall through',Q(p.e+p.c)],['every step is asked every question',Q(n)]]; },
+  ln:(x,p,r)=>'falls through eliminate and combine: '+qs(x)+' − '+p.e+' − '+p.c+' = '+r});
+/* five-steps: sort keeps what the work there uses and red-tags the rest, B minus K */
+nl('2·inde.redtag',{cite:'the five-steps technique',mk:()=>({k:pick([3,4,5,6])}),
+  say:(p,x,nm)=>'a workplace holds '+nm+' things, and '+p.k+' of them are used there for its work; give how many get a red tag in the sort',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n-p.k>=1&&n!==2*p.k&&n<=60?Q(n-p.k):null; },
+  w:(x,p)=>{ const n=wh(x); return n===null?[]:[['the things kept are tagged instead',Q(p.k)],['everything is tagged and moved out',Q(n)],['sort is taken as tidying it all into drawers, so nothing is tagged',Q(0)]]; },
+  ln:(x,p,r)=>'tag what is not used there: '+qs(x)+' − '+p.k+' = '+r});
+sd('2·inde.steps','2·inde','steps, places and things',()=>pick([5,6,7,8,9,10,11,12,14]));
+/* -- r02logi.js -- */
+/* four-box: two separate questions, a answers and b answers, cross into a × b boxes (2i8) */
+nl('2·logi.boxes',{cite:'the four-box technique',mk:()=>({b:pick([2,3])}),
+  say:(p,x,nm)=>'one question asked of every item has '+nm+' answers, and a second, separate question has '+p.b+'; their answers cross into a grid: give how many boxes it has',
+  f:(x,p)=>{ const a=wh(x); return a!==null&&a>=2&&a<=10&&a*p.b!==a+p.b?Q(a*p.b):null; },
+  w:(x,p)=>{ const a=wh(x); return a===null?[]:[['the answers are added, not crossed',Q(a+p.b)],['only the first question’s answers are counted',Q(a)],['the two headings are counted as boxes too',Q((a+1)*(p.b+1))]]; },
+  ln:(x,p,r)=>'each answer of one with each of the other: '+qs(x)+' × '+p.b+' = '+r});
+/* answer: every task has exactly one person who answers for it, so a right grid holds one A to a row */
+nl('2·logi.amarks',{cite:'the answer technique',mk:()=>({k:pick([3,4,5])}),
+  say:(p,x,nm)=>'a who-does-what grid has a row for each of '+nm+' tasks and a column for each of '+p.k+' people; give how many A marks it holds when it is right, an A naming the one person who answers for a task',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=2&&n<=30&&n!==p.k&&2*n!==p.k?Q(n):null; },
+  w:(x,p)=>{ const n=wh(x); return n===null?[]:[['an A is put in every cell',Q(n*p.k)],['one A is given to each person',Q(p.k)],['two who answer are put on each task to be safe',Q(2*n)]]; },
+  ln:(x,p,r)=>'exactly one A in each row: '+qs(x)+' rows, so '+r});
+/* gap: the wanted items not had, w minus h (2g8); what is had and not wanted is the other leftover */
+nl('2·logi.gap',{cite:'the gap technique',mk:()=>({h:pick([1,2,3]),o:pick([1,2])}),
+  say:(p,x,nm)=>'a wanted list holds '+nm+' items, '+p.h+' of them already on the had list, and the had list also holds '+p.o+' '+(p.o===1?'item':'items')+' not wanted; give how many tasks the gap holds',
+  f:(x,p)=>{ const n=wh(x), r=n===null?0:n-p.h; return n!==null&&r-p.o>=1&&n<=40&&r!==p.h&&r-p.o!==p.h?Q(r):null; },
+  w:(x,p)=>{ const n=wh(x); return n===null?[]:[['the items had are taken as the gap',Q(p.h)],['the had list is not taken away',Q(n)],['the items had and not wanted are taken off as well',Q(n-p.h-p.o)]]; },
+  ln:(x,p,r)=>'wanted, not had: '+qs(x)+' − '+p.h+' = '+r});
+/* outrank: set aside every option some other option outranks, and weigh only those left */
+nl('2·logi.outrank',{cite:'the outrank technique',mk:()=>({k:pick([2,3])}),
+  say:(p,x,nm)=>'a sheet grades '+nm+' options on the same list of questions, and '+p.k+' of them are each outranked by some other option; give how many options are left to weigh',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n-p.k>=2&&n!==2*p.k&&n<=40?Q(n-p.k):null; },
+  w:(x,p)=>{ const n=wh(x); return n===null?[]:[['the outranked options are counted, not those left',Q(p.k)],['nothing is set aside before weighing',Q(n)],['outranking is taken to leave a single winner',Q(1)]]; },
+  ln:(x,p,r)=>'set aside the outranked: '+qs(x)+' − '+p.k+' = '+r});
+sd('2·logi.counts','2·logi','items, answers and options',()=>pick([2,3,4,5,6,7,8,9,10]));
+
+/* -- r02logic.js -- */
+/* bad-card: turn exactly the cards that could hold the bad row, those showing P and those showing not-Q */
+nl('2·logic.cards',{cite:'the bad-card technique',mk:()=>({a:pick([1,2,3]),b:pick([1,2])}),
+  say:(p,x,nm)=>'two-sided cards, '+nm+' of them, lie face up to test a rule “if P then Q”: '+p.a+' '+(p.a===1?'shows':'show')+' Q, '+p.b+' '+(p.b===1?'shows':'show')+' not-P, and each of the rest shows P or not-Q; give how many cards must be turned',
+  f:(x,p)=>{ const n=wh(x), r=n===null?0:n-p.a-p.b; return n!==null&&r>=1&&n<=40&&r!==p.a+p.b&&n-p.b!==p.a+p.b?Q(r):null; },
+  w:(x,p)=>{ const n=wh(x); return n===null?[]:[['the cards showing Q are turned too, which tests the converse',Q(n-p.b)],['every card is turned',Q(n)],['the cards that cannot hold the bad row are the ones turned',Q(p.a+p.b)]]; },
+  ln:(x,p,r)=>'turn the cards showing P or not-Q: '+qs(x)+' − '+p.a+' − '+p.b+' = '+r});
+/* false-belief: only those who pass both control questions are scored on the belief question */
+nl('2·logic.scored',{cite:'the false-belief technique',mk:()=>({k:pick([1,2,3])}),
+  say:(p,x,nm)=>'children, '+nm+' of them, take a false-belief test with its two control questions, where the thing really is and where it was first put, and '+p.k+' of them '+(p.k===1?'fails':'fail')+' a control question; give how many are scored on the belief question',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n-2*p.k>=1&&n!==3*p.k&&n<=40?Q(n-p.k):null; },
+  w:(x,p)=>{ const n=wh(x); return n===null?[]:[['every child is scored, the control questions ignored',Q(n)],['the children who fail a control question are the ones scored',Q(p.k)],['each child who fails is taken off once for each of the two control questions',Q(n-2*p.k)]]; },
+  ln:(x,p,r)=>'score only those who pass the controls: '+qs(x)+' − '+p.k+' = '+r});
+/* two-line: breed from the two ends of the test, the k best together and the k worst together */
+nl('2·logic.bred',{cite:'the two-line technique',mk:()=>({k:pick([2,3,4,5])}),
+  say:(p,x,nm)=>'a test is run on '+nm+' animals of one generation; the '+p.k+' that do best are bred together, and so are the '+p.k+' that do worst: give how many are not bred',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n-2*p.k>=1&&n!==3*p.k&&n!==4*p.k&&n<=60?Q(n-2*p.k):null; },
+  w:(x,p)=>{ const n=wh(x); return n===null?[]:[['only one end of the test is taken off',Q(n-p.k)],['the animals bred are counted',Q(2*p.k)],['every animal is taken to breed, the middle too, so none is left out',Q(0)]]; },
+  ln:(x,p,r)=>'two ends of '+p.k+' each are bred: '+qs(x)+' − '+p.k+' − '+p.k+' = '+r});
+sd('2·logic.counts','2·logic','cards, children and animals tested',()=>pick([6,8,9,10,12,14,15,16,20]));
+
+/* -- r02logic2.js -- */
+/* sweep: n words make 2^n combinations; a rule “every A is B” strikes the quarter with A and not B, 2^(n−2) of them */
+nl('2·logic2.strike',{cite:'the sweep technique',mk:()=>({}),
+  say:(p,x,nm)=>'words, '+nm+' of them, each taken or denied, make the combinations; one rule “every A is B” on two of the words strikes in one sweep every combination with A and not B: give how many it strikes',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=7?Q(Math.pow(2,n-2)):null; },
+  w:x=>{ const n=wh(x); return n===null?[]:[['every combination with A is struck, B or not',Q(Math.pow(2,n-1))],['the combinations left standing are counted',Q(Math.pow(2,n)-Math.pow(2,n-2))],['one combination is struck, as one row at a time in a table',Q(1)]]; },
+  ln:(x,p,r)=>'A and not-B fixed, the other '+(wh(x)-2)+' words doubled: '+r});
+/* cancel: two or-lists holding a letter and its denial join with that one pair dropped */
+nl('2·logic2.join',{cite:'the cancel technique',mk:()=>({k:pick([1,2,3])}),
+  say:(p,x,nm)=>'an or-list of '+nm+' options is joined with one of '+p.k+' '+(p.k===1?'option':'options')+'; one letter is in the first and its denial in the second, and no other option is shared: give how many options the join holds',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=1&&n+p.k>=4&&n<=10?Q(n+p.k-2):null; },
+  w:(x,p)=>{ const n=wh(x); return n===null?[]:[['the letter and its denial are kept',Q(n+p.k)],['only the denial is dropped',Q(n+p.k-1)],['two letters are cancelled at once',Q(n+p.k-4)]]; },
+  ln:(x,p,r)=>'join, dropping the one pair: '+qs(x)+' + '+p.k+' − 2 = '+r});
+/* core: drop each member in turn, leaving it out while the rest still has no true row; the core cannot lose a member */
+nl('2·logic2.core',{cite:'the core technique',mk:()=>({k:pick([2,3,4,5])}),
+  say:(p,x,nm)=>'a set of '+nm+' or-lists has no true row, and trimming it, dropping each member in turn, leaves a clashing core of '+p.k+'; give how many or-lists were left out for good',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n-p.k>=1&&n!==2*p.k&&n!==2*p.k-1&&n<=40?Q(n-p.k):null; },
+  w:(x,p)=>{ const n=wh(x); return n===null?[]:[['the core is counted, not what was left out',Q(p.k)],['every or-list is taken to be dropped',Q(n)],['one member of the core is dropped too, as if a core could lose one',Q(n-p.k+1)]]; },
+  ln:(x,p,r)=>'left out = all − the core = '+qs(x)+' − '+p.k+' = '+r});
+sd('2·logic2.counts','2·logic2','words, options and or-lists',()=>pick([3,4,5,6,7,8]));
+
+/* -- r02logic3.js -- */
+/* kind: one more one-gap quality doubles the kinds (1g1) */
+nl('2·logic3.kinds',{cite:'the kind technique',mk:()=>({}),
+  say:(p,x,nm)=>'the one-gap claims of an argument sort things into '+nm+' kinds, one for each row over their qualities; one more quality is added; give how many kinds there are now',
+  f:x=>{ const n=wh(x); return n&&n>=4&&n<=256&&(n&(n-1))===0?Q(2*n):null; },
+  w:x=>[['the new quality is taken to add one kind',qa(x,Q(1))],['the new quality is taken to add two kinds, one with it and one without',qa(x,Q(2))],['the new quality is taken to change nothing',x]],
+  ln:(x,p,r)=>'each new quality doubles the kinds: '+qs(x)+' × 2 = '+r});
+/* corner: with an S, the pieces of S can be filled in every way but the one that leaves them all empty */
+nl('2·logic3.ways',{cite:'the corner technique',mk:()=>({}),
+  say:(p,x,nm)=>'the subject region S is split into '+nm+' pieces, each empty or filled, and there is an S; give how many ways the pieces can be',
+  f:x=>{ const n=wh(x); return n&&n>=3&&n<=6?Q(Math.pow(2,n)-1):null; },
+  w:x=>{ const n=wh(x); return n===null?[]:[['the way that leaves every piece empty is kept, though there is an S',Q(Math.pow(2,n))],['each piece is taken as one way',Q(n)],['the two choices of each piece are added, not doubled piece by piece',Q(2*n)]]; },
+  ln:(x,p,r)=>{ const n=wh(x); return 'each piece doubles the ways: '+Array(n).fill('2').join(' × ')+' = '+Math.pow(2,n)+', less the way with every piece empty: '+Math.pow(2,n)+' − 1 = '+r; }});
+/* chain: a pile of n everys that chains has n + 1 terms; all but the two ends are middle terms and vanish */
+nl('2·logic3.middles',{cite:'the chain technique',mk:()=>({}),
+  say:(p,x,nm)=>'a pile of '+nm+' every-sentences chains into one conclusion, each middle term met once as a then-part and once as an if-part; give how many middle terms vanish',
+  f:x=>{ const n=wh(x); return n&&n>=4&&n<=12?Q(n-1):null; },
+  w:x=>{ const n=wh(x); return n===null?[]:[['every line is taken to lose one term',Q(n)],['every term is counted, the two ends too',Q(n+1)],['each middle term is counted twice, once for each line it is in',Q(2*(n-1))]]; },
+  ln:(x,p,r)=>qs(x)+' lines link '+qs(x)+' + 1 terms; less the two ends: '+qs(x)+' + 1 − 2 = '+r});
+/* region: a table of chains has an entry for each relation a to b with each relation b to c */
+nl('2·logic3.table',{cite:'the region technique',mk:()=>({}),
+  say:(p,x,nm)=>'regions may stand in any one of '+nm+' relations; a table of chains has one entry for each relation of a to b with each relation of b to c; give how many entries it has',
+  f:x=>{ const n=wh(x); return n&&n>=3&&n<=9?Q(n*n):null; },
+  w:x=>{ const n=wh(x); return n===null?[]:[['the two clues are added, not paired',Q(2*n)],['one entry is given to each relation',Q(n)],['a relation is chosen for a to c as well, as if it were a third clue',Q(n*n*n)]]; },
+  ln:(x,p,r)=>'one entry for each pair: '+qs(x)+' × '+qs(x)+' = '+r});
+sd('2·logic3.counts','2·logic3','pieces, kinds, lines and relations',()=>pick([3,4,4,5,6,8,8]));
+
+/* -- r02logic4.js -- */
+/* strike: factors missing from some case with the effect are struck as not needed; the rest survive as candidates */
+nl('2·logic4.left',{cite:'the strike technique',mk:()=>({k:pick([2,3])}),
+  say:(p,x,nm)=>'a table of cases lists '+nm+' factors, and '+p.k+' of them are missing from some case with the effect; strike them and give how many factors survive as candidates for needed',
+  f:(x,p)=>{ const n=wh(x); return n&&n>p.k+1&&n<=40&&n-p.k!==p.k&&n-p.k+1!==p.k?Q(n-p.k):null; },
+  w:(x,p)=>[['no factor is struck, since each was there in some case',x],['the struck factors are counted instead',Q(p.k)],['the effect’s own column is counted as a factor',Q(x.p-p.k+1)]],
+  ln:(x,p,r)=>'factors left = '+qs(x)+' − '+p.k+' = '+r});
+/* rival-story: each claim that A causes B gets four rival stories, each with its telling case */
+nl('2·logic4.rivals',{cite:'the rival-story technique',mk:()=>({}),
+  say:(p,x,nm)=>'there are '+nm+' claims that one thing causes another; for each, the rival stories are the wrong way round, a third cause, one cause of many and a low point chosen, each with its telling case; give how many telling cases to look for',
+  f:x=>{ const n=wh(x); return n&&n>=2&&n<=60?Q(4*n):null; },
+  w:x=>[['one telling case is sought for each claim',x],['four cases are sought in all, not four for each claim',qa(x,Q(4))],['the claim itself is counted as a fifth story',qm(x,Q(5))]],
+  ln:(x,p,r)=>'four rival stories to each claim: '+qs(x)+' × 4 = '+r});
+/* sorting: tally by fault kind and take the largest kind first; the rest of the tally lies in the other kinds */
+nl('2·logic4.rest',{cite:'the sorting technique',mk:()=>({k:pick([4,5,6,8,12])}),
+  say:(p,x,nm)=>'a tally sheet holds '+nm+' marks in all, and the largest fault kind, the one taken first, has '+p.k+' of them; give how many marks lie in the other kinds',
+  f:(x,p)=>{ const n=wh(x); return n&&n>p.k&&n<=200&&n-p.k!==p.k?Q(n-p.k):null; },
+  w:(x,p)=>[['the largest kind is added again, not taken away',qa(x,Q(p.k))],['the largest kind is given',Q(p.k)],['the whole tally is given',x]],
+  ln:(x,p,r)=>'other kinds = '+qs(x)+' − '+p.k+' = '+r});
+/* why-chain: n whys from the fault give n answers, so the chain has n + 1 lines with the fault */
+nl('2·logic4.whys',{cite:'the why-chain technique',mk:()=>({}),
+  say:(p,x,nm)=>'a chain asks why '+nm+' times, starting from the fault, and writes one answer each time; give how many lines the chain has, the fault included',
+  f:x=>{ const n=wh(x); return n&&n>=2&&n<=12?Q(n+1):null; },
+  w:x=>[['the fault is left out',x],['the last answer is left out as well as the fault',qsub(x,Q(1))],['each why and each answer is written as a line of its own',qm(x,Q(2))]],
+  ln:(x,p,r)=>'one line for the fault and one for each answer: 1 + '+qs(x)+' = '+r});
+/* loop: each fix is tested in one loop of four steps, plan, do, check, act */
+nl('2·logic4.loop',{cite:'the loop technique',mk:()=>({}),
+  say:(p,x,nm)=>'there are '+nm+' fixes, each tested in its own loop of plan, do, check and act; give how many steps are taken',
+  f:x=>{ const n=wh(x); return n&&n>=1&&n<=50?Q(4*n):null; },
+  w:x=>[['four steps are taken once for all the fixes',qa(x,Q(4))],['each fix is taken as one step',x],['the act step is left out',qm(x,Q(3))]],
+  ln:(x,p,r)=>'four steps a loop: '+qs(x)+' × 4 = '+r});
+sd('2·logic4.counts','2·logic4','factors, claims, fixes and tallies',()=>pick([3,4,5,6,8,10,12,19]));
+
+/* -- r02logic5.js -- */
+/* finding: each claim is run through the five questions, one argument from each */
+nl('2·logic5.finding',{cite:'the finding technique',mk:()=>({}),
+  say:(p,x,nm)=>'each of '+nm+' claims is run through the finding list, what it is, what it is like or unlike, what causes it, what surrounds it and who says so, with one argument from each question; give how many arguments are written',
+  f:x=>{ const n=wh(x); return n&&n>=1&&n<=60?Q(5*n):null; },
+  w:x=>[['the five questions are run once for all the claims',qa(x,Q(5))],['one argument is written for each claim',x],['one question is dropped from the list',qm(x,Q(4))]],
+  ln:(x,p,r)=>'five arguments a claim: '+qs(x)+' × 5 = '+r});
+/* arrangement: a case has six fixed parts */
+nl('2·logic5.parts',{cite:'the arrangement technique',mk:()=>({}),
+  say:(p,x,nm)=>'each of '+nm+' speeches is laid out as a case in its fixed parts, opening, facts, division, proof, answers and close; give how many parts are written in all',
+  f:x=>{ const n=wh(x); return n&&n>=1&&n<=60?Q(6*n):null; },
+  w:x=>[['the five parts of a letter of request are used',qm(x,Q(5))],['the six parts are counted once for all the speeches',qa(x,Q(6))],['each speech is taken as one part',x]],
+  ln:(x,p,r)=>'six parts a speech: '+qs(x)+' × 6 = '+r});
+/* mode: rewriting a passage into each of the other three modes */
+nl('2·logic5.modes',{cite:'the mode technique',mk:()=>({}),
+  say:(p,x,nm)=>'each of '+nm+' passages is rewritten in each of the other modes, keeping the content and changing the link; give how many rewritten passages there are',
+  f:x=>{ const n=wh(x); return n&&n>=2&&n<=60?Q(3*n):null; },
+  w:x=>[['all four modes are counted, the passage’s own too',qm(x,Q(4))],['three rewrites are counted once for all the passages',qa(x,Q(3))],['each passage is taken to need one rewrite',x]],
+  ln:(x,p,r)=>'the other three modes for each: '+qs(x)+' × 3 = '+r});
+/* pattern: a passage that turns at its middle, A B C B A */
+nl('2·logic5.mirror',{cite:'the pattern technique',mk:()=>({}),
+  say:(p,x,nm)=>'a passage mirrors round its middle: '+nm+' terms lead up to the turn, the turn is one term, and the terms then come back in reverse order; give how many places the whole pattern has',
+  f:x=>{ const n=wh(x); return n&&n>=2&&n<=12?Q(2*n+1):null; },
+  w:x=>[['the turn is left out, as in a plain mirror',qm(x,Q(2))],['the way back is left out',qa(x,Q(1))],['the turn is said twice, once on each side',qa(qm(x,Q(2)),Q(2))]],
+  ln:(x,p,r)=>'terms out, the turn, terms back: '+qs(x)+' + 1 + '+qs(x)+' = '+r});
+/* five-term: a lean is a pair of two different terms in order, so scene behind act is not act behind scene */
+nl('2·logic5.leans',{cite:'the five-term technique',mk:()=>({}),
+  say:(p,x,nm)=>'an account is read by a list of '+nm+' terms, and its lean is a pair of two different terms in order, the first behind the second; give how many leans there can be',
+  f:x=>{ const n=wh(x); return n&&n>=4&&n<=8?Q(n*(n-1)):null; },
+  w:x=>{ const n=wh(x); return n===null?[]:[['a term is paired with itself as well',Q(n*n)],['the order is ignored, so scene behind act is taken as act behind scene',Q(n*(n-1)/2)],['each term alone is taken as a lean',Q(n)]]; },
+  ln:(x,p,r)=>'first term, then a different second: '+qs(x)+' × ('+qs(x)+' − 1) = '+r});
+/* places: a memory walk can be walked backwards and every point is still in its place */
+nl('2·logic5.back',{cite:'the places technique',mk:()=>({k:pick([2,3,4,5])}),
+  say:(p,x,nm)=>'a memory walk has '+nm+' stops, one point at each; it is walked backwards from the last stop; give at which stop, counting along the backward walk, the point placed at stop '+p.k+' is met',
+  f:(x,p)=>{ const n=wh(x); return n&&n>p.k&&n<=30&&n!==2*p.k-1&&n!==2*p.k?Q(n-p.k+1):null; },
+  w:(x,p)=>[['the order is taken as unchanged by walking backwards',Q(p.k)],['the last stop is counted as nought',Q(x.p-p.k)],['every stop is taken to be walked through first',x]],
+  ln:(x,p,r)=>'from the back: '+qs(x)+' − '+p.k+' + 1 = '+r});
+sd('2·logic5.counts','2·logic5','claims, speeches, passages and stops',()=>pick([2,3,4,5,6,8]));
+
+/* -- r02logic6.js -- */
+/* reading: each thing in dispute is read three ways, by plain words, purpose and neighbours */
+nl('2·logic6.cells',{cite:'the reading technique',mk:()=>({}),
+  say:(p,x,nm)=>'a rule’s word is tested on '+nm+' things, and each is read by its plain words, by the rule’s purpose and by the words around it; give how many readings the table holds',
+  f:x=>{ const n=wh(x); return n&&n>=2&&n<=60?Q(3*n):null; },
+  w:x=>[['the three readings are counted once for all the things',qa(x,Q(3))],['each thing is given one reading',x],['the column naming the thing is counted as a fourth reading',qm(x,Q(4))]],
+  ln:(x,p,r)=>'three readings a thing: '+qs(x)+' × 3 = '+r});
+/* even-if: each doubt granted in a layer splits off one more case; n doubts make n + 1 cases */
+nl('2·logic6.layers',{cite:'the even-if technique',mk:()=>({}),
+  say:(p,x,nm)=>'a conclusion is defended in layers against '+nm+' doubts, each “even if” granting the last case’s doubt and showing the conclusion still follows; give how many cases the layers cover',
+  f:x=>{ const n=wh(x); return n&&n>=3&&n<=8?Q(n+1):null; },
+  w:x=>{ const n=wh(x); return n===null?[]:[['the first case, where no doubt is granted, is forgotten',Q(n)],['every mix of doubts is made a case of its own, though a doubt is raised only inside the last case granted',Q(Math.pow(2,n))],['each doubt is taken to add two cases',Q(2*n)]]; },
+  ln:(x,p,r)=>'the first case and one for each doubt granted: 1 + '+qs(x)+' = '+r});
+/* turn: two teams speak in turn, then one reply speech from each side */
+nl('2·logic6.speeches',{cite:'the turn technique',mk:()=>({}),
+  say:(p,x,nm)=>'two teams of '+nm+' speakers debate a motion, every speaker giving one speech in turn, and at the end one speaker from each side gives a short reply; give how many speeches are made',
+  f:x=>{ const n=wh(x); return n&&n>=3&&n<=12?Q(2*n+2):null; },
+  w:x=>[['the replies are left out',qm(x,Q(2))],['one team’s speeches are counted',qa(x,Q(2))],['only one reply is counted',qa(qm(x,Q(2)),Q(1))]],
+  ln:(x,p,r)=>'two teams and two replies: 2 × '+qs(x)+' + 2 = '+r});
+/* room-rule: a balloon game votes one speaker out a round until one is left */
+nl('2·logic6.rounds',{cite:'the room-rule technique',mk:()=>({}),
+  say:(p,x,nm)=>'a balloon game starts with '+nm+' speakers, and each round the hearers vote one out until one is left; give how many rounds are played',
+  f:x=>{ const n=wh(x); return n&&n>=3&&n<=30?Q(n-1):null; },
+  w:x=>[['the last speaker is given a round of their own',x],['the first round is missed',qsub(x,Q(2))],['a round is added to name the winner',qa(x,Q(1))]],
+  ln:(x,p,r)=>'one out a round until one is left: '+qs(x)+' − 1 = '+r});
+sd('2·logic6.counts','2·logic6','speakers, doubts and things',()=>pick([3,4,5,6,8]));
+
+/* -- r02nav.js -- */
+/* one-station: the table has a row for every trend, every height and every wind direction */
+nl('2·nav.rows',{cite:'the one-station technique',mk:()=>({}),
+  say:(p,x,nm)=>'a one-station table reads the pressure’s trend (rising, steady or falling), its height (high or low) and the wind, read as one of '+nm+' directions; give how many rows the full table has, one for every way of answering all three',
+  f:x=>{ const n=wh(x); return n&&n>=2&&n<=16?Q(6*n):null; },
+  w:x=>[['the three lists are added, not multiplied',qa(x,Q(5))],['the height is left out',qm(x,Q(3))],['one row is given to each wind direction',x]],
+  ln:(x,p,r)=>'3 trends × 2 heights × '+qs(x)+' winds = '+r});
+sd('2·nav.winds','2·nav','wind directions read',()=>pick([2,4,4,8,8]));
+
+/* -- r02rail.js -- */
+/* clashing-routes: every lever doubles the rows of a frame's table */
+nl('2·rail.rows',{cite:'the clashing-routes technique',mk:()=>({}),
+  say:(p,x,nm)=>'a signal frame has '+nm+' levers, each pulled or not; give how many rows a table of every way the levers can stand has',
+  f:x=>{ const n=wh(x); return n&&n>=3&&n<=8?Q(Math.pow(2,n)):null; },
+  w:x=>{ const n=wh(x); return n===null?[]:[['the doubling is started at two rows before the first lever',Q(Math.pow(2,n+1))],['each lever is taken as one row',Q(n)],['each lever is taken to add two rows, not to double them',Q(2*n)]]; },
+  ln:(x,p,r)=>{ const n=wh(x); return 'each lever doubles the rows: '+Array(n).fill('2').join(' × ')+' = '+r; }});
+/* clashing-routes: clashing turns about, so each clashing pair stands in the relation both ways round */
+nl('2·rail.pairs',{cite:'the clashing-routes technique',mk:()=>({}),
+  say:(p,x,nm)=>'a junction has '+nm+' clashing pairs of routes, each listed once; clashing turns about, so give how many ordered pairs the clash relation holds',
+  f:x=>{ const n=wh(x); return n&&n>=3&&n<=30?Q(2*n):null; },
+  w:x=>[['each pair is taken one way round only',x],['two pairs are added for the turning about, not one for each pair',qa(x,Q(2))],['every pair is matched with every pair',qm(x,x)]],
+  ln:(x,p,r)=>'each pair both ways round: '+qs(x)+' × 2 = '+r});
+/* token: trains from the staff's end in a row each get a ticket, but the last carries the staff */
+nl('2·rail.tickets',{cite:'the token technique',mk:()=>({}),
+  say:(p,x,nm)=>'a run of '+nm+' trains must go one after another from the end of a single line where the staff is, and none comes back between; give how many written tickets are handed out',
+  f:x=>{ const n=wh(x); return n&&n>=3&&n<=20?Q(n-1):null; },
+  w:x=>[['every train is given a ticket, and the staff stays behind',x],['a ticket is counted for the staff as well',qa(x,Q(1))],['only one ticket is taken to be written, since there is only one staff',Q(1)]],
+  ln:(x,p,r)=>'a ticket for each train but the last, which carries the staff: '+qs(x)+' − 1 = '+r});
+sd('2·rail.counts','2·rail','levers, clashing pairs and trains',()=>pick([3,4,5,6]));
+
+/* -- r02stat2.js -- */
+const W3_r02stat2=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)&&v>=0?Q(v):null):v; if(!q||q.q!==1||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* removal: taking one slice away stops every pie that holds it; the pies without it can still be finished */
+nl('2·stat2.drop',{cite:'the removal technique',mk:()=>({k:pick([1,2,3])}),
+  say:(p,x,nm)=>'an outcome has '+nm+' pies, sets of parts each enough for it, and one slice sits in '+p.k+' of them; take that slice away and give how many pies can still be finished',
+  f:(x,p)=>{ const n=wh(x); return n>0&&n>p.k&&n<=40?Q(n-p.k):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r02stat2(Q(n-p.k),[['the pies the slice stops are counted instead',p.k],['taking a slice away is taken to stop nothing',n],['taking a slice away is taken to stop every pie',0],['the slice is taken to stop one pie only',n-1]]); },
+  ln:(x,p,r)=>'pies left = '+qs(x)+' − '+p.k+' = '+r});
+/* table: cases with the same pattern share one row */
+nl('2·stat2.rows',{cite:'the table technique',mk:()=>({k:pick([1,2,3])}),
+  say:(p,x,nm)=>'the count of cases coded present or absent on each condition is '+nm+', and '+p.k+' of them '+(p.k===1?'repeats':'repeat')+' the pattern of a case already in the table; give how many rows the cases fill',
+  f:(x,p)=>{ const n=wh(x); return n>0&&n>p.k+1&&n<=60?Q(n-p.k):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r02stat2(Q(n-p.k),[['each case is given a row of its own',n],['only the repeated cases are counted',p.k],['the repeated cases are counted twice',n+p.k],['the first case of each shared pattern is dropped too',n-2*p.k]]); },
+  ln:(x,p,r)=>'rows = '+qs(x)+' − '+p.k+' = '+r});
+/* shrink: two rows that differ in one condition only join into one row without that condition */
+nl('2·stat2.join',{cite:'the shrink technique',mk:()=>({}),
+  say:(p,x,nm)=>'two rows of the outcome’s or each settle '+nm+' conditions and differ in one of them only; join them and give how many conditions the joined row still settles',
+  f:x=>{ const n=wh(x); return n>0&&n>=2&&n<=20?Q(n-1):null; },
+  w:x=>{ const n=wh(x); return W3_r02stat2(Q(n-1),[['the condition they differ in is kept',n],['a condition is dropped from each row',n-2],['the conditions of both rows are counted',2*n],['the joined row is taken to settle one condition only',1]]); },
+  ln:(x,p,r)=>'joined row: '+qs(x)+' − 1 = '+r+' conditions'});
+/* gap: a row with no case decides nothing */
+nl('2·stat2.empty',{cite:'the gap technique',mk:()=>({k:pick([2,3,4,5,6,7])}),
+  say:(p,x,nm)=>'a table over the conditions has '+nm+' rows, and the cases fill '+p.k+' of them; give how many rows have no case, rows that decide nothing',
+  f:(x,p)=>{ const n=wh(x); return n>0&&n>p.k&&n<=64?Q(n-p.k):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r02stat2(Q(n-p.k),[['the rows with cases are counted',p.k],['every row is taken to have no case',n],['a row with no case is counted as a yes, so none is left',0],['the rows are added, not taken away',n+p.k]]); },
+  ln:(x,p,r)=>'rows with no case = '+qs(x)+' − '+p.k+' = '+r});
+sd('2·stat2.counts','2·stat2','counts of pies, cases and rows',()=>pick([3,4,5,6,7,8,8,9,10,12]));
+
+/* -- r03logic.js -- */
+const W3_r03logic=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)&&v>=0?Q(v):null):v; if(!q||q.q!==1||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* strike-worlds: an announcement strikes the worlds where it is false, and “I do not know” strikes the worlds where the speaker would have known */
+nl('3·logic.strike',{cite:'the strike-worlds technique',mk:()=>({k:pick([1,2,3]),dk:pick([0,1])}),
+  say:(p,x,nm)=>p.dk?'of '+nm+' worlds still standing, a speaker would have known the answer in '+p.k+' of them; the speaker says “I do not know”: give how many worlds are left'
+    :'a person cannot tell apart '+nm+' worlds, and an announcement is false in '+p.k+' of them; give how many worlds are left once it is made',
+  f:(x,p)=>{ const n=wh(x); return n>0&&n>p.k&&n<=40?Q(n-p.k):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r03logic(Q(n-p.k),[p.dk?['“I do not know” is taken to tell nothing',n]:['the announcement is taken to strike nothing',n],['the struck worlds are counted instead',p.k],['the struck worlds are added on',n+p.k],['only one world is taken to be left',1]]); },
+  ln:(x,p,r)=>'worlds left = '+qs(x)+' − '+p.k+' = '+r});
+/* leaning-check: striking day by day back from the last, each strike leans on every strike after it */
+nl('3·logic.lean',{cite:'the leaning-check technique',mk:()=>({}),
+  say:(p,x,nm)=>'a day-by-day striking runs back from the last of '+nm+' days, each strike leaning on the strikes of the days after it; give how many other strikes the strike of the first day leans on',
+  f:x=>{ const n=wh(x); return n>0&&n>=3&&n<=30?Q(n-1):null; },
+  w:x=>{ const n=wh(x); return W3_r03logic(Q(n-1),[['the strike is counted as leaning on itself',n],['only the strike of the next day is counted',1],['the strike is taken to lean on the promise alone',0]]); },
+  ln:(x,p,r)=>'strikes of the later days = '+qs(x)+' − 1 = '+r});
+/* least-change: to take out a belief, strike it and one of the beliefs it is worked out from, then add the fact */
+nl('3·logic.least',{cite:'the least-change technique',mk:()=>({}),
+  say:(p,x,nm)=>'a set of '+nm+' beliefs works out S from F and “if F then S”; a new fact denies S, and the least change strikes S and the if, keeps F, and adds the fact: give how many beliefs are held after',
+  f:x=>{ const n=wh(x); return n>0&&n>=3&&n<=40?Q(n-1):null; },
+  w:x=>{ const n=wh(x); return W3_r03logic(Q(n-1),[['only S is struck before the fact is added',n],['the fact is never added',n-2],['the fact is added and nothing is struck',n+1],['S, F and the if are all struck',n-2]]); },
+  ln:(x,p,r)=>qs(x)+' − 2 struck + 1 added = '+r});
+/* test-and-answer: the test strikes the words that do not fit, and the answer is known when one is left */
+nl('3·logic.test',{cite:'the test-and-answer technique',mk:()=>({}),
+  say:(p,x,nm)=>'the count of words that fit the squares of a crossword gap is '+nm+', and the test, the crossing letters, leaves exactly one; give how many words the test struck',
+  f:x=>{ const n=wh(x); return n>0&&n>=3&&n<=60?Q(n-1):null; },
+  w:x=>{ const n=wh(x); return W3_r03logic(Q(n-1),[['the word left is counted as struck too',n],['the word left is given, not the words struck',1],['the word left is taken off twice',n-2]]); },
+  ln:(x,p,r)=>'words struck = '+qs(x)+' − 1 = '+r});
+sd('3·logic.counts','3·logic','counts of worlds, days and beliefs',()=>pick([3,4,4,5,6,7,8,10,12]));
+
+/* -- r04bio2.js -- */
+const W3_r04bio2=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)&&v>=0?Q(v):null):v; if(!q||q.q!==1||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* two-colour: a stain splits the possible names into two piles that add to the whole list */
+nl('4·bio2.piles',{cite:'the two-colour technique',mk:()=>({k:pick([1,2,3,4,5])}),
+  say:(p,x,nm)=>'a two-colour stain splits '+nm+' possible names into two piles, and '+p.k+' of them stain purple; give how many stain pink',
+  f:(x,p)=>{ const n=wh(x); return n>0&&n>p.k&&n<=60?Q(n-p.k):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r04bio2(Q(n-p.k),[['the purple pile is given',p.k],['the stain is taken to name nothing, so every name is left',n],['the piles are added, not taken away',n+p.k],['a name is taken to need both colours, so none is pink',0]]); },
+  ln:(x,p,r)=>'pink = '+qs(x)+' − '+p.k+' = '+r});
+/* ring-key: a three-way first question and k yes-or-no questions on every branch tell apart at most 3 · 2ᵏ names */
+nl('4·bio2.key',{cite:'the ring-key technique',mk:()=>({}),
+  say:(p,x,nm)=>'a key asks a three-way first question, from the ring, then '+nm+' yes-or-no questions on every branch; give the most names it can tell apart',
+  f:x=>{ const k=wh(x); return k>0&&k>=1&&k<=6?Q(3*Math.pow(2,k)):null; },
+  w:x=>{ const k=wh(x); return W3_r04bio2(Q(3*Math.pow(2,k)),[['the first question is taken as yes-or-no',Math.pow(2,k+1)],['the three answers are added, not multiplied',3+Math.pow(2,k)],['the power is taken as times',3*2*k],['the first question is left out',Math.pow(2,k)]]); },
+  ln:(x,p,r)=>'3 × 2 to the power '+qs(x)+' = '+r});
+/* profile-number: yes-or-no results in threes, each three one digit in eights */
+nl('4·bio2.digits',{cite:'the profile-number technique',mk:()=>({}),
+  say:(p,x,nm)=>'a strip of '+nm+' yes-or-no tests is read in threes, each three worth 1, 2 and 4 and added to one digit; give how many digits the profile number has',
+  f:x=>{ const n=wh(x); return n>0&&n%3===0&&n<=90?Q(n/3):null; },
+  w:x=>{ const n=wh(x); return W3_r04bio2(Q(n/3),[['each test is taken as a digit',n],['each three is taken to give three digits',3*n],['the tests are read in pairs',n%2===0?n/2:null],['the eight patterns of each three are counted',8*n/3]]); },
+  ln:(x,p,r)=>qs(x)+' ÷ 3 = '+r+' digits'});
+sd('4·bio2.counts','4·bio2','counts of names, tests and questions',()=>pick([2,3,4,6,8,9,12,15,21]));
+/* -- r04bio3.js -- */
+const W3_r04bio3=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)&&v>=0?Q(v):null):v; if(!q||q.q!==1||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* flow: a flash h times as tall as one letter gives is a run of h letters */
+nl('4·bio3.flow',{cite:'the flow technique',mk:()=>({k:pick([2,3,4,5]),L:pick(['T','A','C','G'])}),
+  say:(p,x,nm)=>'a read built flow by flow is '+nm+' letters long so far, and the next flow, of '+p.L+', shows a flash '+p.k+' times as tall as one letter gives; give the read’s length after that flow',
+  f:(x,p)=>{ const n=wh(x); return n>0&&n<=900?Q(n+p.k):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r04bio3(Q(n+p.k),[['the flash is read as one letter, whatever its height',n+1],['the height is taken as the length of the whole read',p.k],['the height multiplies the read',n*p.k],['a tall flash is taken as a fault and dropped',n]]); },
+  ln:(x,p,r)=>qs(x)+' + '+p.k+' letters of '+p.L+' = '+r});
+/* two-base: one colour for each pair of neighbouring letters */
+nl('4·bio3.colours',{cite:'the two-base technique',mk:()=>({}),
+  say:(p,x,nm)=>'a strand of '+nm+' letters is reported as one colour for each pair of neighbouring letters; give how many colours the machine reports',
+  f:x=>{ const n=wh(x); return n>0&&n>=3&&n<=999?Q(n-1):null; },
+  w:x=>{ const n=wh(x); return W3_r04bio3(Q(n-1),[['one colour is given for each letter',n],['each letter is counted in two pairs, the end letters too',2*n],['the two end letters are both left out',n-2]]); },
+  ln:(x,p,r)=>'pairs of neighbours = '+qs(x)+' − 1 = '+r});
+/* set-code: a coded string stands for the product of its sets’ sizes in plain strings */
+nl('4·bio3.code',{cite:'the set-code technique',mk:()=>pick([{c:'R',set:'A or G',s:2},{c:'Y',set:'C or T',s:2},{c:'S',set:'C or G',s:2},{c:'B',set:'not A',s:3},{c:'D',set:'not C',s:3},{c:'N',set:'any letter',s:4}]),
+  say:(p,x,nm)=>'a coded string stands for '+nm+' plain strings; one more place is added to it, written '+p.c+' ('+p.set+'); give how many plain strings it now stands for',
+  f:(x,p)=>{ const n=wh(x); return n>0&&n*p.s<=999?Q(n*p.s):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r04bio3(Q(n*p.s),[['the set’s size is added, not multiplied',n+p.s],['the code letter is taken as one plain letter',n],p.s===4?['N is taken as two letters',2*n]:['the code letter is taken as any letter',4*n],['the code letter is counted as one more string',n+1]]); },
+  ln:(x,p,r)=>qs(x)+' × '+p.s+' = '+r});
+/* overlap: each window of three moves on by one letter, so the strand is the first window and one letter for each later window */
+nl('4·bio3.windows',{cite:'the overlap technique',mk:()=>({}),
+  say:(p,x,nm)=>'a strand pulled through a pore is read as '+nm+' windows of three letters, each the one before moved on by a letter; give the strand’s length',
+  f:x=>{ const n=wh(x); return n>0&&n>=2&&n<=900?Q(n+2):null; },
+  w:x=>{ const n=wh(x); return W3_r04bio3(Q(n+2),[['each window is read as three new letters',3*n],['one letter is taken for each window, the first window’s other two forgotten',n],['the first window’s three letters are added to one for every window',n+3]]); },
+  ln:(x,p,r)=>'first window and one letter for each later window: 3 + ('+qs(x)+' − 1) = '+r});
+/* letter-change: after the treatment, the reads showing C at a C place count as marked */
+nl('4·bio3.marked',{cite:'the letter-change technique',mk:()=>({k:pick([2,3,4,5,6,8])}),
+  say:(p,x,nm)=>'after the treatment that turns every unmarked C into T, the count of reads covering one C place is '+nm+', and '+p.k+' of them show T; give how many reads count as marked',
+  f:(x,p)=>{ const n=wh(x); return n>0&&n>p.k&&n<=999&&n!==2*p.k?Q(n-p.k):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r04bio3(Q(n-p.k),[['the reads showing T are counted as marked',p.k],['every read is counted as marked',n],['the T reads are added on, not taken away',n+p.k]]); },
+  ln:(x,p,r)=>'reads showing C = '+qs(x)+' − '+p.k+' = '+r});
+/* letter-change: the CG count expected if neighbours were unrelated is C times G, divided by the length */
+nl('4·bio3.cg',{cite:'the letter-change technique',mk:()=>pick([{g:200,L:1000},{g:100,L:500},{g:300,L:600},{g:250,L:1000},{g:50,L:100},{g:60,L:120},{g:20,L:100}]),
+  say:(p,x,nm)=>'a stretch of '+p.L+' letters holds '+nm+' C letters and '+p.g+' G letters; if neighbours were unrelated, give the CG count expected, C times G divided by the length',
+  f:(x,p)=>{ const n=wh(x); return n>0&&n<=p.L&&(n*p.g)%p.L===0?Q(n*p.g/p.L):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r04bio3(Q(n*p.g/p.L),[['the product is not divided by the length',n*p.g],['the C and G counts are added',n+p.g],['every C is taken to be followed by a G',n],['the G count is given',p.g]]); },
+  ln:(x,p,r)=>qs(x)+' × '+p.g+' ÷ '+p.L+' = '+r});
+sd('4·bio3.counts','4·bio3','counts of letters, reads and strings',()=>pick([6,8,10,12,20,20,50,100,200]));
+/* -- r04bio4.js -- */
+const W3_r04bio4=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)&&v>=0?Q(v):null):v; if(!q||q.q!==1||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* site-count: s cuts leave s + 1 pieces of a line and s pieces of a ring */
+nl('4·bio4.pieces',{cite:'the site-count technique',mk:()=>({ring:pick([0,1])}),
+  say:(p,x,nm)=>(p.ring?'a ring':'a line')+' of DNA is cut at '+nm+' sites; give how many pieces it leaves',
+  f:(x,p)=>{ const n=wh(x); return n>0&&n<=200?Q(p.ring?n:n+1):null; },
+  w:(x,p)=>{ const n=wh(x), r=p.ring?n:n+1; return W3_r04bio4(Q(r),[p.ring?['the ring is cut as if it were a line',n+1]:['the line is cut as if it were a ring',n],['one piece fewer than cuts is counted',n-1],['each cut is taken to make two pieces',2*n],['two more pieces than cuts are counted',n+2]]); },
+  ln:(x,p,r)=>p.ring?'a ring: pieces = cuts = '+r:'a line: pieces = '+qs(x)+' + 1 = '+r});
+/* site-count: a site that is its own reverse complement is fixed by its first half, so 4ᵐ of them have length 2m */
+nl('4·bio4.selfpair',{cite:'the site-count technique',mk:()=>({}),
+  say:(p,x,nm)=>'give how many sites of '+nm+' letters read the same as their own reverse complement, the first half fixing the rest',
+  f:x=>{ const n=wh(x); return n>0&&n%2===0&&n>=2&&n<=8?Q(Math.pow(4,n/2)):null; },
+  w:x=>{ const n=wh(x), r=Math.pow(4,n/2); return W3_r04bio4(Q(r),[['every letter is taken as free',Math.pow(4,n)],['the power is taken as times',4*(n/2)],['one letter too many is taken as free',Math.pow(4,n/2+1)],['one letter too few is taken as free',Math.pow(4,n/2-1)],['the four letters are added for each place',4*n]]); },
+  ln:(x,p,r)=>'first half of '+qs(x)+' letters is free: 4 to the power '+(wh(x)/2)+' = '+r});
+/* open-frame: three frames on each strand, six in all */
+nl('4·bio4.frames',{cite:'the open-frame technique',mk:()=>({}),
+  say:(p,x,nm)=>'a gene hunt reads each of '+nm+' stretches of DNA in every frame, three on each strand; give how many frames it reads in all',
+  f:x=>{ const n=wh(x); return n>0&&n<=150?Q(6*n):null; },
+  w:x=>{ const n=wh(x); return W3_r04bio4(Q(6*n),[['only one strand is read',3*n],['one frame is read on each strand',2*n],['six frames are added, not taken for each stretch',n+6]]); },
+  ln:(x,p,r)=>qs(x)+' × 6 = '+r});
+/* ring-code: each P beside P allows two choices, so j such pairs read 2ʲ strings */
+nl('4·bio4.strings',{cite:'the ring-code technique',mk:()=>({}),
+  say:(p,x,nm)=>'a groove molecule has '+nm+' ring pairs of P beside P, each reading A paired with T or T with A; give how many strings it reads',
+  f:x=>{ const n=wh(x); return n>0&&n>=1&&n<=9?Q(Math.pow(2,n)):null; },
+  w:x=>{ const n=wh(x); return W3_r04bio4(Q(Math.pow(2,n)),[['the two choices are taken as times, not a power',2*n],['each pair is taken to read any of the four letters',Math.pow(4,n)],['one more string is counted for each pair',n+1],['each pair is taken to read one string',1]]); },
+  ln:(x,p,r)=>'2 to the power '+qs(x)+' = '+r});
+/* free-a-codon: a meaning keeps at least one codon, so one with c codons can spare c − 1 */
+nl('4·bio4.free',{cite:'the free-a-codon technique',mk:()=>({}),
+  say:(p,x,nm)=>'a meaning has '+nm+' codons in the table; give the most of them that can be freed for new meanings, every meaning still reached',
+  f:x=>{ const n=wh(x); return n>0&&n>=1&&n<=6?Q(n-1):null; },
+  w:x=>{ const n=wh(x); return W3_r04bio4(Q(n-1),[['every one of its codons is taken as free',n],['only one codon is taken ever to be freed',1],['a meaning is taken to need two codons left',n-2],['no codon is taken as free while it is in use',0]]); },
+  ln:(x,p,r)=>qs(x)+' − 1 kept = '+r});
+/* free-a-codon, the size of a code: an alphabet of a letters and codons of n make aⁿ spellings */
+nl('4·bio4.spell',{cite:'the free-a-codon technique',mk:()=>({n:pick([2,3,4])}),
+  say:(p,x,nm)=>'a code has '+nm+' letters and spells codons of '+p.n+' letters; give how many spellings it has',
+  f:(x,p)=>{ const a=wh(x); return a>0&&a>=2&&a<=8&&Math.pow(a,p.n)<=999?Q(Math.pow(a,p.n)):null; },
+  w:(x,p)=>{ const a=wh(x); return W3_r04bio4(Q(Math.pow(a,p.n)),[['the power is turned round',Math.pow(p.n,a)],['the power is taken as times',a*p.n],['one place too few is counted',Math.pow(a,p.n-1)],['the letters and the places are added',a+p.n]]); },
+  ln:(x,p,r)=>qs(x)+' to the power '+p.n+' = '+r});
+/* change-class: kinds of change, named from the C or T side, times 4 letters before and 4 after */
+nl('4·bio4.classes',{cite:'the change-class technique',mk:()=>({}),
+  say:(p,x,nm)=>'single-letter changes, each named from the side where the old letter is C or T, come in '+nm+' kinds; each kind is sorted again by the letter before and the letter after, from four each: give the classes',
+  f:x=>{ const n=wh(x); return n>0&&n<=12?Q(16*n):null; },
+  w:x=>{ const n=wh(x); return W3_r04bio4(Q(16*n),[['a change and its paired change are counted apart',32*n],['only one neighbour is counted',4*n],['the neighbours are added, not multiplied',n+8],['the two neighbours are taken as 4 + 4 choices',8*n]]); },
+  ln:(x,p,r)=>qs(x)+' × 4 × 4 = '+r});
+sd('4·bio4.counts','4·bio4','counts of cuts, letters and kinds',()=>pick([2,3,4,5,6,6,8]));
+/* -- r04comp2.js -- */
+const W3_r04comp2=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)&&v>=0?Q(v):null):v; if(!q||q.q!==1||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* mixed-places: cylinder, head and sector number to one block count, sectors numbered from 1 */
+nl('4·comp2.block',{cite:'the mixed-places technique',mk:()=>{ const H=pick([2,4]), S=pick([8,9,10]); return {H,S,h:rint(0,H-1),s:rint(1,S)}; },
+  say:(p,x,nm)=>'a small disk with '+p.H+' heads and '+p.S+' sectors to a ring names a sector by cylinder '+nm+', head '+p.h+' and sector number '+p.s+', the sectors numbered from 1; give its block count',
+  f:(x,p)=>{ const c=wh(x); if(c===null||c<0) return null; const b=(c*p.H+p.h)*p.S+p.s-1; return b<=999?Q(b):null; },
+  w:(x,p)=>{ const c=wh(x), r=(c*p.H+p.h)*p.S+p.s-1; return W3_r04comp2(Q(r),[['the sector number is used, not its place one less',(c*p.H+p.h)*p.S+p.s],['the cylinder and head are swapped',(p.h*p.H+c)*p.S+p.s-1],['the head place is taken as worth one block',c*p.H*p.S+p.h+p.s-1],['the cylinder place is taken as worth one ring',(c+p.h)*p.S+p.s-1]]); },
+  ln:(x,p,r)=>'('+qs(x)+' · '+p.H+' + '+p.h+') · '+p.S+' + '+(p.s-1)+' = '+r});
+/* permission: a mask clears every bit where it has a 1, digit by digit in eights */
+nl('4·comp2.mask',{cite:'the permission technique',mk:()=>({m:pick([1,2,3,5,6,7])}),
+  say:(p,x,nm)=>'a permission digit in eights is '+nm+', read 4, write 2, run 1, and the mask digit is '+p.m+'; the mask clears every bit where it has a 1: give the digit left',
+  f:(x,p)=>{ const d=wh(x); return d!==null&&d>=0&&d<=7?Q(d&~p.m&7):null; },
+  w:(x,p)=>{ const d=wh(x); return W3_r04comp2(Q(d&~p.m&7),[['the mask is taken away, not cleared bit by bit',d-p.m],['the mask’s bits are set, not cleared',d|p.m],['only the masked bits are kept',d&p.m],['the digit is left as it was',d]]); },
+  ln:(x,p,r)=>qs(x)+' with the bits of '+p.m+' cleared = '+r});
+/* short-and-long: n values, 2ᵏ ≤ n < 2ᵏ⁺¹, u = 2ᵏ⁺¹ − n of them k bits and the rest k + 1 */
+nl('4·comp2.code',{cite:'the short-and-long technique',mk:()=>({}),
+  say:(p,x,nm)=>'a short-and-long code is made for '+nm+' values, a count that is not a power of two; give the bits it takes to write each value once',
+  f:x=>{ const n=wh(x); if(!(n>0)||n<3||n>60||(n&(n-1))===0) return null; let k=0; while(Math.pow(2,k+1)<=n) k++; const u=Math.pow(2,k+1)-n; return Q(u*k+(n-u)*(k+1)); },
+  w:x=>{ const n=wh(x); let k=0; while(Math.pow(2,k+1)<=n) k++; const u=Math.pow(2,k+1)-n; return W3_r04comp2(Q(u*k+(n-u)*(k+1)),[['every value is given the longer code',n*(k+1)],['every value is given the shorter code',n*k],['the short codes go to the wrong number of values',(n-u)*k+u*(k+1)]]); },
+  ln:(x,p,r)=>{ const n=wh(x); let k=0; while(Math.pow(2,k+1)<=n) k++; const u=Math.pow(2,k+1)-n; return 'k = '+k+', u = '+Math.pow(2,k+1)+' − '+n+' = '+u+': '+u+' · '+k+' + '+(n-u)+' · '+(k+1)+' = '+r; }});
+/* rightmost-one: night i uses the tape whose number is the place of the rightmost 1 of i, tape 4 taking every higher place */
+nl('4·comp2.tape',{cite:'the rightmost-one technique',mk:()=>({}),
+  say:(p,x,nm)=>'five tapes are numbered 0 to 4, and on night '+nm+' the tape used is the place of the rightmost 1 of the night’s number in twos, tape 4 taking every higher place; give the tape',
+  f:x=>{ const n=wh(x); if(!(n>0)||n>999) return null; let j=0; while(((n>>j)&1)===0) j++; return Q(Math.min(j,4)); },
+  w:x=>{ const n=wh(x); let j=0; while(((n>>j)&1)===0) j++; let l=0; while(Math.pow(2,l+1)<=n) l++; return W3_r04comp2(Q(Math.min(j,4)),[['the leftmost 1 is read',Math.min(l,4)],['places are counted from 1',Math.min(j,4)+1],['the nights are shared among the five tapes in turn',n%5],['tape 4 is not given the higher places',j<=9?j:null]]); },
+  ln:(x,p,r)=>{ const n=wh(x); return qs(x)+' in twos is '+n.toString(2)+': rightmost 1 at place '+r; }});
+/* restore: n since-full copies hold 1 + 2 + … + n days of changes, half of n · (n + 1) */
+nl('4·comp2.full',{cite:'the restore technique',mk:()=>({}),
+  say:(p,x,nm)=>'after a full copy come '+nm+' nightly since-full copies, one day’s changes filling one tape’s worth; give how many days of changes the since-full copies hold together',
+  f:x=>{ const n=wh(x); return n>0&&n>=2&&n<=40?Q(n*(n+1)/2):null; },
+  w:x=>{ const n=wh(x); return W3_r04comp2(Q(n*(n+1)/2),[['the doubled sum is not halved',n*(n+1)],['each copy is taken to hold one day, as a since-last copy does',n],['each copy is taken to hold all n days',n*n]]); },
+  ln:(x,p,r)=>'1 + 2 + … + '+qs(x)+' = '+qs(x)+' · '+(wh(x)+1)+' ÷ 2 = '+r});
+/* restore: from since-last copies, the full copy and every one of them */
+nl('4·comp2.restore',{cite:'the restore technique',mk:()=>({}),
+  say:(p,x,nm)=>'after a full copy come '+nm+' nightly since-last copies, and then the computer fails; give how many copies the restore needs',
+  f:x=>{ const n=wh(x); return n>0&&n>=3&&n<=60?Q(n+1):null; },
+  w:x=>{ const n=wh(x); return W3_r04comp2(Q(n+1),[['the since-full rule is used: the full copy and the last',2],['the full copy is forgotten',n],['only the last copy is taken',1]]); },
+  ln:(x,p,r)=>'the full copy and all '+qs(x)+' = '+r});
+sd('4·comp2.counts','4·comp2','counts of nights, values and digits',()=>pick([pick([0,1,2,3,4,5,6,7]),pick([5,6,7,12,20,40,44,46,47,48]),pick([3,5,6,10])]));
 /* -- r04comp5.js -- */
 /* control: the code Ctrl sends with a drawn character is that character's code with the 64s bit cleared */
 nl('4·comp5.ctrl',{cite:'the control technique',mk:()=>({}),
