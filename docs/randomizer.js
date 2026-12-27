@@ -30628,6 +30628,939 @@ T('5·chme18.lithium','5·chme18','tonnes','kilograms','the brine technique',
   ()=>'that is the brine pumped from under a salt flat, 15 parts of lithium in every 10,000 by mass, and a tonne is 1000 kilograms; the ponds lose about half the lithium in salts that drop out with the others: find the lithium kept, in kilograms',
   (p,x)=>qm(x,Q(3,4)),
   (p,x)=>V_r05chme18(qm(x,Q(3,4)),[[qm(x,Q(3,2)),'the half lost in salts is forgotten'],[qm(x,Q(15,2)),'15 in every 10,000 is read as 15 in every 1000'],[qm(x,Q(3,8)),'the half is taken off twice'],[qm(x,Q(15)),'the tonnes are taken as 10,000 kilograms and the half forgotten']]));
+/* -- r05chme19.js -- */
+const V_r05chme19=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.p>99999||v.q>999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* charge: kilograms of hydrogen to moles of electrons, 500 moles of H₂ a kilogram and two electrons each */
+T('5·chme19.electrons','5·chme19','kilograms','moles of electrons','the charge technique',
+  q=>q.v.p>0&&qf(q.v)<=60&&nice(qm(q.v,Q(1000)))?{}:null,
+  ()=>'that is the hydrogen an electrolyser makes; hydrogen is 2 grams a mole and each H₂ molecule takes two electrons from the current, whatever the cell: find the charge it takes, in moles of electrons',
+  (p,x)=>qm(x,Q(1000)),
+  (p,x)=>V_r05chme19(qm(x,Q(1000)),[[qm(x,Q(500)),'one electron is counted for each molecule, not two'],[qm(x,Q(2000)),'the grams are multiplied by the 2 grams a mole, not divided'],[qm(x,Q(4000)),'the two electrons are counted for each atom, not each molecule']]));
+/* charge: kilograms of hydrogen to kilograms of water used or oxygen given, 9 and 8 to each kilogram */
+T('5·chme19.water','5·chme19','kilograms','kilograms','the charge technique',
+  q=>{ if(!(q.v.p>0)||qf(q.v)>6000) return null; const m=pk([['pure water it uses',9],['oxygen it gives off',8]]); return nice(qm(q.v,Q(m[1])))?{s:m[0],k:m[1]}:null; },
+  p=>'that is the hydrogen an electrolyser makes by 2 H₂O → 2 H₂ + O₂, with hydrogen 2 grams a mole, water 18 and oxygen 32: find the '+p.s+', in kilograms',
+  (p,x)=>qm(x,Q(p.k)),
+  (p,x)=>V_r05chme19(qm(x,Q(p.k)),p.k===9?[[qm(x,Q(8)),'the oxygen is given, not the water'],[qm(x,Q(18)),'a mole of water is taken for each gram of hydrogen, not each 2 grams'],[qd(x,Q(9)),'the hydrogen is divided by 9, not multiplied']]
+    :[[qm(x,Q(9)),'the water is given, not the oxygen'],[qm(x,Q(16)),'one mole of oxygen is taken for each mole of hydrogen, not a half'],[qd(x,Q(8)),'the hydrogen is divided by 8, not multiplied']]));
+/* voltage: the volts across a stack of n cells in a row to the kilowatt-hours one kilogram of hydrogen takes, 26.8 kAh times a cell's volts */
+T('5·chme19.energy','5·chme19','volts','kilowatt-hours','the voltage technique',
+  q=>{ const x=q.v; if(!(x.p>0)) return null; const n=pk([5,6,7,8,9,10,11,12].map(k=>qd(x,Q(k,4))).filter(n=>n.q===1&&n.p>=2&&n.p<=1000).map(n=>n.p)); return n?{n}:null; },
+  p=>'that is the voltage across an electrolyser stack of '+p.n+' cells in a row, shared equally among them; every kilogram of hydrogen takes the same 26.8 kilo-ampere-hours of charge, and the energy in kilowatt-hours is kilo-ampere-hours times a cell’s volts: find the electricity one kilogram takes, in kilowatt-hours',
+  (p,x)=>qm(qd(x,Q(p.n)),Q(134,5)),
+  (p,x)=>V_r05chme19(qm(qd(x,Q(p.n)),Q(134,5)),[[qm(x,Q(134,5)),'the whole stack’s voltage is used, not one cell’s'],[qm(qd(x,Q(p.n)),Q(67,5)),'the charge is halved for the two atoms of the molecule'],[qd(Q(134,5),qd(x,Q(p.n))),'the charge is divided by the voltage, not multiplied'],[qm(Q(37,25),Q(134,5)),'the break-even 1.48 volts is used, as if extra volts cost nothing']]));
+/* cell-choice: kilograms of hydrogen to kilowatt-hours, by the electricity a kilogram takes in the plant chosen */
+T('5·chme19.plant','5·chme19','kilograms','kilowatt-hours','the cell-choice technique',
+  q=>{ if(!(q.v.p>0)) return null; const m=pk([['a whole plant of lye or membrane cells, counting its pumps, cooling, dryers and compressor, using about 50',50],['a whole plant using about 55',55],['a ceramic cell fed steam and spare heat, using about 35',35]].filter(m=>nice(qm(q.v,Q(m[1])))&&qf(q.v)*m[1]<=60000)); return m?{s:m[0],k:m[1]}:null; },
+  p=>'that is the hydrogen made by '+p.s+' kilowatt-hours of electricity for each kilogram: find the electricity it takes, in kilowatt-hours',
+  (p,x)=>qm(x,Q(p.k)),
+  (p,x)=>V_r05chme19(qm(x,Q(p.k)),[[qd(x,Q(p.k)),'the hydrogen is divided by the kilowatt-hours a kilogram, not multiplied'],[qm(x,Q(p.k===35?50:35)),p.k===35?'the electricity of a cell with no heat brought in is used':'the ceramic cell’s figure is used, though no heat is brought in'],[qm(x,p.k===35?Q(33):Q(197,5)),p.k===35?'the 1.23 volt floor’s 33 kWh is used':'only the heat the hydrogen gives back, about 39.4 kWh, is counted']]));
+/* turning: kilograms of liquid made from unturned gas to the kilojoules of heat its turning gives off, about 525 a kilogram */
+T('5·chme19.turn','5·chme19','kilograms','kilojoules of heat','the turning technique',
+  q=>q.v.p>0&&qf(q.v)<=100&&nice(qm(q.v,Q(525)))?{}:null,
+  ()=>'that is liquid hydrogen made straight from room-temperature gas with none of its molecules turned; turning the mix fully to the low form gives off about 525 kilojoules a kilogram, and boiling the liquid takes about 446: find the heat the turning gives off inside the tank, in kilojoules',
+  (p,x)=>qm(x,Q(525)),
+  (p,x)=>V_r05chme19(qm(x,Q(525)),[[qm(x,Q(446)),'the heat to boil the liquid is used, not the turning heat'],[qm(x,Q(79)),'the boiling heat is taken off the turning heat'],[qd(x,Q(525)),'the liquid is divided by the turning heat, not multiplied']]));
+/* -- r05chme2.js -- */
+const V_r05chme2=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.p>99999||v.q>999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* cost-per-tonne: tonnes of flake to dollars of variable cost, 436 a tonne */
+T('5·chme2.variable','5·chme2','tonnes','dollars','the cost-per-tonne technique',
+  q=>q.v.p>0&&qf(q.v)<=130&&nice(qm(q.v,Q(436)))?{}:null,
+  ()=>'that is caustic soda flake a plant makes; each tonne takes 2 tonnes of half-strength solution at 180 dollars a tonne, 1.2 tonnes of steam at 25, 3 gigajoules of gas at 8, 100 kilowatt-hours at 0.1 and 40 bags at 0.3: find the variable cost, in dollars',
+  (p,x)=>qm(x,Q(436)),
+  (p,x)=>V_r05chme2(qm(x,Q(436)),[[qm(x,Q(360)),'the cost is taken from the raw material only'],[qm(x,Q(600)),'the selling price is used, not the cost'],[qm(x,Q(536)),'the fixed share at full output is counted in the variable cost']]));
+/* cost-per-tonne: tonnes made in a year to the cost of a tonne, 436 + two million ÷ tonnes */
+T('5·chme2.fixed','5·chme2','tonnes','dollars','the cost-per-tonne technique',
+  (q,c)=>{ const x=q.v; if(!(x.p>0)||qf(x)<50||qf(x)>99999) return null; const r=qa(Q(436),qd(Q(2000000),x)); return nice(r)?{}:null; },
+  ()=>'that is the flake a plant makes in a year; each tonne’s variable cost is 436 dollars and the year’s fixed costs, wages, upkeep, insurance and the yearly share of building it, are two million dollars, whatever is made: find the cost of a tonne, in dollars',
+  (p,x)=>qa(Q(436),qd(Q(2000000),x)),
+  (p,x)=>V_r05chme2(qa(Q(436),qd(Q(2000000),x)),[[Q(436),'the fixed costs are left out'],[qd(Q(2000000),x),'the variable cost is left out'],[Q(536),'the fixed cost a tonne is kept at its full-output 100 whatever is made'],[qa(Q(600),qd(Q(2000000),x)),'the selling price is used for the variable part']]));
+/* service: tonnes of flake made in an hour to tonnes of steam every user takes in that hour, 1.2 a tonne and 0.5 for heating */
+T('5·chme2.steam','5·chme2','tonnes','tonnes','the service technique',
+  (q,c)=>{ const x=q.v; if(!(x.p>0)||qf(x)>5000) return null; const r=qa(qm(x,Q(6,5)),Q(1,2)); return nice(r)?{}:null; },
+  ()=>'that is the flake a plant makes in an hour at full output; its evaporators take 1.2 tonnes of steam for each tonne of flake, and heating of tanks and lines takes 0.5 tonnes an hour: find the steam every user takes in that hour, in tonnes',
+  (p,x)=>qa(qm(x,Q(6,5)),Q(1,2)),
+  (p,x)=>V_r05chme2(qa(qm(x,Q(6,5)),Q(1,2)),[[qm(x,Q(6,5)),'the heating of tanks and lines is forgotten'],[qm(qa(x,Q(1,2)),Q(6,5)),'the heating is counted as if it were flake'],[qa(x,Q(1,2)),'the 1.2 tonnes for each tonne of flake are left out'],[qa(qd(x,Q(6,5)),Q(1,2)),'the flake is divided by 1.2, not multiplied']]));
+/* service: tonnes of steam every user takes at full output to the boiler's size, a fifth more for margin */
+T('5·chme2.margin_steam','5·chme2','tonnes','tonnes','the service technique',
+  (q,c)=>q.v.p>0&&qf(q.v)<=50000&&nice(qm(q.v,Q(6,5)))?{}:null,
+  ()=>'that is the steam every user of a site takes in an hour at full output, and the boiler is sized a fifth bigger for margin: find the boiler’s size, in tonnes of steam an hour',
+  (p,x)=>qm(x,Q(6,5)),
+  (p,x)=>V_r05chme2(qm(x,Q(6,5)),[[x,'the margin is left out, sizing the boiler to the users alone'],[qm(x,Q(4,5)),'a fifth is taken off, not added'],[qa(x,Q(1,5)),'a fifth of a tonne is added, not a fifth of the steam'],[qm(x,Q(5)),'the steam is multiplied by five, not by six fifths']]));
+/* service: kilograms of vapour condensed to kilojoules of heat the cooling water must take, 2,300 a kilogram */
+T('5·chme2.condense','5·chme2','kilograms','kilojoules of heat','the service technique',
+  q=>q.v.p>0&&qf(q.v)<=26&&nice(qm(q.v,Q(2300)))?{}:null,
+  ()=>'that is vapour turned back to water in a condenser, each kilogram giving up 2,300 kilojoules as it condenses: find the heat the cooling water must take away, in kilojoules',
+  (p,x)=>qm(x,Q(2300)),
+  (p,x)=>V_r05chme2(qm(x,Q(2300)),[[qm(x,Q(42)),'the heat a kilogram of cooling water takes is used for the vapour'],[qd(Q(2300),x),'the heat a kilogram is divided by the vapour'],[qm(x,Q(230)),'the 2,300 is read as 230']]));
+/* service: kilojoules of heat to kilograms of cooling water, 4.2 kJ a kilogram a degree and a 10 degree rise */
+T('5·chme2.cooling','5·chme2','kilojoules of heat','kilograms','the service technique',
+  q=>q.v.p>0&&nice(qd(q.v,Q(42)))?{}:null,
+  ()=>'that is the heat a condenser must shed into cooling water from a cooling tower; warming a kilogram of water by one degree takes 4.2 kilojoules, and the water may warm by 10 degrees: find the cooling water needed, in kilograms',
+  (p,x)=>qd(x,Q(42)),
+  (p,x)=>V_r05chme2(qd(x,Q(42)),[[qd(x,Q(21,5)),'the 10 degrees of warming are left out'],[qd(x,Q(10)),'the 4.2 kilojoules a degree are left out'],[qm(x,Q(42)),'the heat is multiplied by the 42 kilojoules, not divided']]));
+/* -- r05chme20.js -- */
+const V_r05chme20=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.p>99999||v.q>999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* loop: moles of fresh gas to moles of purge, argon 1 in 100 of the fresh gas and 1 in 10 of the purge */
+T('5·chme20.purge','5·chme20','moles','moles','the loop technique',
+  q=>q.v.p>0&&nice(qd(q.v,Q(10)))?{}:null,
+  ()=>'that is the fresh gas fed to an ammonia loop, one part argon in every 100, and argon never reacts, so it leaves only by the purge, which is kept at one part argon in ten: find the purge, in moles',
+  (p,x)=>qd(x,Q(10)),
+  (p,x)=>V_r05chme20(qd(x,Q(10)),[[qd(x,Q(100)),'the argon is given, not the purge that carries it'],[qd(x,Q(1000)),'the argon is multiplied by a tenth, not divided'],[qm(x,Q(10)),'the fresh gas is multiplied by 10, not divided']]));
+/* loop: moles of hydrogen used to moles of ammonia made, 2 for every 3 */
+T('5·chme20.ammonia','5·chme20','moles','moles','the loop technique',
+  q=>q.v.p>0&&nice(qm(q.v,Q(2,3)))?{}:null,
+  ()=>'that is the hydrogen used up in an ammonia loop by N₂ + 3 H₂ → 2 NH₃: find the ammonia made, in moles',
+  (p,x)=>qm(x,Q(2,3)),
+  (p,x)=>V_r05chme20(qm(x,Q(2,3)),[[qm(x,Q(3,2)),'the ratio is turned upside down'],[x,'moles in are taken to equal moles out, though four molecules make two'],[qd(x,Q(3)),'the 2 of ammonia is left out']]));
+/* loop: moles of ammonia to grams, 17 a mole: the mass check */
+T('5·chme20.mass','5·chme20','moles','grams','the loop technique',
+  q=>q.v.p>0&&qf(q.v)<=3500&&nice(qm(q.v,Q(17)))?{}:null,
+  ()=>'that is the ammonia an ammonia loop makes, and the balance is checked by mass, since the moles shrink and the mass does not; ammonia is 17 grams a mole: find its mass, in grams',
+  (p,x)=>qm(x,Q(17)),
+  (p,x)=>V_r05chme20(qm(x,Q(17)),[[qm(x,Q(14)),'the nitrogen alone is weighed'],[qm(x,Q(3)),'the hydrogen alone is weighed'],[qd(x,Q(17)),'the moles are divided by 17, not multiplied']]));
+/* carrier: cubic metres of liquid to kilograms of hydrogen it carries, 120 in ammonia and 71 in liquid hydrogen */
+T('5·chme20.carry','5·chme20','cubic metres','kilograms','the carrier technique',
+  q=>{ if(!(q.v.p>0)||qf(q.v)>500) return null; const m=pk([['liquid ammonia, about 682 kilograms a cubic metre and 3 parts in 17 of that hydrogen, about 120 kilograms of hydrogen a cubic metre',120,'a'],['liquid hydrogen, kept near 20 degrees above the coldest possible, about 71 kilograms a cubic metre',71,'h']].filter(m=>nice(qm(q.v,Q(m[1]))))); return m?{s:m[0],k:m[1],t:m[2]}:null; },
+  p=>'that is a ship’s tank of '+p.s+': find the hydrogen it carries, in kilograms',
+  (p,x)=>qm(x,Q(p.k)),
+  (p,x)=>V_r05chme20(qm(x,Q(p.k)),p.t==='a'?[[qm(x,Q(682)),'the ammonia is weighed, not the hydrogen in it'],[qm(x,Q(71)),'liquid hydrogen’s figure is used'],[qm(x,Q(204)),'the 1.7 times liquid hydrogen is put on the ammonia’s hydrogen again']]
+    :[[qm(x,Q(120)),'liquid ammonia’s figure is used'],[qm(x,Q(682)),'liquid ammonia’s own density is used'],[qd(x,Q(71)),'the volume is divided by the density, not multiplied']]));
+/* oil-carrier: moles of toluene to moles of hydrogen loaded, three a molecule */
+T('5·chme20.load','5·chme20','moles','moles','the oil-carrier technique',
+  q=>q.v.p>0&&nice(qm(q.v,Q(3)))?{}:null,
+  ()=>'that is the toluene loaded with hydrogen over a catalyst by C₇H₈ + 3 H₂ → C₇H₁₄, and given back at the far end: find the hydrogen it carries, in moles',
+  (p,x)=>qm(x,Q(3)),
+  (p,x)=>V_r05chme20(qm(x,Q(3)),[[qm(x,Q(6)),'the hydrogen atoms are counted, not the molecules'],[qd(x,Q(3)),'the toluene is divided by 3, not multiplied'],[qm(x,Q(7)),'the seven carbons are counted']]));
+/* -- r05chme21.js -- */
+/* walled-column: tonnes of steam a train of two columns burns to what one walled column burns, a quarter or a third less */
+T('5·chme21.walled','5·chme21','tonnes','tonnes','the walled-column technique',
+  (q,c)=>{ if(!(q.v.p>0)||qf(q.v)>50000) return null; const m=pk([[1,4,'a quarter'],[1,3,'a third']].filter(m=>nice(qm(q.v,Q(m[1]-m[0],m[1]))))); return m?{a:m[0],b:m[1],s:m[2]}:null; },
+  p=>'that is the steam burned by a train of two columns splitting a light, a plentiful middle and a heavy product that are not hard to split; one walled column, with the middle product drawn off where it is richest and never remixed, burns '+p.s+' less: find its steam, in tonnes',
+  (p,x)=>qm(x,Q(p.b-p.a,p.b)),
+  (p,x)=>{ const r=qm(x,Q(p.b-p.a,p.b)), o=[]; [[qm(x,Q(p.a,p.b)),'the steam saved is given, not the steam burned'],[qd(x,Q(2)),'the walled column is taken to burn half, one column’s worth'],[qm(x,Q(p.b+p.a,p.b)),p.s+' is added, not taken off'],[x,'the wall is taken to save nothing']].forEach(([v,why])=>{ if(v.p>0&&!qe(v,r)&&!o.some(z=>qe(z[0],v))) o.push([v,why]); }); return o.slice(0,3); });
+/* -- r05chme22.js -- */
+const V_r05chme22=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.p>99999||v.q>999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* staged-neutralising: cubic metres of acid rinse to moles of hydroxide, 0.005 mol of sulfuric acid a litre, two H⁺ each */
+T('5·chme22.neutral','5·chme22','cubic metres','moles','the staged-neutralising technique',
+  q=>q.v.p>0&&qf(q.v)<=6000&&nice(qm(q.v,Q(10)))?{}:null,
+  ()=>'that is acid rinse water holding 0.005 moles of sulfuric acid in each litre, each carrying two hydrogen ions, and a cubic metre is 1000 litres: find the hydroxide that neutralises it, in moles',
+  (p,x)=>qm(x,Q(10)),
+  (p,x)=>V_r05chme22(qm(x,Q(10)),[[qm(x,Q(5)),'one hydrogen ion is counted for each sulfuric acid'],[qd(x,Q(100)),'the cubic metres are taken as litres'],[qm(x,Q(20)),'two hydroxides are counted for each hydrogen ion']]));
+/* staged-neutralising: moles of hydroxide to grams of base, caustic soda 40 a hydroxide, lime 74 for two */
+T('5·chme22.base','5·chme22','moles','grams','the staged-neutralising technique',
+  q=>{ if(!(q.v.p>0)||qf(q.v)>1500) return null; const m=pk([['caustic soda, one hydroxide in each 40 grams',40,'c'],['lime, two hydroxides in each 74 grams',37,'l']].filter(m=>nice(qm(q.v,Q(m[1]))))); return m?{s:m[0],k:m[1],t:m[2]}:null; },
+  p=>'that is the hydroxide an acid stream needs, dosed as '+p.s+': find the base to dose, in grams',
+  (p,x)=>qm(x,Q(p.k)),
+  (p,x)=>V_r05chme22(qm(x,Q(p.k)),p.t==='c'?[[qm(x,Q(80)),'two hydroxides are taken from each unit of caustic soda'],[qm(x,Q(37)),'lime’s figure is used'],[qd(x,Q(40)),'the moles are divided by 40, not multiplied']]
+    :[[qm(x,Q(74)),'one hydroxide is taken from each unit of lime, not two'],[qm(x,Q(40)),'caustic soda’s figure is used'],[qm(x,Q(148)),'two units of lime are taken for each hydroxide']]));
+/* drop-out: milligrams of copper a litre to millimoles a litre, 64 a mole */
+T('5·chme22.copper','5·chme22','grams','moles','the drop-out technique',
+  q=>q.v.p>0&&qf(q.v)<=60000&&nice(qd(q.v,Q(64)))?{}:null,
+  ()=>'that is copper dissolved in a plating rinse, as ions with a charge of two, and copper is 64 grams a mole: find the copper, in moles',
+  (p,x)=>qd(x,Q(64)),
+  (p,x)=>V_r05chme22(qd(x,Q(64)),[[qd(x,Q(32)),'the charge of two is put into the moles of metal'],[qm(x,Q(64)),'the milligrams are multiplied by 64, not divided'],[qd(x,Q(98)),'copper hydroxide’s 98 is used for the copper']]));
+/* drop-out: millimoles of copper a litre to milligrams a litre of lime to add, or of copper hydroxide dropped out */
+T('5·chme22.solid','5·chme22','moles','grams','the drop-out technique',
+  q=>{ if(!(q.v.p>0)||qf(q.v)>500) return null; const m=pk([['the lime to add beyond neutralising, two hydroxides for each copper and lime bringing two in each 74 grams',74,'l'],['the copper hydroxide dropped out, 98 grams a mole',98,'h']].filter(m=>nice(qm(q.v,Q(m[1]))))); return m?{s:m[0],k:m[1],t:m[2]}:null; },
+  p=>'that is copper dissolved in a rinse, as ions with a charge of two, raised with lime so it pairs with hydroxide and drops out: find '+p.s+', in grams',
+  (p,x)=>qm(x,Q(p.k)),
+  (p,x)=>V_r05chme22(qm(x,Q(p.k)),p.t==='l'?[[qm(x,Q(148)),'two units of lime are taken for each copper, though each brings two hydroxides'],[qm(x,Q(37)),'only one hydroxide is counted for each copper'],[qm(x,Q(98)),'the copper hydroxide is weighed, not the lime']]
+    :[[qm(x,Q(64)),'only the copper is weighed, not its hydroxide'],[qm(x,Q(81)),'one hydroxide is counted with each copper'],[qm(x,Q(74)),'the lime is weighed, not the solid']]));
+/* drop-out: kilograms of dry solid to kilograms of press cake, a quarter solid */
+T('5·chme22.cake','5·chme22','kilograms','kilograms','the drop-out technique',
+  q=>q.v.p>0&&qf(q.v)<=10000&&nice(qm(q.v,Q(4)))?{}:null,
+  ()=>'that is the dry solid in a sludge squeezed by a filter press into a cake about a quarter solid: find the cake’s mass, in kilograms',
+  (p,x)=>qm(x,Q(4)),
+  (p,x)=>V_r05chme22(qm(x,Q(4)),[[qd(x,Q(4)),'the solid is multiplied by its share, not divided'],[qm(x,Q(3)),'only the water in the cake is counted'],[qa(x,Q(1,4)),'a quarter is added to the solid']]));
+/* no-discharge: cubic metres of bleed at 5 g a litre to kilograms of salt */
+T('5·chme22.salt','5·chme22','cubic metres','kilograms','the no-discharge technique',
+  q=>q.v.p>0&&qf(q.v)<=10000&&nice(qm(q.v,Q(5)))?{}:null,
+  ()=>'that is a cooling tower’s bleed, holding 5 grams of dissolved salts in each litre, and the salt that comes in must leave as dry salt: find the salt, in kilograms',
+  (p,x)=>qm(x,Q(5)),
+  (p,x)=>V_r05chme22(qm(x,Q(5)),[[qm(x,Q(5000)),'the grams are not turned to kilograms'],[qd(x,Q(5)),'the bleed is divided by the strength, not multiplied'],[qm(x,Q(20)),'the membrane reject’s strength is used']]));
+/* no-discharge: kilograms of salt to the cubic metres leaving a stage, the salt over the stage's outlet strength */
+T('5·chme22.outlet','5·chme22','kilograms','cubic metres','the no-discharge technique',
+  q=>{ if(!(q.v.p>0)) return null; const m=pk([['membrane, whose reject holds 20 grams a litre',20],['brine concentrator, whose brine holds 250 grams a litre',250]].filter(m=>nice(qd(q.v,Q(m[1]))))); return m?{s:m[0],k:m[1]}:null; },
+  p=>'that is the salt carried through the '+p.s+', and salt in equals salt out: find the stream leaving it with the salt, in cubic metres',
+  (p,x)=>qd(x,Q(p.k)),
+  (p,x)=>V_r05chme22(qd(x,Q(p.k)),[[qm(x,Q(p.k)),'the salt is multiplied by the strength, not divided'],[qd(x,Q(5)),'the bleed’s strength is used, not the outlet’s'],[qd(x,Q(p.k*1000)),'the kilograms are taken as grams']]));
+/* no-discharge: cubic metres of water won to kilowatt-hours, about 2 by the membrane and about 25 by boiling */
+T('5·chme22.win','5·chme22','cubic metres','kilowatt-hours','the no-discharge technique',
+  q=>{ if(!(q.v.p>0)) return null; const m=pk([['pressing membrane, about 2',2,25],['boiling in an evaporator, about 25',25,2]].filter(m=>nice(qm(q.v,Q(m[1])))&&qf(q.v)*m[1]<=60000)); return m?{s:m[0],k:m[1],o:m[2]}:null; },
+  p=>'that is water won back from a salty effluent by '+p.s+' kilowatt-hours for each cubic metre won: find the electricity it takes, in kilowatt-hours',
+  (p,x)=>qm(x,Q(p.k)),
+  (p,x)=>V_r05chme22(qm(x,Q(p.k)),[[qm(x,Q(p.o)),'the other step’s figure is used'],[qd(x,Q(p.k)),'the water is divided by the kilowatt-hours, not multiplied'],[qm(x,Q(27)),'both steps’ figures are added for every cubic metre']]));
+/* pump-and-treat: cubic metres of polluted ground to cubic metres of pore water, three tenths gap */
+T('5·chme22.pore','5·chme22','cubic metres','cubic metres','the pump-and-treat technique',
+  q=>q.v.p>0&&qf(q.v)<=99999&&nice(qm(q.v,Q(3,10)))?{}:null,
+  ()=>'that is the bulk of a polluted patch of sand and gravel, three tenths of it gap filled with water: find its pore volume, in cubic metres',
+  (p,x)=>qm(x,Q(3,10)),
+  (p,x)=>V_r05chme22(qm(x,Q(3,10)),[[qm(x,Q(7,10)),'the grains are counted, not the gaps'],[qd(x,Q(3,10)),'the bulk is divided by the gap share'],[qm(x,Q(3,100)),'three tenths is read as three hundredths']]));
+/* pump-and-treat: cubic metres of pore volume to hours of pumping, k flushes at r cubic metres an hour */
+T('5·chme22.flush','5·chme22','cubic metres','hours','the pump-and-treat technique',
+  (q,c)=>{ if(!(q.v.p>0)) return null; const m=pk([[10,4],[10,4],[5,4],[20,4],[10,2]].filter(([r,k])=>{ const t=qm(q.v,Q(k,r)); return nice(t)&&qf(t)<=60000; })); return m?{r:m[0],k:m[1]}:null; },
+  p=>'that is the pore volume of a polluted patch of groundwater pumped out at '+p.r+' cubic metres an hour; its solvent clings to the grains and creeps at 1/'+p.k+' of the water’s pace, so at least '+p.k+' pore volumes must be pumped: find the least pumping time, in hours',
+  (p,x)=>qm(x,Q(p.k,p.r)),
+  (p,x)=>V_r05chme22(qm(x,Q(p.k,p.r)),[[qd(x,Q(p.r)),'one pore volume is taken to clean it'],[qm(x,Q(p.k*p.r)),'the volume is multiplied by the pumping rate, not divided'],[qd(x,Q(p.k*p.r)),'the lag factor divides the time, not multiplies it']]));
+/* air-stripping: cubic metres of water an hour to the least cubic metres of air an hour, the water over the air share 0.4 */
+T('5·chme22.air','5·chme22','cubic metres','cubic metres','the air-stripping technique',
+  q=>q.v.p>0&&qf(q.v)<=20000&&nice(qm(q.v,Q(5,2)))?{}:null,
+  ()=>'that is the water fed in an hour to a packed tower to strip a solvent whose air share is 0.4; the air can carry it all only if the air share times the air flow over the water flow is above 1: find the least air in that hour, in cubic metres',
+  (p,x)=>qm(x,Q(5,2)),
+  (p,x)=>V_r05chme22(qm(x,Q(5,2)),[[qm(x,Q(2,5)),'the water is multiplied by the air share, not divided'],[x,'the air share is left out'],[qm(x,Q(30)),'the several times the least air a designer runs is taken as the least']]));
+/* -- r05chme23.js -- */
+const qsb_r05chme23=(a,b)=>qa(a,qm(b,Q(-1)));
+const V_r05chme23=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.p>99999||v.q>999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* charged-skin: moles of common salt removed to moles of electrons, over the cell pairs times the useful share */
+T('5·chme23.pairs','5·chme23','moles','moles of electrons','the charged-skin technique',
+  q=>{ if(!(q.v.p>0)) return null; const m=pk([[100,9,10],[100,9,10],[50,9,10],[200,4,5]].filter(([n,a,b])=>nice(qd(q.v,Q(n*a,b))))); return m?{n:m[0],a:m[1],b:m[2]}:null; },
+  p=>'that is the common salt a stack of charged sheets takes from weakly salty well water; the stack has '+p.n+' cell pairs and '+p.a+' parts in '+p.b+' of its current do useful work, and each mole of electrons moves a mole of salt across every cell pair: find the charge through the electrodes, in moles of electrons',
+  (p,x)=>qd(x,Q(p.n*p.a,p.b)),
+  (p,x)=>V_r05chme23(qd(x,Q(p.n*p.a,p.b)),[[qd(x,Q(p.n)),'the useful share is left out'],[qd(x,Q(p.a,p.b)),'the cell pairs are left out, as if one mole of electrons moved one mole of salt'],[qm(qd(x,Q(p.n)),Q(p.a,p.b)),'the stack is multiplied by the useful share, not divided']]));
+/* charged-skin and plate-dose: moles of electrons passed in an hour to the steady current in amps, 26.8 ampere-hours a mole */
+T('5·chme23.amps','5·chme23','moles of electrons','amps','the plate-dose technique',
+  q=>q.v.p>0&&qf(q.v)<=2000&&nice(qm(q.v,Q(134,5)))?{}:null,
+  ()=>'that is the charge an electric water-cleaning unit passes through its electrodes in one hour, and a mole of electrons is 26.8 ampere-hours: find the steady current, in amps',
+  (p,x)=>qm(x,Q(134,5)),
+  (p,x)=>V_r05chme23(qm(x,Q(134,5)),[[qd(x,Q(134,5)),'the moles are divided by 26.8, not multiplied'],[qm(x,Q(268,5)),'two electrons are counted for each mole'],[qm(x,Q(268)),'the 26.8 is read as 268']]));
+/* plate-dose: cubic metres of water treated to grams of metal dosed, at a dose of d milligrams a litre */
+T('5·chme23.dose','5·chme23','cubic metres','grams','the plate-dose technique',
+  q=>{ if(!(q.v.p>0)) return null; const d=pk([20,20,10,30].filter(d=>nice(qm(q.v,Q(d)))&&qf(q.v)*d<=60000)); return d?{d}:null; },
+  p=>'that is cloudy rinse water to be dosed with '+p.d+' milligrams of aluminium in each litre from wearing plates, and a cubic metre is 1000 litres: find the aluminium dosed, in grams',
+  (p,x)=>qm(x,Q(p.d)),
+  (p,x)=>V_r05chme23(qm(x,Q(p.d)),[[qm(x,Q(p.d*1000)),'the milligrams are not turned to grams'],[qd(x,Q(p.d)),'the water is divided by the dose, not multiplied'],[qm(x,Q(p.d,1000)),'the cubic metres are taken as litres']]));
+/* plate-dose: grams of metal to moles of electrons, aluminium 27 g a mole and three electrons; iron 56 and two */
+T('5·chme23.plate','5·chme23','grams','moles of electrons','the plate-dose technique',
+  q=>{ if(!(q.v.p>0)) return null; const m=pk([['aluminium, 27 grams a mole, each atom giving up three electrons',9,'a'],['aluminium, 27 grams a mole, each atom giving up three electrons',9,'a'],['iron, 56 grams a mole, each atom giving up two electrons',28,'i']].filter(m=>nice(qd(q.v,Q(m[1]))))); return m?{s:m[0],k:m[1],t:m[2]}:null; },
+  p=>'that is the metal wearing plates must dissolve into the water, the plates being '+p.s+': find the charge it takes, in moles of electrons',
+  (p,x)=>qd(x,Q(p.k)),
+  (p,x)=>V_r05chme23(qd(x,Q(p.k)),p.t==='a'?[[qd(x,Q(27)),'the three electrons an atom gives up are left out'],[qd(x,Q(81)),'the moles of metal are divided by three, not multiplied'],[qm(x,Q(9)),'the grams are multiplied by 9, not divided']]
+    :[[qd(x,Q(56)),'the two electrons an atom gives up are left out'],[qd(x,Q(112)),'the moles of metal are divided by two, not multiplied'],[qd(x,Q(9)),'aluminium’s figure is used']]));
+/* charged-carbon: grams of porous carbon to litres of fresh water made in one cycle, 10 mg held a gram, 0.5 g taken from each litre */
+T('5·chme23.carbon','5·chme23','grams','litres','the charged-carbon technique',
+  q=>q.v.p>0&&qf(q.v)<=99999&&nice(qd(q.v,Q(50)))?{}:null,
+  ()=>'that is the porous carbon of a charged-carbon unit, holding 10 milligrams of salt on each gram when charged, and it takes water from 1 gram of salt a litre to 0.5 grams: find the fresh water one cycle makes, in litres',
+  (p,x)=>qd(x,Q(50)),
+  (p,x)=>V_r05chme23(qd(x,Q(50)),[[qd(x,Q(100)),'each litre’s whole gram of salt is taken as removed, not half of it'],[qd(x,Q(200)),'the salt held is halved, not divided by the half gram'],[qm(x,Q(20)),'the 10 milligrams are taken as 10 grams']]));
+/* draw: litres of draw to litres of water it takes, its moles kept as it weakens from s to e mol/L */
+T('5·chme23.draw','5·chme23','litres','litres','the draw technique',
+  (q,c)=>{ if(!(q.v.p>0)||qf(q.v)>20000) return null; const m=pk([[3,1],[3,1],[3,2],[2,1],[3,Q(3,2)]].map(([s,e])=>[s,typeof e==='number'?Q(e):e]).filter(([s,e])=>nice(qm(q.v,qsb_r05chme23(qd(Q(s),e),Q(1)))))); return m?{s:m[0],e:m[1]}:null; },
+  p=>'that is the start volume of a draw solution of '+p.s+' moles a litre run past a skin from fruit juice; water crosses to it on its own until it is down to '+qs(p.e)+' mole'+(qe(p.e,Q(1))?'':'s')+' a litre, its moles staying put: find the water taken from the juice, in litres',
+  (p,x)=>qm(x,qsb_r05chme23(qd(Q(p.s),p.e),Q(1))),
+  (p,x)=>V_r05chme23(qm(x,qsb_r05chme23(qd(Q(p.s),p.e),Q(1))),[[qm(x,qd(Q(p.s),p.e)),'the draw’s final volume is given, not the water it took'],[qm(x,qd(p.e,Q(p.s))),'the strengths are put upside down'],[qm(x,Q(p.s)),'the draw’s moles are given'],[x,'the draw is taken to take its own volume'],[qm(x,qa(qd(Q(p.s),p.e),Q(1))),'the start volume is added to the final volume, not taken off']]));
+/* dry-skin: the vapour pressure at the warm side to the push across the skin, less 2.3 kPa at a cool side of 20 °C */
+T('5·chme23.push','5·chme23','kilopascals','kilopascals','the dry-skin technique',
+  (q,c)=>q.v.p>0&&qf(q.v)>2.3&&qf(q.v)<=101?{}:null,
+  ()=>'that is the pressure of water vapour at the warm side of a dry water-repelling skin with warm brine running past it, and clean water at 20 °C runs past the other side, where the vapour’s pressure is 2.3 kilopascals; the push is the gap between the two sides: find the push across the skin, in kilopascals',
+  (p,x)=>qsb_r05chme23(x,Q(23,10)),
+  (p,x)=>V_r05chme23(qsb_r05chme23(x,Q(23,10)),[[x,'the warm side’s pressure is given, not the gap'],[qa(x,Q(23,10)),'the cool side’s pressure is added, not taken off'],[qd(x,Q(23,10)),'the warm side’s pressure is divided by the cool side’s, not the one taken from the other']]),{par:1});
+/* -- r05chme24.js -- */
+const V_r05chme24=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.p>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* fill-and-draw: cubic metres a day to the volume of each tank, the day's flow over the fills, over the share drawn */
+T('5·chme24.fill','5·chme24','cubic metres a day','cubic metres','the fill-and-draw technique',
+  q=>{ const c=pk([[6,Q(3,10)],[6,Q(1,4)],[8,Q(1,3)],[8,Q(1,4)]].filter(([h,s])=>{ const v=qd(qd(q.v,Q(48/h)),s); return nice(v)&&qf(v)<=20000; })); return c?{h:c[0],s:c[1]}:null; },
+  p=>'that is the wastewater a works takes in a day, shared between two tanks that each run '+(p.h===8?'an ':'a ')+p.h+'-hour cycle of fill, react, settle and draw, so the pair makes '+(48/p.h)+' fills a day, and each fill may use '+qs(p.s)+' of a tank: find the volume of each tank in cubic metres',
+  (p,x)=>qd(qd(x,Q(48/p.h)),p.s),
+  (p,x)=>V_r05chme24(qd(qd(x,Q(48/p.h)),p.s),[[qd(x,Q(48/p.h)),'one fill is given, the share drawn left out'],[qm(qd(x,Q(48/p.h)),p.s),'the fill is multiplied by the share instead of divided'],[qd(qd(x,Q(24/p.h)),p.s),'one tank is taken to take every fill'],[qd(x,p.s),'the whole day’s flow is taken as one fill']]));
+/* blanket: cubic metres a day of strong waste to the kilograms of oxygen demand a day, the load */
+T('5·chme24.load','5·chme24','cubic metres a day','kilograms a day','the blanket technique',
+  q=>{ const s=pk([3,3,2,4,5].filter(s=>{ const v=qm(q.v,Q(s)); return nice(v)&&qf(v)<=50000; })); return s?{s}:null; },
+  p=>'that is the flow of strong waste fed to a blanket tank, and its oxygen demand is '+p.s+' kg in each cubic metre: find the load, the kilograms of oxygen demand a day',
+  (p,x)=>qm(x,Q(p.s)),
+  (p,x)=>V_r05chme24(qm(x,Q(p.s)),[[qd(x,Q(p.s)),'the flow is divided by the strength'],[qa(x,Q(p.s)),'the strength is added to the flow'],[qm(x,Q(10)),'the load a cubic metre of tank can take is used for the waste’s strength'],[qd(qm(x,Q(p.s)),Q(24)),'the flow is taken an hour, not a day']]));
+/* blanket: kilograms a day of oxygen demand to the tank's volume, at 10 kg a cubic metre a day */
+T('5·chme24.tank','5·chme24','kilograms a day','cubic metres','the blanket technique',
+  q=>{ const v=qd(q.v,Q(10)); return nice(v)&&qf(v)>=1&&qf(v)<=5000?{}:null; },
+  ()=>'that is the load of oxygen demand fed to a blanket tank each day, and each cubic metre of the tank can take about 10 kg of it a day: find the tank’s volume in cubic metres',
+  (p,x)=>qd(x,Q(10)),
+  (p,x)=>V_r05chme24(qd(x,Q(10)),[[qm(x,Q(10)),'the load is multiplied by the 10 instead of divided'],[x,'each cubic metre is taken to take one kilogram a day'],[qd(x,Q(3)),'the waste’s strength of 3 kg a cubic metre is used in place of the load a cubic metre can take']]));
+/* blanket: the tank's volume to the floor it stands on, at a chosen height */
+T('5·chme24.floor','5·chme24','cubic metres','square metres','the blanket technique',
+  q=>{ const h=pk([6,6,4,5,8].filter(h=>nice(qd(q.v,Q(h)))&&qf(q.v)<=20000)); return h?{h}:null; },
+  p=>'that is the volume of a blanket tank built '+p.h+' m tall, its height chosen so the water rises slowly enough to leave the grains behind: find the floor it stands on, in square metres',
+  (p,x)=>qd(x,Q(p.h)),
+  (p,x)=>V_r05chme24(qd(x,Q(p.h)),[[qm(x,Q(p.h)),'the volume is multiplied by the height'],[x,'the volume is read as the floor'],[qd(x,Q(p.h*p.h)),'the height is taken twice, as if the tank were a cube']]));
+/* blanket: kilograms of oxygen demand fed to cubic metres of methane, four fifths removed, 0.35 m³ a kilogram removed */
+T('5·chme24.gas','5·chme24','kilograms','cubic metres','the blanket technique',
+  q=>{ const v=qm(q.v,Q(7,25)); return nice(v)&&qf(v)<=20000?{}:null; },
+  ()=>'that is the oxygen demand fed to a blanket tank, which removes four fifths of it, and each kilogram removed gives about 0.35 m³ of methane, measured at 0 °C: find the methane in cubic metres',
+  (p,x)=>qm(x,Q(7,25)),
+  (p,x)=>V_r05chme24(qm(x,Q(7,25)),[[qm(x,Q(7,20)),'all the oxygen demand fed is taken as removed'],[qm(x,Q(4,5)),'the kilograms removed are given, not the gas'],[qm(x,Q(7,16)),'the gas is divided by the four fifths instead of multiplied']]));
+/* skin-for-settler: the old tank's volume to the new, the sludge k times as strong, inverse proportion */
+T('5·chme24.skin','5·chme24','cubic metres','cubic metres','the skin-for-settler technique',
+  q=>{ const k=pk([3,3,2].filter(k=>nice(qd(q.v,Q(k)))&&qf(q.v)<=50000)); return k?{k}:null; },
+  p=>'that is the volume of an air tank whose sludge must settle; a skin of fibres holds the sludge back instead, so it can be kept '+(p.k===3?'three':'two')+' times as strong, and the same mass of living matter fits in less tank: find the new tank’s volume in cubic metres',
+  (p,x)=>qd(x,Q(p.k)),
+  (p,x)=>V_r05chme24(qd(x,Q(p.k)),[[qm(x,Q(p.k)),'a stronger sludge is taken to need a bigger tank'],[x,'the tank is left as it was'],[qd(x,Q(p.k*p.k)),'the strength is squared']]));
+/* skin-for-settler: cubic metres a day to the square metres of fibre, at 20 L an hour a square metre */
+T('5·chme24.area','5·chme24','cubic metres a day','square metres','the skin-for-settler technique',
+  q=>{ const v=qm(q.v,Q(25,12)); return nice(v)&&qf(v)<=50000?{}:null; },
+  ()=>'that is the flow drawn through a skin of hollow fibres in a day; a cubic metre is 1000 litres, a day 24 hours, and each square metre of fibre passes about 20 litres an hour: find the area of fibre in square metres',
+  (p,x)=>qm(x,Q(25,12)),
+  (p,x)=>V_r05chme24(qm(x,Q(25,12)),[[qm(x,Q(50)),'the day is not split into hours'],[qd(x,Q(480)),'the cubic metres are not turned into litres'],[qm(x,Q(12,25)),'the flow a square metre passes is divided by the flow']]));
+/* crystal-harvest: moles of phosphorus caught to grams of crystal, one to one, 245 g a mole */
+T('5·chme24.crystal','5·chme24','moles','grams','the crystal-harvest technique',
+  q=>{ const v=qm(q.v,Q(245)); return nice(v)&&qf(v)<=60000?{}:null; },
+  ()=>'that is the phosphorus caught from a digester’s liquor, and each mole of it grows one mole of crystal, one magnesium, one ammonium and one phosphate with six waters, weighing 245 g a mole: find the crystal in grams',
+  (p,x)=>qm(x,Q(245)),
+  (p,x)=>V_r05chme24(qm(x,Q(245)),[[qm(x,Q(31)),'the phosphorus’s own 31 g a mole is used'],[qm(x,Q(137)),'the six waters, 108 g a mole, are left out'],[qd(x,Q(245)),'the moles are divided by the molar mass']]));
+/* crystal-harvest: moles of phosphorus to moles of magnesium, dosed 1.2 for each */
+T('5·chme24.mag','5·chme24','moles','moles','the crystal-harvest technique',
+  q=>{ const v=qm(q.v,Q(6,5)); return nice(v)&&qf(v)<=50000?{}:null; },
+  ()=>'that is the phosphorus in a liquor fed to an upflow cone, and magnesium is dosed a little above one for each phosphorus, 1.2 for each, to catch more of it: find the magnesium in moles',
+  (p,x)=>qm(x,Q(6,5)),
+  (p,x)=>V_r05chme24(qm(x,Q(6,5)),[[x,'magnesium is dosed at exactly one for each phosphorus'],[qm(x,Q(5,6)),'the phosphorus is divided by 1.2'],[qm(x,Q(1,5)),'only the extra fifth is counted']]));
+/* heap: kilograms of kitchen scraps to kilograms of straw, carbon 30 times nitrogen: (90 + 400s) = 30(6 + 5s), s = 0.36 */
+T('5·chme24.straw','5·chme24','kilograms','kilograms','the heap technique',
+  q=>{ const v=qm(q.v,Q(9,25)); return nice(v)&&qf(v)<=20000?{}:null; },
+  ()=>'that is the kitchen scraps for a compost heap, each kilogram holding 90 g of carbon and 6 g of nitrogen; straw holds 400 g of carbon and 5 g of nitrogen a kilogram, and the blend must carry 30 times as much carbon as nitrogen, which takes 9/25 kg of straw for each kilogram of scraps: find the straw in kilograms',
+  (p,x)=>qm(x,Q(9,25)),
+  (p,x)=>V_r05chme24(qm(x,Q(9,25)),[[qm(x,Q(9,40)),'the straw’s own nitrogen is left out of the ratio'],[qm(x,Q(18,25)),'the scraps’ own carbon is left out of the ratio'],[qm(x,Q(25,9)),'the scraps are divided by the share instead of multiplied']]));
+/* -- r05chme25.js -- */
+const V_r05chme25=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.p>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* jar: millilitres of stock measured into the jars to the milligrams of alum they carry, 10 mg a millilitre */
+T('5·chme25.jar','5·chme25','millilitres','milligrams','the jar technique',
+  q=>{ const v=qm(q.v,Q(10)); return nice(v)&&qf(q.v)<=6000?{}:null; },
+  ()=>'that is the stock solution measured into a row of one-litre jars of raw water, the stock holding 10 g of alum in each litre, which is 10 mg in each millilitre, so each millilitre in a jar adds 10 mg/L: find the alum measured out, in milligrams',
+  (p,x)=>qm(x,Q(10)),
+  (p,x)=>V_r05chme25(qm(x,Q(10)),[[x,'each millilitre is taken as 1 mg'],[qd(x,Q(10)),'the millilitres are divided by 10'],[qm(x,Q(10000)),'the stock’s 10 grams a litre is counted as 10,000 milligrams for each millilitre'],[qm(x,Q(1000)),'the stock is taken as 1000 mg a millilitre'],[qm(x,Q(100)),'the stock is taken as 100 mg a millilitre']]));
+/* flow-pacing: the dose in milligrams a litre to the kilograms of alum fed in one hour, dose × flow, 1 mg/L = 1 g/m³ */
+T('5·chme25.feed','5·chme25','milligrams a litre','kilograms','the flow-pacing technique',
+  q=>{ const F=pk([1500,1500,900,1200].filter(F=>nice(qm(q.v,Q(F,1000)))&&qf(q.v)<=60)); return F?{F}:null; },
+  p=>'that is the dose of alum set for a waterworks taking in '+p.F.toLocaleString('en-US')+' m³ an hour, and 1 mg/L is 1 g/m³: find the alum fed in one hour, in kilograms',
+  (p,x)=>qm(x,Q(p.F,1000)),
+  (p,x)=>V_r05chme25(qm(x,Q(p.F,1000)),[[qm(x,Q(p.F)),'the grams are written as kilograms'],[qm(x,Q(p.F,1000000)),'the milligrams are turned into kilograms as well as the litres into cubic metres'],[qm(x,Q(24*p.F,1000)),'a day’s alum is given, not an hour’s']]));
+/* flow-pacing: kilograms of alum to litres of the delivered solution, 0.6 kg a litre */
+T('5·chme25.sol','5·chme25','kilograms','litres','the flow-pacing technique',
+  q=>{ const v=qm(q.v,Q(5,3)); return nice(v)&&qf(v)<=50000?{}:null; },
+  ()=>'that is the alum to be fed, delivered by tanker as a solution in which each litre carries 0.6 kg of alum: find the litres of solution',
+  (p,x)=>qm(x,Q(5,3)),
+  (p,x)=>V_r05chme25(qm(x,Q(5,3)),[[qm(x,Q(3,5)),'the alum is multiplied by 0.6 instead of divided'],[x,'a litre of solution is taken to carry a kilogram'],[qd(x,Q(6)),'0.6 is read as 6']]));
+/* flow-pacing: litres fed an hour at 1500 m³ an hour to litres at 900, the feed following the flow */
+T('5·chme25.night','5·chme25','litres','litres','the flow-pacing technique',
+  q=>{ const v=qm(q.v,Q(3,5)); return nice(v)&&qf(q.v)<=5000?{}:null; },
+  ()=>'that is the alum solution fed in one hour while the works takes in 1500 m³ an hour; at night the flow falls to 900 m³ an hour, and the dose must stay the same, so the feed follows the flow: find the litres fed in an hour at night',
+  (p,x)=>qm(x,Q(3,5)),
+  (p,x)=>V_r05chme25(qm(x,Q(3,5)),[[x,'the feed is left at the day rate all night'],[qm(x,Q(5,3)),'the flows are put the wrong way up'],[qm(x,Q(2,5)),'the share the flow fell by is used']]));
+/* metering-pump: millilitres of a full stroke to litres an hour, 100 strokes a minute at the shares set */
+T('5·chme25.pump','5·chme25','millilitres','litres','the metering-pump technique',
+  q=>{ const c=pk([[Q(1,2),Q(1)],[Q(1,2),Q(1,2)],[Q(3,4),Q(1)],[Q(1),Q(1,2)]].filter(([l,r])=>nice(qm(q.v,qm(Q(6),qm(l,r))))&&qf(q.v)<=100)); return c?{l:c[0],r:c[1]}:null; },
+  p=>'that is the full stroke of a diaphragm pump making up to 100 strokes a minute, set to '+qs(p.l)+' of its stroke length and '+(qe(p.r,Q(1))?'full rate':qs(p.r)+' of its stroke rate')+': find the litres it delivers in an hour',
+  (p,x)=>qm(x,qm(Q(6),qm(p.l,p.r))),
+  (p,x)=>V_r05chme25(qm(x,qm(Q(6),qm(p.l,p.r))),[[qm(x,Q(6)),'the shares are left out, as if it ran full'],[qm(x,qm(Q(1,10),qm(p.l,p.r))),'the litres a minute are given, not an hour'],[qm(x,qm(Q(6),p.l)),'the rate share is left out'],[qm(x,qm(Q(3),qa(p.l,p.r))),'the shares are averaged, not multiplied']]));
+/* drawdown: millilitres drawn from the column in a timed span to litres an hour */
+T('5·chme25.draw','5·chme25','millilitres','litres','the drawdown technique',
+  q=>{ const t=pk([30,30,20,60].filter(t=>nice(qm(q.v,Q(18,5*t)))&&qf(q.v)>=50&&qf(q.v)<=5000)); return t?{t}:null; },
+  p=>'that is the solution a dosing pump draws from a marked column in '+p.t+' seconds, the tank valve shut: find the litres it really gives in an hour',
+  (p,x)=>qm(x,Q(18,5*p.t)),
+  (p,x)=>V_r05chme25(qm(x,Q(18,5*p.t)),[[qm(x,Q(3,50*p.t)),'the litres a minute are given, not an hour'],[qm(x,Q(3600,p.t)),'the millilitres are not turned into litres'],[qm(x,Q(3,50)),'the span is taken as a whole minute']]));
+/* drawdown: litres of solution used to kilograms of alum used, 0.6 kg a litre */
+T('5·chme25.used','5·chme25','litres','kilograms','the drawdown technique',
+  q=>{ const v=qm(q.v,Q(3,5)); return nice(v)&&qf(q.v)<=60000?{}:null; },
+  ()=>'that is how far the alum solution tank fell over a span, each litre carrying 0.6 kg of alum: find the alum used, in kilograms, to set against the water treated',
+  (p,x)=>qm(x,Q(3,5)),
+  (p,x)=>V_r05chme25(qm(x,Q(3,5)),[[qm(x,Q(5,3)),'the litres are divided by 0.6'],[x,'each litre is taken as a kilogram of alum'],[qm(x,Q(6)),'0.6 is read as 6']]));
+/* -- r05chme3.js -- */
+const V_r05chme3=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.p>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* layout: cubic metres in the largest tank to the cubic metres its bund must hold, 110% */
+T('5·chme3.hold','5·chme3','cubic metres','cubic metres','the layout technique',
+  q=>{ const v=qm(q.v,Q(11,10)); return nice(v)&&qf(q.v)<=20000?{}:null; },
+  ()=>'that is the volume of the largest tank standing in a bund, the low walled basin that holds a spill, and the bund must hold 110% of the largest tank: find the volume it must hold in cubic metres',
+  (p,x)=>qm(x,Q(11,10)),
+  (p,x)=>V_r05chme3(qm(x,Q(11,10)),[[x,'the bund is made as big as the largest tank'],[qm(x,Q(1,10)),'only the extra tenth is counted'],[qm(x,Q(10,11)),'the tank is divided by 1.1'],[qm(x,Q(11,100)),'110% is read as 11 in 100']]));
+/* layout: cubic metres to be held to the height of the bund wall, over the free floor */
+T('5·chme3.wall','5·chme3','cubic metres','metres','the layout technique',
+  q=>{ const c=pk([[20,25,60],[20,30,100],[15,20,50],[10,20,40],[20,20,50]].filter(([L,W,o])=>{ const v=qd(q.v,Q(L*W-o)); return nice(v)&&qf(v)>=1/4&&qf(v)<=3; })); return c?{L:c[0],W:c[1],o:c[2]}:null; },
+  p=>'that is the spill a bund must hold; its floor is '+p.L+' m by '+p.W+' m, and the other tanks standing in it take up '+p.o+' m² of that floor, which a spill cannot fill: find the height of the wall in metres',
+  (p,x)=>qd(x,Q(p.L*p.W-p.o)),
+  (p,x)=>V_r05chme3(qd(x,Q(p.L*p.W-p.o)),[[qd(x,Q(p.L*p.W)),'the floor under the other tanks is not taken off'],[qd(x,Q(p.L*p.W+p.o)),'the floor under the other tanks is added'],[qd(x,Q(p.L+p.W)),'the sides are added instead of multiplied'],[qd(x,Q(2*(p.L+p.W))),'the length of the wall is used for the floor']]));
+/* -- r05chme4.js -- */
+const V_r05chme4=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.p>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* side-stream: kilograms of milk to kilograms of hard cheese, about 1 in 10 */
+T('5·chme4.cheese','5·chme4','kilograms','kilograms','the side-stream technique',
+  q=>{ const v=qm(q.v,Q(1,10)); return nice(v)&&qf(q.v)>=10&&qf(q.v)<=60000?{}:null; },
+  ()=>'that is the milk going into a cheese room making hard cheese, of which about one kilogram in ten becomes cheese: find the cheese out, in kilograms',
+  (p,x)=>qm(x,Q(1,10)),
+  (p,x)=>V_r05chme4(qm(x,Q(1,10)),[[qm(x,Q(9,10)),'the whey is given, not the cheese'],[x,'all the milk is taken to become cheese'],[qm(x,Q(1,100)),'one in ten is taken as one in a hundred']]));
+/* side-stream: kilograms of milk to kilograms of whey, in = out round the cheese room */
+T('5·chme4.whey','5·chme4','kilograms','kilograms','the side-stream technique',
+  q=>{ const v=qm(q.v,Q(9,10)); return nice(v)&&qf(q.v)>=10&&qf(q.v)<=60000?{}:null; },
+  ()=>'that is the milk going into a cheese room making hard cheese, of which about one kilogram in ten leaves as cheese, and a balance box round the room says milk in equals cheese and whey out: find the whey out, in kilograms',
+  (p,x)=>qm(x,Q(9,10)),
+  (p,x)=>V_r05chme4(qm(x,Q(9,10)),[[qm(x,Q(1,10)),'the cheese is given, not the whey'],[x,'the cheese is left out of the box'],[qm(x,Q(11,10)),'the cheese is added to the milk instead of taken from it']]));
+/* dry-part: kilograms of wheat at a% water to the water to add to reach b%: x(b − a)/(100 − b) */
+T('5·chme4.water','5·chme4','kilograms','kilograms','the dry-part technique',
+  q=>{ const c=pk([[12,16],[12,16],[12,20],[10,20],[10,25],[15,20]].filter(([a,b])=>nice(qm(q.v,Q(b-a,100-b)))&&qf(q.v)<=60000)); return c?{a:c[0],b:c[1]}:null; },
+  p=>'that is the wheat into a mill at '+p.a+'% water, to be tempered to '+p.b+'% water; only water goes in, so the dry part keeps its mass: find the water to add, in kilograms',
+  (p,x)=>qm(x,Q(p.b-p.a,100-p.b)),
+  (p,x)=>V_r05chme4(qm(x,Q(p.b-p.a,100-p.b)),[[qm(x,Q(p.b-p.a,100)),'the rise in per cent is taken of the starting mass, as if the whole stayed the same'],[qm(x,Q(p.b-p.a,100-p.a)),'the rise is taken over the starting dry share'],[qm(x,Q(100-p.a,100-p.b)),'the new whole is given, not the water added']]));
+/* gradual reduction: kilograms of wheat to kilograms of white flour, about 75 in 100 */
+T('5·chme4.flour','5·chme4','kilograms','kilograms','the gradual reduction technique',
+  q=>{ const v=qm(q.v,Q(3,4)); return nice(v)&&qf(q.v)>=4&&qf(q.v)<=60000?{}:null; },
+  ()=>'that is the wheat milled by breaks, sifts and reductions, and a balance box round the mill gives about 75 kg of white flour in every 100 kg, the rest leaving as bran and feed: find the white flour, in kilograms',
+  (p,x)=>qm(x,Q(3,4)),
+  (p,x)=>V_r05chme4(qm(x,Q(3,4)),[[qm(x,Q(1,4)),'the bran and feed are given, not the flour'],[x,'all the wheat is taken to become flour'],[qm(x,Q(4,3)),'the wheat is divided by the share instead of multiplied']]));
+/* -- r05chme5.js -- */
+const V_r05chme5=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.p>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* malting: kilograms of barley at 12% water to steeped grain at 44% water, the dry part kept: 0.88/0.56 = 11/7 */
+T('5·chme5.steep','5·chme5','kilograms','kilograms','the malting technique',
+  q=>{ const v=qm(q.v,Q(11,7)); return nice(v)&&qf(q.v)<=30000?{}:null; },
+  ()=>'that is the barley into a steep tank at 12% water, and it takes up water until it is 44% water, the dry part keeping its mass: find the steeped grain, in kilograms',
+  (p,x)=>qm(x,Q(11,7)),
+  (p,x)=>V_r05chme5(qm(x,Q(11,7)),[[qm(x,Q(33,25)),'the 32 points of water are added as a share of the barley'],[qm(x,Q(2)),'the dry part is divided by the water share, not the dry share'],[qm(x,Q(616,1250)),'the dry shares are multiplied']]));
+/* malting: kilograms of barley at 12% water to the dry part left after sprouting, 80 of every 880 used up */
+T('5·chme5.left','5·chme5','kilograms','kilograms','the malting technique',
+  q=>{ const v=qm(q.v,Q(4,5)); return nice(v)&&qf(q.v)<=30000?{}:null; },
+  ()=>'that is the barley into a maltings at 12% water, and sprouting uses up 80 kg of every 880 kg of its dry part in breathing and rootlets: find the dry part left, in kilograms',
+  (p,x)=>qm(x,Q(4,5)),
+  (p,x)=>V_r05chme5(qm(x,Q(4,5)),[[qm(x,Q(22,25)),'the dry part lost to sprouting is forgotten'],[qm(x,Q(10,11)),'the water in the barley is forgotten'],[qm(x,Q(2,25)),'the dry part lost is given, not what is left']]));
+/* malting: kilograms of dry part to kilograms of malt kilned to 4% water */
+T('5·chme5.kiln','5·chme5','kilograms','kilograms','the malting technique',
+  q=>{ const v=qm(q.v,Q(25,24)); return nice(v)&&qf(q.v)<=30000?{}:null; },
+  ()=>'that is the dry part of sprouted grain, and the kiln dries it gently until it is 4% water: find the malt, the dry part divided by the dry share, in kilograms',
+  (p,x)=>qm(x,Q(25,24)),
+  (p,x)=>V_r05chme5(qm(x,Q(25,24)),[[qm(x,Q(24,25)),'the dry part is multiplied by the dry share'],[qm(x,Q(26,25)),'4% of the dry part is added'],[x,'the malt is taken as dry']]));
+/* -- r05chme6.js -- */
+const V_r05chme6=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.p>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* leftover: moles of sugar to moles of ethanol, two for each */
+T('5·chme6.mol','5·chme6','moles','moles','the leftover technique',
+  q=>{ const v=qm(q.v,Q(2)); return nice(v)&&qf(q.v)<=20000?{}:null; },
+  ()=>'that is the sugar a fermenter’s yeast uses, and each sugar molecule gives two of ethanol and two of carbon dioxide: find the ethanol made, in moles',
+  (p,x)=>qm(x,Q(2)),
+  (p,x)=>V_r05chme6(qm(x,Q(2)),[[x,'one ethanol is taken for each sugar'],[qm(x,Q(4)),'the carbon dioxide is counted with the ethanol'],[qd(x,Q(2)),'two sugars are taken for each ethanol']]));
+/* leftover: kilograms of sugar to kilograms of ethanol, 92 of every 180 */
+T('5·chme6.eth','5·chme6','kilograms','kilograms','the leftover technique',
+  q=>{ const v=qm(q.v,Q(23,45)); return nice(v)&&qf(q.v)<=50000?{}:null; },
+  ()=>'that is the sugar a fermenter’s yeast uses; one sugar, 180 by molar mass, gives two ethanol, 92, and two carbon dioxide, 88: find the ethanol made, in kilograms',
+  (p,x)=>qm(x,Q(23,45)),
+  (p,x)=>V_r05chme6(qm(x,Q(23,45)),[[qm(x,Q(22,45)),'the carbon dioxide’s 88 is used'],[qm(x,Q(23,90)),'one ethanol, 46, is taken for each sugar'],[qm(x,Q(45,23)),'the sugar is divided by the share instead of multiplied']]));
+/* leftover: kilograms of sugar to kilograms of carbon dioxide, 88 of every 180 */
+T('5·chme6.gas','5·chme6','kilograms','kilograms','the leftover technique',
+  q=>{ const v=qm(q.v,Q(22,45)); return nice(v)&&qf(q.v)<=50000?{}:null; },
+  ()=>'that is the sugar a fermenter’s yeast uses; one sugar, 180 by molar mass, gives two ethanol, 92, and two carbon dioxide, 88: find the carbon dioxide given off, in kilograms',
+  (p,x)=>qm(x,Q(22,45)),
+  (p,x)=>V_r05chme6(qm(x,Q(22,45)),[[qm(x,Q(23,45)),'the ethanol’s 92 is used'],[qm(x,Q(11,45)),'one carbon dioxide, 44, is taken for each sugar'],[x,'all the sugar is taken to leave as gas']]));
+/* leftover: kilograms of corn to kilograms of ethanol, about 33 in 100 */
+T('5·chme6.fuel','5·chme6','kilograms','kilograms','the leftover technique',
+  q=>{ const v=qm(q.v,Q(33,100)); return nice(v)&&qf(q.v)<=60000?{}:null; },
+  ()=>'that is the corn into a dry-grind plant, and a balance box round the kernel splits it roughly into thirds: of every 100 kg, about 33 kg leave as ethanol, 32 as carbon dioxide and 30 as feed: find the ethanol, in kilograms',
+  (p,x)=>qm(x,Q(33,100)),
+  (p,x)=>V_r05chme6(qm(x,Q(33,100)),[[qm(x,Q(32,100)),'the carbon dioxide is given'],[qm(x,Q(3,10)),'the feed is given'],[qm(x,Q(92,180)),'the sugar’s share of ethanol is used as if the corn were all sugar']]));
+/* leftover: kilograms of corn to kilograms of dried feed, about 30 in 100 */
+T('5·chme6.feed','5·chme6','kilograms','kilograms','the leftover technique',
+  q=>{ const v=qm(q.v,Q(3,10)); return nice(v)&&qf(q.v)<=60000?{}:null; },
+  ()=>'that is the corn into a dry-grind plant; of every 100 kg about 33 kg leave as ethanol, 32 as carbon dioxide and 30 as dried distillers grains, an animal feed: find the feed, in kilograms',
+  (p,x)=>qm(x,Q(3,10)),
+  (p,x)=>V_r05chme6(qm(x,Q(3,10)),[[qm(x,Q(33,100)),'the ethanol is given'],[qm(x,Q(65,100)),'the ethanol and carbon dioxide together are given'],[qm(x,Q(1,3)),'the thirds are taken as exact']]));
+/* recovery: kilograms of broth to kilograms of citric acid in it, about a tenth */
+T('5·chme6.acid','5·chme6','kilograms','kilograms','the recovery technique',
+  q=>{ const v=qm(q.v,Q(1,10)); return nice(v)&&qf(q.v)>=10&&qf(q.v)<=60000?{}:null; },
+  ()=>'that is a broth drawn from a tank where a mould gives off citric acid, and the acid is about a tenth of the broth, the rest mostly water to be cut away by the cheap steps first: find the citric acid in it, in kilograms',
+  (p,x)=>qm(x,Q(1,10)),
+  (p,x)=>V_r05chme6(qm(x,Q(1,10)),[[qm(x,Q(9,10)),'the water and the rest are given, not the acid'],[x,'the broth is taken as all product'],[qm(x,Q(1,100)),'a tenth is taken as a hundredth']]));
+/* -- r05chme7.js -- */
+const qsub7=(a,b)=>qa(a,qn(b));
+const V_r05chme7=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.p/v.q>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* pressing: tonnes of seed to tonnes of the part that is not oil; the seed rides as q.sub */
+T('5·chme7.rest','5·chme7','tonnes','tonnes','the pressing technique',
+  (q,c)=>{ const m=q.sub?([['rapeseed',42],['soya beans',19]].find(a=>a[0]===q.sub)):pk([['rapeseed',42],['soya beans',19]]); if(!m) return null; const v=qm(q.v,Q(100-m[1],100)); return nice(v)?{sub:m[0],k:Q(m[1],100),pc:m[1],dealt:!q.sub}:null; },
+  p=>(p.dealt?'those tonnes are of '+p.sub+'; ':'')+'the seed is '+p.pc+'% oil by mass, the water left aside, and the part that is not oil passes the press unchanged: find the tonnes of seed that are not oil',
+  (p,x)=>qm(x,qsub7(Q(1),p.k)),
+  (p,x)=>V_r05chme7(qm(x,qsub7(Q(1),p.k)),[[qm(x,p.k),'the oil is given, not the rest'],[qd(x,qsub7(Q(1),p.k)),'the seed is divided by the share that is not oil'],[x,'the whole seed is taken to pass the press unchanged']]));
+/* pressing: tonnes of the part that is not oil to tonnes of cake, the rest over its share of the cake */
+T('5·chme7.cake','5·chme7','tonnes','tonnes','the pressing technique',
+  (q,c)=>{ const s=pk([Q(1,10),Q(1,5),Q(1,4)].filter(s=>nice(qd(q.v,qsub7(Q(1),s))))); return s?{s}:null; },
+  p=>'that is the part of some seed that is not oil, which passes a screw press unchanged, and the press stops when the cake is '+qs(p.s)+' oil, so the rest is '+qs(qsub7(Q(1),p.s))+' of the cake: find the cake in tonnes',
+  (p,x)=>qd(x,qsub7(Q(1),p.s)),
+  (p,x)=>V_r05chme7(qd(x,qsub7(Q(1),p.s)),[[qm(x,qsub7(Q(1),p.s)),'the rest is multiplied by its share instead of divided'],[qd(x,p.s),'the rest is divided by the oil’s share of the cake'],[qm(x,qa(Q(1),p.s)),'the oil’s share is added on to the rest']]));
+/* solvent: tonnes of oil won to tonnes of hexane to boil off, loaded solvent at a quarter (or a fifth) oil */
+T('5·chme7.hexane','5·chme7','tonnes','tonnes','the solvent technique',
+  (q,c)=>{ const n=pk([4,4,5].filter(n=>qf(q.v)*(n-1)<=60000)); return n&&nice(q.v)?{n}:null; },
+  p=>'that is the oil a solvent plant washes out of flakes, and the loaded solvent leaves '+(p.n===4?'25':'20')+'% oil by mass, the rest hexane that must be boiled off and caught: find the hexane in tonnes',
+  (p,x)=>qm(x,Q(p.n-1)),
+  (p,x)=>V_r05chme7(qm(x,Q(p.n-1)),[[qm(x,Q(p.n)),'the loaded solvent is given, oil and hexane together'],[qd(x,Q(p.n-1)),'the oil is divided by '+(p.n-1)+' instead of multiplied'],[qm(x,Q(1,p.n)),'the oil is multiplied by its share']]));
+/* spin-out: moles of loose acid to moles of sodium hydroxide, one for one with a tenth over */
+T('5·chme7.base','5·chme7','moles','moles','the spin-out technique',
+  (q,c)=>nice(qm(q.v,Q(11,10)))&&qf(q.v)<=50000?{}:null,
+  ()=>'that is the loose acid in a batch of crude oil, and sodium hydroxide turns each loose acid into soap one for one; the refiner adds a tenth over: find the sodium hydroxide in moles',
+  (p,x)=>qm(x,Q(11,10)),
+  (p,x)=>V_r05chme7(qm(x,Q(11,10)),[[x,'the tenth over is forgotten'],[qm(x,Q(1,10)),'only the tenth over is given'],[qm(x,Q(2)),'two of the base are taken for each acid']]));
+/* spin-out: moles of oleic acid to grams of soap, sodium oleate at 304 g/mol */
+T('5·chme7.soap','5·chme7','moles','grams','the spin-out technique',
+  (q,c)=>q.v.q===1&&q.v.p>=1&&q.v.p<=300?{}:null,
+  ()=>'that is the oleic acid, the commonest loose acid, turned into soap by sodium hydroxide one for one, and the soap, sodium oleate, weighs 304 grams a mole: find the soap in grams',
+  (p,x)=>qm(x,Q(304)),
+  (p,x)=>V_r05chme7(qm(x,Q(304)),[[qm(x,Q(282)),'the acid’s 282 grams a mole is used, not the soap’s'],[qm(x,Q(322)),'the acid and the base are added, forgetting the water given off'],[qm(x,Q(40)),'the base’s 40 grams a mole is used']]));
+/* bleach: tonnes of oil to tonnes of clay, 1% of the oil */
+T('5·chme7.clay','5·chme7','tonnes','tonnes','the bleach technique',
+  (q,c)=>nice(qm(q.v,Q(1,100)))&&qf(q.v)<=5000?{}:null,
+  ()=>'that is the oil to be bleached, mixed with a fine powdered clay at about 1% of the oil’s mass: find the clay in tonnes',
+  (p,x)=>qm(x,Q(1,100)),
+  (p,x)=>V_r05chme7(qm(x,Q(1,100)),[[qm(x,Q(1,10)),'1% is taken as a tenth'],[qm(x,Q(100)),'the oil is multiplied by 100 instead of divided'],[qm(x,Q(99,100)),'the oil left without clay is given']]));
+/* bleach: tonnes of clay to tonnes of oil lost in its spent cake, the cake 30% oil */
+T('5·chme7.lost','5·chme7','tonnes','tonnes','the bleach technique',
+  (q,c)=>nice(qm(q.v,Q(3,7)))?{}:null,
+  ()=>'that is the clay used to bleach an oil; clay passes through unchanged and leaves in a spent cake that is 30% oil, so the clay is 70% of the cake: find the oil lost in the cake, in tonnes',
+  (p,x)=>qm(x,Q(3,7)),
+  (p,x)=>V_r05chme7(qm(x,Q(3,7)),[[qm(x,Q(3,10)),'30% of the clay is taken, not 30% of the cake'],[qm(x,Q(10,7)),'the spent cake is given, clay and oil together'],[qm(x,Q(7,3)),'the shares are turned upside down']]));
+/* strip: litres of steam at open air's pressure to litres at three thousandths of it */
+T('5·chme7.vac','5·chme7','litres','litres','the strip technique',
+  (q,c)=>q.v.q===1&&q.v.p%3===0&&q.v.p>=3&&q.v.p<=90?{}:null,
+  ()=>'that is the volume of some steam at open air’s pressure; a stripper holds about three thousandths of that pressure, and at one temperature a gas’s volume is inversely proportional to its pressure: find the steam’s volume in the stripper, in litres',
+  (p,x)=>qm(x,Q(1000,3)),
+  (p,x)=>V_r05chme7(qm(x,Q(1000,3)),[[qm(x,Q(3,1000)),'the volume is multiplied by the pressure’s share, as if it went with the pressure'],[qm(x,Q(1000)),'the three is left out'],[qm(x,Q(100,3)),'three thousandths is read as three hundredths']]));
+/* -- r05chme8.js -- */
+const V_r05chme8=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.p/v.q>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* mill: tonnes of cane to tonnes of fibre, 13% fibre */
+T('5·chme8.fibre','5·chme8','tonnes','tonnes','the mill technique',
+  (q,c)=>nice(qm(q.v,Q(13,100)))&&qf(q.v)<=60000?{}:null,
+  ()=>'that is the cane a mill crushes, and the cane is about 13% fibre and 13% sugar by mass, the rest water with a little else; the fibre passes the mills unchanged: find the fibre in tonnes',
+  (p,x)=>qm(x,Q(13,100)),
+  (p,x)=>V_r05chme8(qm(x,Q(13,100)),[[qm(x,Q(26,100)),'the sugar is counted in with the fibre'],[qm(x,Q(87,100)),'everything but the fibre is given'],[qd(x,Q(13)),'the cane is divided by 13, not taken 13%']]));
+/* mill: tonnes of fibre to tonnes of spent fibre, fibre being 48% of it */
+T('5·chme8.spent','5·chme8','tonnes','tonnes','the mill technique',
+  (q,c)=>nice(qm(q.v,Q(25,12)))?{}:null,
+  ()=>'that is the fibre in some crushed cane; it passes the mills unchanged and leaves in the spent fibre, which is 50% water and 2% sugar, so fibre is 48% of it: find the spent fibre in tonnes',
+  (p,x)=>qm(x,Q(25,12)),
+  (p,x)=>V_r05chme8(qm(x,Q(25,12)),[[qm(x,Q(12,25)),'the fibre is multiplied by its share instead of divided'],[qm(x,Q(2)),'the sugar is left out, so fibre is taken as half'],[qm(x,Q(25,13)),'the 2% is added to the fibre’s share, not taken off']]));
+/* mill: tonnes of spent fibre to tonnes of sugar carried away, 2% */
+T('5·chme8.lost','5·chme8','tonnes','tonnes','the mill technique',
+  (q,c)=>nice(qm(q.v,Q(1,50)))?{}:null,
+  ()=>'that is the spent fibre leaving a cane mill’s last rollers, about 50% water and 2% sugar: find the sugar it carries away, in tonnes',
+  (p,x)=>qm(x,Q(1,50)),
+  (p,x)=>V_r05chme8(qm(x,Q(1,50)),[[qm(x,Q(1,2)),'the water’s share is used'],[qm(x,Q(12,25)),'the fibre’s share is used'],[qm(x,Q(2)),'2% is taken as 2']]));
+/* clear: tonnes of cane to kilograms of quicklime, 0.8 kg a tonne */
+T('5·chme8.lime','5·chme8','tonnes','kilograms','the clear technique',
+  (q,c)=>nice(qm(q.v,Q(4,5)))&&qf(q.v)<=60000?{}:null,
+  ()=>'that is the cane a mill crushes, and its juice is dosed with quicklime at 0.8 kilograms for each tonne of cane: find the quicklime in kilograms',
+  (p,x)=>qm(x,Q(4,5)),
+  (p,x)=>V_r05chme8(qm(x,Q(4,5)),[[qd(x,Q(4,5)),'the tonnes are divided by the rate'],[qm(x,Q(8)),'the decimal point slips, 0.8 read as 8'],[qm(x,Q(800)),'the kilograms are taken as grams']]));
+/* clear: kilograms of quicklime to litres of milk of lime, 100 g a litre */
+T('5·chme8.milk','5·chme8','kilograms','litres','the clear technique',
+  (q,c)=>nice(qm(q.v,Q(10)))&&qf(q.v)<=5000?{}:null,
+  ()=>'that is the quicklime for a cane juice, made up as a milk of lime holding 100 grams of quicklime in each litre: find the milk in litres',
+  (p,x)=>qm(x,Q(10)),
+  (p,x)=>V_r05chme8(qm(x,Q(10)),[[qd(x,Q(100)),'the kilograms are not turned into grams before dividing by 100'],[qm(x,Q(100)),'the kilograms are multiplied by 100'],[qm(x,Q(1000)),'each gram is taken as a litre']]));
+/* clear: litres of milk an hour to the pump's setting in litres a minute */
+T('5·chme8.pump','5·chme8','litres','litres a minute','the clear technique',
+  (q,c)=>nice(qd(q.v,Q(60)))&&qf(q.v)>=60?{}:null,
+  ()=>'that is the milk of lime a cane juice takes in one hour, fed in steadily by a pump: find the pump’s setting in litres a minute',
+  (p,x)=>qd(x,Q(60)),
+  (p,x)=>V_r05chme8(qd(x,Q(60)),[[qm(x,Q(60)),'the hour’s litres are multiplied by 60'],[qd(x,Q(3600)),'the hour is turned into seconds'],[qd(x,Q(100)),'an hour is taken as 100 minutes']]));
+/* diffuser: tonnes of sugar in beet strips to tonnes left after one soak in k times their juice of water */
+T('5·chme8.once','5·chme8','tonnes','tonnes','the diffuser technique',
+  (q,c)=>{ const k=pk([2,3].filter(k=>nice(qd(q.v,Q(k+1))))); return k?{k}:null; },
+  p=>'that is the sugar in some beet strips, soaked once in '+p.k+' times as much water as the juice they hold and stirred until the strength is the same everywhere, so the strips keep the share their juice is of juice and water together: find the sugar still in the strips, in tonnes',
+  (p,x)=>qd(x,Q(p.k+1)),
+  (p,x)=>V_r05chme8(qd(x,Q(p.k+1)),[[qm(x,Q(p.k,p.k+1)),'the sugar that went into the water is given'],[qd(x,Q(p.k)),'the water is compared with the juice alone'],[x,'the strips are taken to keep all their sugar']]));
+/* pan: tonnes of sugar reaching the pans to tonnes crystallized after n boilings, each taking half */
+T('5·chme8.pan','5·chme8','tonnes','tonnes','the pan technique',
+  (q,c)=>{ const n=pk([2,3].filter(n=>nice(qm(q.v,Q(Math.pow(2,n)-1,Math.pow(2,n)))))); return n?{n}:null; },
+  p=>'that is the sugar in a syrup reaching the vacuum pans; it is boiled '+p.n+' times, each run-off boiled again, and each boiling crystallizes half of the sugar that reaches it: find the sugar crystallized in all, in tonnes',
+  (p,x)=>qm(x,Q(Math.pow(2,p.n)-1,Math.pow(2,p.n))),
+  (p,x)=>V_r05chme8(qm(x,Q(Math.pow(2,p.n)-1,Math.pow(2,p.n))),[[qm(x,Q(1,Math.pow(2,p.n))),'the sugar left in the last run-off is given'],[qd(x,Q(2)),'only the first boiling is counted'],[qm(x,Q(1,Math.pow(2,p.n)-1)),'the shares are turned upside down'],[x,'every boiling is taken to add a half, so all of it crystallizes']]));
+/* spin: tonnes of mash to tonnes of sugar to the drier, half crystal and 4% of it washed back */
+T('5·chme8.spin','5·chme8','tonnes','tonnes','the spin technique',
+  (q,c)=>nice(qm(q.v,Q(12,25)))?{}:null,
+  ()=>'that is the crystal mash dropped into a spinner, about half crystal and half run-off, and the wash at the end dissolves 4% of the crystal back into the run-off: find the sugar sent to the drier, in tonnes',
+  (p,x)=>qm(x,Q(12,25)),
+  (p,x)=>V_r05chme8(qm(x,Q(12,25)),[[qd(x,Q(2)),'the wash is forgotten'],[qm(x,Q(24,25)),'the mash is taken as all crystal'],[qm(x,Q(1,50)),'the crystal the wash dissolves is given']]));
+/* -- r05chme9.js -- */
+const qsub9=(a,b)=>qa(a,qn(b));
+const V_r05chme9=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.p/v.q>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* pellet: tonnes of reactor melt to tonnes of plastic, the leftover one fifth */
+T('5·chme9.melt','5·chme9','tonnes','tonnes','the pellet technique',
+  (q,c)=>nice(qm(q.v,Q(4,5)))?{}:null,
+  ()=>'that is the hot melt leaving a polystyrene reactor, about one fifth building molecules that never joined a chain, which are boiled off and sent back; the plastic passes through unchanged: find the plastic in tonnes',
+  (p,x)=>qm(x,Q(4,5)),
+  (p,x)=>V_r05chme9(qm(x,Q(4,5)),[[qm(x,Q(1,5)),'the leftover sent back is given'],[qm(x,Q(5,4)),'the melt is divided by four fifths instead of multiplied'],[x,'the leftover is taken to stay in the plastic']]));
+SING['pellets']='pellet';
+/* pellet: grams of melt to pellets of 25 mg */
+T('5·chme9.pellets','5·chme9','grams','pellets','the pellet technique',
+  (q,c)=>q.v.q===1&&q.v.p>=1&&q.v.p<=2000?{}:null,
+  ()=>'that is the melt pushed through a die plate and cut into pellets of 25 milligrams each: find the number of pellets',
+  (p,x)=>qm(x,Q(40)),
+  (p,x)=>V_r05chme9(qm(x,Q(40)),[[qd(x,Q(25)),'the grams are divided by 25 without turning them into milligrams'],[qm(x,Q(25)),'the grams are multiplied by the pellet’s 25'],[qm(x,Q(400)),'a pellet is taken as 2.5 milligrams']]));
+/* pellet: pellets cut in a minute to the cutter's turns, holes × knives cuts a turn */
+T('5·chme9.cutter','5·chme9','pellets','turns','the pellet technique',
+  (q,c)=>{ const m=pk([[200,10],[100,10],[100,8],[50,4],[40,5]].filter(([h,k])=>q.v.q===1&&q.v.p%(h*k)===0)); return m?{h:m[0],k:m[1]}:null; },
+  p=>'those pellets are cut in one minute from a die plate of '+p.h+' holes by a cutter with '+p.k+' knives, each knife cutting every strand once a turn: find the cutter’s turns in that minute',
+  (p,x)=>qd(x,Q(p.h*p.k)),
+  (p,x)=>V_r05chme9(qd(x,Q(p.h*p.k)),[[qd(x,Q(p.h)),'the knives are left out'],[qd(x,Q(p.k)),'the holes are left out'],[qd(x,Q(p.h+p.k)),'the holes and knives are added, not multiplied']]));
+/* film: millimetres of die gap to millimetres of film, the gap over widening × pull-out */
+T('5·chme9.film','5·chme9','millimetres','millimetres','the film technique',
+  (q,c)=>{ const m=pk([[Q(5,2),12],[Q(2),10],[Q(3),10],[Q(5,2),8]].filter(([a,b])=>nice(qd(q.v,qm(a,Q(b))))&&qf(q.v)<=5)); return m?{a:m[0],b:m[1]}:null; },
+  p=>'that is the gap of a ring die on a blown film line; the bubble is '+qs(p.a)+' times as wide as the die and the top rollers pull '+p.b+' times as fast as the melt leaves, and the wall thins by both ratios at once: find the film’s thickness in millimetres',
+  (p,x)=>qd(x,qm(p.a,Q(p.b))),
+  (p,x)=>V_r05chme9(qd(x,qm(p.a,Q(p.b))),[[qm(x,qm(p.a,Q(p.b))),'the gap is multiplied by the stretches'],[qd(x,Q(p.b)),'only the pull-out is counted'],[qd(x,qa(p.a,Q(p.b))),'the two stretches are added, not multiplied']]));
+/* layered: millimetres of film to millimetres of one layer, its share of the output */
+T('5·chme9.layer','5·chme9','millimetres','millimetres','the layered technique',
+  (q,c)=>{ const m=pk([['each polyethylene layer',40],['each glue layer',5],['the oxygen stopper',10]].filter(([,k])=>nice(qm(q.v,Q(k,100))))); return m&&qf(q.v)<=5?{w:m[0],k:m[1]}:null; },
+  p=>'that is the thickness of a cheese film made in one die from five extruders putting out 40, 5, 10, 5 and 40 kilograms an hour, the plastics weighing about the same a litre, so each layer’s share of the thickness is its extruder’s share of the output: find '+p.w+'’s thickness in millimetres',
+  (p,x)=>qm(x,Q(p.k,100)),
+  (p,x)=>V_r05chme9(qm(x,Q(p.k,100)),[[qd(x,Q(p.k,100)),'the film is divided by the share'],[qm(x,Q(2*p.k,100)),'the share is doubled, as if that layer came in twice'],[qm(x,Q(100-p.k,100)),'the rest of the film is given']]));
+/* bottle: millimetres of blank wall to millimetres of bottle wall, by both stretches */
+T('5·chme9.bottle','5·chme9','millimetres','millimetres','the bottle technique',
+  (q,c)=>{ const m=pk([[Q(5,2),4],[Q(2),4],[Q(3),4],[Q(2),3]].filter(([a,b])=>nice(qd(q.v,qm(a,Q(b))))&&qf(q.v)<=10)); return m?{a:m[0],b:m[1]}:null; },
+  p=>'that is the wall of a warmed blank; the bottle is blown '+qs(p.a)+' times as long and '+p.b+' times as wide as the blank, and the wall thins by both stretches: find the bottle’s wall in millimetres',
+  (p,x)=>qd(x,qm(p.a,Q(p.b))),
+  (p,x)=>V_r05chme9(qd(x,qm(p.a,Q(p.b))),[[qd(x,Q(p.b)),'only the stretch across is counted'],[qd(x,qa(p.a,Q(p.b))),'the stretches are added, not multiplied'],[qm(x,qm(p.a,Q(p.b))),'the wall is multiplied by the stretches']]));
+/* tumble: square metres of mould to litres of powder, a wall of t mm (1 m² by 1 mm is 1 litre) */
+T('5·chme9.charge','5·chme9','square metres','litres','the tumble technique',
+  (q,c)=>{ const t=pk([3,4,5,6].filter(t=>qf(q.v)*t<=5000)); return t&&nice(qm(q.v,Q(t)))?{t}:null; },
+  p=>'that is the inside surface of a tumble mould, and the part is to have a wall '+p.t+' mm thick; the plastic’s volume is the surface times the wall, and a square metre by a millimetre is one litre: find the charge’s volume in litres',
+  (p,x)=>qm(x,Q(p.t)),
+  (p,x)=>V_r05chme9(qm(x,Q(p.t)),[[qm(x,Q(p.t,1000)),'the wall is turned into metres and the cubic metres are read as litres'],[qm(x,Q(1000*p.t)),'the millimetres are taken as metres before the 1000 litres to the cubic metre'],[qd(x,Q(p.t)),'the surface is divided by the wall']]));
+/* tumble: litres of powder to kilograms, polyethylene 0.94 kg a litre */
+T('5·chme9.powder','5·chme9','litres','kilograms','the tumble technique',
+  (q,c)=>nice(qm(q.v,Q(47,50)))&&qf(q.v)<=60000?{}:null,
+  ()=>'that is the volume of polyethylene a tumble mould’s wall needs, and polyethylene weighs 0.94 kilograms a litre: find the powder to weigh out, in kilograms',
+  (p,x)=>qm(x,Q(47,50)),
+  (p,x)=>V_r05chme9(qm(x,Q(47,50)),[[x,'a litre is taken to weigh a kilogram, as water does'],[qd(x,Q(47,50)),'the litres are divided by the weight a litre'],[qm(x,Q(69,50)),'the bottle plastic’s 1.38 is used']]));
+/* web: metres of belt run to square metres laid, the belt's width */
+T('5·chme9.belt','5·chme9','metres','square metres','the web technique',
+  (q,c)=>{ const w=pk([Q(16,5),Q(2),Q(3),Q(4)].filter(w=>nice(qm(q.v,w))&&qf(qm(q.v,w))<=60000)); return w?{w}:null; },
+  p=>'that is the length of belt that runs under a spun web line’s die, and the threads are laid across the whole belt, '+(p.w.q===1?p.w.p:'3.2')+' metres wide: find the fabric laid, in square metres',
+  (p,x)=>qm(x,p.w),
+  (p,x)=>V_r05chme9(qm(x,p.w),[[qd(x,p.w),'the length is divided by the width'],[qa(x,p.w),'the width is added to the length'],[qm(x,qm(p.w,Q(2))),'the width is counted twice, once for each face of the fabric']]));
+/* recycle: tonnes of bottle plastic to tonnes of clean flake, 3% lost as fines in washing */
+T('5·chme9.flake','5·chme9','tonnes','tonnes','the recycle technique',
+  (q,c)=>nice(qm(q.v,Q(97,100)))?{}:null,
+  ()=>'that is the bottle plastic sorted from used bottle bales; it is ground into flakes and washed hot, and about 3% is lost as fines: find the clean flake in tonnes',
+  (p,x)=>qm(x,Q(97,100)),
+  (p,x)=>V_r05chme9(qm(x,Q(97,100)),[[qm(x,Q(3,100)),'the fines lost are given'],[qd(x,Q(97,100)),'the plastic is divided by its share'],[qsub9(x,Q(3)),'3 tonnes are taken off, not 3%']]));
+/* recycle: tonnes of bales to tonnes of bottle plastic, 78% */
+T('5·chme9.bales','5·chme9','tonnes','tonnes','the recycle technique',
+  (q,c)=>nice(qm(q.v,Q(78,100)))?{}:null,
+  ()=>'that is a load of used bottle bales, about 78% bottle plastic, 12% caps and rings that float off, and 10% labels, glue and dirt: find the bottle plastic in tonnes',
+  (p,x)=>qm(x,Q(78,100)),
+  (p,x)=>V_r05chme9(qm(x,Q(78,100)),[[qm(x,Q(90,100)),'the caps and rings, which float off, are counted with the bottle plastic'],[qm(x,Q(22,100)),'everything but the bottle plastic is given'],[qm(x,Q(88,100)),'only the labels, glue and dirt are taken off']]));
+/* -- r05cvl.js -- */
+const V_r05cvl=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.p>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const sub_r05cvl=(a,b)=>qa(a,qn(b));
+/* factor: tonnes of coal burned or clay moved to kilograms of dust given off, activity times release factor */
+T('5·cvl.dust','5·cvl','tonnes','kilograms','the factor technique',
+  q=>{ const c=pk([['coal burned in a brick kiln',Q(8),'8 kilograms'],['clay moved about a yard',Q(1,50),'0.02 of a kilogram']].filter(c=>nice(qm(q.v,c[1]))&&qf(q.v)<=5000)); return c?{s:c[0],k:c[1],t:c[2]}:null; },
+  p=>'that is '+p.s+', and its release factor is about '+p.t+' of dust for each tonne: find the dust given off, in kilograms',
+  (p,x)=>qm(x,p.k),
+  (p,x)=>V_r05cvl(qm(x,p.k),[[qd(x,p.k),'the tonnes are divided by the factor'],[qa(x,p.k),'the factor is added to the tonnes'],[x,'each tonne is taken to give one kilogram'],[qm(x,qm(p.k,Q(1000))),'the tonnes are turned into kilograms before the factor for a tonne is used']]));
+/* factor: kilometres driven on a dirt road to kilograms of dust */
+T('5·cvl.road','5·cvl','kilometres','kilograms','the factor technique',
+  q=>nice(qm(q.v,Q(1,20)))&&qf(q.v)<=20000?{}:null,
+  ()=>'that is how far trucks drive on a dirt road, giving off about 0.05 of a kilogram of dust for each kilometre: find the dust given off, in kilograms',
+  (p,x)=>qm(x,Q(1,20)),
+  (p,x)=>V_r05cvl(qm(x,Q(1,20)),[[qm(x,Q(20)),'the kilometres are divided by 0.05 instead of multiplied'],[qm(x,Q(1,2)),'0.05 is read as a half'],[x,'each kilometre is taken to give a kilogram']]));
+/* factor: kilograms of dust reaching a filter, or two filters in a row, to kilograms let through */
+T('5·cvl.filter','5·cvl','kilograms','kilograms','the factor technique',
+  q=>{ const c=pk([[1,'a bag filter that catches 95% of what reaches it',Q(1,20)],[2,'a bag filter that catches 95% of what reaches it, then a second filter that catches half of what the first lets through',Q(1,40)]].filter(c=>nice(qm(q.v,c[2])))); return c?{n:c[0],s:c[1],k:c[2]}:null; },
+  p=>'that is the dust reaching '+p.s+': find the dust let through, in kilograms',
+  (p,x)=>qm(x,p.k),
+  (p,x)=>p.n===1?V_r05cvl(qm(x,p.k),[[qm(x,Q(19,20)),'the catch is used, not the share let through'],[x,'the filter is forgotten'],[qd(x,Q(19,20)),'the dust is divided by the catch']])
+    :V_r05cvl(qm(x,p.k),[[qm(x,Q(1,20)),'the second filter is forgotten'],[qm(x,Q(19,40)),'the catches are multiplied, not the shares let through'],[qm(x,Q(1,2)),'only the second filter is counted']]));
+/* footprint: kilograms of nitrogen washed into a river to cubic metres of diluting water, the waste over the room left */
+T('5·cvl.dilute','5·cvl','kilograms','cubic metres','the footprint technique',
+  q=>{ const c=pk([[10,2],[10,2],[10,5],[10,6]].filter(c=>{ const v=qm(q.v,Q(1000,c[0]-c[1])); return nice(v)&&qf(v)<=99999; })); return c?{L:c[0],a:c[1]}:null; },
+  p=>'that is the nitrogen a crop’s fertilizer washes into a river that may carry at most '+p.L+' grams of nitrogen a cubic metre and already carries '+p.a+', a kilogram being 1000 grams: find the diluting water, in cubic metres',
+  (p,x)=>qm(x,Q(1000,p.L-p.a)),
+  (p,x)=>V_r05cvl(qm(x,Q(1000,p.L-p.a)),[[qm(x,Q(1000,p.L)),'the nitrogen is divided by the limit, not by the room left under it'],[qd(x,Q(p.L-p.a)),'the kilograms are not turned into grams'],[qm(x,Q(1000,p.a)),'the nitrogen is divided by what the river already carries']]));
+/* footprint: diluting water a hectare to all three kinds of water a hectare */
+T('5·cvl.water','5·cvl','cubic metres','cubic metres','the footprint technique',
+  (q,c)=>qf(q.v)<=90000?{}:null,
+  ()=>'that is the diluting water a hectare of a crop needs in a season, and the same hectare takes up 3000 cubic metres of rain water held in the soil and 2000 cubic metres pumped from a well: find all the water behind the hectare, in cubic metres',
+  (p,x)=>qa(x,Q(5000)),
+  (p,x)=>V_r05cvl(qa(x,Q(5000)),[[qa(x,Q(3000)),'the drawn water is left out'],[qa(x,Q(2000)),'the rain water is left out'],[Q(5000),'the diluting water is left out']]),{par:1});
+/* footprint: tonnes of a crop shipped to cubic metres of carried water, 0.125 m³ behind each kilogram */
+T('5·cvl.carried','5·cvl','tonnes','cubic metres','the footprint technique',
+  (q,c)=>nice(qm(q.v,Q(125)))&&qf(q.v)<=799?{}:null,
+  ()=>'that is a crop shipped abroad, with 0.125 of a cubic metre of water behind each kilogram of it, and a tonne is 1000 kilograms: find the water carried with it, in cubic metres',
+  (p,x)=>qm(x,Q(125)),
+  (p,x)=>V_r05cvl(qm(x,Q(125)),[[qm(x,Q(1,8)),'the tonnes are taken as kilograms'],[qm(x,Q(1000)),'each kilogram is taken to carry a whole cubic metre'],[qm(x,Q(8000)),'the kilograms are divided by 0.125 instead of multiplied']]));
+/* -- r05econ3.js -- */
+const V_r05econ3=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.p>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const sub_r05econ3=(a,b)=>qa(a,qn(b)), qsub_r05econ3=h=>qa(Q(1),qn(h));
+/* fixed-float: dollars paid out of a cash box against slips to the cash left in it */
+T('5·econ3.float','5·econ3','dollars','dollars','the fixed-float technique',
+  (q,c)=>{ const F=pk([100,200,500].filter(F=>qf(q.v)<F&&q.v.p>0)); return F?{F}:null; },
+  p=>'that is what has been paid out of a cash box kept at a fixed float of '+p.F+' dollars, each payment against a slip: find the cash left in the box, in dollars',
+  (p,x)=>sub_r05econ3(Q(p.F),x),
+  (p,x)=>V_r05econ3(sub_r05econ3(Q(p.F),x),[[qa(Q(p.F),x),'the slips are added to the float'],[x,'the slips are given, not the cash'],[Q(p.F),'the box is taken to hold its float whatever is paid out'],[sub_r05econ3(Q(p.F),qm(x,Q(2))),'each payment is taken off twice, once for the cash and once for the slip']]),{par:1});
+/* matching: the bank's figure to the true balance, adding what it has not yet received and taking away what it has not yet paid */
+T('5·econ3.match','5·econ3','dollars','dollars','the matching technique',
+  (q,c)=>{ const m=pk([[90,180],[50,120],[200,75]].filter(m=>qf(q.v)>m[1])); return m?{i:m[0],o:m[1]}:null; },
+  p=>'that is what a bank’s monthly list says a café holds; the café has paid in '+p.i+' dollars the bank has not yet recorded and written a cheque for '+p.o+' dollars the bank has not yet paid: find the true balance, in dollars',
+  (p,x)=>qa(x,Q(p.i-p.o)),
+  (p,x)=>V_r05econ3(qa(x,Q(p.i-p.o)),[[qa(x,Q(p.o-p.i)),'the two are turned round: the cheque added and the money paid in taken away'],[qa(x,Q(p.i+p.o)),'both are added'],[x,'the bank’s figure is taken as the true balance'],[sub_r05econ3(x,Q(p.i+p.o)),'both are taken away']]),{par:1});
+/* earned-basis: dollars paid ahead for k months of cover to the cost used up in one month */
+T('5·econ3.month','5·econ3','dollars','dollars','the earned-basis technique',
+  q=>{ const k=pk([3,6,12].filter(k=>nice(qd(q.v,Q(k))))); return k?{k}:null; },
+  p=>'that is what was paid on the first of a month for insurance covering '+p.k+' months; earned books count a cost in the month it is used up: find the cost counted in that first month, in dollars',
+  (p,x)=>qd(x,Q(p.k)),
+  (p,x)=>V_r05econ3(qd(x,Q(p.k)),[[x,'the cost is counted when the cash goes out, as cash books do'],[qm(x,Q(p.k-1,p.k)),'what is still paid ahead is given, not the month’s cost'],[qm(x,Q(p.k)),'the payment is multiplied by the months']]));
+/* three-lists: a period's profit to its change in cash, less the rises in what others owe and in what is paid ahead */
+T('5·econ3.cash','5·econ3','dollars','dollars','the three-lists technique',
+  (q,c)=>{ const m=pk([[300,80],[100,40],[200,60]].filter(m=>qf(q.v)>m[0]+m[1])); return m?{a:m[0],b:m[1]}:null; },
+  p=>'that is a month’s profit by earned books; over the month what customers owe the firm rose by '+p.a+' dollars and what it has paid ahead rose by '+p.b+' dollars: find the rise in cash, in dollars',
+  (p,x)=>sub_r05econ3(x,Q(p.a+p.b)),
+  (p,x)=>V_r05econ3(sub_r05econ3(x,Q(p.a+p.b)),[[qa(x,Q(p.a+p.b)),'the rises are added to the profit'],[x,'the profit is taken as the rise in cash'],[sub_r05econ3(x,Q(p.a)),'the rise in what is paid ahead is forgotten'],[sub_r05econ3(x,Q(p.b)),'the rise in what customers owe is forgotten']]),{par:1});
+/* separate-pots: a pot's budget to its free part, less what is spent and what is promised */
+T('5·econ3.free','5·econ3','dollars','dollars','the separate-pots technique',
+  (q,c)=>{ const m=pk([[400,900],[200,500],[300,600]].filter(m=>qf(q.v)>m[0]+m[1])); return m?{s:m[0],o:m[1]}:null; },
+  p=>'that is a pot of money given only for a new roof; '+p.s+' dollars of it have been spent and tiles for '+p.o+' dollars ordered, to be paid on delivery: find what is still free to order, in dollars',
+  (p,x)=>sub_r05econ3(x,Q(p.s+p.o)),
+  (p,x)=>V_r05econ3(sub_r05econ3(x,Q(p.s+p.o)),[[sub_r05econ3(x,Q(p.s)),'the order is not taken off until it is paid'],[sub_r05econ3(x,Q(p.o)),'what has been spent is forgotten'],[x,'the whole budget is taken as free']]),{par:1});
+/* group: a controlled firm's stake to the outsiders' share of it */
+T('5·econ3.outside','5·econ3','dollars','dollars','the group technique',
+  q=>{ const h=pk([Q(4,5),Q(3,4),Q(3,5)].filter(h=>nice(qm(q.v,qsub_r05econ3(h))))); return h?{h}:null; },
+  p=>'that is the stake of a shop whose parent firm holds '+qs(qm(p.h,Q(100)))+'% of it; the group books show the part of the stake held by others as its own line: find the outsiders’ share, in dollars',
+  (p,x)=>qm(x,qsub_r05econ3(p.h)),
+  (p,x)=>V_r05econ3(qm(x,qsub_r05econ3(p.h)),[[qm(x,p.h),'the part the parent holds is given'],[x,'the whole stake is given'],[qm(x,qm(p.h,qsub_r05econ3(p.h))),'the outsiders’ percent is taken of the parent’s part, not of the whole stake']]));
+/* two-roads: what a stall holds to its profit, held less owed */
+T('5·econ3.roads','5·econ3','dollars','dollars','the two-roads technique',
+  (q,c)=>{ const o=pk([750,400,600].filter(o=>qf(q.v)>o)); return o?{o}:null; },
+  p=>'that is what a stall holds in a four-column book, and the owed column, what the stall owes and what its owner has put in, stands at '+p.o+' dollars: find the profit, in dollars',
+  (p,x)=>sub_r05econ3(x,Q(p.o)),
+  (p,x)=>V_r05econ3(sub_r05econ3(x,Q(p.o)),[[qa(x,Q(p.o)),'the owed column is added to what is held'],[x,'what is held is taken as the profit'],[Q(p.o),'the owed column is taken as the profit']]),{par:1});
+/* -- r05econ4.js -- */
+const V_r05econ4=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.p>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const sub_r05econ4=(a,b)=>qa(a,qn(b));
+const FL_r05econ4=(n,a,b)=>n<=10?a*n:10*a+b*(n-10);
+/* first-or-last: bags sold out of 10 at 4 then 10 at 6 to the cost of the bags sold */
+T('5·econ4.order','5·econ4','bags','dollars','the first-or-last technique',
+  (q,c)=>{ if(q.v.q!==1||q.v.p<1||q.v.p>19) return null; return {r:pk(['first','last'])}; },
+  p=>'those are bags of cement sold out of a yard that bought 10 bags at 4 dollars each in spring and then 10 at 6 dollars each in summer; under the '+p.r+'-in rule the sold bags come from the '+(p.r==='first'?'oldest':'newest')+' purchases first: find the cost of the bags sold, in dollars',
+  (p,x)=>Q(p.r==='first'?FL_r05econ4(x.p,4,6):FL_r05econ4(x.p,6,4)),
+  (p,x)=>{ const n=x.p, f=FL_r05econ4(n,4,6), l=FL_r05econ4(n,6,4), r=p.r==='first'?f:l; return V_r05econ4(Q(r),[[Q(p.r==='first'?l:f),'the other rule is used, the '+(p.r==='first'?'newest':'oldest')+' bags sold first'],[Q(100-r),'the cost of the bags left is given, not of the bags sold'],[Q(5*n),'every bag is costed at the average'],[Q(p.r==='first'?6*n:4*n),'every bag is costed at the '+(p.r==='first'?'summer':'spring')+' price']]); });
+/* average: bags sold to their cost at the average, total cost over total count */
+T('5·econ4.avg','5·econ4','bags','dollars','the average technique',
+  q=>{ const c=pk([[10,10],[10,30]].filter(c=>q.v.q===1&&q.v.p>=1&&q.v.p<=c[0]+c[1]&&nice(qm(q.v,Q(40+6*c[1],10+c[1]))))); return c?{a:c[0],b:c[1],k:Q(40+6*c[1],10+c[1])}:null; },
+  p=>'those are bags sold out of a yard that bought '+p.a+' bags at 4 dollars each and '+p.b+' at 6 dollars each, every bag costed at the average, total cost over total count: find the cost of the bags sold, in dollars',
+  (p,x)=>qm(x,p.k),
+  (p,x)=>V_r05econ4(qm(x,p.k),[[qm(x,Q(5)),'the two prices are averaged, not the bags'],[qm(x,Q(4)),'every bag is costed at the spring price'],[qm(x,Q(6)),'every bag is costed at the summer price'],[qm(x,Q(10)),'the two prices are added']]));
+/* named-unit: a sale price to its profit, less the cost of the very unit sold */
+T('5·econ4.named','5·econ4','dollars','dollars','the named-unit technique',
+  (q,c)=>{ const u=pk([[80,120,150],[120,80,150],[150,80,120]].filter(u=>qf(q.v)>u[0]+10)); return u?{c:u[0],o:u[1],t:u[2]}:null; },
+  p=>'that is the price a used bicycle sells for; the seller bought three bicycles, each with its own frame number, for '+[80,120,150].join(', ').replace(/, (\d+)$/,' and $1')+' dollars, and the one sold cost '+p.c+': find the profit on the sale, in dollars',
+  (p,x)=>sub_r05econ4(x,Q(p.c)),
+  (p,x)=>V_r05econ4(sub_r05econ4(x,Q(p.c)),[[sub_r05econ4(x,Q(p.o)),'another bicycle’s cost is used'],[sub_r05econ4(x,Q(p.t)),'another bicycle’s cost is used'],[x,'the price is taken as the profit'],[sub_r05econ4(x,Q(350)),'all three costs are taken off']]),{par:1});
+/* lower-figure: the cost of stock to the drop written down when its price falls below cost */
+T('5·econ4.down','5·econ4','dollars','dollars','the lower-figure technique',
+  q=>nice(qm(q.v,Q(3,20)))?{}:null,
+  ()=>'that is the cost of phones bought at 200 dollars each, which now sell for 170 dollars each; stock is valued at the lower of its cost and what it can fetch: find the drop to count as a cost this period, in dollars',
+  (p,x)=>qm(x,Q(3,20)),
+  (p,x)=>V_r05econ4(qm(x,Q(3,20)),[[qm(x,Q(17,20)),'the new value is given, not the drop'],[x,'the whole cost is written off'],[qm(x,Q(3,17)),'the drop is taken as a share of the new price, not of the cost']]));
+/* cost-base: the price paid for an asset to its cost base, plus an improvement, less allowances for wear */
+T('5·econ4.base','5·econ4','dollars','dollars','the cost-base technique',
+  (q,c)=>{ const m=pk([[30,20],[40,25],[20,30]].filter(m=>qf(q.v)>m[1])); return m?{i:m[0],a:m[1]}:null; },
+  p=>'that is what a workshop cost; '+p.i+' dollars were spent on a new roof that adds to what the building is, and '+p.a+' dollars of allowances for wear have been claimed: find its cost base, in dollars',
+  (p,x)=>qa(x,Q(p.i-p.a)),
+  (p,x)=>V_r05econ4(qa(x,Q(p.i-p.a)),[[qa(x,Q(p.i+p.a)),'the allowances are added, not taken away'],[qa(x,Q(p.i)),'the allowances are forgotten'],[sub_r05econ4(x,Q(p.a)),'the roof is treated as a repair'],[x,'the price paid is taken as the cost base']]),{par:1});
+/* cost-base: a gain to the tax on it at 20% */
+T('5·econ4.tax','5·econ4','dollars','dollars','the cost-base technique',
+  q=>nice(qd(q.v,Q(5)))?{}:null,
+  ()=>'that is the gain on selling a workshop, the price less its cost base, taxed at a rate of 20%: find the tax, in dollars',
+  (p,x)=>qd(x,Q(5)),
+  (p,x)=>V_r05econ4(qd(x,Q(5)),[[qm(x,Q(4,5)),'what is kept after tax is given'],[x,'the whole gain is taken as tax'],[qd(x,Q(20)),'20% is read as one twentieth']]));
+/* carry-over: a later sale price to the gain then counted, from the cost base carried through a swap */
+T('5·econ4.carry','5·econ4','dollars','dollars','the carry-over technique',
+  (q,c)=>{ const m=pk([[160,210],[120,180],[200,260]].filter(m=>qf(q.v)>m[1])); return m?{b:m[0],w:m[1]}:null; },
+  p=>'that is the price a workshop sells for; it came in a swap, worth '+p.w+' dollars then, for an alike workshop with a cost base of '+p.b+' dollars, and the gain on the swap was put off: find the gain counted on this sale, in dollars',
+  (p,x)=>sub_r05econ4(x,Q(p.b)),
+  (p,x)=>V_r05econ4(sub_r05econ4(x,Q(p.b)),[[sub_r05econ4(x,Q(p.w)),'the swap’s value is taken as the new cost base, so the put-off gain is lost'],[sub_r05econ4(x,Q(2*p.w-p.b)),'the put-off gain is taken off again'],[Q(p.w-p.b),'only the put-off gain is counted']]),{par:1});
+/* -- r05econ5.js -- */
+const V_r05econ5=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.p>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const sub_r05econ5=(a,b)=>qa(a,qn(b));
+/* own-addition: a firm's sales to its own addition, less what it bought from other firms */
+T('5·econ5.own','5·econ5','dollars','dollars','the own-addition technique',
+  (q,c)=>{ const m=pk([['a mill','wheat',30],['a bakery','flour',50],['a mill','wheat',60],['a bakery','flour',100]].filter(m=>qf(q.v)>m[2])); return m?{f:m[0],g:m[1],b:m[2]}:null; },
+  p=>'that is what '+p.f+' sold in a year, and it bought '+p.b+' dollars of '+p.g+' from other firms to make it: find its own addition to home output, in dollars',
+  (p,x)=>sub_r05econ5(x,Q(p.b)),
+  (p,x)=>V_r05econ5(sub_r05econ5(x,Q(p.b)),[[x,'the whole sales are counted, so the '+p.g+' is counted twice'],[qa(x,Q(p.b)),'the purchases are added, not taken away'],[Q(p.b),'the purchases are given as the own addition']]),{par:1});
+/* price-split: a money total to the fixed-price total, divided by the price factor */
+T('5·econ5.fixed','5·econ5','dollars','dollars','the price-split technique',
+  q=>{ const k=pk([Q(5,4),Q(5,4),Q(11,10),Q(6,5)].filter(k=>nice(qd(q.v,k)))); return k?{k}:null; },
+  p=>'that is a year’s money total, counted at that year’s prices, and prices have risen by a factor of '+qs(p.k)+' since the chosen year: find the fixed-price total, in dollars of the chosen year',
+  (p,x)=>qd(x,p.k),
+  (p,x)=>V_r05econ5(qd(x,p.k),[[qm(x,p.k),'the money total is multiplied by the price factor'],[x,'the money total is taken as what was made'],[qm(x,sub_r05econ5(Q(2),p.k)),'the percent rise in prices is taken off the money total']]));
+/* corrections: home output to output after wear, to people's income, or to output after wear and drawdown */
+T('5·econ5.correct','5·econ5','dollars','dollars','the corrections technique',
+  (q,c)=>{ const m=pk([[1,100,0,0],[2,0,40,25],[3,100,0,30]].filter(m=>qf(q.v)>m[1]+m[3]+50)); return m?{t:m[0],w:m[1],e:m[2],a:m[3]}:null; },
+  p=>p.t===1?'that is a country’s home output for a year, and its machines, roads and buildings wore out by '+p.w+' dollars in making it: find its output after wear, in dollars'
+    :p.t===2?'that is a country’s home output for a year; its people earned '+p.e+' dollars from work and holdings abroad and paid '+p.a+' dollars to people abroad who hold firms at home: find the income of its people, in dollars'
+    :'that is a country’s home output for a year; its machines wore out by '+p.w+' dollars and it cut '+p.a+' dollars more timber than its forests grew back: find its output after wear and drawdown, in dollars',
+  (p,x)=>qa(x,Q(p.e-p.w-p.a)),
+  (p,x)=>p.t===1?V_r05econ5(qa(x,Q(-p.w)),[[qa(x,Q(p.w)),'the wear is added, not taken away'],[x,'the wear is left out'],[Q(p.w),'the wear is given, not what is left']])
+    :p.t===2?V_r05econ5(qa(x,Q(p.e-p.a)),[[qa(x,Q(p.a-p.e)),'the income earned abroad is taken away and the income paid abroad added'],[qa(x,Q(p.e+p.a)),'both are added'],[x,'home output is taken as the people’s income']])
+    :V_r05econ5(qa(x,Q(-p.w-p.a)),[[qa(x,Q(-p.w)),'the drawdown is left out'],[qa(x,Q(-p.a)),'the wear is left out'],[qa(x,Q(p.a-p.w)),'the drawdown is added, as if cutting timber made something']]),{par:1});
+/* unpaid-work: hours of unpaid work to dollars, at the hire price or the own-wage price */
+T('5·econ5.unpaid','5·econ5','hours','dollars','the unpaid-work technique',
+  q=>{ const c=pk([['hire',12],['own-wage',20]].filter(c=>nice(qm(q.v,Q(c[1])))&&qf(q.v)<=5000)); return c?{k:c[0],r:c[1]}:null; },
+  p=>'that is unpaid work done at home, cooking and cleaning; a cleaner would charge 12 dollars an hour and the worker earns 20 dollars an hour at a paid job: find its '+p.k+' price, in dollars',
+  (p,x)=>qm(x,Q(p.r)),
+  (p,x)=>V_r05econ5(qm(x,Q(p.r)),[[qm(x,Q(p.r===12?20:12)),'the other price is used'],[qm(x,Q(8)),'the gap between the two wages is used'],[qa(x,Q(p.r)),'the wage is added to the hours']]));
+/* -- r05econ6.js -- */
+const V_r05econ6=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.p>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const sub_r05econ6=(a,b)=>qa(a,qn(b)), le_r05econ6=(a,b)=>a.p*b.q<=b.p*a.q;
+/* level gift: equal amounts, nobody more than her claim; the claims listed smallest first */
+const G_r05econ6=(E,cs)=>{ const out=[]; let rem=E; for(let i=0;i<cs.length;i++){ const k=cs.length-i, s=qd(rem,Q(k)); if(le_r05econ6(Q(cs[i]),s)){ out.push(Q(cs[i])); rem=sub_r05econ6(rem,Q(cs[i])); } else { for(let j=i;j<cs.length;j++) out.push(s); break; } } return out; };
+const CUT_r05econ6=(E,cs)=>{ const tot=cs.reduce((a,b)=>a+b,0), g=G_r05econ6(sub_r05econ6(Q(tot),E),cs); return cs.map((c,i)=>sub_r05econ6(Q(c),g[i])); };
+/* sealed-bid: one person's bid total to her fair share, one over the number of people */
+T('5·econ6.fair','5·econ6','dollars','dollars','the sealed-bid technique',
+  q=>{ const n=pk([3,3,2,4].filter(n=>nice(qd(q.v,Q(n))))); return n?{n}:null; },
+  p=>'that is one heir’s bid total, what every item is worth to her added up, and '+p.n+' heirs share the items by sealed bids: find her fair share by her own bids, in dollars',
+  (p,x)=>qd(x,Q(p.n)),
+  (p,x)=>V_r05econ6(qd(x,Q(p.n)),[[x,'her whole bid total is taken as her share'],[qm(x,Q(p.n)),'the bid total is multiplied by the heirs'],[qd(x,Q(p.n+1)),'the pot is counted as one more share'],[qd(x,Q(p.n-1)),'she is left out of the count of heirs']]));
+/* claims: an estate to one claimant's award under share-by-claim, level gift or level cut, claims 100, 200 and 300 */
+T('5·econ6.claims','5·econ6','dollars','dollars','the claims technique',
+  (q,c)=>{ if(q.v.q!==1||q.v.p<=0||q.v.p>=600) return null; const E=q.v, cs=[100,200,300], R={share:cs.map(c=>qm(Q(c),qd(E,Q(600)))),gift:G_r05econ6(E,cs),cut:CUT_r05econ6(E,cs)};
+    const opts=[]; ['share','gift','cut'].forEach(r=>[0,1,2].forEach(i=>{ const v=R[r][i]; if(v.p>0&&v.q<=12&&!qe(v,E)) opts.push({r,i}); })); const o=pk(opts); return o?{r:o.r,i:o.i,c:cs[o.i],R}:null; },
+  p=>'that is an estate that must meet three claims of 100, 200 and 300 dollars, too little to pay them all; by the '+(p.r==='share'?'share-by-claim rule, everyone the same fraction of her claim':p.r==='gift'?'level-gift rule, everyone the same amount but nobody more than her claim':'level-cut rule, the same amount off every claim but nobody below nothing')+': find the award on the claim of '+p.c+', in dollars',
+  (p,x)=>p.R[p.r][p.i],
+  (p,x)=>V_r05econ6(p.R[p.r][p.i],[...['share','gift','cut'].filter(r=>r!==p.r).map(r=>[p.R[r][p.i],'the '+(r==='share'?'share-by-claim':r==='gift'?'level-gift':'level-cut')+' rule is used']),[qd(x,Q(3)),'the estate is split equally, claims or not'],[Q(p.c),'the claim is paid in full']]));
+/* split-the-contested: an estate between claims of 100 and 200, each given what the other does not claim and the rest halved */
+T('5·econ6.contest','5·econ6','dollars','dollars','the split-the-contested technique',
+  (q,c)=>{ if(q.v.q!==1||q.v.p<=0||q.v.p>=300) return null; const E=q.v.p, a=Math.max(0,E-200), b=Math.max(0,E-100), h=(E-a-b)/2; const w=pk([0,1]); return {E,a,b,h,w}; },
+  p=>'that is an estate claimed by two, one claiming 100 dollars and the other 200; each first takes what the other does not claim, and what both claim is split in half: find the award to the one claiming '+(p.w?'200':'100')+', in dollars',
+  (p,x)=>p.w?qa(Q(p.b),Q(2*p.h,2)):qa(Q(p.a),Q(2*p.h,2)),
+  (p,x)=>{ const r=p.w?qa(Q(p.b),Q(2*p.h,2)):qa(Q(p.a),Q(2*p.h,2)); return V_r05econ6(r,[[qm(x,Q(p.w?2:1,3)),'the estate is shared by claim'],[qd(x,Q(2)),'the whole estate is split in half'],[Q(p.w?p.b:p.a),'the contested part is forgotten'],[Q((p.w?p.b:p.a)+2*p.h),'the contested part all goes to this claimant']]); });
+/* rank: a closing firm's cash, after its workers' 200 in wages, shared by plain claims of 600 in all, to what one plain claim gets */
+T('5·econ6.rank','5·econ6','dollars','dollars','the rank technique',
+  (q,c)=>{ if(qf(q.v)<=200||qf(q.v)>=800) return null; const k=pk([[200,'a paper supplier owed 200 dollars'],[300,'an ink supplier owed 300 dollars'],[100,'a lender whose pledged press left 100 dollars of its claim unpaid']].filter(k=>nice(qm(sub_r05econ6(q.v,Q(200)),Q(k[0],600)))));
+    return k?{c:k[0],s:k[1]}:null; },
+  p=>'that is the cash of a closing firm once a pledged item has paid its own claim; workers are owed 200 dollars in wages, which rank first, and plain claims of 600 dollars in all share the rest by claim: find the payment to '+p.s+', in dollars',
+  (p,x)=>qm(sub_r05econ6(x,Q(200)),Q(p.c,600)),
+  (p,x)=>V_r05econ6(qm(sub_r05econ6(x,Q(200)),Q(p.c,600)),[[qm(x,Q(p.c,600)),'the wages are not paid first'],[qm(x,Q(p.c,800)),'the wages share by claim with the plain claims'],[qd(sub_r05econ6(x,Q(200)),Q(3)),'the plain claims share the rest equally']]),{par:1});
+/* missing-share: damage to what one party pays when the party at fault for a sixth has closed and the rest re-split it by fault */
+T('5·econ6.fault','5·econ6','dollars','dollars','the missing-share technique',
+  q=>{ const c=pk([['the builder, half at fault',Q(1,2),Q(3,5)],['the designer, a third at fault',Q(1,3),Q(2,5)]].filter(c=>nice(qm(q.v,c[2]))&&nice(qm(q.v,Q(1,6))))); return c?{s:c[0],f:c[1],k:c[2]}:null; },
+  p=>'that is the damage when a wall falls; the builder was half at fault, the designer a third and the block supplier a sixth, the supplier has closed, and the two left re-split its part in proportion to their fault shares: find the part '+p.s+', pays, in dollars',
+  (p,x)=>qm(x,p.k),
+  (p,x)=>V_r05econ6(qm(x,p.k),[[qm(x,p.f),'only its own fault share is paid'],[qm(x,qa(p.f,Q(1,6))),'it takes the whole missing sixth on top of its own share'],[qm(x,qa(Q(1),qn(p.k))),'the other party’s re-split part is given'],[qd(x,Q(2)),'the two left split the damage in half']]));
+/* market-share: damage to what one maker pays, its share of the market times the damage */
+T('5·econ6.market','5·econ6','dollars','dollars','the market-share technique',
+  q=>{ const s=pk([Q(1,2),Q(1,3),Q(1,6)].filter(s=>nice(qm(q.v,s)))); return s?{s}:null; },
+  p=>'that is the damage from a faulty tin of sealant that cannot be traced to one of three makers, who sold a half, a third and a sixth of the tins in the town: find the part paid by the maker that sold '+(p.s.q===2?'a half':p.s.q===3?'a third':'a sixth')+', in dollars',
+  (p,x)=>qm(x,p.s),
+  (p,x)=>V_r05econ6(qm(x,p.s),[[qd(x,Q(3)),'the three makers pay equal parts'],[qm(x,qa(Q(1),qn(p.s))),'the other makers’ part is given'],[x,'the one maker is made to pay the whole damage'],[qm(x,qd(p.s,Q(2))),'the share is halved, as if each tin were shared by two makers']]));
+/* -- r05econ7.js -- */
+const V_r05econ7=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.p>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const sub_r05econ7=(a,b)=>qa(a,qn(b));
+/* smallest-crew: coins in a chest to the coins the most senior of n keeps, paying one coin for each vote she needs beside her own */
+T('5·econ7.chest','5·econ7','coins','coins','the smallest-crew technique',
+  (q,c)=>{ if(q.v.q!==1||q.v.p<20||q.v.p>60000) return null; return {n:pk([5,6,7,9])}; },
+  p=>'that is a chest shared by vote among a crew of '+p.n+'; an offer passes when at least half vote yes, the proposer’s own vote counted, and the most senior buys each vote she needs for one coin from those who would get nothing in the crew one smaller: find the coins she keeps',
+  (p,x)=>sub_r05econ7(x,Q(Math.ceil(p.n/2)-1)),
+  (p,x)=>{ const k=Math.ceil(p.n/2); return V_r05econ7(sub_r05econ7(x,Q(k-1)),[[sub_r05econ7(x,Q(p.n-1)),'every other member is bought'],[sub_r05econ7(x,Q(k)),'her own vote is not counted among the half'],[sub_r05econ7(x,Q(2*(k-1))),'each vote is taken to cost two coins'],[x,'she is taken to keep the whole chest']]); },{par:1});
+/* strike-out: one traveller's claim to what the other is paid for claiming one dollar less, the lower claim plus 2 */
+T('5·econ7.claim','5·econ7','dollars','dollars','the strike-out technique',
+  (q,c)=>q.v.q===1&&q.v.p>=3&&q.v.p<=100?{}:null,
+  ()=>'that is what one traveller claims for a lost vase, the claims running from 2 to 100 dollars; the other claims one dollar less; both are paid the lower claim, the lower claimer 2 dollars more and the higher 2 less: find what the lower claimer is paid, in dollars',
+  (p,x)=>qa(x,Q(1)),
+  (p,x)=>V_r05econ7(qa(x,Q(1)),[[sub_r05econ7(x,Q(1)),'the 2 dollars more is forgotten'],[qa(x,Q(2)),'the 2 is added to the higher claim, not the lower'],[sub_r05econ7(x,Q(3)),'the lower claimer is given 2 less, not 2 more']]),{par:1});
+/* -- r05eng10.js -- */
+const V_r05eng10=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.p>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* gain: newtons of foot push to newtons on the rod into the brake pipes, by the force gain */
+T('5·eng10.brake','5·eng10','newtons','newtons','the gain technique',
+  q=>{ const g=pk([2,3,4,5].filter(g=>nice(qm(q.v,Q(g)))&&qf(q.v)*(g+1)<=99999)); return g?{g}:null; },
+  p=>'that is the push of a foot on the pedal rod of power brakes, where a pressure difference across a large piston adds its own push so the force gain is '+p.g+': find the push on the rod into the brake pipes, in newtons',
+  (p,x)=>qm(x,Q(p.g)),
+  (p,x)=>V_r05eng10(qm(x,Q(p.g)),[[qm(x,Q(p.g-1)),'only the push the pressure difference adds is counted'],[qa(x,Q(p.g)),'the gain is added to the push'],[qd(x,Q(p.g)),'the push is divided by the gain'],[qm(x,Q(p.g+1)),'the foot’s push is added again on top of the boosted push']]));
+/* release: joules stored in a spring to the watts it gives when a catch lets it all go in t seconds */
+T('5·eng10.release','5·eng10','joules','watts','the release technique',
+  q=>{ const t=pk([Q(1,10),Q(1,5),Q(1,2),Q(2),Q(5),Q(10)].filter(t=>nice(qd(q.v,t))&&qf(q.v)/qf(t)<=60000)); return t?{t}:null; },
+  p=>'that is the energy wound slowly into a spring, and a touch on a catch lets it all go in '+qs(p.t)+' second'+(qe(p.t,Q(1))?'':'s')+': find the power while it lets out, in watts',
+  (p,x)=>qd(x,p.t),
+  (p,x)=>V_r05eng10(qd(x,p.t),[[qm(x,p.t),'the energy is multiplied by the time'],[x,'the energy is taken as the power'],[qd(x,Q(60)),'a minute of winding is used, not the release time']]));
+/* -- r05eng11.js -- */
+const V_r05eng11=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.p>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const sub_r05eng11=(a,b)=>qa(a,qn(b));
+/* fold: the open length of a thing hinged into n equal leaves to its folded length, one leaf */
+T('5·eng11.fold','5·eng11','centimetres','centimetres','the fold technique',
+  q=>{ const n=pk([2,3,4,5,6,8,10].filter(n=>nice(qd(q.v,Q(n)))&&qf(q.v)<=5000)); return n?{n}:null; },
+  p=>'that is the open length of a thing hinged into '+p.n+' equal leaves; folded, the leaves lie in a stack one leaf long and '+p.n+' leaves thick: find the folded length in centimetres',
+  (p,x)=>qd(x,Q(p.n)),
+  (p,x)=>V_r05eng11(qd(x,Q(p.n)),[[qm(x,Q(p.n)),'the length is multiplied by the leaves instead of divided'],[qd(x,Q(p.n-1)),'the hinges are counted, not the leaves'],[x,'folding is taken to leave the length as it was, only thicker']]));
+/* telescope: the length of each of n equal tubes to the pole's open length, less the overlap kept at each of the n − 1 joints */
+T('5·eng11.scope','5·eng11','centimetres','centimetres','the telescope technique',
+  (q,c)=>{ const m=pk([[3,10],[4,10],[5,10],[3,5],[4,5]].filter(([n,o])=>qf(q.v)>=3*o&&qf(q.v)<=5000&&q.v.q<=4)); return m?{n:m[0],o:m[1]}:null; },
+  p=>'that is the length of each of '+p.n+' equal tubes of a telescoping pole, each sliding inside the next, and each of the '+(p.n-1)+' joints keeps '+p.o+' cm of overlap to stay stiff: find the pole’s open length in centimetres',
+  (p,x)=>sub_r05eng11(qm(x,Q(p.n)),Q((p.n-1)*p.o)),
+  (p,x)=>V_r05eng11(sub_r05eng11(qm(x,Q(p.n)),Q((p.n-1)*p.o)),[[qm(x,Q(p.n)),'the overlaps are forgotten'],[sub_r05eng11(qm(x,Q(p.n)),Q(p.n*p.o)),'an overlap is taken off for every tube, not every joint'],[sub_r05eng11(qm(x,Q(p.n)),Q(p.o)),'only one overlap is taken off']]));
+/* nest: the height of one cup to the height of n nested cups, the first whole and each one after a step higher */
+T('5·eng11.nest','5·eng11','centimetres','centimetres','the nest technique',
+  (q,c)=>{ const m=pk([[5,1],[10,1],[20,1],[10,2],[6,2]].filter(([n,s])=>qf(q.v)>2*s&&qf(q.v)<=200&&q.v.q<=4)); return m?{n:m[0],s:m[1]}:null; },
+  p=>'that is the height of one cup, and a cup set inside another stands '+p.s+' cm higher than the one below: find the height of a nested stack of '+p.n+' cups, in centimetres',
+  (p,x)=>qa(x,Q((p.n-1)*p.s)),
+  (p,x)=>V_r05eng11(qa(x,Q((p.n-1)*p.s)),[[qm(x,Q(p.n)),'the cups are stood one on another, not nested'],[qa(x,Q(p.n*p.s)),'the first cup is counted as a step too'],[Q((p.n-1)*p.s),'the first cup’s whole height is left out']]),{par:1});
+/* cost: the play in each hinge along a row of n hinges to the wobble at the end, the plays added */
+T('5·eng11.play','5·eng11','millimetres','millimetres','the cost technique',
+  q=>{ const n=pk([2,3,4,5,6].filter(n=>nice(qm(q.v,Q(n)))&&qf(q.v)<=50)); return n?{n}:null; },
+  p=>'that is the play in each of '+p.n+' hinges in a row along a folding table’s leg, and plays in a row add: find how far the top can wobble, in millimetres',
+  (p,x)=>qm(x,Q(p.n)),
+  (p,x)=>V_r05eng11(qm(x,Q(p.n)),[[x,'only one hinge’s play is counted'],[qd(x,Q(p.n)),'the play is shared among the hinges'],[qa(x,Q(p.n)),'the number of hinges is added to the play']]));
+/* -- r05eng12.js -- */
+const V_r05eng12=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.p>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const sub_r05eng12=(a,b)=>qa(a,qn(b)), lt_r05eng12=(a,b)=>a.p*b.q<b.p*a.q;
+/* stack: the tolerance of each of n blocks in a tray to the stack, n blocks' tolerances and the tray's */
+T('5·eng12.stack','5·eng12','millimetres','millimetres','the stack technique',
+  (q,c)=>{ if(qf(q.v)>5||q.v.q>10) return null; const n=pk([2,3,4,5]), e=pk([Q(3,10),Q(1,2),Q(1)]); return nice(qa(qm(q.v,Q(n)),e))?{n,e}:null; },
+  p=>'that is the tolerance, either way, of each of '+p.n+' blocks set side by side in a tray whose inside is good to '+qs(p.e)+' mm either way: find the stack, the sum of every tolerance in the chain, in millimetres',
+  (p,x)=>qa(qm(x,Q(p.n)),p.e),
+  (p,x)=>V_r05eng12(qa(qm(x,Q(p.n)),p.e),[[qm(x,Q(p.n)),'the enclosing tray is left out of the stack'],[qm(qa(qm(x,Q(p.n)),p.e),Q(2)),'each tolerance is counted both ways, giving the width of the range, not the stack'],[qa(x,p.e),'one block is counted, not '+p.n]]));
+/* stack: how much each weld of a closed ring of n segments shrinks to the allowance added when they are cut */
+T('5·eng12.weld','5·eng12','millimetres','millimetres','the stack technique',
+  q=>{ const n=pk([6,8,10,12].filter(n=>nice(qm(q.v,Q(n)))&&qf(q.v)<=20)); return n?{n}:null; },
+  p=>'that is how much each weld shrinks in a closed ring of '+p.n+' welded segments, a known shift, not an error: find the allowance added to the sizes when the segments are cut, in millimetres',
+  (p,x)=>qm(x,Q(p.n)),
+  (p,x)=>V_r05eng12(qm(x,Q(p.n)),[[qm(x,Q(p.n-1)),'one joint fewer than segments is counted, as for an open chain'],[x,'only one weld’s shrinking is allowed for'],[qd(x,Q(p.n)),'the shrinking is shared among the segments']]));
+/* float: how far two holes can be out of line to the float to spare, the nut's float either way less that */
+T('5·eng12.float','5·eng12','millimetres','millimetres','the float technique',
+  (q,c)=>{ const F=pk([Q(3,2),Q(2),Q(3)].filter(F=>lt_r05eng12(q.v,F)&&q.v.q<=10)); return F?{F}:null; },
+  p=>'that is how far two bolt holes can be out of line at worst, the stack of the parts between them, and the nut floats '+qs(p.F)+' mm either way between the stops of its cage: find the float to spare, in millimetres',
+  (p,x)=>sub_r05eng12(p.F,x),
+  (p,x)=>V_r05eng12(sub_r05eng12(p.F,x),[[qa(p.F,x),'the miss is added to the float, not taken from it'],[sub_r05eng12(qm(p.F,Q(2)),x),'the float is counted both ways'],[p.F,'the miss is left out'],[x,'the miss is given, not the float to spare']]),{par:1});
+/* last-set: a shim's thickness to the most a size set last can miss by, half a shim, whatever the stack */
+T('5·eng12.shim','5·eng12','millimetres','millimetres','the last-set technique',
+  (q,c)=>{ if(qf(q.v)>3||q.v.q>10) return null; const k=pk([3,4,5]), t=pk([Q(1,10),Q(1,5)]); return {k,t}; },
+  p=>'that is the thickness of each shim laid under a part set last, after '+p.k+' parts, each good to '+qs(p.t)+' mm, are assembled and the gap is measured: find the most the set gap can miss by, measuring error aside, in millimetres',
+  (p,x)=>qd(x,Q(2)),
+  (p,x)=>V_r05eng12(qd(x,Q(2)),[[x,'a whole shim is taken as the miss'],[qm(Q(p.k),p.t),'the stack of the parts is taken as the miss, though the shims take it up'],[qa(qd(x,Q(2)),qm(Q(p.k),p.t)),'the stack is added to the half shim'],[qm(x,Q(2)),'a shim either way is counted']]));
+/* budget: the play budget either way to the drawer box's share, the carcass given half and two runners a tenth of a millimetre each */
+T('5·eng12.budget','5·eng12','millimetres','millimetres','the budget technique',
+  (q,c)=>{ if(qf(q.v)>10||q.v.q>10) return null; const r=sub_r05eng12(qd(q.v,Q(2)),Q(1,5)); return r.p>0?{}:null; },
+  ()=>'that is the play budget, either way, at the side of a drawer, shared among four parts: the sawn carcass is given half of it, two bought runners take a tenth of a millimetre each, and the drawer box takes what is left: find the box’s share, in millimetres',
+  (p,x)=>sub_r05eng12(qd(x,Q(2)),Q(1,5)),
+  (p,x)=>V_r05eng12(sub_r05eng12(qd(x,Q(2)),Q(1,5)),[[qd(x,Q(4)),'the budget is shared equally among the four parts'],[sub_r05eng12(qd(x,Q(2)),Q(1,10)),'only one runner is taken off'],[sub_r05eng12(x,Q(1,5)),'the carcass’s half is forgotten']]),{par:1});
+/* -- r05eng13.js -- */
+const V_r05eng13=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.p>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const sub_r05eng13=(a,b)=>qa(a,qn(b));
+/* sum: watts drawn at once on one supply to the share of the supply in use, in percent */
+T('5·eng13.share','5·eng13','watts','percent','the sum technique',
+  (q,c)=>{ const S=pk([2000,2500,3000,5000,10000].filter(S=>qf(q.v)<S&&qf(q.v)*100>=S&&nice(qd(qm(q.v,Q(100)),Q(S))))); return S?{S}:null; },
+  p=>'that is the draw of the loads running at once on one supply that gives at most '+p.S.toLocaleString('en-US')+' watts before its breaker trips, and each load’s share is its draw over the supply: find the share of the supply in use, in percent',
+  (p,x)=>qd(qm(x,Q(100)),Q(p.S)),
+  (p,x)=>V_r05eng13(qd(qm(x,Q(100)),Q(p.S)),[[qd(Q(100*p.S),x),'the share is turned upside down, supply over draw'],[qd(qm(sub_r05eng13(Q(p.S),x),Q(100)),Q(p.S)),'the share left over is given, not the share in use'],[qd(x,Q(p.S)),'the fraction is not turned into percent']]));
+/* store-share: watts an oven draws to the watt hours a store must give, the excess over the supply times the peak's length */
+T('5·eng13.store','5·eng13','watts','watt hours','the store-share technique',
+  (q,c)=>{ const m=pk([[100,6],[200,10],[500,12],[500,30],[1000,6],[2000,10],[3000,10],[3000,15],[2000,30],[1000,20]].filter(([S,t])=>qf(q.v)>S&&qf(q.v)<=3*S&&nice(qm(sub_r05eng13(q.v,Q(S)),Q(t,60))))); return m?{S:m[0],t:m[1]}:null; },
+  p=>'that is the draw of a load that runs for '+p.t+' minutes each hour on one supply that gives at most '+p.S.toLocaleString('en-US')+' watts, and a store gives whatever passes the supply: find the store needed, in watt hours',
+  (p,x)=>qm(sub_r05eng13(x,Q(p.S)),Q(p.t,60)),
+  (p,x)=>V_r05eng13(qm(sub_r05eng13(x,Q(p.S)),Q(p.t,60)),[[qm(x,Q(p.t,60)),'the whole draw is stored, not the excess'],[qm(sub_r05eng13(x,Q(p.S)),Q(p.t)),'the minutes are not turned into hours'],[sub_r05eng13(x,Q(p.S)),'the peak’s length is left out']]));
+/* -- r05eng14.js -- */
+const V_r05eng14=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||v.p>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const sub_r05eng14=(a,b)=>qa(a,qn(b));
+/* payload-share: a vehicle's own weight to its payload under a capped total */
+T('5·eng14.payload','5·eng14','tonnes','tonnes','the payload-share technique',
+  (q,c)=>{ const C=pk([20,30,40,44].filter(C=>qf(q.v)<C&&q.v.q<=4)); return C?{C}:null; },
+  p=>'that is a vehicle’s own weight, ready to go but empty, and the road allows it '+p.C+' tonnes in all, loaded: find what is left for payload, in tonnes',
+  (p,x)=>sub_r05eng14(Q(p.C),x),
+  (p,x)=>V_r05eng14(sub_r05eng14(Q(p.C),x),[[qa(Q(p.C),x),'the own weight is added to the cap'],[Q(p.C),'the own weight is forgotten'],[x,'the own weight is given as the payload'],[qd(sub_r05eng14(Q(p.C),x),Q(p.C)),'the share is given, not the tonnes']]),{par:1});
+/* double-duty: a trailer's payload to its payload once the body is made the frame, the frame's weight going to payload */
+T('5·eng14.frame','5·eng14','tonnes','tonnes','the double-duty technique',
+  (q,c)=>{ if(qf(q.v)>200||q.v.q>4) return null; return {F:pk([1,2,3])}; },
+  p=>'that is the payload of a tipping trailer whose steel frame weighs '+p.F+' tonne'+(p.F===1?'':'s')+'; made frameless, its body is shaped as a beam and carries the loads itself, under the same cap: find the new payload, in tonnes',
+  (p,x)=>qa(x,Q(p.F)),
+  (p,x)=>V_r05eng14(qa(x,Q(p.F)),[[sub_r05eng14(x,Q(p.F)),'the frame’s weight is taken off the payload'],[x,'the payload is taken to stay the same'],[qa(x,Q(2*p.F)),'the frame’s weight is counted twice']]),{par:1});
 /* -- r05eng3.js -- */
 /* balance: heat brought in over a stretch to what leaves unused, from the books' shares */
 T('5·eng3.waste','5·eng3','kilojoules of heat','kilojoules of waste heat','the balance technique',
@@ -31741,6 +32674,110 @@ S('5·chme17.s_water','5·chme17','tonnes','sour water to strip',()=>{ const n=p
 /* -- r05chme18.js -- */
 S('5·chme18.s_town','5·chme18','kilowatts','a town’s evening power',()=>{ const n=pk([100,200,250,500,1000,2000]), w=pk(WHO); return {v:Q(n),story:w+' reads the evening load a town wants from storage at '+AT()+': '+n.toLocaleString('en-US')+' kilowatts.'}; });
 S('5·chme18.s_brine','5·chme18','tonnes','brine from under a salt flat',()=>{ const n=pk([400,800,1200,2000,4000,8000]), w=pk(WHO); return {v:Q(n),story:w+' reads the brine pumped into the first pond at '+AT()+' in a day: '+n.toLocaleString('en-US')+' tonnes.'}; });
+
+/* -- r05chme19.js -- */
+S('5·chme19.s_h2','5·chme19','kilograms','hydrogen from an electrolyser',()=>{ const n=pk([2,5,10,20,30,40]), w=pk(WHO); return {v:Q(n),story:w+' reads the hydrogen an electrolyser has made at '+AT()+': '+n+' kilograms.'}; });
+S('5·chme19.s_stack','5·chme19','volts','a stack’s voltage',()=>{ const n=pk([300,400,500,350,450]), w=pk(WHO); return {v:Q(n),story:w+' reads the voltage across an electrolyser stack at '+AT()+': '+n+' volts.'}; });
+
+/* -- r05chme2.js -- */
+S('5·chme2.s_year','5·chme2','tonnes','a year of flake',()=>{ const n=pk([4000,5000,8000,10000,16000,20000,25000]), w=pk(WHO); return {v:Q(n),story:w+' reads the year’s output of a caustic flaking plant at '+AT()+': '+n.toLocaleString('en-US')+' tonnes.'}; });
+S('5·chme2.s_hour','5·chme2','tonnes','an hour of flake',()=>{ const n=pk([Q(1),Q(2),Q(5,2),Q(3),Q(4),Q(5)]), w=pk(WHO); return {v:n,story:w+' times the flaker at '+AT()+' for one hour at full output: '+qs(n)+' tonne'+(qe(n,Q(1))?'':'s')+' of flake.'}; });
+
+/* -- r05chme20.js -- */
+S('5·chme20.s_fresh','5·chme20','moles','fresh gas for an ammonia loop',()=>{ const n=pk([100,200,500,1000,2000,5000]), w=pk(WHO); return {v:Q(n),story:w+' reads the fresh gas fed to an ammonia loop at '+AT()+': '+n.toLocaleString('en-US')+' moles.'}; });
+S('5·chme20.s_tank','5·chme20','cubic metres','a ship’s tank',()=>{ const n=pk([10,20,50,100,200]), w=pk(WHO); return {v:Q(n),story:w+' reads the size of a tank on a ship at '+AT()+': '+n+' cubic metres.'}; });
+
+/* -- r05chme21.js -- */
+S('5·chme21.s_steam','5·chme21','tonnes','steam for a train of columns',()=>{ const n=pk([12,24,36,48,60,120]), w=pk(WHO); return {v:Q(n),story:w+' reads the steam a train of two distilling columns burns in a day at '+AT()+': '+n+' tonnes.'}; });
+
+/* -- r05chme22.js -- */
+S('5·chme22.s_rinse','5·chme22','cubic metres','an hour of acid rinse',()=>{ const n=pk([5,10,20,30,40]), w=pk(WHO); return {v:Q(n),story:w+' reads the rinse water a metal works sent to treatment in one hour at '+AT()+': '+n+' cubic metres.'}; });
+S('5·chme22.s_cu','5·chme22','grams','copper in an hour of plating rinse',()=>{ const n=pk([320,640,960,1280]), w=pk(WHO); return {v:Q(n),story:w+' works out the copper a plating line’s rinse carries in an hour at '+AT()+': '+n+' grams.'}; });
+
+/* -- r05chme23.js -- */
+S('5·chme23.s_al','5·chme23','grams','aluminium for a coagulant',()=>{ const n=pk([90,180,200,270,450,900]), w=pk(WHO); return {v:Q(n),story:w+' sets a vehicle wash’s plate unit at '+AT()+' to dissolve '+n+' grams of aluminium an hour.'}; });
+S('5·chme23.s_brine','5·chme23','kilopascals','waste warmth for a brine',()=>{ const [t,v]=pk([[40,Q(37,5)],[60,Q(199,10)],[70,Q(156,5)],[80,Q(237,5)]]), w=pk(WHO); return {v,story:w+' warms a brine with cooling water a factory throws away at '+AT()+', to '+t+' °C, and reads from a table the pressure of water vapour there: '+qs(v)+' kilopascals.'}; });
+
+/* -- r05chme24.js -- */
+S('5·chme24.s_flow','5·chme24','cubic metres a day','a works’ daily flow',()=>{ const n=pk([300,480,600,960,1000,1200,2400]), w=pk(WHO); return {v:Q(n),story:w+' reads the inflow meter of a small works at '+AT()+': '+n.toLocaleString('en-US')+' cubic metres of wastewater a day.'}; });
+S('5·chme24.s_scraps','5·chme24','kilograms','kitchen scraps for compost',()=>{ const n=pk([25,50,100,250,500,1000]), w=pk(WHO); return {v:Q(n),story:w+' weighs the kitchen scraps collected for compost at '+AT()+': '+n.toLocaleString('en-US')+' kilograms.'}; });
+
+/* -- r05chme25.js -- */
+S('5·chme25.s_dose','5·chme25','milligrams a litre','a dose from the jars',()=>{ const n=pk([10,20,30,40,50]), w=pk(WHO); return {v:Q(n),story:w+' reads the dose chosen from a row of jars at '+AT()+': '+n+' mg/L of alum.'}; });
+S('5·chme25.s_tank','5·chme25','litres','alum solution used',()=>{ const n=pk([600,1200,1800,3000,6000,12600]), w=pk(WHO); return {v:Q(n),story:w+' reads the fall of an alum solution tank at '+AT()+': '+n.toLocaleString('en-US')+' litres.'}; });
+
+/* -- r05chme3.js -- */
+S('5·chme3.s_tank','5·chme3','cubic metres','the largest tank on a site',()=>{ const n=pk([100,200,300,400,500,800]), w=pk(WHO); return {v:Q(n),story:w+' reads the largest tank on a site plan at '+AT()+': it holds '+n+' cubic metres.'}; });
+
+/* -- r05chme4.js -- */
+S('5·chme4.s_milk','5·chme4','kilograms','a vat of milk',()=>{ const n=pk([1000,2000,5000,8000,10000]), w=pk(WHO); return {v:Q(n),story:w+' fills a cheese vat with milk at '+AT()+': '+n.toLocaleString('en-US')+' kilograms.'}; });
+S('5·chme4.s_wheat','5·chme4','kilograms','a lorry of wheat',()=>{ const n=pk([1000,2100,4200,8400,1600,4000]), w=pk(WHO); return {v:Q(n),story:w+' weighs a load of wheat into a mill at '+AT()+': '+n.toLocaleString('en-US')+' kilograms.'}; });
+
+/* -- r05chme5.js -- */
+S('5·chme5.s_barley','5·chme5','kilograms','barley into a maltings',()=>{ const n=pk([700,1000,1400,2000,7000,10000]), w=pk(WHO); return {v:Q(n),story:w+' weighs barley into the steep tanks at '+AT()+': '+n.toLocaleString('en-US')+' kilograms.'}; });
+
+/* -- r05chme6.js -- */
+S('5·chme6.s_sugar','5·chme6','kilograms','sugar for a fermenter',()=>{ const n=pk([90,180,360,450,900,1800]), w=pk(WHO); return {v:Q(n),story:w+' works out the sugar freed into a fermenter at '+AT()+': '+n.toLocaleString('en-US')+' kilograms.'}; });
+S('5·chme6.s_corn','5·chme6','kilograms','corn into a plant',()=>{ const n=pk([100,200,500,1000,2000,10000]), w=pk(WHO); return {v:Q(n),story:w+' weighs corn off a truck at '+AT()+': '+n.toLocaleString('en-US')+' kilograms.'}; });
+
+/* -- r05chme7.js -- */
+S('5·chme7.s_seed','5·chme7','tonnes','seed to a press',()=>{ const n=pk([50,100,200,300,500,1000]), s=pk(['rapeseed','soya beans']), w=pk(WHO); return {v:Q(n),sub:s,story:w+' weighs the '+s+' sent to an oil mill at '+AT()+': '+n.toLocaleString('en-US')+' tonnes.'}; });
+S('5·chme7.s_acid','5·chme7','moles','loose acid in a tank of crude oil',()=>{ const n=pk([10,20,30,50,100]), w=pk(WHO); return {v:Q(n),story:w+' tests a tank of crude oil at '+AT()+' and finds '+n+' moles of loose acid in it.'}; });
+
+/* -- r05chme8.js -- */
+S('5·chme8.s_fibre','5·chme8','tonnes','fibre in a day’s cane',()=>{ const n=pk([12,24,36,48,60,120]), w=pk(WHO); return {v:Q(n),story:w+' works out the fibre in a day’s cane at '+AT()+': '+n+' tonnes.'}; });
+S('5·chme8.s_cane','5·chme8','tonnes','cane to a mill',()=>{ const n=pk([100,200,300,400,500,600]), w=pk(WHO); return {v:Q(n),story:w+' reads the cane crushed in an hour at '+AT()+': '+n+' tonnes.'}; });
+S('5·chme8.s_mash','5·chme8','tonnes','crystal mash from a pan',()=>{ const n=pk([5,10,20,25,50]), w=pk(WHO); return {v:Q(n),story:w+' reads the crystal mash dropped by a vacuum pan at '+AT()+': '+n+' tonnes.'}; });
+
+/* -- r05chme9.js -- */
+S('5·chme9.s_melt','5·chme9','tonnes','melt from a reactor',()=>{ const n=pk([5,10,15,20,40,50]), w=pk(WHO); return {v:Q(n),story:w+' reads the melt leaving a polystyrene reactor in a shift at '+AT()+': '+n+' tonnes.'}; });
+S('5·chme9.s_bales','5·chme9','tonnes','used bottle bales',()=>{ const n=pk([50,100,150,200,300]), w=pk(WHO); return {v:Q(n),story:w+' weighs the bottle bales delivered to a recycling plant at '+AT()+': '+n+' tonnes.'}; });
+S('5·chme9.s_mould','5·chme9','square metres','a tumble mould',()=>{ const n=pk([2,3,4,6,8]), w=pk(WHO); return {v:Q(n),story:w+' measures the inside of a mould for water tanks at '+AT()+': '+n+' square metres.'}; });
+
+/* -- r05cvl.js -- */
+S('5·cvl.s_coal','5·cvl','tonnes','coal for a kiln',()=>{ const n=pk([20,50,100,200,300]), w=pk(WHO); return {v:Q(n),story:w+' reads the coal a brick kiln burned last month at '+AT()+': '+n+' tonnes.'}; });
+S('5·cvl.s_nitro','5·cvl','kilograms','nitrogen off a field',()=>{ const n=pk([4,8,10,16,20,40]), w=pk(WHO); return {v:Q(n),story:w+' works out the nitrogen a field of tomatoes washes into the river in a season at '+AT()+': '+n+' kilograms.'}; });
+
+/* -- r05econ3.js -- */
+S('5·econ3.s_stake','5·econ3','dollars','a stake put into a shop',()=>{ const n=pk([500,800,1000,1500,2000]), w=pk(WHO); return {v:Q(n),story:w+' opens a repair shop at '+AT()+' and puts in '+n.toLocaleString('en-US')+' dollars.'}; });
+S('5·econ3.s_cover','5·econ3','dollars','insurance paid ahead',()=>{ const n=pk([120,240,360,600,1200]), w=pk(WHO); return {v:Q(n),story:w+' pays ahead for insurance on a stall at '+AT()+': '+n.toLocaleString('en-US')+' dollars.'}; });
+
+/* -- r05econ4.js -- */
+S('5·econ4.s_bags','5·econ4','bags','cement sold from a yard',()=>{ const n=pk([2,5,8,10,12,15,18]), w=pk(WHO); return {v:Q(n),story:w+' sells cement from a builders’ yard at '+AT()+': '+n+' bag'+(n===1?'':'s')+' today.'}; });
+S('5·econ4.s_yard','5·econ4','bags','a morning’s trade at a yard',()=>{ const n=pk([3,4,6,9,11,14,16]), w=pk(WHO); return {v:Q(n),story:w+' counts the bags of cement that left a builders’ yard at '+AT()+' this morning: '+n+'.'}; });
+
+/* -- r05econ5.js -- */
+S('5·econ5.s_sales','5·econ5','dollars','a firm’s sales for a year',()=>{ const n=pk([80,110,200,500,1000]), w=pk(WHO); return {v:Q(n),story:w+' adds up a small firm’s sales for the year at '+AT()+': '+n.toLocaleString('en-US')+' dollars.'}; });
+S('5·econ5.s_hours','5·econ5','hours','unpaid work in a week',()=>{ const n=pk([10,12,15,20,25]), w=pk(WHO); return {v:Q(n),story:w+' keeps a diary at '+AT()+' of the hours spent cooking and cleaning at home in a week: '+n+'.'}; });
+
+/* -- r05econ6.js -- */
+S('5·econ6.s_estate','5·econ6','dollars','an estate too small for its claims',()=>{ const n=pk([60,120,150,240,300,360,450]), w=pk(WHO); return {v:Q(n),story:w+' settles a small estate at '+AT()+': '+n+' dollars are left to meet the claims on it.'}; });
+S('5·econ6.s_damage','5·econ6','dollars','damage to be shared',()=>{ const n=pk([600,1200,1800,2400,3000]), w=pk(WHO); return {v:Q(n),story:w+' has a builder price the damage to a shed at '+AT()+': '+n.toLocaleString('en-US')+' dollars.'}; });
+
+/* -- r05econ7.js -- */
+S('5·econ7.s_chest','5·econ7','coins','a chest to share by vote',()=>{ const n=pk([20,50,100,200,500]), w=pk(WHO); return {v:Q(n),story:w+' counts a chest of play coins for a voting game at '+AT()+': '+n+' coins.'}; });
+S('5·econ7.s_claim','5·econ7','dollars','a claim for a broken vase',()=>{ const n=pk([50,80,90,99,100]), w=pk(WHO); return {v:Q(n),story:w+' writes a claim at '+AT()+' for a vase an airline broke: '+n+' dollars.'}; });
+
+/* -- r05eng10.js -- */
+S('5·eng10.s_foot','5·eng10','newtons','a foot on a brake pedal',()=>{ const n=pk([100,150,200,250,300]), w=pk(WHO); return {v:Q(n),story:w+' presses a brake pedal at '+AT()+' with a push of '+n+' newtons on its rod.'}; });
+S('5·eng10.s_spring','5·eng10','joules','a wound spring',()=>{ const n=pk([20,50,100,200]), w=pk(WHO); return {v:Q(n),story:w+' winds a clockwork toy at '+AT()+', storing '+n+' joules in its spring.'}; });
+
+/* -- r05eng11.js -- */
+S('5·eng11.s_rule','5·eng11','centimetres','a folding thing, open',()=>{ const n=pk([120,180,200,240,300]), w=pk(WHO); return {v:Q(n),story:w+' opens out a folding rule at '+AT()+': it is '+n+' cm long.'}; });
+S('5·eng11.s_cup','5·eng11','centimetres','a cup or a tube',()=>{ const [n,s,d]=pk([[8,'paper cup','tall'],[10,'paper cup','tall'],[12,'paper cup','tall'],[100,'tube of a gutter pole','long'],[50,'tube of a tent pole','long']]), w=pk(WHO); return {v:Q(n),story:w+' measures a '+s+' at '+AT()+': it is '+n+' cm '+d+'.'}; });
+S('5·eng11.s_hinge','5·eng11','millimetres','play in a hinge',()=>{ const n=pk([1,2,3]), w=pk(WHO); return {v:Q(n),story:w+' rocks a hinge on a folding table at '+AT()+': it has '+n+' mm of play.'}; });
+
+/* -- r05eng12.js -- */
+S('5·eng12.s_budget','5·eng12','millimetres','a drawer’s play budget',()=>{ const n=pk([1,2,3]), w=pk(WHO); return {v:Q(n),story:w+' sets the play allowed at the side of a drawer at '+AT()+': '+n+' mm either way.'}; });
+S('5·eng12.s_tol','5·eng12','millimetres','a part’s tolerance',()=>{ const n=pk([1,2]), w=pk(WHO); return {v:Q(n),story:w+' reads a drawing for a cast part at '+AT()+': it is good to '+n+' mm either way.'}; });
+
+/* -- r05eng13.js -- */
+S('5·eng13.s_oven','5·eng13','watts','a big load on one supply',()=>{ const n=pk([2700,3500,4200,5000]), w=pk(WHO); return {v:Q(n),story:w+' reads the plate of a bakery oven at '+AT()+': '+n.toLocaleString('en-US')+' watts.'}; });
+S('5·eng13.s_heater','5·eng13','watts','a small heater',()=>{ const n=pk([300,400,500,600]), w=pk(WHO); return {v:Q(n),story:w+' reads the plate of a print-room heater at '+AT()+': '+n+' watts, running.'}; });
+
+/* -- r05eng14.js -- */
+S('5·eng14.s_own','5·eng14','tonnes','a lorry’s own weight',()=>{ const n=pk([8,9,12,14,15]), w=pk(WHO); return {v:Q(n),story:w+' weighs an empty lorry, ready to go, at '+AT()+': '+n+' tonnes.'}; });
+S('5·eng14.s_load','5·eng14','tonnes','a weight on the road',()=>{ const n=pk([18,21,23,25]), w=pk(WHO); return {v:Q(n),story:w+' reads the payload a tipping trailer may carry at '+AT()+': '+n+' tonnes.'}; });
 
 /* -- r05eng3.js -- */
 S('5·eng3.s_gas','5·eng3','kilojoules of heat','gas burnt in a heater',()=>{ const n=pk([9000,18000,27000,36000,54000]), w=pk(WHO); return {v:Q(n),story:w+'’s water heater at '+AT()+' burns gas that brings in '+n.toLocaleString('en-US')+' kilojoules of heat in an hour.'}; });
@@ -36335,6 +37372,533 @@ nl('5·chme18.skin',{cite:'the formation technique',mk:()=>({}),
   w:x=>{ const n=wh(x); return W_r05chme18(Q(n*92/100),[['the part locked in the skin is given',Q(n*8/100)],['nothing is taken to be lost',Q(n)],['8 units are taken off, not 8 in every 100',Q(n-8)],['8 in every 100 is read as 8 in every 10',n%5===0?Q(n*2/10):null]]); },
   ln:(x,p,r)=>qs(x)+' × 92 ÷ 100 = '+r});
 sd('5·chme18.units','5·chme18','grams of coating and units of charge',()=>pick([5,10,20,25,50,100,200,300,500]));
+/* -- r05chme19.js -- */
+const W_r05chme19=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||v.p>99999||v.q>999||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* charge: a current of k kA through a stack of n cells in a row for an hour moves k · n kilo-ampere-hours that make hydrogen */
+nl('5·chme19.charge',{cite:'the charge technique',mk:()=>({k:pick([2,3,4,5])}),
+  say:(p,x,nm)=>'a current of '+p.k+' kiloamperes passes for one hour through an electrolyser stack of '+nm+' cells in a row; give the kilo-ampere-hours of charge that make hydrogen, counted over every cell',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=2&&n<=2000?Q(n*p.k):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r05chme19(Q(n*p.k),[['the current is counted once, as if only one cell made hydrogen',Q(p.k)],['the cells are counted and the current left out',Q(n)],['the charge is shared out among the cells, not counted in each',Q(p.k,n)],['the two electrons a molecule takes are counted again',Q(2*n*p.k)]]); },
+  ln:(x,p,r)=>p.k+' kAh through each of '+qs(x)+' cells: '+p.k+' · '+qs(x)+' = '+r});
+/* voltage: across a stack of n cells in a row at 1.9 V each, the volts above the break-even 1.48 V all turn into heat, 0.42 a cell */
+nl('5·chme19.heat',{cite:'the voltage technique',mk:()=>({}),
+  say:(p,x,nm)=>'an electrolyser stack has '+nm+' cells in a row, each running at 1.9 volts, and a cell’s break-even voltage is 1.48 volts; give how many volts across the whole stack turn into heat',
+  f:x=>{ const n=wh(x); return n&&n>=2&&n<=5000?Q(21*n,50):null; },
+  w:x=>{ const n=wh(x); return W_r05chme19(Q(21*n,50),[['the heat volts of one cell are given, not of the stack',Q(21,50)],['the 1.23 volt floor is taken off instead of the break-even voltage',Q(67*n,100)],['the break-even volts of the stack are given, as if they were the heat',Q(37*n,25)],['the whole stack’s voltage is taken as heat',Q(19*n,10)]]); },
+  ln:(x,p,r)=>'(1.9 − 1.48) × '+qs(x)+' = 21/50 × '+qs(x)+' = '+r});
+/* turning: of n molecules of room-temperature hydrogen, three in four are in the high form and turn in the cold */
+nl('5·chme19.high',{cite:'the turning technique',mk:()=>({}),
+  say:(p,x,nm)=>'a sample of room-temperature hydrogen holds '+nm+' molecules, three in every four of them in the high form, and in the cold nearly all would rather be in the low form; give how many must turn',
+  f:x=>{ const n=wh(x); return n&&n>=4&&n%4===0&&n<=99999?Q(3*n/4):null; },
+  w:x=>{ const n=wh(x); return W_r05chme19(Q(3*n/4),[['the low-form molecules are counted, not the high',Q(n/4)],['every molecule is taken to turn',Q(n)],['three in four is read as three in every ten',n%10===0?Q(3*n/10):null],['the high-form share is taken as a half',Q(n/2)]]); },
+  ln:(x,p,r)=>'three in four: '+qs(x)+' × 3/4 = '+r});
+sd('5·chme19.counts','5·chme19','cells in a stack and molecules counted',()=>pick([pick([100,200,250,300,400]),pick([8,20,40,100,400,1000]),pick([50,150,250])]));
+/* -- r05chme2.js -- */
+const W_r05chme2=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||v.p>99999||v.q>999||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* service: n valves and instruments at about a cubic metre an hour each, 30 for tools and purges, and a tenth more for leaks */
+nl('5·chme2.air',{cite:'the service technique',mk:()=>({}),
+  say:(p,x,nm)=>'a site has '+nm+' valves and instruments drawing about a cubic metre of dry air an hour each, tools and purges draw 30 more, and leaks add a tenth; give the air the compressor must make, in cubic metres an hour',
+  f:x=>{ const n=wh(x); return n&&n>=2&&n<=5000?qm(Q(11,10),Q(n+30)):null; },
+  w:x=>{ const n=wh(x); return W_r05chme2(qm(Q(11,10),Q(n+30)),[['the leaks are left out',Q(n+30)],['the tenth for leaks is added to the valves only',qa(qm(Q(11,10),Q(n)),Q(30))],['the tools and purges are left out',qm(Q(11,10),Q(n))]]); },
+  ln:(x,p,r)=>'(users + 30) × 1.1 = ('+qs(x)+' + 30) × 11/10 = '+r});
+/* levels: the margin at level 2 per kilomole of benzene, with hydrogen at h a kilomole and 1.5 kmol fed */
+nl('5·chme2.margin',{cite:'the levels technique',mk:()=>({}),
+  say:(p,x,nm)=>'a benzene plant’s flowsheet is costed per kilomole of benzene: benzene sells at 30, toluene costs 18, the fuel left over is worth 1, and 1.5 kmol of hydrogen are fed at '+nm+' a kilomole; give the margin so far at level 2, what goes in and out',
+  f:x=>qpos(x)&&qlt(qm(x,Q(3,2)),Q(13))?qsub(Q(13),qm(x,Q(3,2))):null,
+  w:x=>W_r05chme2(qsub(Q(13),qm(x,Q(3,2))),[['one kilomole of hydrogen is counted, not 1.5',qlt(x,Q(13))?qsub(Q(13),x):null],['the fuel is taken off as a cost, not added as a value',qlt(qm(x,Q(3,2)),Q(11))?qsub(Q(11),qm(x,Q(3,2))):null],['the fuel is left out',qlt(qm(x,Q(3,2)),Q(12))?qsub(Q(12),qm(x,Q(3,2))):null],['the hydrogen is left out',Q(13)]]),
+  ln:(x,p,r)=>'30 − 18 − 1.5 · '+qs(x)+' + 1 = '+r});
+/* levels: the margin so far after level 3 (3) and level 4 (3.5) */
+nl('5·chme2.after',{cite:'the levels technique',mk:()=>({}),
+  say:(p,x,nm)=>'a flowsheet’s margin so far at level 2 is '+nm+' per kilomole of product; level 3 adds a reactor, furnace and recycle compressor at 3, and level 4 three columns with their steam and cooling water at 3.5; give the margin so far after level 4, or stop if it falls below zero',
+  f:x=>qpos(x)&&qlt(Q(13,2),x)&&qlt(x,Q(1000))?qsub(x,Q(13,2)):null,
+  w:x=>W_r05chme2(qsub(x,Q(13,2)),[['only level 3’s cost is taken off',qsub(x,Q(3))],['the two levels’ costs are added to the margin',qa(x,Q(13,2))],['only level 4’s cost is taken off',qsub(x,Q(7,2))]]),
+  ln:(x,p,r)=>qs(x)+' − 3 − 3.5 = '+r});
+sd('5·chme2.counts','5·chme2','valves, prices and margins',()=>pick([pick([20,40,60,70,90,110]),pick([1,2,3,4,5,6,7]),pick([Q(8),Q(17,2),Q(9),Q(10),Q(12)])]));
+/* -- r05chme20.js -- */
+const W_r05chme20=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||v.p>99999||v.q>999||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* hydrogen-fit: kmol of CO₂ to add to a gas of h kmol H₂, 15 CO and 8 CO₂ so that (h − 8 − y) ÷ (23 + y) = 2, y = (h − 54) ÷ 3 */
+nl('5·chme20.fit',{cite:'the hydrogen-fit technique',mk:()=>({}),
+  say:(p,x,nm)=>'a methanol plant’s reformer gas holds '+nm+' kmol of hydrogen with 15 of carbon monoxide and 8 of carbon dioxide; its hydrogen fit is its hydrogen less its carbon dioxide, over its carbon monoxide and carbon dioxide together, and should be 2; give the carbon dioxide to add, in kmol',
+  f:x=>qpos(x)&&qlt(Q(54),x)&&qlt(x,Q(2000))?qd(qsub(x,Q(54)),Q(3)):null,
+  w:x=>W_r05chme20(qd(qsub(x,Q(54)),Q(3)),[['the added carbon dioxide is not taken off the hydrogen',qd(qsub(x,Q(54)),Q(2))],['the fit of the gas is given, not the carbon dioxide to add',qd(qsub(x,Q(8)),Q(23))],['the carbon dioxide is not taken off the hydrogen at all',qlt(Q(46),qd(x,Q(1)))?qsub(qd(x,Q(2)),Q(23)):null],['the gas’s own carbon dioxide is left out of the top',qlt(Q(46),x)?qd(qsub(x,Q(46)),Q(3)):null]]),
+  ln:(x,p,r)=>'('+qs(x)+' − 8 − y) ÷ (23 + y) = 2, so 3y = '+qs(x)+' − 54, y = '+r});
+/* loop: kmol of hydrogen that react to the kmol entering the converter, when 1 in k of it reacts each pass */
+nl('5·chme20.pass',{cite:'the loop technique',mk:()=>({k:pick([4,5,5,10])}),
+  say:(p,x,nm)=>'in an ammonia loop '+nm+' kmol of hydrogen react each hour, and one part in '+p.k+' of the hydrogen entering the converter reacts on each pass; give the hydrogen entering the converter, in kmol an hour',
+  f:(x,p)=>qpos(x)&&qlt(x,Q(5001))?qm(x,Q(p.k)):null,
+  w:(x,p)=>W_r05chme20(qm(x,Q(p.k)),[['the hydrogen reacted is divided by '+p.k+', not multiplied',qd(x,Q(p.k))],['only the recycled hydrogen is given, not all that enters',qm(x,Q(p.k-1))],['the share is added, not divided into',qa(x,Q(p.k))],['the reacted hydrogen is counted again on top of what enters',qm(x,Q(p.k+1))]]),
+  ln:(x,p,r)=>qs(x)+' ÷ (1/'+p.k+') = '+r});
+sd('5·chme20.counts','5·chme20','kilomoles of hydrogen',()=>pick([Q(60),Q(66),Q(72),Q(78),Q(90),Q(120),Q(135,2)]));
+/* -- r05chme21.js -- */
+const W_r05chme21=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||v.p>99999||v.q>999||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+const CAT_r05chme21=n=>{ const S=[0,1,1]; for(let k=3;k<=n;k++){ let s=0; for(let j=1;j<k;j++) s+=S[j]*S[k-j]; S.push(s); } return S[n]; };
+/* order-count: a list of n products split by simple columns needs n − 1 columns */
+nl('5·chme21.columns',{cite:'the order-count technique',mk:()=>({}),
+  say:(p,x,nm)=>'a mixture of '+nm+' products is to be split by simple columns, each taking one feed and giving a top and a bottom product; give how many columns the train needs',
+  f:x=>{ const n=wh(x); return n&&n>=3&&n<=200?Q(n-1):null; },
+  w:x=>{ const n=wh(x); return W_r05chme21(Q(n-1),[['one column is counted for each product',Q(n)],['a column is counted for each product and one more for the feed',Q(n+1)],['each column is taken to make only one product, so two are counted for each cut',Q(2*(n-1))],['one column is taken to split the whole mixture',Q(1)]]); },
+  ln:(x,p,r)=>'one fewer than the products: '+qs(x)+' − 1 = '+r});
+/* order-count: the orders of a train for n products, S_n = sum over first cuts of S_k · S_(n−k) */
+nl('5·chme21.orders',{cite:'the order-count technique',mk:()=>({}),
+  say:(p,x,nm)=>'a mixture of '+nm+' products, listed from the one that boils most easily, is split by simple columns; give how many orders the train can take, choosing the first cut and multiplying the orders of the two pieces, then adding over every first cut',
+  f:x=>{ const n=wh(x); return n&&n>=3&&n<=9?Q(CAT_r05chme21(n)):null; },
+  w:x=>{ const n=wh(x), F=k=>k<=1?1:k*F(k-1); return W_r05chme21(Q(CAT_r05chme21(n)),[['the columns are counted, not the orders',Q(n-1)],['the orders of the two pieces are added, not multiplied',(()=>{ const A=[0,1,1]; for(let k=3;k<=n;k++){ let s=0; for(let j=1;j<k;j++) s+=A[j]+A[k-j]; A.push(s); } return Q(A[n]); })()],['every order of the columns is counted, as if any column could go first',Q(F(n-1))],['one order is counted for each product',Q(n)],['each column after the first is taken to have two choices',Q(Math.pow(2,n-2))],['the top-first order is taken as the only one',Q(1)]]); },
+  ln:(x,p,r)=>{ const n=wh(x), S=[]; for(let k=1;k<n;k++) S.push(CAT_r05chme21(k)+' · '+CAT_r05chme21(n-k)); return 'S'+'₀₁₂₃₄₅₆₇₈₉'[n]+' = '+S.join(' + ')+' = '+r; }});
+/* column-order: the load count of the order P | IBG, IB | G, I | B for a feed of 100 kmol holding p of propane, butanes 15 and 15 */
+nl('5·chme21.load',{cite:'the column-order technique',mk:()=>({}),
+  say:(p,x,nm)=>'a feed of 100 kmol holds '+nm+' kmol of propane, 15 of isobutane, 15 of normal butane and the rest gasoline; the order takes propane off first, then gasoline, then splits the butanes, the hard split whose feed is counted four times; give the order’s load count, the sum of the feeds to its columns',
+  f:x=>{ const n=wh(x); return n&&n>=1&&n<=69?Q(320-n):null; },
+  w:x=>{ const n=wh(x); return W_r05chme21(Q(320-n),[['the hard split’s feed is counted once',Q(230-n)],['the propane is not taken off before the second column',Q(320)],['the four times is put on the second column, not the butane split',Q(530-4*n)]]); },
+  ln:(x,p,r)=>'100 + (100 − '+qs(x)+') + 4 · 30 = '+r});
+sd('5·chme21.counts','5·chme21','products in a mixture and kilomoles of propane',()=>pick([pick([3,4,5,6]),pick([20,30,40,50,60])]));
+/* -- r05chme22.js -- */
+const W_r05chme22=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||v.p>99999||v.q>999||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* sparging: wells on a grid 10 m apart over a patch L by 30 m */
+nl('5·chme22.wells',{cite:'the sparging technique',mk:()=>({b:pick([20,30,40])}),
+  say:(p,x,nm)=>'a patch of polluted groundwater is '+nm+' m long and '+p.b+' m wide, and sparging wells go on a grid 10 m apart, one for each 10 m square; give how many wells',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=10&&n%10===0&&n<=99990?Q(n/10*p.b/10):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r05chme22(Q(n/10*p.b/10),[['the wells along the two sides are added, not multiplied',Q(n/10+p.b/10)],['a well is put at each corner of every square, one more each way',Q((n/10+1)*(p.b/10+1))],['the area is taken as the count of wells',Q(n*p.b)],['only one row of wells is counted',Q(n/10)]]); },
+  ln:(x,p,r)=>qs(x)+' ÷ 10 × '+p.b+' ÷ 10 = '+r});
+/* sparging: air pushed in by n wells at 0.2 m³ a minute, and the suction draws twice that */
+nl('5·chme22.suction',{cite:'the sparging technique',mk:()=>({}),
+  say:(p,x,nm)=>'a site has '+nm+' sparging wells that each push 0.2 cubic metres of air a minute into the ground below the water, and the suction wells above must draw twice what is pushed in; give the air they draw, in cubic metres a minute',
+  f:x=>{ const n=wh(x); return n&&n>=2&&n<=5000?Q(2*n,5):null; },
+  w:x=>{ const n=wh(x); return W_r05chme22(Q(2*n,5),[['the air pushed in is given, not what is drawn out',Q(n,5)],['the suction is taken to draw the same as one well pushes, twice over',Q(2,5)],['the 0.2 is read as 2',Q(4*n)]]); },
+  ln:(x,p,r)=>'2 × '+qs(x)+' × 1/5 = '+r});
+sd('5·chme22.counts','5·chme22','wells and patch lengths',()=>pick([pick([12,6,8,20]),pick([30,40,50,60,100])]));
+/* -- r05chme23.js -- */
+const W_r05chme23=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||v.p>99999||v.q>999||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* charged-carbon: the share of water won in a cycle that makes L litres and is flushed with 10 L */
+nl('5·chme23.won',{cite:'the charged-carbon technique',mk:()=>({}),
+  say:(p,x,nm)=>'one hold-and-release cycle of a charged-carbon unit makes '+nm+' litres of fresh water and then flushes its carbon with 10 litres sent to waste; give the share of the water taken in that is won',
+  f:x=>qpos(x)&&qlt(x,Q(5001))?qd(x,qa(x,Q(10))):null,
+  w:x=>W_r05chme23(qd(x,qa(x,Q(10))),[['the flush is taken over the fresh water',qd(Q(10),x)],['the flush is taken as a share of the whole',qd(Q(10),qa(x,Q(10)))],['the fresh water is taken over the flush alone',qd(x,Q(10))],['the flush is counted twice',qd(x,qa(x,Q(20)))]]),
+  ln:(x,p,r)=>qs(x)+' ÷ ('+qs(x)+' + 10) = '+r});
+sd('5·chme23.counts','5·chme23','litres of fresh water made in a cycle',()=>pick([20,30,40,50,90,190]));
+/* -- r05chme24.js -- */
+const W_r05chme24=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||v.p>999||v.q>12||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* fill-and-draw: the cycle's length in hours to the fills a day of two tanks */
+nl('5·chme24.fills',{cite:'the fill-and-draw technique',mk:()=>({}),
+  say:(p,x,nm)=>'two fill-and-draw tanks take turns, each running a cycle of fill, react, settle and draw '+nm+' hours long; give the fills the pair makes in a day',
+  f:x=>{ const n=wh(x); return n&&n>=2&&n<=12&&24%n===0?Q(48/n):null; },
+  w:x=>{ const n=wh(x); return W_r05chme24(Q(48/n),[['one tank is taken to do all the fills',Q(24/n)],['the hours are multiplied by the tanks',Q(2*n)],['only the fill stage, half the cycle, is counted',Q(96/n)],['the day is taken as 12 hours',Q(24/n)]]); },
+  ln:(x,p,r)=>'2 tanks × (24 ÷ '+qs(x)+') cycles = '+r});
+sd('5·chme24.cycles','5·chme24','cycle lengths in hours',()=>pick([2,3,4,6,8,12]));
+/* -- r05chme25.js -- */
+const F_r05chme25=a=>a.p/a.q;
+const W_r05chme25=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||v.p>999||v.q>12||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* metering-pump: output = full output × stroke-length share × stroke-rate share */
+nl('5·chme25.shares',{cite:'the metering-pump technique',mk:()=>pick([{l:Q(1,2),r:Q(1,2)},{l:Q(1,2),r:Q(1)},{l:Q(3,4),r:Q(1,2)},{l:Q(1,4),r:Q(1)},{l:Q(2,3),r:Q(3,4)}]),
+  say:(p,x,nm)=>'a diaphragm pump gives '+nm+' litres an hour at full stroke length and full rate; it is set to '+qs(p.l)+' of its stroke length and '+(qe(p.r,Q(1))?'full rate':qs(p.r)+' of its stroke rate')+'; give the litres an hour it delivers',
+  f:(x,p)=>qlt(Q(1),x)&&F_r05chme25(x)<=600?qm(qm(x,p.l),p.r):null,
+  w:(x,p)=>W_r05chme25(qm(qm(x,p.l),p.r),[['the rate share is left out',qm(x,p.l)],['the length share is left out',qm(x,p.r)],['the two shares are averaged, not multiplied',qm(x,qd(qa(p.l,p.r),Q(2)))],['the full output is given',x]]),
+  ln:(x,p,r)=>qs(x)+' × '+qs(p.l)+' × '+qs(p.r)+' = '+r});
+/* drawdown: the flow found against a column to the new stroke length, 50 per cent set for 75 L an hour */
+nl('5·chme25.reset',{cite:'the drawdown technique',mk:()=>({}),
+  say:(p,x,nm)=>'a dosing pump set at 50 per cent of its stroke length should give 75 litres an hour, but timed against its column it gives '+nm+' litres an hour; give the new stroke length in per cent',
+  f:x=>qpos(x)&&F_r05chme25(x)>=40&&F_r05chme25(x)<=150&&!qe(x,Q(75))?qd(Q(3750),x):null,
+  w:x=>W_r05chme25(qd(Q(3750),x),[['the flow wanted and the flow found are swapped',qm(Q(50),qd(x,Q(75)))],['the length is left at 50, the dial trusted',Q(50)],['the shortfall is added to the length',qsub(Q(125),x)],['the length is scaled from a full stroke, not from 50',qd(Q(7500),x)],['the length is scaled by the flow found over 100',qd(qm(Q(50),x),Q(100))]]),
+  ln:(x,p,r)=>'new length = 50 × 75 ÷ '+qs(x)+' = '+r});
+/* drawdown: the dose actually given, 30 mg/L set at 75 L an hour, scaled by the flow found */
+nl('5·chme25.given',{cite:'the drawdown technique',mk:()=>({}),
+  say:(p,x,nm)=>'a pump set to feed 75 litres an hour for a dose of 30 mg/L is timed against its column at '+nm+' litres an hour; give the dose actually given, in mg/L',
+  f:x=>qpos(x)&&F_r05chme25(x)>=15&&F_r05chme25(x)<=150&&!qe(x,Q(75))?qm(x,Q(2,5)):null,
+  w:x=>W_r05chme25(qm(x,Q(2,5)),[['the dial is trusted, so the dose set is given',Q(30)],['the flows are turned upside down',qd(Q(2250),x)],['the flow found is read as the dose',x]]),
+  ln:(x,p,r)=>'30 × '+qs(x)+' ÷ 75 = '+r});
+sd('5·chme25.flows','5·chme25','pump flows in litres an hour',()=>pick([45,50,60,90,100,120,150]));
+/* -- r05chme3.js -- */
+const F_r05chme3=a=>a.p/a.q;
+const W_r05chme3=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||v.p>999||v.q>12||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* stage: an estimate to the lowest or highest final cost its stage's range allows */
+const ST_r05chme3=[['first idea',30,50],['front-end design',15,20],['detailed design',5,10]];
+nl('5·chme3.range',{cite:'the stage technique',mk:()=>({s:pick([0,1,2]),hi:pick([true,false])}),
+  say:(p,x,nm)=>{ const [n,lo,hi]=ST_r05chme3[p.s]; return 'a plant’s cost is estimated at '+nm+' million at the '+n+' stage, whose range is −'+lo+'% to +'+hi+'%; give the '+(p.hi?'highest':'lowest')+' final cost the range allows, in millions'; },
+  f:(x,p)=>{ if(!qpos(x)||F_r05chme3(x)>600) return null; const [n,lo,hi]=ST_r05chme3[p.s]; return qm(x,Q(p.hi?100+hi:100-lo,100)); },
+  w:(x,p)=>{ const [n,lo,hi]=ST_r05chme3[p.s], o=ST_r05chme3[(p.s+1)%3];
+    return W_r05chme3(qm(x,Q(p.hi?100+hi:100-lo,100)),[['only the change is given, not the cost',qm(x,Q(p.hi?hi:lo,100))],['the other end of the range is used',qm(x,Q(p.hi?100-lo:100+hi,100))],['the '+o[0]+' range is used',qm(x,Q(p.hi?100+o[2]:100-o[1],100))],['the per cent is taken the wrong way',qm(x,Q(p.hi?100-hi:100+lo,100))]]); },
+  ln:(x,p,r)=>{ const [n,lo,hi]=ST_r05chme3[p.s]; return qs(x)+' × '+(p.hi?(100+hi):(100-lo))+'/100 = '+r; }});
+sd('5·chme3.estimates','5·chme3','estimates in millions',()=>pick([10,20,40,60,80,100,120,200]));
+/* -- r05chme4.js -- */
+const F_r05chme4=a=>a.p/a.q;
+const W_r05chme4=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||v.p>999||v.q>12||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* curd: halving every edge of the cubes of curd doubles the cut surface */
+nl('5·chme4.cut',{cite:'the curd technique',mk:()=>({}),
+  say:(p,x,nm)=>'the cubes of a cut curd have '+nm+' square centimetres of cut surface in all, and every cube is cut again, halving each edge, into 8 small cubes; give the cut surface now, in square centimetres',
+  f:x=>qlt(Q(1),x)&&F_r05chme4(x)<=120?qm(x,Q(2)):null,
+  w:x=>W_r05chme4(qm(x,Q(2)),[['each small cube is taken to keep the big cube’s surface',qm(x,Q(8))],['the surface is taken to stay the same, the curd being the same',x],['halving the edge is squared, so the surface is taken to grow four times',qm(x,Q(4))]]),
+  ln:(x,p,r)=>'8 cubes × 6 faces × (½)² of a face each = twice: '+qs(x)+' × 2 = '+r});
+sd('5·chme4.surfaces','5·chme4','cut surfaces in square centimetres',()=>pick([24,48,96,150,600]));
+/* -- r05chme5.js -- */
+const F_r05chme5=a=>a.p/a.q;
+const W_r05chme5=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||v.p>999||v.q>12||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* rinse: one rinse of w units over a bed that holds back 1 leaves 1/(1 + w) of the sugar */
+nl('5·chme5.rinse',{cite:'the rinse technique',mk:()=>({}),
+  say:(p,x,nm)=>'a drained grain bed holds back 1 unit of liquid and is rinsed once with water in the ratio '+nm+' to the 1 it holds back, mixed through; give the share of the sugar left in the bed',
+  f:x=>qpos(x)&&F_r05chme5(x)<=20?qd(Q(1),qa(Q(1),x)):null,
+  w:x=>W_r05chme5(qd(Q(1),qa(Q(1),x)),[['the share rinsed out is given, not the share left',qd(x,qa(Q(1),x))],['the bed’s own hold-back is left out',qd(Q(1),x)],['the share is squared, as if the water went in twice',qd(Q(1),qm(qa(Q(1),x),qa(Q(1),x)))],['the hold-back is taken off the water, not added to it',qlt(Q(1),x)?qd(Q(1),qsub(x,Q(1))):null],['the hold-back is counted twice',qd(Q(1),qa(Q(2),x))]]),
+  ln:(x,p,r)=>'1 ÷ (1 + '+qs(x)+') = '+r});
+/* rinse: the same water split into two equal rinses leaves (1/(1 + w/2))² */
+nl('5·chme5.two',{cite:'the rinse technique',mk:()=>({}),
+  say:(p,x,nm)=>'a drained grain bed holds back 1 unit of liquid, and rinse water in the ratio '+nm+' to the 1 it holds back is split into two equal rinses, each mixed through and drained; give the share of the sugar left in the bed after both',
+  f:x=>qpos(x)&&F_r05chme5(x)<=20?qm(qd(Q(1),qa(Q(1),qd(x,Q(2)))),qd(Q(1),qa(Q(1),qd(x,Q(2))))):null,
+  w:x=>{ const h=qd(Q(1),qa(Q(1),qd(x,Q(2)))), o=qd(Q(1),qa(Q(1),x)); return W_r05chme5(qm(h,h),[['all the water is used in one rinse',o],['only one of the two rinses is counted',h],['each rinse is taken to use all the water',qm(o,o)]]); },
+  ln:(x,p,r)=>'each rinse leaves 1 ÷ (1 + '+qs(x)+'/2); two leave that squared = '+r});
+/* counterflow: at equal flows against each other, the water rises as much as the wort falls */
+nl('5·chme5.warm',{cite:'the counterflow technique',mk:()=>({}),
+  say:(p,x,nm)=>'in a plate cooler, wort comes in at 98 °C and cooling water at 4 °C, at equal flows against each other, and the wort leaves at '+nm+' °C; give the temperature the water leaves at, in °C',
+  f:x=>{ const t=wh(x); return t&&t>=5&&t<=45?Q(102-t):null; },
+  w:x=>{ const t=wh(x); return W_r05chme5(Q(102-t),[['the wort’s drop is given, not where the water ends',Q(98-t)],['the streams are taken to run the same way and meet in the middle',Q(51)],['the water is taken to leave where the wort leaves',Q(t)]]); },
+  ln:(x,p,r)=>'the water rises as the wort falls: 4 + (98 − '+qs(x)+') = '+r});
+/* heat: the cooling for the average day to the cooling for the busiest, days 2, 6, 4, 1 */
+nl('5·chme5.peak',{cite:'the heat technique',mk:()=>({}),
+  say:(p,x,nm)=>'a fermenting tank uses sugar on its four days in the parts 2, 6, 4 and 1, and the cooling for its average day would carry '+nm+' kilowatts; the heat follows the sugar used, so give the cooling sized for the busiest day, in kilowatts',
+  f:x=>{ const n=wh(x); return n&&n%13===0&&n<=390?Q(24*n/13):null; },
+  w:x=>{ const n=wh(x); return W_r05chme5(Q(24*n/13),[['the cooling is sized for the average day',x],['the busiest day is taken as exactly twice the average',Q(2*n)],['the busiest day’s share of the whole, 6 in 13, is taken of the average',Q(6*n/13)],['the average is divided by the busiest share',Q(13*n/24)]]); },
+  ln:(x,p,r)=>'average = 13/4 parts, busiest = 6 parts: '+qs(x)+' × 6 ÷ 13/4 = '+r});
+sd('5·chme5.counts','5·chme5','rinse waters, temperatures and coolings',()=>pick([pick([1,2,3,4,6]),pick([10,12,20,30]),pick([13,26,39,52,65])]));
+/* -- r05chme8.js -- */
+const W_r05chme8=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||qe(v,r)||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* pan: n boilings, each crystallizing a share h of the sugar reaching it; the shares left multiply */
+nl('5·chme8.boil',{cite:'the pan technique',mk:()=>({h:pick([Q(1,2),Q(1,3),Q(2,3)])}),
+  say:(p,x,nm)=>'a sugar syrup is boiled '+nm+' times, each run-off boiled again, and each boiling crystallizes '+qs(p.h)+' of the sugar that reaches it; give the share of the sugar crystallized in all',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=2&&n<=4?qsub(Q(1),qpow(qsub(Q(1),p.h),n)):null; },
+  w:(x,p)=>{ const n=wh(x), r=qsub(Q(1),qpow(qsub(Q(1),p.h),n)); return W_r05chme8(r,[['the share left is given, not the share crystallized',qpow(qsub(Q(1),p.h),n)],['the shares crystallized are multiplied, not the shares left',qpow(p.h,n)],['the shares crystallized are added, as if each boiling took from the whole',qm(Q(n),p.h)],['only one boiling is counted',p.h]]); },
+  ln:(x,p,r)=>'share left = ('+qs(qsub(Q(1),p.h))+')'+({2:'²',3:'³',4:'⁴'})[wh(x)]+' = '+qs(qpow(qsub(Q(1),p.h),wh(x)))+', crystallized = 1 − '+qs(qpow(qsub(Q(1),p.h),wh(x)))+' = '+r});
+/* diffuser: strips soaked once in k times as much water as the juice they hold keep 1/(k + 1) of their sugar */
+nl('5·chme8.soak',{cite:'the diffuser technique',mk:()=>({}),
+  say:(p,x,nm)=>'beet strips are soaked once in '+nm+' times as much water as the juice they hold, and stirred until the strength is the same everywhere; give the share of their sugar the strips still hold',
+  f:x=>{ const k=wh(x); return k&&k>=2&&k<=20?Q(1,k+1):null; },
+  w:x=>{ const k=wh(x); return W_r05chme8(Q(1,k+1),[['the share that went into the water is given',Q(k,k+1)],['the water is compared with the juice, not with juice and water together',Q(1,k)],['the share is squared, as if the strips were soaked twice',Q(1,(k+1)*(k+1))],['the strips are taken to keep half',Q(1,2)]]); },
+  ln:(x,p,r)=>'left in the strips = juice ÷ (juice + water) = 1 ÷ (1 + '+qs(x)+') = '+r});
+sd('5·chme8.counts','5·chme8','boilings and soakings',()=>pick([1,2,2,3,3,4,5]));
+/* -- r05comp.js -- */
+const W_r05comp=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(v==null) continue; const q=typeof v==='number'?(Number.isInteger(v)&&v>0&&v<=99999?Q(v):null):v; if(!q||qe(q,r)||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* first-fit: k overlapping labels in a fixed order, and a last shelf for whatever meets none */
+nl('5·comp.shelves',{cite:'the first-fit technique',mk:()=>({}),
+  say:(p,x,nm)=>'a library turns '+nm+' overlapping shelf labels into a partition by asking their conditions in a fixed order, each book going to the first it meets; give how many shelves the scheme needs in all',
+  f:x=>{ const k=wh(x); return k&&k>=2&&k<=40?Q(k+1):null; },
+  w:x=>{ const k=wh(x); return W_r05comp(Q(k+1),[['the last shelf for everything else is forgotten',k],['a shelf is given to every mix of labels a book might meet',k<=12?Math.pow(2,k):null],['the last label is taken to catch the rest, so one shelf is dropped',k-1],['a last shelf is added for each label',2*k]]); },
+  ln:(x,p,r)=>'one shelf a label, and one for the rest: '+qs(x)+' + 1 = '+r});
+/* decimal-shelf: each further digit splits a class into up to ten */
+nl('5·comp.digits',{cite:'the decimal-shelf technique',mk:()=>({}),
+  say:(p,x,nm)=>'a class in a decimal shelf scheme is split by '+nm+' further digits, each splitting the class before it into up to ten; give the most finer classes it can hold at that depth',
+  f:x=>{ const d=wh(x); return d&&d>=2&&d<=4?Q(Math.pow(10,d)):null; },
+  w:x=>{ const d=wh(x); return W_r05comp(Q(Math.pow(10,d)),[['the tens are added for each digit, not multiplied',10*d],['each digit is taken to split into nine, the zero forgotten',Math.pow(9,d)],['one digit too many is counted',Math.pow(10,d+1)],['the digits are counted as the classes',d]]); },
+  ln:(x,p,r)=>'10 for each digit: 10 to the power '+qs(x)+' = '+r});
+/* facet: a mark for every combination, the product of the facets' sizes */
+nl('5·comp.marks',{cite:'the facet technique',mk:()=>({a:pick([2,3,4,5]),b:pick([3,4,6])}),
+  say:(p,x,nm)=>'a filing scheme has three independent facets, of '+nm+', '+p.a+' and '+p.b+' values, and a mark joins one code from each in a fixed order; give how many marks it can give',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=2&&n<=40?Q(n*p.a*p.b):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r05comp(Q(n*p.a*p.b),[['the facets’ sizes are added, not multiplied',n+p.a+p.b],['the first facet is left out',p.a*p.b],['the last facet is left out',n*p.a],['the facets are taken as one list',Math.max(n,p.a,p.b)]]); },
+  ln:(x,p,r)=>qs(x)+' · '+p.a+' · '+p.b+' = '+r});
+sd('5·comp.counts','5·comp','labels, digits and facet sizes',()=>pick([pick([1,2,3,4]),pick([3,4,5,6,8,10])]));
+
+/* -- r05comp2.js -- */
+const W_r05comp2=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(v==null) continue; const q=typeof v==='number'?(Number.isInteger(v)&&v>0&&v<=99999?Q(v):null):v; if(!q||!(q.p>0)||qe(q,r)||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* level: n items give 2ⁿ − 1 sets that are not empty */
+nl('5·comp2.sets',{cite:'the level technique',mk:()=>({}),
+  say:(p,x,nm)=>'a shop sells '+nm+' items; give how many sets of items, leaving out the empty one, a count of every set would have to make',
+  f:x=>{ const n=wh(x); return n&&n>=2&&n<=16?Q(Math.pow(2,n)-1):null; },
+  w:x=>{ const n=wh(x); return W_r05comp2(Q(Math.pow(2,n)-1),[['the empty set is counted too',Math.pow(2,n)],['only the pairs are counted',n*(n-1)/2],['the items are squared',n*n],['the two choices for each item, in or out, are added, not multiplied',2*n]]); },
+  ln:(x,p,r)=>'2 to the power '+qs(x)+', less the empty set: '+Math.pow(2,wh(x))+' − 1 = '+r});
+/* level: the fewest slips a common set must be in, the cut-off share of the slips */
+nl('5·comp2.cutoff',{cite:'the level technique',mk:()=>({c:pick([Q(3,10),Q(1,2),Q(1,4),Q(1,5)])}),
+  say:(p,x,nm)=>'a shop keeps '+nm+' till slips, and a set of items is common when its slip share is at least '+qs(p.c)+'; give the fewest slips a common set must be in',
+  f:(x,p)=>{ const n=wh(x); if(!n||n<4||n>2000) return null; const v=qm(x,p.c); return v.q===1?v:null; },
+  w:(x,p)=>W_r05comp2(qm(x,p.c),[['the slips a set may miss are given',qm(x,qsub(Q(1),p.c))],['the slips are divided by the cut-off',qd(x,p.c)],['the cut-off’s top number is taken as the count',Q(p.c.p)],['the cut-off’s bottom number is taken as the count',Q(p.c.q)]]),
+  ln:(x,p,r)=>qs(x)+' · '+qs(p.c)+' = '+r});
+/* rule: a rule's hit rate, the slips holding the whole set over the slips holding the if-part */
+nl('5·comp2.hit',{cite:'the rule technique',mk:()=>({k:pick([2,3,4,5,6])}),
+  say:(p,x,nm)=>'the if-part of a rule about baskets is in '+nm+' slips, and the if-part and the then-part together in '+p.k+' of them; give the rule’s hit rate as a fraction',
+  f:(x,p)=>{ const n=wh(x); return n&&n>p.k&&n<=60?Q(p.k,n):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r05comp2(Q(p.k,n),[['the fraction is turned upside down',Q(n,p.k)],['the slips that miss the then-part are counted',Q(n-p.k,n)],['the together slips are added to the if-part’s',Q(p.k,n+p.k)],['the together slips are given as the rate',Q(p.k)]]); },
+  ln:(x,p,r)=>'hit rate = '+p.k+' ÷ '+qs(x)+' = '+r});
+/* window: a record n minutes long holds n − w + 1 windows w minutes wide */
+nl('5·comp2.windows',{cite:'the window technique',mk:()=>({w:pick([2,3,4,5])}),
+  say:(p,x,nm)=>'a machine’s alarm record is '+nm+' minutes long, and windows '+p.w+' minutes wide start at every minute; give how many windows lie wholly inside the record',
+  f:(x,p)=>{ const n=wh(x); return n&&n>p.w+1&&n<=500?Q(n-p.w+1):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r05comp2(Q(n-p.w+1),[['the one at the start is forgotten',n-p.w],['a window is taken to start at every minute, even near the end',n],['the record is cut into windows that do not overlap',n%p.w===0?n/p.w:null],['the width is added, not taken off',n+p.w-1]]); },
+  ln:(x,p,r)=>qs(x)+' − '+p.w+' + 1 = '+r});
+sd('5·comp2.counts','5·comp2','items, slips and minutes',()=>pick([pick([3,4,5,6,8]),pick([10,12,20,30,40,60,100])]));
+
+/* -- r05crypt2.js -- */
+const W_r05crypt2=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(v==null||!Number.isInteger(v)||v<1||v>99999) continue; const q=Q(v); if(qe(q,r)||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* sign: the backward alphabet, a as 0 to z as 25, sends p to 25 − p */
+nl('5·crypt2.back',{cite:'the sign technique',mk:()=>({}),
+  say:(p,x,nm)=>'letters are numbered a as 0 to z as 25, and the alphabet read backwards swaps a with z, b with y and so on; give the number letter '+nm+' is swapped for',
+  f:x=>{ const n=wh(x); return n&&n>=1&&n<=24?Q(25-n):null; },
+  w:x=>{ const n=wh(x); return W_r05crypt2(Q(25-n),[['the letters are counted from 1, so 26 is used',26-n],['the swap is taken from 24',24-n],['the alphabet is shifted, not turned round',n+13<=25?n+13:n-13],['the number is added to 25',25+n]]); },
+  ln:(x,p,r)=>'25 − '+qs(x)+' = '+r});
+/* grid-pair: a square of side n holds n · n signs */
+nl('5·crypt2.cells',{cite:'the grid-pair technique',mk:()=>({}),
+  say:(p,x,nm)=>'a square has '+nm+' rows and as many columns, and each sign is sent as its row and its column; give how many signs it holds',
+  f:x=>{ const n=wh(x); return n&&n>=2&&n<=30?Q(n*n):null; },
+  w:x=>{ const n=wh(x); return W_r05crypt2(Q(n*n),[['the rows and the columns are added',2*n],['the sides of the square are counted round it',4*n],['the numbers are taken to run one past the side',(n+1)*(n+1)],['one cell is taken to share, as i and j do',n*n-1]]); },
+  ln:(x,p,r)=>qs(x)+' · '+qs(x)+' = '+r});
+/* column: k columns can be read out in k! orders */
+nl('5·crypt2.orders',{cite:'the column technique',mk:()=>({}),
+  say:(p,x,nm)=>'a message is written in rows of '+nm+' letters and the columns read out in the order a key gives; give how many orders of the columns there are',
+  f:x=>{ const k=wh(x); return k&&k>=3&&k<=7?Q([1,1,2,6,24,120,720,5040][k]):null; },
+  w:x=>{ const k=wh(x), F=[1,1,2,6,24,120,720,5040]; return W_r05crypt2(Q(F[k]),[['each place is given a free choice of all the columns, used or not',k*k],['each column is taken in or out',Math.pow(2,k)],['the first place is taken as fixed',F[k-1]],['the columns are counted as the orders',k],['only the first two places are counted',k*(k-1)]]); },
+  ln:(x,p,r)=>{ const k=wh(x); return Array.from({length:k},(_,i)=>k-i).join(' · ')+' = '+r; }});
+/* anagram: a text of n letters cut into c full columns holds n ÷ c letters a column */
+nl('5·crypt2.cut',{cite:'the anagram technique',mk:()=>({c:pick([2,3,4,5,6])}),
+  say:(p,x,nm)=>'a column-shuffled text of '+nm+' letters is cut into '+p.c+' columns of the same length, as a full grid has; give the letters in each column',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=2*p.c&&n%p.c===0&&n<=300?Q(n/p.c):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r05crypt2(Q(n/p.c),[['the columns are given, not their length',p.c],['the letters are multiplied by the columns',n*p.c],['the columns are taken off the letters',n-p.c]]); },
+  ln:(x,p,r)=>qs(x)+' ÷ '+p.c+' = '+r});
+/* pair: a square of L letters works on L · (L − 1) pairs of different letters */
+nl('5·crypt2.pairs',{cite:'the pair technique',mk:()=>({}),
+  say:(p,x,nm)=>'a keyed square holds '+nm+' letters and a pair cipher replaces pairs of two different letters, in order; give how many pairs it works on',
+  f:x=>{ const n=wh(x); return n&&n>=4&&n<=36?Q(n*(n-1)):null; },
+  w:x=>{ const n=wh(x); return W_r05crypt2(Q(n*(n-1)),[['pairs of the same letter are counted too',n*n],['a pair and its reverse are counted once',n*(n-1)/2],['the letters are doubled, not paired',2*n]]); },
+  ln:(x,p,r)=>qs(x)+' · '+(wh(x)-1)+' = '+r});
+sd('5·crypt2.counts','5·crypt2','letter numbers, square sides and column counts',()=>pick([pick([3,4,5,6,7]),pick([4,5,6]),pick([20,24,25,26,30,36]),pick([1,2,7,11,14,22])]));
+
+/* -- r05crypt3.js -- */
+const W_r05crypt3=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)&&v>0?Q(v):null):v; if(!q||!(q.p>0)||q.p>999||q.q>12||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* cell: n two-way places make 2ⁿ signs */
+nl('5·crypt3.cell',{cite:'the cell technique',mk:()=>({}),
+  say:(p,x,nm)=>'a cell has '+nm+' places, each raised or flat; give how many different signs the cell can make',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=9?Q(Math.pow(2,n)):null; },
+  w:x=>{ const n=wh(x); return W_r05crypt3(Q(Math.pow(2,n)),[['the two choices are added across the places, not multiplied',2*n],['the cell with nothing raised is left out, though every pattern is asked for',Math.pow(2,n)-1],['the places are squared, not two raised to their number',n*n],['the places are counted as the signs',n]]); },
+  ln:(x,p,r)=>'2 to the power '+qs(x)+' = '+r});
+/* cell: an alphabet of m signs needs the least n with 2ⁿ at least m */
+nl('5·crypt3.need',{cite:'the cell technique',mk:()=>({}),
+  say:(p,x,nm)=>'an alphabet has '+nm+' signs, each to be a cell of two-way places; give the fewest places the cell needs',
+  f:x=>{ const m=wh(x); if(m===null||m<5||m>999) return null; let n=0; while(Math.pow(2,n)<m) n++; return Q(n); },
+  w:x=>{ const m=wh(x); let n=0; while(Math.pow(2,n)<m) n++; return W_r05crypt3(Q(n),[['the largest power of two below the alphabet is taken, so some signs have no cell',n-1],['the signs are halved, as if each place made two signs',Math.ceil(m/2)],['one place is added for a blank cell that is not needed',n+1],['each sign is given a place of its own',m]]); },
+  ln:(x,p,r)=>'2 to the '+(+r-1)+' = '+Math.pow(2,+r-1)+' is below '+qs(x)+' and 2 to the '+r+' = '+Math.pow(2,+r)+' is not, so places = '+r});
+/* shift: two patterns set aside as shift signs, every other pattern read in two ways */
+nl('5·crypt3.shift',{cite:'the shift technique',mk:()=>({}),
+  say:(p,x,nm)=>'a fixed cell gives '+nm+' patterns, and two of them are set aside as shift signs, one for letters and one for figures; give the most meanings the other patterns can carry',
+  f:x=>{ const n=wh(x); return n!==null&&n>=4&&n<=400?Q(2*(n-2)):null; },
+  w:x=>{ const n=wh(x); return W_r05crypt3(Q(2*(n-2)),[['the shift signs are left in the table and read twice too',2*n],['the patterns are read in one way only',n-2],['only one pattern is set aside',2*(n-1)],['the two shifts are added, not multiplied',n]]); },
+  ln:(x,p,r)=>'2 · ('+qs(x)+' − 2) = '+r});
+/* pair: a sign is two different directions out of n, order not mattering */
+nl('5·crypt3.pair',{cite:'the pair technique',mk:()=>({}),
+  say:(p,x,nm)=>'each arm points one of '+nm+' directions, the two arms point different ways, and a sign is which two directions are used, whichever hand holds which; give how many signs there are',
+  f:x=>{ const n=wh(x); return n!==null&&n>=4&&n<=31?Q(n*(n-1)/2):null; },
+  w:x=>{ const n=wh(x); return W_r05crypt3(Q(n*(n-1)/2),[['the pairs are counted in order, so each sign is counted twice',n*(n-1)],['the two arms are allowed to point the same way and counted in order',n*n],['the two arms are allowed to point the same way',n*(n+1)/2],['each direction is counted as two signs, one for each hand',2*n]]); },
+  ln:(x,p,r)=>qs(x)+' · '+(wh(x)-1)+' ÷ 2 = '+r});
+/* colour: pair number = 5 · main + second + 1 */
+nl('5·crypt3.colour',{cite:'the colour technique',mk:()=>({s:pick([0,1,2,3,4])}),
+  say:(p,x,nm)=>'a wire pair has main colour number '+nm+' and second colour number '+p.s+', both counted from 0 in lists of five; give the pair’s number, the pairs counted from 1',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=1&&n<=4?Q(5*n+p.s+1):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r05crypt3(Q(5*n+p.s+1),[['the 1 is left off, as if the pairs were counted from 0',5*n+p.s],['the second colour is taken as the fives place',5*p.s+n+1],['the two numbers are added, not read as places in fives',n+p.s+1],['the main colour is counted from 1, not 0',5*(n+1)+p.s+1]]); },
+  ln:(x,p,r)=>'5 · '+qs(x)+' + '+p.s+' + 1 = '+r});
+/* colour: each binder holds the same 25 colour pairs again */
+nl('5·crypt3.binder',{cite:'the colour technique',mk:()=>({}),
+  say:(p,x,nm)=>'a big cable wraps its wires in '+nm+' coloured binders, each holding the same 25 colour pairs, five main colours by five second colours; give how many pairs the cable holds',
+  f:x=>{ const n=wh(x); return n!==null&&n>=2&&n<=39?Q(25*n):null; },
+  w:x=>{ const n=wh(x); return W_r05crypt3(Q(25*n),[['the two lists of five are added, not multiplied',10*n],['only the main colours are counted',5*n],['the binder is added as one more pair, not multiplied',n+25]]); },
+  ln:(x,p,r)=>qs(x)+' · 25 = '+r});
+/* block: one more letter place multiplies a block by 26 */
+nl('5·crypt3.block',{cite:'the block technique',mk:()=>({}),
+  say:(p,x,nm)=>'a country’s block holds '+nm+' marks, and its format gains one more free letter place; give how many marks the block holds then',
+  f:x=>{ const n=wh(x); return n!==null&&n>=1&&n<=38?Q(26*n):null; },
+  w:x=>{ const n=wh(x); return W_r05crypt3(Q(26*n),[['the new place is taken to add 26 marks',n+26],['the new place is taken to add one mark',n+1],['the new place is taken as a digit',10*n]]); },
+  ln:(x,p,r)=>qs(x)+' · 26 = '+r});
+/* drawer: n power-of-two places a side give 2ⁿ sums, and a drawer is a pair of sums */
+nl('5·crypt3.drawer',{cite:'the drawer technique',mk:()=>({}),
+  say:(p,x,nm)=>'a filing label is a top sum over a bottom sum, each sum from '+nm+' places worth the powers of two 1, 2, 4 and on; give how many drawers the labels name',
+  f:x=>{ const n=wh(x); return n!==null&&n>=2&&n<=4?Q(Math.pow(4,n)):null; },
+  w:x=>{ const n=wh(x); return W_r05crypt3(Q(Math.pow(4,n)),[['the top and bottom sums are added, not paired',2*Math.pow(2,n)],['only one sum is counted',Math.pow(2,n)],['the empty set of places is left out of each sum',(Math.pow(2,n)-1)*(Math.pow(2,n)-1)],['the places are doubled, not two raised to them',(2*n)*(2*n)]]); },
+  ln:(x,p,r)=>'2 to the '+qs(x)+' sums each, '+Math.pow(2,wh(x))+' · '+Math.pow(2,wh(x))+' = '+r});
+/* name-space: three words from a list of n make n³ ordered triples */
+nl('5·crypt3.triples',{cite:'the name-space technique',mk:()=>({}),
+  say:(p,x,nm)=>'an address is three words in order, each from a list of '+nm+' words, and a word may come again; give how many addresses there are',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=9?Q(n*n*n):null; },
+  w:x=>{ const n=wh(x); return W_r05crypt3(Q(n*n*n),[['the three words are added, not multiplied',3*n],['only two words are counted',n*n],['no word is allowed to come again',n*(n-1)*(n-2)],['only one word is counted',n]]); },
+  ln:(x,p,r)=>qs(x)+'³ = '+r});
+/* short-sign: average marks a letter, the marks over the letters */
+nl('5·crypt3.avg',{cite:'the short-sign technique',mk:()=>({L:pick([4,5,6,8,10,12])}),
+  say:(p,x,nm)=>'a message of '+p.L+' letters sent in signs of different lengths takes '+nm+' marks in all; give the average number of marks a letter',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=p.L&&n<=5*p.L?Q(n,p.L):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r05crypt3(Q(n,p.L),[['the letters are divided by the marks',Q(p.L,n)],['the marks are taken a letter as in a fixed cell of five',Q(5)],['a gap between letters is counted as a mark',Q(n+p.L-1,p.L)],['the marks are divided by one less than the letters',Q(n,p.L-1)],['the marks are taken as the average',Q(n)]]); },
+  ln:(x,p,r)=>qs(x)+' ÷ '+p.L+' = '+r});
+/* knock: a letter costs its row number plus its column number */
+nl('5·crypt3.knock',{cite:'the knock technique',mk:()=>({c:pick([1,2,3,4,5])}),
+  say:(p,x,nm)=>'a letter sits in row '+nm+' and column '+p.c+' of a five-by-five square, and is sent as knocks for its row, a pause, then knocks for its column; give the knocks it takes',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=1&&n<=5?Q(n+p.c):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r05crypt3(Q(n+p.c),[['the row and column are multiplied',n*p.c],['the pause is counted as a knock',n+p.c+1],['only the row knocks are counted',n],['the cell’s place in the square, row by row, is taken as the knocks',5*(n-1)+p.c],['a knock is counted for the pause and one more at the end',n+p.c+2]]); },
+  ln:(x,p,r)=>qs(x)+' + '+p.c+' = '+r});
+sd('5·crypt3.counts','5·crypt3','places, signs and directions',()=>pick([pick([2,3,4,5,6]),pick([8,26,32,63]),pick([10,16])]));
+
+/* -- r05cvl.js -- */
+const W_r05cvl=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)&&v>0?Q(v):null):v; if(!q||!(q.p>0)||q.p>999||q.q>12||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* life: a mug’s energy a drink over n drinks, (5.9 + 0.1)/n + 0.2 megajoules */
+nl('5·cvl.mug',{cite:'the life technique',mk:()=>({}),
+  say:(p,x,nm)=>'a washable mug takes 6 megajoules to make and scrap, and each wash takes 1/5 of a megajoule; over a life of '+nm+' drinks, give the megajoules for each drink served',
+  f:x=>{ const n=wh(x); return n!==null&&n>=2&&n<=999?qa(Q(6,n),Q(1,5)):null; },
+  w:x=>{ const n=wh(x); return W_r05cvl(qa(Q(6,n),Q(1,5)),[['the washing is left out',Q(6,n)],['the washing is shared out over the drinks as if done once',Q(31,5*n)],['the making and scrapping are left out, as if the mug were free',Q(1,5)],['the whole life’s energy is given, not each drink’s',qa(Q(6),Q(n,5))],['the washing is counted twice',qa(Q(6,n),Q(2,5))]]); },
+  ln:(x,p,r)=>'6/'+qs(x)+' + 1/5 = '+r});
+/* ratio-chain: the changes of the parts of a chain multiply */
+nl('5·cvl.chain',{cite:'the ratio-chain technique',mk:()=>({k:pick([Q(11,10),Q(3,2),Q(4,5),Q(3,4)])}),
+  say:(p,x,nm)=>'a total is written as a chain of ratios, each bottom cancelling the next top; one ratio changes by a factor of '+nm+' and the rest together by a factor of '+qs(p.k)+'; give the factor the total changes by',
+  f:(x,p)=>qpos(x)&&x.q<=10&&x.p<=30?qm(x,p.k):null,
+  w:(x,p)=>W_r05cvl(qm(x,p.k),[['the changes are added as percents, not multiplied',qsub(qa(x,p.k),Q(1))],['the rest of the chain is left out',x],['the second factor is divided, not multiplied',qd(x,p.k)],['the factors are added',qa(x,p.k)]]),
+  ln:(x,p,r)=>qs(x)+' × '+qs(p.k)+' = '+r});
+/* inventory: one source’s share of a site’s total, in percent */
+nl('5·cvl.share',{cite:'the inventory technique',mk:()=>({t:pick([200,400,500,500])}),
+  say:(p,x,nm)=>'a site’s source list adds to '+p.t+' kg of dust, and one source gives off '+nm+' kg of it; give that source’s share of the total, in percent',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=1&&n<p.t?Q(100*n,p.t):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r05cvl(Q(100*n,p.t),[['the share is left as a fraction, not turned into percent',Q(n,p.t)],['the rest of the site’s share is given',Q(100*(p.t-n),p.t)],['the total is divided by the source',Q(100*p.t,n)],['the share is taken per thousand, not per hundred',Q(1000*n,p.t)],['the kilograms are taken as the percent',n]]); },
+  ln:(x,p,r)=>qs(x)+' ÷ '+p.t+' × 100 = '+r});
+sd('5·cvl.counts','5·cvl','drinks a mug serves, and kilograms from one source',()=>pick([pick([10,20,30,60,100]),pick([60,80,160,200])]));
+/* -- r05econ3.js -- */
+const W_r05econ3=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)&&v>0?Q(v):null):v; if(!q||!(q.p>0)||q.p>999||q.q>12||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* two-entry: owned = owed + kept, so kept = owned − owed */
+nl('5·econ3.kept',{cite:'the two-entry technique',mk:()=>({o:pick([100,200,300])}),
+  say:(p,x,nm)=>'a shop’s books list '+nm+' dollars owned and '+p.o+' dollars owed; by the owned-and-owed line, give what the owner has kept in the shop, in dollars',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>p.o&&n<=999?Q(n-p.o):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r05econ3(Q(n-p.o),[['what is owed is added to what is owned',n+p.o],['what is owned is taken as what is kept',n],['what is owed is taken as what is kept',p.o],['what is owed is taken off twice',n-2*p.o],['what is owned is halved',n%2===0?n/2:null]]); },
+  ln:(x,p,r)=>'kept = owned − owed = '+qs(x)+' − '+p.o+' = '+r});
+/* difference: an entry copied to the wrong side counts twice, so it is half the difference */
+nl('5·econ3.side',{cite:'the difference technique',mk:()=>({}),
+  say:(p,x,nm)=>'a totals check does not agree, its columns '+nm+' dollars apart, and the slip is one entry copied to the wrong side; give the size of that entry',
+  f:x=>{ const n=wh(x); return n!==null&&n>=2&&n%2===0&&n<=999?Q(n/2):null; },
+  w:x=>{ const n=wh(x); return W_r05econ3(Q(n/2),[['the entry is taken to be copied to one side only',n],['the difference is doubled, not halved',2*n],['the difference is read as two digits swapped, divided by 9',n%9===0?n/9:null],['the difference is shared among the two columns and one side again',n%3===0?n/3:null],['the difference is halved twice, once for each column',n%4===0?n/4:null],['half the difference is added to it, not taken as the entry',3*n/2]]); },
+  ln:(x,p,r)=>qs(x)+' ÷ 2 = '+r});
+/* difference: a difference that 9 divides may be two digits swapped, differing by the difference over 9 */
+nl('5·econ3.nines',{cite:'the difference technique',mk:()=>({}),
+  say:(p,x,nm)=>'a totals check is '+nm+' dollars out, and the slip is a two-digit figure copied with its digits swapped; give how far apart its two digits are',
+  f:x=>{ const n=wh(x); return n!==null&&n>=9&&n<=81&&n%9===0?Q(n/9):null; },
+  w:x=>{ const n=wh(x); return W_r05econ3(Q(n/9),[['the difference is halved, as for an entry on the wrong side',n%2===0?n/2:null],['the difference is divided by 10, as for a figure moved one place',n%10===0?n/10:null],['9 is taken away, not divided',n-9],['the difference is divided by 11, the sum of the two places',n%11===0?n/11:null],['the difference itself is taken as the gap',n],['the quotient is doubled, as for two digits',2*n/9]]); },
+  ln:(x,p,r)=>qs(x)+' = 9 · (a − b), so a − b = '+qs(x)+' ÷ 9 = '+r});
+/* whole-week: each quarter cut 4, 4, 5 weeks */
+nl('5·econ3.weeks',{cite:'the whole-week technique',mk:()=>({}),
+  say:(p,x,nm)=>'a shop cuts each quarter of its year into whole weeks, four, four and five; give the weeks in '+nm+' quarters',
+  f:x=>{ const n=wh(x); return n!==null&&n>=1&&n<=40?Q(13*n):null; },
+  w:x=>{ const n=wh(x); return W_r05econ3(Q(13*n),[['each quarter is taken as three months of four weeks',12*n],['one four-week period of each quarter is forgotten',9*n],['each quarter is taken as one four-week month',4*n]]); },
+  ln:(x,p,r)=>qs(x)+' · (4 + 4 + 5) = '+r});
+sd('5·econ3.counts','5·econ3','differences in a totals check, quarters and dollars owned',()=>pick([pick([18,36,54,72]),pick([1,2,3,4]),pick([600,800,500])]));
+/* -- r05econ4.js -- */
+const W_r05econ4=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)&&v>0?Q(v):null):v; if(!q||!(q.p>0)||q.p>999||q.q>12||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* card: a count-back finds sales from the count alone, start plus bought less counted */
+nl('5·econ4.countback',{cite:'the card technique',mk:()=>pick([{s:100,b:200},{s:50,b:150},{s:40,b:80}]),
+  say:(p,x,nm)=>'a shop began with '+p.s+' pens and bought '+p.b+' more, and a count finds '+nm+' on the shelves; give the pens a count-back takes as sold',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=1&&n<p.s+p.b?Q(p.s+p.b-n):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r05econ4(Q(p.s+p.b-n),[['what was bought is forgotten',p.s-n],['the count is added, not taken away',p.s+p.b+n],['the count is taken as the sales',n],['only what was bought is counted',p.b-n],['the start is counted twice',2*p.s+p.b-n]]); },
+  ln:(x,p,r)=>p.s+' + '+p.b+' − '+qs(x)+' = '+r});
+sd('5·econ4.counts','5·econ4','pens counted on the shelves',()=>pick([132,140,100,60,20]));
+/* -- r05econ5.js -- */
+const W_r05econ5=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)&&v>0?Q(v):null):v; if(!q||!(q.p>0)||q.p>999||q.q>12||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* three-balances: (S − I) + (T − G) + (M − X) = 0, so the state's shortfall is the private balance plus the foreign balance */
+nl('5·econ5.twin',{cite:'the three-balances technique',mk:()=>({f:pick([10,20,30,50])}),
+  say:(p,x,nm)=>'a country’s private balance, saving less investment, is '+nm+', and the rest of the world’s balance with it, what it buys abroad less what it sells there, is '+p.f+'; give the state’s shortfall, its spending less its taxes',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=1&&n<=900?Q(n+p.f):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r05econ5(Q(n+p.f),[['the foreign balance is taken away, not added',Math.abs(n-p.f)],['the private balance is left out, as if the twins always matched',p.f],['the foreign balance is left out',n],['the foreign balance is counted twice',n+2*p.f]]); },
+  ln:(x,p,r)=>'(S − I) + (T − G) + (M − X) = 0, so G − T = '+qs(x)+' + '+p.f+' = '+r});
+/* peg-and-gap: a bond bought at a price and paying back g more a year later earns g on the price */
+nl('5·econ5.rate',{cite:'the peg-and-gap technique',mk:()=>({g:pick([2,4,5,10])}),
+  say:(p,x,nm)=>'a bond is bought for '+nm+' and a year later pays back '+p.g+' more than that price, and nothing before; give the rate it earns over the year, in percent',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>p.g&&n<=999?Q(100*p.g,n):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r05econ5(Q(100*p.g,n),[['the gain is taken on what is paid back, not on the price',Q(100*p.g,n+p.g)],['the gain itself is taken as the rate',Q(p.g)],['the gain over the price is left as a share of one, not turned into percent',Q(p.g,n)],['the price is divided by the gain',Q(n,p.g)],['the gain is taken on the price less the gain',n>2*p.g?Q(100*p.g,n-p.g):null],['the gain is counted twice',Q(200*p.g,n)],['the rate is taken per thousand, not per hundred',Q(1000*p.g,n)]]); },
+  ln:(x,p,r)=>p.g+' ÷ '+qs(x)+' × 100 = '+r});
+/* netting: each member settles only its net, what it is owed less what it owes */
+nl('5·econ5.net',{cite:'the netting technique',mk:()=>({o:pick([10,20,30,40,50])}),
+  say:(p,x,nm)=>'after a day of trades a member is owed '+nm+' by the others and owes them '+p.o+' in all, and every due is settled through one centre; give what the member receives from the centre',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>p.o&&n<=900?Q(n-p.o):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r05econ5(Q(n-p.o),[['every due is paid one by one, so both are counted',n+p.o],['what it owes is forgotten',n],['what it owes is taken as what it receives',p.o],['what it owes is taken off twice',n-2*p.o]]); },
+  ln:(x,p,r)=>qs(x)+' − '+p.o+' = '+r});
+/* settle-day: count working days from a trade, skipping weekends, and give the calendar days that pass */
+const D_r05econ5=['Monday','Tuesday','Wednesday','Thursday','Friday'];
+const C_r05econ5=(d,n)=>{ let day=d, k=0, c=0; while(k<n){ day=(day+1)%7; c++; if(day<5) k++; } return c; };
+nl('5·econ5.settle',{cite:'the settle-day technique',mk:()=>({d:pick([0,1,2,3,4,3,4])}),
+  say:(p,x,nm)=>'shares are sold on a '+D_r05econ5[p.d]+' and settle '+nm+' working days later, skipping Saturdays and Sundays, with no holiday on the way; give the calendar days from the trade to the settle day',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=1&&n<=20?Q(C_r05econ5(p.d,n)):null; },
+  w:(x,p)=>{ const n=wh(x), r=C_r05econ5(p.d,n); return W_r05econ5(Q(r),[['the weekends are not skipped',n],['the trade day is counted as the first working day',n>1?C_r05econ5(p.d,n-1):null],['one more working day is counted than asked',C_r05econ5(p.d,n+1)],['only one day of each weekend is skipped',r-Math.floor((r-n)/2)],['a weekend is skipped even where none falls',r===n?r+2:null]]); },
+  ln:(x,p,r)=>'from a '+D_r05econ5[p.d]+', '+qs(x)+' working days with the weekends skipped: calendar days = '+r});
+sd('5·econ5.counts','5·econ5','balances, bond prices and working days',()=>pick([pick([10,20,30,160]),pick([48,50,60,80,95,98]),pick([1,2,3,5])]));
+/* -- r05econ6.js -- */
+const W_r05econ6=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)&&v>0?Q(v):null):v; if(!q||!(q.p>0)||q.p>999||q.q>12||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const F_r05econ6=n=>n<=1?1:n*F_r05econ6(n-1);
+/* eating: a random picking order is one of n · (n − 1) · … · 1 orders */
+nl('5·econ6.orders',{cite:'the eating technique',mk:()=>({}),
+  say:(p,x,nm)=>'a group of '+nm+' people share rooms by a picking order drawn at random, each order as likely as the others; give how many orders there are',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=6?Q(F_r05econ6(n)):null; },
+  w:x=>{ const n=wh(x); return W_r05econ6(Q(F_r05econ6(n)),[['the people are squared',n*n],['two choices are taken at each place',Math.pow(2,n)],['only the first two places are counted',n*(n-1)],['the first picker is left out',F_r05econ6(n-1)],['the people are cubed',n*n*n]]); },
+  ln:(x,p,r)=>{ const n=wh(x); const a=[]; for(let i=n;i>=1;i--) a.push(i); return a.join(' · ')+' = '+r; }});
+/* points: the one ahead hands over part h of the item, losing u·h and giving v·h, until the lead of L is gone: h = L/(u + v) */
+nl('5·econ6.split',{cite:'the points technique',mk:()=>pick([{u:30,v:20},{u:6,v:4},{u:5,v:3},{u:8,v:4},{u:7,v:5}]),
+  say:(p,x,nm)=>'two people share items by points, and the one ahead, holding an item worth '+p.u+' of her points and '+p.v+' of the other’s, leads by '+nm+' points, each counting her own; give the part of that item she hands over so the two totals are equal',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=1&&n<p.u+p.v?Q(n,p.u+p.v):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r05econ6(Q(n,p.u+p.v),[['the part she keeps is given, not the part handed over',Q(p.u+p.v-n,p.u+p.v)],['only her own points on the item are counted',n<p.u?Q(n,p.u):null],['only the other’s points on the item are counted',n<p.v?Q(n,p.v):null],['the lead is shared in half before it is closed',Q(n,2*(p.u+p.v))],['the whole item is handed over',Q(1)]]); },
+  ln:(x,p,r)=>'the lead closes by '+p.u+' + '+p.v+' for the whole item: '+qs(x)+' ÷ '+(p.u+p.v)+' = '+r});
+sd('5·econ6.counts','5·econ6','people sharing, and points held',()=>pick([pick([3,4,5]),pick([5,6,8,10,25])]));
+/* -- r05econ7.js -- */
+const W_r05econ7=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=typeof v==='number'?Q(v):v; if(!q||!(q.p>0)||qe(q,r)||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* smallest-crew: a crew of n needs half of n rounded up votes, her own among them; the rest are bought at one coin each */
+nl('5·econ7.crew',{cite:'the smallest-crew technique',mk:()=>({}),
+  say:(p,x,nm)=>'a crew of '+nm+' shares coins by voting on the most senior member’s offer, which passes when at least half vote yes, her own vote counted; each vote she needs is bought for one coin from those who would get nothing in the crew one smaller; give how many coins she pays out',
+  f:x=>{ const n=wh(x); return n&&n>=4&&n<=60?Q(Math.ceil(n/2)-1):null; },
+  w:x=>{ const n=wh(x), k=Math.ceil(n/2); return W_r05econ7(Q(k-1),[['every other member is bought',n-1],['her own vote is not counted among the half',k],['each vote is taken to cost two coins',2*(k-1)],['every member, the proposer too, is paid a coin',n]]); },
+  ln:(x,p,r)=>'votes needed: half of '+qs(x)+', rounded up, = '+Math.ceil(wh(x)/2)+', her own among them, so bought at one coin each = '+r});
+/* repeated-game: from the known last town back, every rival opens and the chain shares, 2 a town */
+nl('5·econ7.towns',{cite:'the repeated-game technique',mk:()=>({}),
+  say:(p,x,nm)=>'a chain of shops faces a rival in each of '+nm+' towns in turn; a rival who stays out leaves the chain 5, a shared town gives each 2, and a fight leaves the chain 0; reasoning from the known last town, give what the chain gets in all',
+  f:x=>{ const n=wh(x); return n&&n>=2&&n<=200?Q(2*n):null; },
+  w:x=>{ const n=wh(x); return W_r05econ7(Q(2*n),[['the threat to fight is believed, so every rival is taken to stay out',5*n],['the rival’s 2 is counted with the chain’s',4*n],['only the last town is settled from the end',2]]); },
+  ln:(x,p,r)=>'every rival opens and the chain shares: '+qs(x)+' · 2 = '+r});
+/* repeated-game: a rival who thinks the chain the stubborn kind with chance p finds opening worth 2(1 − p) + (−1)p = 2 − 3p */
+nl('5·econ7.worth',{cite:'the repeated-game technique',mk:()=>({}),
+  say:(p,x,nm)=>'a rival thinks there is a chance of '+nm+' that the chain is the stubborn kind that always fights; opening gives her 2 if the chain shares and −1 if it fights; give what opening is worth to her',
+  f:x=>qpos(x)&&x.q<=12&&qlt(x,Q(2,3))?qsub(Q(2),qm(Q(3),x)):null,
+  w:x=>W_r05econ7(qsub(Q(2),qm(Q(3),x)),[['the fight’s −1 is left out',qsub(Q(2),qm(Q(2),x))],['the share’s 2 is not weighed by its chance 1 − p',qsub(Q(2),x)],['the doubt is ignored and the share taken as sure',Q(2)],['the 2 and the −1 are simply added',Q(1)]]),
+  ln:(x,p,r)=>'2(1 − '+qs(x)+') + (−1) · '+qs(x)+' = 2 − 3 · '+qs(x)+' = '+r});
+sd('5·econ7.counts','5·econ7','crews, towns and chances',()=>pick([4,5,6,7,8,10,20,Q(1,3),Q(1,2),Q(1,4),Q(1,5),Q(1,6)]));
+/* -- r05eng10.js -- */
+const W_r05eng10=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=typeof v==='number'?Q(v):v; if(!q||!(q.p>0)||qe(q,r)||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* chain: two commands in a row, the output of the first the input of the second, multiply their gains */
+nl('5·eng10.stages',{cite:'the chain technique',mk:()=>({g:pick([2,4,5,10,20,50])}),
+  say:(p,x,nm)=>'a command of gain '+nm+' drives a second command of gain '+p.g+', the output of the first the input of the second; give the gain of the pair',
+  f:(x,p)=>qpos(x)&&x.q<=12&&qlt(x,Q(1001))?qm(x,Q(p.g)):null,
+  w:(x,p)=>W_r05eng10(qm(x,Q(p.g)),[['the gains are added, not multiplied',qa(x,Q(p.g))],['the second stage is left out',x],['the first stage is left out',Q(p.g)],['the second gain is taken to divide',qd(x,Q(p.g))]]),
+  ln:(x,p,r)=>'gains in a row multiply: '+qs(x)+' × '+p.g+' = '+r});
+/* gain: a relay's coil spends x watts to switch a load of L watts; the gain is commanded over spent */
+nl('5·eng10.gain',{cite:'the gain technique',mk:()=>({L:pick([600,1000,1500,2000,3000])}),
+  say:(p,x,nm)=>'a relay’s coil spends '+nm+' watts and pulls shut the contacts of a load that draws '+p.L.toLocaleString('en-US')+' watts; give the relay’s gain, the power commanded over the power spent',
+  f:(x,p)=>qpos(x)&&x.q<=12&&qlt(x,Q(p.L))?qd(Q(p.L),x):null,
+  w:(x,p)=>W_r05eng10(qd(Q(p.L),x),[['the gain is turned upside down, spent over commanded',qd(x,Q(p.L))],['the power spent is taken off the power commanded',qsub(Q(p.L),x)],['the two powers are added',qa(Q(p.L),x)]]),
+  ln:(x,p,r)=>'gain = '+p.L+' W ÷ '+qs(x)+' W = '+r});
+sd('5·eng10.gains','5·eng10','gains of commands and watts spent',()=>pick([2,3,4,5,10,20,50,Q(1,2)]));
+/* -- r05eng13.js -- */
+const W_r05eng13=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=typeof v==='number'?Q(v):v; if(!q||!(q.p>0)||qe(q,r)||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* start-in-turn: n equal heaters started one after another; at the last start n − 1 run and one surges at three times, n + 2 steady draws */
+nl('5·eng13.start',{cite:'the start-in-turn technique',mk:()=>({}),
+  say:(p,x,nm)=>'one supply serves '+nm+' equal heaters, each drawing three times its steady draw in its first minute while it warms; started one after another, the worst moment is the last start, with the others running; give the draw then, counted in steady draws',
+  f:x=>{ const n=wh(x); return n&&n>=2&&n<=60?Q(n+2):null; },
+  w:x=>{ const n=wh(x); return W_r05eng13(Q(n+2),[['all the heaters are started at once',3*n],['the starting surge is forgotten',n],['only the last start’s surge is counted',3],['the surge is taken as twice the steady draw',n+1]]); },
+  ln:(x,p,r)=>'('+qs(x)+' − 1) running + 3 at the last start = '+r});
+/* priority: what one of two pumps asks of an engine to what it gets, every load trimmed by the supply over the asked sum */
+nl('5·eng13.trim',{cite:'the priority technique',mk:()=>{ const m=pick([[75,60],[100,80],[50,40],[60,45],[90,60],[120,90]]); return {A:m[0],S:m[1]}; },
+  say:(p,x,nm)=>'two pumps on one engine ask '+p.A+' kilowatts together, this one '+nm+' of them, and the engine gives '+p.S+'; each is trimmed by one fraction, the supply over the asked sum; give what this pump gets, in kilowatts',
+  f:(x,p)=>qpos(x)&&x.q<=12&&qlt(x,Q(p.A))?qm(x,Q(p.S,p.A)):null,
+  w:(x,p)=>W_r05eng13(qm(x,Q(p.S,p.A)),[['the whole excess is taken from this pump',qsub(x,Q(p.A-p.S))],['the fraction is turned upside down',qm(x,Q(p.A,p.S))],['the engine is split equally between the pumps',Q(p.S,2)],['the pump is given all it asks',x]]),
+  ln:(x,p,r)=>qs(x)+' × '+p.S+'/'+p.A+' = '+r});
+sd('5·eng13.counts','5·eng13','heaters and pump demands',()=>pick([3,4,5,6,20,30,35,40,45]));
+/* -- r05eng14.js -- */
+const W_r05eng14=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=typeof v==='number'?Q(v):v; if(!q||!(q.p>0)||qe(q,r)||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* payload-share: own weight under a capped total to the payload share, payload over the total */
+nl('5·eng14.share',{cite:'the payload-share technique',mk:()=>({C:pick([20,30,40])}),
+  say:(p,x,nm)=>'a vehicle the road allows '+p.C+' tonnes in all, loaded, weighs '+nm+' tonnes ready to go but empty; give its payload share, the payload over the total',
+  f:(x,p)=>qpos(x)&&x.q<=4&&qlt(x,Q(p.C))?qd(qsub(Q(p.C),x),Q(p.C)):null,
+  w:(x,p)=>W_r05eng14(qd(qsub(Q(p.C),x),Q(p.C)),[['the own weight’s share is given',qd(x,Q(p.C))],['the payload is put over the own weight, not the total',qd(qsub(Q(p.C),x),x)],['the share is turned upside down',qd(Q(p.C),qsub(Q(p.C),x))]]),
+  ln:(x,p,r)=>'('+p.C+' − '+qs(x)+') ÷ '+p.C+' = '+r});
+/* tightest-cap: a count of axles, each capped at 10 tonnes, to the payload they allow, the own weight taken off */
+nl('5·eng14.axles',{cite:'the tightest-cap technique',mk:()=>({w:pick([8,9,10,12])}),
+  say:(p,x,nm)=>'a lorry has '+nm+' axles, the road capping each at 10 tonnes, and weighs '+p.w+' tonnes ready to go but empty; give the payload, in tonnes, that the axle caps allow',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=2&&n<=12&&10*n>p.w?Q(10*n-p.w):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r05eng14(Q(10*n-p.w),[['the own weight is forgotten',10*n],['the own weight is added, not taken off',10*n+p.w],['one axle too many is counted',10*(n+1)-p.w],['one axle’s cap is taken for the whole',10-p.w]]); },
+  ln:(x,p,r)=>qs(x)+' × 10 − '+p.w+' = '+r});
+/* leave-behind: a glider k times as heavy as its take-off wheels, carried along, has 1/(k + 1) of its flying weight in wheels */
+nl('5·eng14.wheels',{cite:'the leave-behind technique',mk:()=>({}),
+  say:(p,x,nm)=>'a glider weighs '+nm+' times as much as the take-off wheels it could leave behind; if it carries them all flight, give the share of the flying weight that is wheels',
+  f:x=>qpos(x)&&x.q<=4&&qlt(x,Q(61))?qi(qa(x,Q(1))):null,
+  w:x=>W_r05eng14(qi(qa(x,Q(1))),[['the wheels are left out of the total',qi(x)],['the glider’s share is given',qd(x,qa(x,Q(1)))],['the share is turned upside down',qa(x,Q(1))]]),
+  ln:(x,p,r)=>'1 ÷ ('+qs(x)+' + 1) = '+r});
+sd('5·eng14.counts','5·eng14','own weights, axles and weight ratios',()=>pick([2,3,4,5,8,9,14,15,Q(5,2)]));
 /* -- r05eng3.js -- */
 /* cascade: the kilograms boiled from each kilogram of steam, by the number of chambers, each handing on a share */
 nl('5·eng3.stages',{cite:'the cascade technique',mk:()=>({r:pick([Q(1,2),Q(9,10)])}),
