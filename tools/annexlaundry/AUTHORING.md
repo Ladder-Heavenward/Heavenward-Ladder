@@ -1,0 +1,66 @@
+# annexlaundry: Laundry for the annexes added since the Wikipedia sweep
+
+Andrew 2026-12-27 00:44Z: "go into the annexes and figure out the laundry for them, especially the web walk ... hammer out the questions".
+Scope: the 1,703 annexes added from 0.86.0 on (list: added.json, [file, label, title, rung]). Pilot first: 24 annexes, then floor by floor.
+
+## What one annex gets
+
+One file `<stem>.js` (stem = page file name without .html, e.g. r09strc2) in up to four sections, each opened by a line that is exactly
+`//@nl`, `//@st`, `//@src` or `//@rg`. The template is `pilot/r09strc2.js`: read it first, all of it.
+
+1. `//@st` WEB STATIONS (the most important part: Word Problems are web walks; the same stations also feed Work and Check Proofs).
+   `T(id, step, inUnit, outUnit, cite, mk, say, f, w, extra)`, one link per TECHNIQUE (Andrew's ONE UNIT RULE: never a link or a unit per
+   material, machine or scene; the material is a dealt case, said in the sentence or carried as q.sub).
+   - id `<label>.<word>`, unique across the whole web (grep randomizer.js for `'<id>'` before using it). step = the annex label, e.g. '9·strc2'.
+   - inUnit/outUnit: REUSE units of the live web wherever the quantity is the same (units.txt lists them, most used first:
+     metres, seconds, newtons, watts, kilopascals, millimetres, grams, dollars ...). A new unit is allowed only when no existing one means
+     the same thing; then add its singular to SING (`SING['millimetres of taper']='millimetre of taper';`) and make sure some link leads
+     out of it again, or it is a dead end. Every station must touch at least one existing unit, so the annex joins the mainland.
+   - mk(q): q.v is an exact rational ({p,q}; build with Q(p,q), qm, qd, qa, qn; qf(v) gives a float; nice(v) means q<=12 and p<=60000).
+     Return the parameters for this case, or null when the incoming amount does not suit (too big, not nice, out of range). Pick from
+     small tables of cases with pk(). If mk takes two arguments `(q,c)=>` the station is NOT walked back; with one argument BACK also makes
+     `<id>.back` automatically (its sentence = your sentence + ": work back ..."), so use `(q,c)` when walking back reads wrongly.
+   - say(p): ONE sentence about "that" amount (the walk hands it in), stating every factor used, ending ": find <what> in <unit>".
+     It must read right whatever story came before: describe the amount ("that is the strength of a fibre ..."), not a person.
+   - f(p,x): the right move. w(p,x): three wrong moves [[value, 'why, as a slip a learner makes']], each a real slip the page warns of or
+     an obvious misuse; the three values must differ from each other and from the right one.
+   - extra `{par:1}` marks a station whose factor is added, not multiplied (no walk back).
+2. `//@src` SOURCES: `S(id, step, unit, label, ()=>({v:Q(n), story, sub?}))`, one or two per annex, a short story that hands over a first
+   quantity: `w+' ... at '+AT()+': '+n+' grams.'` with `w=pk(WHO)` (the name bank) and AT() a place. Big numbers via toLocaleString('en-US').
+3. `//@nl` NUMBER LINKS for techniques that take and give a plain number (counts, ratios, shares, math and logic steps):
+   `nl(id,{cite, mk:()=>p, say:(p,x,nm)=>..., f:(x,p)=>value|null, w:(x,p)=>[[why,value],...], ln:(x,p,r)=>proof line})`.
+   nm is the words "the number in hand"; x the rational coming in. f returns null when x does not suit. ln is the worked line shown in
+   Work and Check Proofs answers, ending "= "+r. Seeds: `sd(id, step, label, ()=>number or Q)`, one per annex with nl links.
+   Helpers in scope: Q, qa, qm, qn, qi, qd, qsub, qe, qs (shows a rational), qpow, qlt, qpos, wh (whole or null), pick, rint, sm.
+   Math and logic annexes with nothing to compute get nl links on whatever IS a number on the page (counts of cases, rows, moves, sizes);
+   an annex with truly nothing numeric gets no link: say so in a comment at the top of its file.
+4. `//@rg` READ GRAPH, one kind where the page has a curve, chart or table worth reading (not required everywhere; aim for half the pilot):
+   `K({id:'<label>.<word>',step:'<label>',title,make(){ ... return card(this,{ix,fig:plot({x:[a,b],y:[c,d],sx,sy,xl,yl,parts:[...]},alt),ask,right,opts:four(right,[wrongs]),why}); }})`
+   parts: {t:'fn',f,from,to,n}, {t:'line',pts:[[x,y]..]}, {t:'dots',pts}, {t:'bars',bins:[[from,to,h]..]}, {t:'text',at:[x,y],s}.
+   Answers as fractions or whole numbers where exact (not 0.38 for 3/8). Helpers: plot, four, pk, ri, sh, dec, sg, uniq.
+
+## Rules (Andrew's, standing)
+
+- Ask about the SUBJECT's technique. No people's names or props from the page's examples in any ask, why or sentence
+  (stories in //@src use WHO and AT(), not the page's people). Cite the page's own technique name: 'the full-load technique'.
+- Numbers: only values the page gives, or textbook constants; never invent a "fact" about a real thing. Made-up teaching numbers
+  are fine when said as a case ("a fibre 0.01 mm wide").
+- No maths ahead of the rung: an annex on rung r may use only what the ladder has built by then. Before rung 5, whole numbers only
+  (no fractions, no negatives); squares of non-counting numbers wait for 5f, higher powers for 5i; logs/exponentials not before ~17;
+  roots of non-squares, trig, calculus only on their floors. When in doubt keep the arithmetic to + − × ÷ on small rationals.
+- Plain text everywhere (no TeX, no $): use ×, ÷, −, ², ³, unicode subscripts.
+- A change of magnitude (grams to kilograms) is a real step, never filler.
+- Sentences: plain, short, British spelling as the pages use (metres, litres), "a" for per ("12 grams a cubic centimetre").
+
+## Build and test (each helper uses its OWN stage and draft folder)
+
+    S=/tmp/stage_<you>; rm -rf $S && mkdir -p $S && cp -r /home/user/heavenward-ladder/docs $S/docs
+    python3 /mnt/project-files/ladder-work/annexlaundry/splice.py $S/docs/randomizer.js /mnt/project-files/ladder-work/annexlaundry/drafts/<you>
+    cd /tmp && SHOW=3 node /mnt/project-files/ladder-work/annexlaundry/test.js $S/docs '^(9·strc2|12·phys3)' 12000
+
+Redo the copy + splice after every edit (splice is rerun-safe, but start from a clean copy if it throws). The test deals word, work,
+proof and read cards with every step open and prints how often each of your ids is drawn, bad cards (undefined/NaN/[object] in what a
+learner sees: must be 0) and examples. Every station and nl link should be drawn at least once in 12,000 word cards plus the work and
+proof deals; if one never is, its mk or f is returning null too often (loosen the cases). Read the SHOW examples as a learner would.
+A syntax error shows as a throw when loading: fix it before anything else (`node -e "new Function(require('fs').readFileSync(F,'utf8'))"`
+on the spliced randomizer.js gives the line).
