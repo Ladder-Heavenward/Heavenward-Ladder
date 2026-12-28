@@ -82,3 +82,4 @@ on the spliced randomizer.js gives the line).
 - Coulombs and joules show raw in cards (e.g. "6800 joules", "900 coulombs"), with no SI prefix. Keep station outputs in those units at 99,999 or below, and expect the 4-figure check to drop some exact values (48,250 coulombs).
 - Moles a litre is nearly an island at rung 17 (about 5 ways in and out): prefer number links for concentration steps.
 - Small decimals written into a sentence can be rounded by the card display (0.00066 showed as 0.0007). Write them in words ("66 millionths") or as a case the display keeps.
+- qpos is also out of scope in //@st (like qsub/qlt): it fails silently and the station is never dealt. Define a local pos_<stem>.
