@@ -78,3 +78,6 @@ on the spliced randomizer.js gives the line).
 - qpow is also out of scope in //@st (fails silently like qsub/qlt). A number link and a station in one annex cannot share an id.
 - Your test stage holds only your own drafts, so units fed or left by other batches look like dead ends there; the merged web has more ways in and out.
 - A word walk ends on a whole number or quarters, so links giving thirds etc. are only drawn mid-chain.
+
+- Coulombs and joules show raw in cards (e.g. "6800 joules", "900 coulombs"), with no SI prefix. Keep station outputs in those units at 99,999 or below, and expect the 4-figure check to drop some exact values (48,250 coulombs).
+- Moles a litre is nearly an island at rung 17 (about 5 ways in and out): prefer number links for concentration steps.
