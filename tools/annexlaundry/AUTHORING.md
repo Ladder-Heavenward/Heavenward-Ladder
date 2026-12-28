@@ -75,3 +75,6 @@ on the spliced randomizer.js gives the line).
 - HANG (round 5 find): a link that returns a value with denominator 0 (e.g. dividing by n+a+b when n is negative) froze the whole walk inside 8·phys.sci. Every link must refuse non-positive counts. splice.py sm() now also drops any value whose denominator is below 1, and sciParts refuses such values.
 - RUNG-8 DISPLAY (round 6 find): from rung 8 the walk writes amounts as 1.0-999.9 with an SI prefix; a right answer or slip with more significant figures silently kills the card even when nice() passed (e.g. 1837.6 kJ). Keep answers to four figures or fewer, or check the display yourself.
 - Stations ending in a unit nothing leaves (e.g. "times") are never drawn: give every new unit a way out.
+- qpow is also out of scope in //@st (fails silently like qsub/qlt). A number link and a station in one annex cannot share an id.
+- Your test stage holds only your own drafts, so units fed or left by other batches look like dead ends there; the merged web has more ways in and out.
+- A word walk ends on a whole number or quarters, so links giving thirds etc. are only drawn mid-chain.
