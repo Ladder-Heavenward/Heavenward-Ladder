@@ -83,3 +83,5 @@ on the spliced randomizer.js gives the line).
 - Moles a litre is nearly an island at rung 17 (about 5 ways in and out): prefer number links for concentration steps.
 - Small decimals written into a sentence can be rounded by the card display (0.00066 showed as 0.0007). Write them in words ("66 millionths") or as a case the display keeps.
 - qpos is also out of scope in //@st (like qsub/qlt): it fails silently and the station is never dealt. Define a local pos_<stem>.
+- nice() itself rejects a denominator over 12, so a station adding 1.85 m (twentieths) is never dealt. Pick units that keep sums in twelfths or better (centimetres, milliseconds).
+- 'dollars a year' has no station leading out in the live web: a station ending there is an island.
