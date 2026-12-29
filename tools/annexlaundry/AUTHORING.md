@@ -85,3 +85,5 @@ on the spliced randomizer.js gives the line).
 - qpos is also out of scope in //@st (like qsub/qlt): it fails silently and the station is never dealt. Define a local pos_<stem>.
 - nice() itself rejects a denominator over 12, so a station adding 1.85 m (twentieths) is never dealt. Pick units that keep sums in twelfths or better (centimetres, milliseconds).
 - 'dollars a year' has no station leading out in the live web: a station ending there is an island.
+- Back walks are built only for proportional stations (the code tests f(2) = 2f(1)): a station like a − b·x gets no .back even with a one-argument mk.
+- A test stage holds only the batch's own drafts, so a unit can look like a dead end there that has ways in and out in the merged web.
