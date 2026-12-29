@@ -55804,6 +55804,1084 @@ T('20·phys2.gap','20·phys2','millimetres','millimetres','the barrier technique
   p=>'that is the width of the strips of a picture for two eyes 64 mm apart, seen from '+p.D+' mm through a mask of slits; lines from the two eyes through one slit land a strip apart when the gap behind the mask is the strip width times '+p.D+' over 64: find the gap in millimetres',
   (p,x)=>qm(x,Q(p.D,64)),
   (p,x)=>V3_r20phys2(qm(x,Q(p.D,64)),[[qm(x,Q(64,p.D)),'the fraction is turned over'],[qm(x,Q(p.D,32)),'the eyes are taken 32 mm apart, half the spacing'],[qm(x,Q(p.D+64,64)),'the eye spacing is added to the viewing distance']]));
+/* -- r21aero.js -- */
+const V3_r21aero=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||!nice(v)||v.p/v.q>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const sub_r21aero=(a,b)=>qa(a,qm(b,Q(-1))), lt_r21aero=(a,b)=>a.p*b.q<b.p*a.q;
+/* tail-number: square metres of wing to square metres of tailplane or fin, area = number × wing area × chord (or span) ÷ arm */
+T('21·aero.tail','21·aero','square metres','square metres','the tail-number technique',
+  q=>{ const c=pk([['a glider','tailplane',Q(1,2),'0.5','mean chord',Q(3,2),'1.5',Q(9,2),'4.5'],['a light aircraft with one engine','tailplane',Q(7,10),'0.7','mean chord',Q(3,2),'1.5',Q(9,2),'4.5'],
+      ['a light aircraft with two engines','tailplane',Q(4,5),'0.8','mean chord',Q(8,5),'1.6',Q(4),'4'],['an airliner','tailplane',Q(1),'1.0','mean chord',Q(6),'6',Q(24),'24'],
+      ['a light aircraft with one engine','fin',Q(1,25),'0.04','span',Q(10),'10',Q(4),'4'],['a glider','fin',Q(1,50),'0.02','span',Q(15),'15',Q(5),'5'],['an airliner','fin',Q(9,100),'0.09','span',Q(40),'40',Q(30),'30']]
+      .filter(c=>{ const v=qm(q.v,qd(qm(c[2],c[5]),c[7])); return nice(v)&&qf(v)>=0.2&&qf(v)<=300; }));
+    return c?{kind:c[0],s:c[1],V:c[2],Vs:c[3],len:c[4],c:c[5],cs:c[6],L:c[7],Ls:c[8]}:null; },
+  p=>'that is the wing area of '+p.kind+' whose wing has a '+p.len+' of '+p.cs+' m, and the '+p.s+' will sit '+p.Ls+' m behind the wing; aircraft of that kind that flew well have a '+p.s+' number of '+p.Vs+', the '+p.s+'’s area times its arm over the wing’s area times its '+p.len+': find the '+p.s+'’s area in square metres',
+  (p,x)=>qd(qm(qm(x,p.V),p.c),p.L),
+  (p,x)=>V3_r21aero(qd(qm(qm(x,p.V),p.c),p.L),[[qm(qm(qm(x,p.V),p.c),p.L),'the arm multiplies instead of dividing'],[qd(qm(x,p.V),p.L),'the wing’s '+p.len+' is left out'],[qd(qm(x,p.c),p.L),'the tail number is left out, as if every aircraft shared one'],[qm(x,p.V),'only the tail number is used, the '+p.len+' and arm left out']]));
+/* V-split: square metres of V-tail to the square metres it counts for in pitch (cos²) or in yaw (sin²) */
+T('21·aero.vee','21·aero','square metres','square metres','the V-split technique',
+  q=>{ const c=pk([[3,4],[4,3]].map(([a,b])=>[a,b,pk(['pitch','yaw'])]).filter(([a,b,j])=>{ const v=qm(q.v,Q(j==='pitch'?b*b:a*a,25)); return nice(v)&&qf(v)>=0.1&&qf(v)<=300; }));
+    return c?{a:c[0],b:c[1],j:c[2]}:null; },
+  p=>'that is the total area of a V-tail’s two panels, each tilted up from level so that it rises '+p.a+' for every '+p.b+' across, so the tilt’s cosine is '+p.b+'/5 and its sine '+p.a+'/5 (18a4); in '+p.j+' a tilted surface counts as its area times the '+(p.j==='pitch'?'cosine':'sine')+' of its tilt squared, the tilt costing it twice: find the area it counts for in '+p.j+', in square metres',
+  (p,x)=>qm(x,Q(p.j==='pitch'?p.b*p.b:p.a*p.a,25)),
+  (p,x)=>{ const k=p.j==='pitch'?p.b:p.a, o=p.j==='pitch'?p.a:p.b; return V3_r21aero(qm(x,Q(k*k,25)),[[qm(x,Q(k,5)),'the tilt is counted once, not squared'],[qm(x,Q(o*o,25)),'the sine and the cosine are swapped'],[x,'the tilt is left out, as if the panels were flat'],[qm(x,Q(k*k,5)),'the square is taken of the top of the fraction only']]); });
+/* line-angle: newtons of lift to newtons of pull in the line, the root of (lift − weight)² + drag² on a 3-4-5, 5-12-13 or 7-24-25 triangle, drag less than lift */
+T('21·aero.pull','21·aero','newtons','newtons','the line-angle technique',
+  (q,c)=>{ const x=q.v; const o=[]; [1,2,3,4,5].forEach(w=>[[4,3,5],[12,5,13],[24,7,25]].forEach(([a,b,h])=>{ if(!lt_r21aero(Q(2*w),x)) return; const k=qd(sub_r21aero(x,Q(w)),Q(a)), d=qm(k,Q(b)), r=qm(k,Q(h)); if(d.q===1&&nice(r)&&qf(r)<=5000) o.push({w,d,r}); }));
+    return o.length?pk(o):null; },
+  p=>'that is the lift of a flat kite held still in a steady wind; its weight is '+p.w+' newton'+(p.w===1?'':'s')+' and its drag '+qs(p.d)+' newtons, and its line pulls exactly against the sum of lift, drag and weight, lift less weight upward and drag downwind, so the pull is the root of the sum of their squares (18a4): find the line’s pull in newtons',
+  (p,x)=>p.r,
+  (p,x)=>V3_r21aero(p.r,[[qa(sub_r21aero(x,Q(p.w)),p.d),'the two parts are added as they stand, not as squares under a root'],[sub_r21aero(x,Q(p.w)),'the drag is left out'],[x,'the pull is taken to be the lift alone'],[qa(x,p.d),'the weight is left out and the parts added as they stand']]));
+/* tow-point: centimetres of front bridle leg to centimetres from the nose where the ring's square meets the spine */
+T('21·aero.tow','21·aero','centimetres','centimetres','the tow-point technique',
+  (q,c)=>{ const x=q.v; if(!(x.p>0)) return null; const o=[[80,75],[80,60],[60,45],[40,30],[50,40],[60,50],[100,75]].filter(([s,b])=>{ const a=qf(x); if(!(a+b>s&&a<s+b&&b<a+s)) return false;
+      const v=qd(qa(sub_r21aero(qm(x,x),Q(b*b)),Q(s*s)),Q(2*s)); return nice(v)&&qf(v)>0&&qf(v)<s; }); const c0=pk(o); return c0?{s:c0[0],b:c0[1]}:null; },
+  p=>'that is the front leg of a flat kite’s two-leg bridle, tied at the nose; the back leg is '+p.b+' cm, tied '+p.s+' cm down the spine, and the legs meet at the ring; by the cosine-side rule (21h2) the square from the ring meets the spine (front² − back² + '+p.s+'²) ÷ (2 × '+p.s+') from the nose, and the kite settles where its push centre lies there: find that distance in centimetres',
+  (p,x)=>qd(qa(sub_r21aero(qm(x,x),Q(p.b*p.b)),Q(p.s*p.s)),Q(2*p.s)),
+  (p,x)=>{ const n=qa(sub_r21aero(qm(x,x),Q(p.b*p.b)),Q(p.s*p.s)), r=qd(n,Q(2*p.s)); return V3_r21aero(r,[[sub_r21aero(Q(p.s),r),'the distance is measured from the back leg’s point, not from the nose'],[qd(n,Q(p.s)),'the 2 under the line is left out'],[qd(qa(qa(qm(x,x),Q(p.b*p.b)),Q(p.s*p.s)),Q(2*p.s)),'the back leg’s square is added, not taken away'],[qd(qa(sub_r21aero(x,Q(p.b)),Q(p.s)),Q(2)),'the lengths are used where their squares belong']]); });
+/* -- r21aero2.js -- */
+const V3_r21aero2=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||!nice(v)||v.p/v.q>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const sub_r21aero2=(a,b)=>qa(a,qm(b,Q(-1)));
+/* collective: millimetres the swashplate rises to radians each blade turns, rise over horn for a small arc */
+T('21·aero2.coll','21·aero2','millimetres','radians','the collective technique',
+  q=>{ const h=pk([50,80,100,120].filter(h=>{ const v=qd(q.v,Q(h)); return nice(v)&&qf(v)>=0.01&&qf(v)<=0.15; })); return h?{h}:null; },
+  p=>'that is how far a swashplate is raised by the collective lever, lifting every pitch link alike, and each link works a pitch horn '+p.h+' mm long; for a small arc the sine is close to the arc (21f3), so every blade turns by about the rise over the horn’s length: find the turn in radians',
+  (p,x)=>qd(x,Q(p.h)),
+  (p,x)=>V3_r21aero2(qd(x,Q(p.h)),[[qd(Q(p.h),x),'the horn is divided by the rise, turned over'],[qd(qm(x,Q(1000)),Q(p.h)),'the rise is taken in millimetres and the horn in metres'],[qd(x,Q(2*p.h)),'the horn is taken as the diameter of the blade’s turn'],[qm(x,Q(p.h)),'the rise is multiplied by the horn']]));
+/* dissymmetry: metres a second of forward speed to metres a second of air met by a tip at place ψ, Ωr + V sin ψ */
+T('21·aero2.tip','21·aero2','metres a second','metres a second','the dissymmetry technique',
+  q=>{ const x=qf(q.v); const c=pk([[90,Q(1),'1'],[30,Q(1,2),'1/2'],[150,Q(1,2),'1/2'],[270,Q(-1),'−1'],[210,Q(-1,2),'−1/2'],[330,Q(-1,2),'−1/2']].map(a=>[pk([150,180,200,210,240]),...a]).filter(([t])=>x>0&&x<t/2&&nice(q.v)));
+    return c?{t:c[0],psi:c[1],s:c[2],ss:c[3]}:null; },
+  p=>'that is a helicopter’s forward speed; its rotor’s tips turn at '+p.t+' m/s, and the tip at '+p.psi+'° past the tail, where the sine of the place is '+p.ss+', meets air at the tip speed plus the forward speed times that sine (21b5): find the air speed that tip meets, in metres a second',
+  (p,x)=>qa(Q(p.t),qm(x,p.s)),
+  (p,x)=>V3_r21aero2(qa(Q(p.t),qm(x,p.s)),[[qa(Q(p.t),x),'the sine is left out, as if the tip were on the advancing side'],[sub_r21aero2(Q(p.t),qm(x,p.s)),'the sine’s sign is turned round'],[Q(p.t),'the forward speed is left out'],[sub_r21aero2(Q(p.t),x),'the tip is taken to be on the retreating side']]),{par:1});
+/* retreating-stall: metres a second forward to the width in metres of the patch where the air meets the blade from behind, V/Ω */
+T('21·aero2.patch','21·aero2','metres a second','metres','the retreating-stall technique',
+  q=>{ const w=pk([20,25,30,40,50,60].filter(w=>{ const v=qd(q.v,Q(w)); return nice(v)&&qf(v)>=0.1&&qf(v)<=4; })); return w?{w}:null; },
+  p=>'that is a helicopter’s forward speed, and its rotor turns at '+p.w+' radians a second; near the mast on the retreating side the air meets the blade from its back edge, in a circle through the mast whose width across is the forward speed over the turning rate (21r2): find that width in metres',
+  (p,x)=>qd(x,Q(p.w)),
+  (p,x)=>V3_r21aero2(qd(x,Q(p.w)),[[qd(x,Q(2*p.w)),'the circle’s radius is given, not its width'],[qm(x,Q(p.w)),'the speed is multiplied by the turning rate'],[qd(Q(p.w),x),'the rate is divided by the speed']]));
+/* tail-drive: radians a second of the main rotor to radians a second of the tail rotor, geared so the tips match */
+T('21·aero2.gear','21·aero2','radians a second','radians a second','the tail-drive technique',
+  q=>{ const c=pk([[Q(5),'5',Q(4,5),'0.8'],[Q(4),'4',Q(4,5),'0.8'],[Q(6),'6',Q(1),'1'],[Q(5),'5',Q(1),'1'],[Q(9,2),'4.5',Q(3,4),'0.75']].filter(c=>{ const v=qm(q.v,qd(c[0],c[2])); return nice(v)&&qf(v)<=600; }));
+    return c?{R:c[0],Rs:c[1],r:c[2],rs:c[3]}:null; },
+  p=>'that is the turning rate of a helicopter’s main rotor, whose blades reach '+p.Rs+' m from the mast; its tail rotor’s blades reach '+p.rs+' m, and it is geared to run its tips at the main tips’ speed, the rate times the reach (21j3): find the tail rotor’s rate in radians a second',
+  (p,x)=>qm(x,qd(p.R,p.r)),
+  (p,x)=>V3_r21aero2(qm(x,qd(p.R,p.r)),[[qm(x,qd(p.r,p.R)),'the ratio of the reaches is turned over'],[qm(x,p.R),'the main tips’ speed is given, not the tail rotor’s rate'],[x,'the tail rotor is taken to turn with the main rotor'],[qd(qm(x,p.R),qa(p.R,p.r)),'the two reaches are added']]));
+/* tail-drive: turns a minute of a ducted fan to the hertz of its tone, blades times turns each second */
+T('21·aero2.tone','21·aero2','turns a minute','hertz','the tail-drive technique',
+  q=>{ const n=pk([2,3,4,5,8,10,12].filter(n=>{ const v=qd(qm(q.v,Q(n)),Q(60)); return nice(v)&&qf(v)>=5&&qf(v)<=9999; })); return n?{n}:null; },
+  p=>'that is how fast a tail rotor or fan with '+p.n+' evenly spaced blades turns; it sounds a tone of blades times turns each second (21i2): find the tone in hertz',
+  (p,x)=>qd(qm(x,Q(p.n)),Q(60)),
+  (p,x)=>V3_r21aero2(qd(qm(x,Q(p.n)),Q(60)),[[qm(x,Q(p.n)),'the turns a minute are taken as turns a second'],[qd(x,Q(60)),'the blades are left out'],[qd(x,Q(60*p.n)),'the turns are divided by the blades']]));
+/* blown-boom: metres a second of downwash to newtons of push, air each second times w sin χ */
+T('21·aero2.boom','21·aero2','metres a second','newtons','the blown-boom technique',
+  q=>{ const c=pk([20,30,40,60,80].map(m=>[m,pk([[3,4],[4,3]])]).filter(([m,[a]])=>{ const v=qm(q.v,Q(m*a,5)); return nice(v)&&qf(v)>=10&&qf(v)<=20000; }));
+    return c?{m:c[0],a:c[1][0],b:c[1][1]}:null; },
+  p=>'that is the speed of the downwash pouring past a blown tailboom; the sheets of air from its slots turn '+p.m+' kg of it each second through an angle that rises '+p.a+' for every '+p.b+' across, so the angle’s sine is '+p.a+'/5 (18a4), and the push is the air each second times the sideways speed given it, the speed times that sine (21b5): find the push in newtons',
+  (p,x)=>qm(x,Q(p.m*p.a,5)),
+  (p,x)=>V3_r21aero2(qm(x,Q(p.m*p.a,5)),[[qm(x,Q(p.m)),'the sine is left out, as if the air were turned square'],[qm(x,Q(p.m*p.b,5)),'the cosine is used where the sine belongs'],[qm(x,Q(p.a,5)),'the air each second is left out']]));
+/* -- r21auto.js -- */
+const V3_r21auto=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||!nice(v)||v.p/v.q>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const sub_r21auto=(a,b)=>qa(a,qm(b,Q(-1)));
+/* tilted-plate: millimetres of reach to millimetres of stroke, 2R tan α */
+T('21·auto.stroke','21·auto','millimetres','millimetres','the tilted-plate technique',
+  q=>{ const t=pk([[Q(1,4),'1/4'],[Q(1,5),'1/5'],[Q(3,10),'3/10'],[Q(1,10),'1/10']].filter(([t])=>{ const v=qm(q.v,qm(t,Q(2))); return nice(v)&&qf(q.v)>=5&&qf(q.v)<=200; })); return t?{t:t[0],ts:t[1]}:null; },
+  p=>'that is how far out from a pump’s shaft a piston sits, parallel to the shaft, riding on a plate tilted from square so that the tangent of its tilt is '+p.ts+'; the piston’s place along the shaft is the reach times that tangent times the cosine of the shaft’s turn (21b5, 21c3): find its stroke, from one end to the other, in millimetres',
+  (p,x)=>qm(x,qm(p.t,Q(2))),
+  (p,x)=>V3_r21auto(qm(x,qm(p.t,Q(2))),[[qm(x,p.t),'one side of the swing is taken as the whole stroke'],[qd(qm(x,Q(2)),p.t),'the reach is divided by the tangent'],[qm(x,Q(2)),'the tilt is left out']]));
+/* two-turn: millimetres of corner reach R to millimetres of the housing's long half R + e or its waist R − e */
+T('21·auto.waist','21·auto','millimetres','millimetres','the two-turn technique',
+  q=>{ const x=qf(q.v); const c=pk([10,12,14,15,16,20].map(e=>[e,pk(['long half','waist'])]).filter(([e])=>x>3*e&&x<=10*e&&nice(q.v))); return c?{e:c[0],j:c[1]}:null; },
+  p=>'that is the reach of each corner of a rotary engine’s rotor from the rotor’s centre, and the centre swings round a circle of radius '+p.e+' mm, three times for each turn of the rotor; a corner traces (R cos θ + e cos 3θ, R sin θ + e sin 3θ): find the housing’s '+p.j+', its reach from the middle '+(p.j==='waist'?'at θ a right angle':'at θ = 0')+', in millimetres',
+  (p,x)=>p.j==='waist'?sub_r21auto(x,Q(p.e)):qa(x,Q(p.e)),
+  (p,x)=>{ const r=p.j==='waist'?sub_r21auto(x,Q(p.e)):qa(x,Q(p.e)); return V3_r21auto(r,[[p.j==='waist'?qa(x,Q(p.e)):sub_r21auto(x,Q(p.e)),'the '+(p.j==='waist'?'long half':'waist')+' is given instead'],[x,'the offset is left out'],[p.j==='waist'?sub_r21auto(x,Q(3*p.e)):qa(x,Q(3*p.e)),'the offset is taken three times, as for the seal’s lean'],[p.j==='waist'?sub_r21auto(x,Q(2*p.e)):qa(x,Q(2*p.e)),'the offset is counted on both sides']]); },{par:1});
+/* squeeze: millilitres a face sweeps to millilitres of the smallest chamber, sweep ÷ (squeeze − 1) */
+T('21·auto.pocket','21·auto','millilitres','millilitres','the squeeze technique',
+  q=>{ const r=pk([8,9,10,11,12].filter(r=>nice(qd(q.v,Q(r-1)))&&qf(q.v)>=20&&qf(q.v)<=5000)); return r?{r}:null; },
+  p=>'that is the sweep of one face of a rotary engine’s rotor, its largest chamber less its smallest, and the engine is to squeeze its charge '+p.r+' to 1, the largest chamber over the smallest: find the smallest chamber, set by the pocket cut in the face, in millilitres',
+  (p,x)=>qd(x,Q(p.r-1)),
+  (p,x)=>V3_r21auto(qd(x,Q(p.r-1)),[[qd(x,Q(p.r)),'the sweep is divided by the squeeze, as if the smallest chamber were not part of the largest'],[qd(x,Q(p.r+1)),'one is added to the squeeze, not taken away'],[qm(x,Q(p.r-1)),'the sweep is multiplied, not divided']]));
+/* spoke-length: millimetres of rim reach to millimetres of spoke, lead 90° so its cosine is 0 */
+T('21·auto.spoke','21·auto','millimetres','millimetres','the spoke-length technique',
+  (q,c)=>{ const o=[[12,4,3,13],[14,2,5,15],[20,4,5,21]].map(([R,r,d,L])=>{ const k=qd(q.v,Q(R)); return {r:qm(k,Q(r)),d:qm(k,Q(d)),L:qm(k,Q(L))}; }).filter(o=>o.r.q===1&&o.d.q===1&&o.L.q===1&&qf(o.L)>=60&&qf(o.L)<=400); return o.length?pk(o):null; },
+  p=>'that is the reach of a wheel’s rim holes from its axle; the hub’s holes lie '+qs(p.r)+' mm from the axle on a flange that stands '+qs(p.d)+' mm out from the wheel’s middle plane, and the wheel has 32 spokes laced four-cross, so each lead is 4 × 720° ÷ 32 = 90°, whose cosine is 0; by the cosine-side rule with the depth’s square added (21h2, 18a7): find each spoke’s length in millimetres',
+  (p,x)=>p.L,
+  (p,x)=>V3_r21auto(p.L,[[sub_r21auto(x,p.r),'the spoke is taken to run straight out from its hole, the lead and the depth left out'],[x,'the spoke is measured from the axle'],[qa(x,p.d),'the flange’s offset is added as a length, not as a square'],[qa(x,p.r),'the two reaches are added as they stand']]));
+/* spoke-note: newtons of pull to newtons at another note, pull going as the note squared */
+T('21·auto.note','21·auto','newtons','newtons','the spoke-note technique',
+  q=>{ const c=pk([[Q(8,9),'a whole tone flat, at 8/9 of the note'],[Q(9,8),'a whole tone sharp, at 9/8 of the note'],[Q(1,2),'an octave lower, at half the note'],[Q(3,2),'a fifth higher, at 3/2 of the note'],[Q(4,5),'a third lower, at 4/5 of the note']].filter(([k])=>{ const v=qm(q.v,qm(k,k)); return nice(v)&&qf(v)>=10&&qf(v)<=5000; })); return c?{k:c[0],s:c[1]}:null; },
+  p=>'that is the pull on a spoke that sounds at the right note; a spoke of the same length and gauge sounds '+p.s+', and pulls go as the squares of the notes, by T = μ(2Lf)²: find the pull on that spoke in newtons',
+  (p,x)=>qm(x,qm(p.k,p.k)),
+  (p,x)=>V3_r21auto(qm(x,qm(p.k,p.k)),[[qm(x,p.k),'the pull is taken to go as the note, not its square'],[qd(x,qm(p.k,p.k)),'the square of the ratio is turned over'],[x,'the note is taken not to change the pull']]));
+/* spoke-note: newtons on a right spoke to newtons on a left spoke, pulls balanced by their offsets */
+T('21·auto.side','21·auto','newtons','newtons','the spoke-note technique',
+  q=>{ const c=pk([[20,40],[24,36],[18,36],[20,30],[21,35],[16,40]].filter(([a,b])=>{ const v=qm(q.v,Q(a,b)); return nice(v)&&qf(v)>=10&&qf(v)<=5000; })); return c?{a:c[0],b:c[1]}:null; },
+  p=>'that is the pull on each spoke from a rear wheel’s right flange, which stands '+p.a+' mm out from the middle plane, to make room for the gears; the left flange stands '+p.b+' mm out, and each spoke pulls the rim toward its flange by its pull times its offset over its length (21b5), the lengths taken as equal: find the pull on each left spoke for the rim to sit centred, in newtons',
+  (p,x)=>qm(x,Q(p.a,p.b)),
+  (p,x)=>V3_r21auto(qm(x,Q(p.a,p.b)),[[qm(x,Q(p.b,p.a)),'the offsets are put the wrong way up, so the far side pulls harder'],[x,'both sides are given the same pull'],[qm(x,Q(p.b-p.a,p.b)),'the difference of the offsets is used']]));
+/* circle-grip: metres of painted radius to metres of radius to the car's middle */
+T('21·auto.mid','21·auto','metres','metres','the circle-grip technique',
+  q=>{ const c=pk([[Q(7,5),'1.4'],[Q(3,2),'1.5'],[Q(8,5),'1.6'],[Q(9,5),'1.8']].filter(([w])=>{ const v=qa(q.v,qd(w,Q(2))); return nice(v)&&qf(q.v)>=8&&qf(q.v)<=200; })); return c?{w:c[0],ws:c[1]}:null; },
+  p=>'that is the radius of a level circle painted for a grip test; a car '+p.ws+' m between its wheels is driven round with its inner wheels on the line, and the radius that belongs in the pull 4π²R over T² is the one to the car’s middle: find that radius in metres',
+  (p,x)=>qa(x,qd(p.w,Q(2))),
+  (p,x)=>V3_r21auto(qa(x,qd(p.w,Q(2))),[[qa(x,p.w),'the whole width is added, as if the outer wheels set the radius'],[sub_r21auto(x,qd(p.w,Q(2))),'half the width is taken off, as if the car ran inside the line'],[x,'the painted line is taken as the car’s path']]),{par:1});
+/* -- r21auto2.js -- */
+const V3_r21auto2=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||!nice(v)||v.p/v.q>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const sub_r21auto2=(a,b)=>qa(a,qm(b,Q(-1)));
+/* cross-joint: turns a minute in to the output's greatest or least turns a minute, ÷ cos β or × cos β */
+T('21·auto2.cross','21·auto2','turns a minute','turns a minute','the cross-joint technique',
+  q=>{ const c=pk([[Q(4,5),'0.8','about 37°'],[Q(9,10),'0.9','about 26°'],[Q(24,25),'0.96','about 16°']].map(a=>[...a,pk(['greatest','least'])]).filter(([k,,,j])=>{ const v=j==='greatest'?qd(q.v,k):qm(q.v,k); return nice(v)&&qf(q.v)>=60&&qf(q.v)<=9000; }));
+    return c?{k:c[0],ks:c[1],deg:c[2],j:c[3]}:null; },
+  p=>'that is the steady rate of a shaft driving through a cross joint bent '+p.deg+', the bend’s cosine being '+p.ks+'; the tangent of the output’s turn is the input’s over the cosine of the bend, so twice a turn the output runs as fast as 1 over the cosine times the input, and twice as slow as the cosine times it: find the output’s '+p.j+' rate in turns a minute',
+  (p,x)=>p.j==='greatest'?qd(x,p.k):qm(x,p.k),
+  (p,x)=>{ const r=p.j==='greatest'?qd(x,p.k):qm(x,p.k); return V3_r21auto2(r,[[p.j==='greatest'?qm(x,p.k):qd(x,p.k),'the '+(p.j==='greatest'?'least':'greatest')+' rate is given instead'],[x,'the output is taken to turn evenly with the input'],[p.j==='greatest'?qd(x,qm(p.k,p.k)):qm(x,qm(p.k,p.k)),'the cosine is squared']]); });
+/* halving-plane: radians a second of either shaft to metres a second of a ball r mm from both shafts' lines */
+T('21·auto2.ball','21·auto2','radians a second','metres a second','the halving-plane technique',
+  q=>{ const r=pk([20,24,25,30,40].filter(r=>{ const v=qm(q.v,Q(r,1000)); return nice(v)&&qf(v)>=0.5&&qf(v)<=200; })); return r?{r}:null; },
+  p=>'that is the turning rate of a front wheel’s drive shaft; the balls of its joint lie on the plane that halves the bend, each '+p.r+' mm from both shafts’ lines, and each passes the drive like a tooth between two equal gears, moving at its reach times the rate (21j3): find a ball’s speed in metres a second',
+  (p,x)=>qm(x,Q(p.r,1000)),
+  (p,x)=>V3_r21auto2(qm(x,Q(p.r,1000)),[[qm(x,Q(p.r)),'the millimetres are not turned into metres'],[qm(x,Q(2*p.r,1000)),'the reach is taken as a diameter'],[qd(Q(p.r,1000),x),'the reach is divided by the rate']]));
+/* whirl: millimetres off-centre to millimetres of bow at a share s of the whirl rate, e s² ÷ (1 − s²) */
+T('21·auto2.bow','21·auto2','millimetres','millimetres','the whirl technique',
+  q=>{ const c=pk([[Q(1,2),'half'],[Q(1,3),'a third'],[Q(2,3),'two thirds'],[Q(3,4),'three quarters']].filter(([s])=>{ const v=qd(qm(q.v,qm(s,s)),sub_r21auto2(Q(1),qm(s,s))); return nice(v)&&qf(q.v)<=50; })); return c?{s:c[0],ss:c[1]}:null; },
+  p=>'that is how far a drive shaft’s mass centre sits off the line of its bearings, and it spins at '+p.ss+' of its whirl rate; the shaft’s stiffness must supply the pull round the circle, so it bows out by the off-centre distance times ω² over the whirl rate squared less ω²: find the bow at its middle in millimetres',
+  (p,x)=>qd(qm(x,qm(p.s,p.s)),sub_r21auto2(Q(1),qm(p.s,p.s))),
+  (p,x)=>{ const s2=qm(p.s,p.s); return V3_r21auto2(qd(qm(x,s2),sub_r21auto2(Q(1),s2)),[[qm(x,s2),'the bottom line is left out'],[qd(qm(x,p.s),sub_r21auto2(Q(1),p.s)),'the rates are not squared'],[qd(x,sub_r21auto2(Q(1),s2)),'the top’s ω² is left out'],[qd(qm(x,s2),qa(Q(1),s2)),'the two squares are added below, not taken one from the other']]); });
+/* whirl: turns a minute of whirl for a tube to turns a minute for one k times shorter, × k² */
+T('21·auto2.whirl','21·auto2','turns a minute','turns a minute','the whirl technique',
+  q=>{ const k=pk([2,3].filter(k=>nice(qm(q.v,Q(k*k)))&&qf(q.v)*k*k<=60000&&qf(q.v)>=100)); return k?{k}:null; },
+  p=>'that is the whirl rate of a thin steel drive tube; cut into '+(p.k===2?'two halves':'three thirds')+' with bearings between, each piece has the same radius and material and '+(p.k===2?'half':'a third of')+' the length, and the whirl rate goes as π² over the length squared: find a piece’s whirl rate in turns a minute',
+  (p,x)=>qm(x,Q(p.k*p.k)),
+  (p,x)=>V3_r21auto2(qm(x,Q(p.k*p.k)),[[qm(x,Q(p.k)),'the whirl rate is taken to go as one over the length, not its square'],[qd(x,Q(p.k*p.k)),'a shorter tube is taken to whirl sooner'],[x,'the length is taken not to matter, like the wall']]));
+/* -- r21auto3.js -- */
+const V3_r21auto3=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||!nice(v)||v.p/v.q>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* spinning-mass: kilograms going round to newtons on the bearings, m r ω² */
+T('21·auto3.spin','21·auto3','kilograms','newtons','the spinning-mass technique',
+  q=>{ const c=pk([[40,500],[50,400],[40,300],[50,200],[45,400],[40,600]].filter(([r,w])=>{ const v=qm(q.v,Q(r*w*w,1000)); return nice(v)&&qf(v)>=100&&qf(v)<=60000; })); return c?{r:c[0],w:c[1]}:null; },
+  p=>'that is the spinning mass of one crank throw, the pin, its webs and the big-end part of the rod, going round at a reach of '+p.r+' mm while the crank turns at '+p.w+' radians a second; it is held on its circle by its mass times reach times the rate squared (21phys3): find the pull the bearings feel, in newtons',
+  (p,x)=>qm(x,Q(p.r*p.w*p.w,1000)),
+  (p,x)=>V3_r21auto3(qm(x,Q(p.r*p.w*p.w,1000)),[[qm(x,Q(p.r*p.w,1000)),'the rate is not squared'],[qm(x,Q(p.r*p.w*p.w,2000)),'the pull is halved, as if shared by two bearings'],[qm(x,Q(p.r*p.r*p.w*p.w,1000000)),'the reach is squared as well']]));
+/* two-pulls: newtons of once-a-turn pull to newtons of twice-a-turn pull, × r/l */
+T('21·auto3.twice','21·auto3','newtons','newtons','the two-pulls technique',
+  q=>{ const c=pk([[40,160],[45,150],[50,150],[42,140],[50,200],[36,144]].filter(([r,l])=>{ const v=qm(q.v,Q(r,l)); return nice(v)&&qf(v)>=10&&qf(v)<=20000; })); return c?{r:c[0],l:c[1]}:null; },
+  p=>'that is the once-a-turn pull of one piston’s sliding mass at its largest, m r ω²; the crank’s reach is '+p.r+' mm and the rod is '+p.l+' mm between centres, and the twice-a-turn pull is smaller by r over l: find the twice-a-turn pull at its largest, in newtons',
+  (p,x)=>qm(x,Q(p.r,p.l)),
+  (p,x)=>V3_r21auto3(qm(x,Q(p.r,p.l)),[[qm(x,Q(p.l,p.r)),'the share is turned over'],[x,'the twice-a-turn pull is taken as large as the once-a-turn pull'],[qm(x,Q(2*p.r,p.l)),'the 2 of twice a turn is put into the size']]));
+/* cylinder-sum: newtons of one cylinder's twice-a-turn pull to newtons for a four in a row, where all four agree */
+T('21·auto3.four','21·auto3','newtons','newtons','the cylinder-sum technique',
+  q=>nice(q.v)&&qf(q.v)>=10&&qf(q.v)<=20000?{}:null,
+  ()=>'that is one cylinder’s twice-a-turn pull at its largest, in an engine of four cylinders in a row, the end throws one way and the middle two half a turn round; twice a half turn is a whole turn, which changes nothing (21b3), so all four twice-a-turn pulls point the same way at once: find the engine’s twice-a-turn pull in newtons',
+  (p,x)=>qm(x,Q(4)),
+  (p,x)=>V3_r21auto3(qm(x,Q(4)),[[qm(x,Q(2)),'only the end pair is taken to add, the middle pair cancelling'],[x,'one cylinder’s pull is taken for the engine’s'],[qm(x,Q(8)),'each cylinder is counted twice, once for each swing a turn']]));
+/* cylinder-sum: turns a minute to the hertz of a four's buzz, two swings a turn */
+T('21·auto3.buzz','21·auto3','turns a minute','hertz','the cylinder-sum technique',
+  q=>{ const v=qd(q.v,Q(30)); return nice(v)&&qf(q.v)>=300&&qf(q.v)<=12000?{}:null; },
+  ()=>'that is how fast a four-cylinder engine in a row turns; its twice-a-turn pulls all add, so the engine buzzes with two swings every turn: find the buzz in swings a second, hertz',
+  (p,x)=>qd(x,Q(30)),
+  (p,x)=>V3_r21auto3(qd(x,Q(30)),[[qd(x,Q(60)),'one swing a turn is taken'],[qm(x,Q(2)),'the turns a minute are not turned into turns a second'],[qd(x,Q(15)),'each of the four cylinders is taken to add a swing every other turn, so four swings a turn']]));
+/* shaft-ring: hertz of the crank's own note to the turns a minute at which the n-th multiple of the turning rate meets it */
+T('21·auto3.crit','21·auto3','hertz','turns a minute','the shaft-ring technique',
+  q=>{ const n=pk([2,4,6,8].filter(n=>{ const v=qd(qm(q.v,Q(60)),Q(n)); return nice(v)&&qf(v)>=600&&qf(v)<=9000; })); return n?{n}:null; },
+  p=>'that is a crankshaft’s own note in twist, in swings a second; the firing kicks hold swings at whole multiples of the turning rate, and the swing at '+p.n+' times the turning rate lands on that note at one engine speed: find that speed in turns a minute',
+  (p,x)=>qd(qm(x,Q(60)),Q(p.n)),
+  (p,x)=>V3_r21auto3(qd(qm(x,Q(60)),Q(p.n)),[[qm(x,Q(60)),'the multiple is left out'],[qm(x,Q(60*p.n)),'the note is multiplied by the multiple, not divided'],[qd(x,Q(p.n)),'the swings a second are not turned into a minute’s worth']]));
+/* -- r21auto4.js -- */
+const V3_r21auto4=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||!nice(v)||v.p/v.q>99999||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const sub_r21auto4=(a,b)=>qa(a,qm(b,Q(-1)));
+/* slip-ratio: radians a second of a wheel to metres a second of its tread, rate × rolling radius */
+T('21·auto4.tread','21·auto4','radians a second','metres a second','the slip-ratio technique',
+  q=>{ const c=pk([[Q(3,10),'0.30'],[Q(1,4),'0.25'],[Q(8,25),'0.32'],[Q(7,25),'0.28'],[Q(7,20),'0.35']].filter(([R])=>{ const v=qm(q.v,R); return nice(v)&&qf(v)>=1&&qf(v)<=80; })); return c?{R:c[0],Rs:c[1]}:null; },
+  p=>'that is a wheel’s turning rate, read by its brake computer from the teeth of a toothed ring, and its rolling radius, the radius that makes the tread’s speed match the road’s when it rolls freely, is '+p.Rs+' m: find the tread’s speed, the rate times the rolling radius (21j3), in metres a second',
+  (p,x)=>qm(x,p.R),
+  (p,x)=>V3_r21auto4(qm(x,p.R),[[qm(x,qm(p.R,Q(2))),'the diameter is used, not the radius'],[qd(x,p.R),'the rate is divided by the radius'],[qm(x,qm(p.R,Q(100))),'the radius is taken in centimetres']]));
+/* slip-angle: radians of small slip angle to metres a second of sideways drift, the tangent (near the angle) times the speed along */
+T('21·auto4.angle','21·auto4','radians','metres a second','the slip-angle technique',
+  q=>{ const v=pk([10,12,15,20,24,25,30,40,50].filter(v=>{ const a=qm(q.v,Q(v)); return nice(a)&&qf(q.v)>0&&qf(q.v)<=0.1; })); return v?{v}:null; },
+  p=>'that is a front wheel’s slip angle in a bend, the angle between where the wheel points and where its centre travels, while it runs '+p.v+' m/s along its heading; the angle’s tangent is the sideways speed over the speed along (21c3), and a small angle is nearly its tangent (21f2): find how fast its centre is carried sideways, in metres a second',
+  (p,x)=>qm(x,Q(p.v)),
+  (p,x)=>V3_r21auto4(qm(x,Q(p.v)),[[qd(Q(p.v),x),'the speed along is divided by the angle'],[qd(x,Q(p.v)),'the angle is divided by the speed along'],[qm(x,Q(2*p.v)),'the angle is doubled, as if it were measured to both sides'],[x,'the speed along is left out'],[Q(p.v),'the speed along is given for the sideways speed']]));
+/* sideways-stiffness: radians of small slip angle to newtons of sideways force, stiffness × angle */
+T('21·auto4.stiff','21·auto4','radians','newtons','the sideways-stiffness technique',
+  q=>{ const c=pk([[Q(35,2),'17.5',4000],[Q(15),'15',4000],[Q(20),'20',3000],[Q(16),'16',5000],[Q(18),'18',2500]].filter(([k,,L])=>{ const v=qm(q.v,qm(k,Q(L))); return nice(v)&&qf(q.v)<=0.1&&qf(v)>=10; })); return c?{k:c[0],ks:c[1],L:c[2]}:null; },
+  p=>'that is a tyre’s slip angle, small enough for the straight start of its force curve; it carries '+p.L.toLocaleString('en-US')+' newtons of load, and its sideways stiffness is '+p.ks+' newtons a radian for each newton of load: find its sideways force in newtons',
+  (p,x)=>qm(x,qm(p.k,Q(p.L))),
+  (p,x)=>V3_r21auto4(qm(x,qm(p.k,Q(p.L))),[[qm(x,p.k),'the load is left out, as if the stiffness were for the whole tyre'],[qm(x,Q(p.L)),'the stiffness number is left out'],[qm(x,qm(p.k,Q(2*p.L))),'the load of the whole axle is used']]));
+/* grip-oval: newtons of braking force to the newtons of turning force the oval leaves, on 3-4-5 and 5-12-13 shares */
+T('21·auto4.oval','21·auto4','newtons','newtons','the grip-oval technique',
+  (q,c)=>{ const o=[]; [[Q(3,5),Q(4,5)],[Q(4,5),Q(3,5)],[Q(5,13),Q(12,13)],[Q(12,13),Q(5,13)]].forEach(([s,t])=>[Q(1),Q(10,11),Q(9,10)].forEach(j=>{ const X=qd(q.v,s), Y=qm(X,j), r=qm(Y,t); if(X.q===1&&Y.q===1&&qf(X)>=200&&qf(X)<=12000&&nice(r)) o.push({s,t,X,Y,r}); }));
+    return o.length?pk(o):null; },
+  p=>'that is the braking force a tyre gives in a bend; its greatest braking force is '+qs(p.X)+' newtons and its greatest turning force '+qs(p.Y)+' newtons, and its grip is bounded by the oval (braking ÷ '+qs(p.X)+')² + (turning ÷ '+qs(p.Y)+')² ≤ 1: find the most turning force left, in newtons',
+  (p,x)=>p.r,
+  (p,x)=>V3_r21auto4(p.r,[[sub_r21auto4(p.Y,x),'the braking force is taken off the turning grip plainly, not on the oval'],[qm(p.Y,sub_r21auto4(Q(1),p.s)),'the braking share is taken off without squaring'],[qm(p.Y,sub_r21auto4(Q(1),qm(p.s,p.s))),'the root is not taken'],[p.Y,'braking is taken to leave all the turning grip']]));
+/* tyre-curve: newtons of peak force to the newtons it settles at when sliding, D sin(Cπ/2) with C = 5/3 */
+T('21·auto4.slide','21·auto4','newtons','newtons','the tyre-curve technique',
+  q=>nice(q.v)&&qf(q.v)>=100&&qf(q.v)<=20000&&nice(qd(q.v,Q(2)))?{}:null,
+  ()=>'that is a tyre’s peak sideways force D, fitted by the tyre curve D sin(C arctan(Bα)) with shape number C = 5/3; at large angles the arctangent nears a right angle, π/2, so the force settles at D sin(5π/6), and 5π/6 is 150°: find the sliding force in newtons',
+  (p,x)=>qd(x,Q(2)),
+  (p,x)=>V3_r21auto4(qd(x,Q(2)),[[x,'the force is taken to stay at its peak'],[qm(x,Q(5,6)),'the angle’s share of a half turn, five sixths, is used as its sine'],[qm(x,Q(3,5)),'the peak is divided by C']]));
+/* -- r21auto5.js -- */
+const OK_r21auto5=(v,u)=>{ if(!v||!(v.p>0)||!(v.q>=1)||!Number.isInteger(v.p)) return false; const B={joules:[-9,9],watts:[-9,9],volts:[-9,9],amps:[-9,9],newtons:[-6,9],pascals:[-3,9],hertz:[0,9],ohms:[-3,9],metres:[-9,3],grams:[-6,3],seconds:[-9,0],litres:[-3,0]};
+  const m=/^([a-z-]+)/.exec(String(u)), T=BigInt(10); if(m) for(const [w,e] of [['giga',9],['mega',6],['kilo',3],['',0],['milli',-3],['micro',-6],['nano',-9]]){ if(!m[1].startsWith(w)) continue; const b=m[1].slice(w.length); if(!B[b]) continue; const [lo,hi]=B[b];
+    for(const E of [-9,-6,-3,0,3,6,9]){ if(E<lo||E>hi) continue; const k=e-E+1; let n=BigInt(v.p), d=BigInt(v.q); if(k>=0) n*=T**BigInt(k); else d*=T**BigInt(-k); if(n%d!==BigInt(0)) continue; const t=n/d; if(t>=BigInt(10)&&t<BigInt(10000)) return true; } return false; }
+  return v.q<=12&&v.p<=60000; };
+const V_r21auto5=(r,u,c)=>{ const o=[]; for(const [v,why] of c){ if(!OK_r21auto5(v,u)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const P_r21auto5=(q,cs,F,W,u)=>{ if(!q||!q.v||!(q.v.p>0)||!(q.v.q>=1)) return null; const ok=cs.filter(p=>OK_r21auto5(F(p,q.v),u)&&W(p,q.v).length>=3); return ok.length?pk(ok):null; };
+const PULL_r21auto5='metres a second gained each second';
+SING[PULL_r21auto5]=SING[PULL_r21auto5]||'metre a second gained each second';
+/* two-wheel: a speed round a bend of radius R to the sideways pull, v² over R (no walk back: a square root) */
+const F_r21auto5_pull=(p,x)=>qd(qm(x,x),Q(p.R)),
+  W_r21auto5_pull=(p,x)=>V_r21auto5(F_r21auto5_pull(p,x),PULL_r21auto5,[[qd(x,Q(p.R)),'the speed is not squared'],[qd(qm(x,x),Q(p.R*p.R)),'the radius is squared too'],[qd(qm(x,x),Q(2*p.R)),'the radius is doubled, as if it were the bend’s width across'],[qd(Q(p.R),x),'the radius is divided by the speed']]);
+T('21·auto5.pull','21·auto5','metres a second',PULL_r21auto5,'the two-wheel technique',
+  (q,c)=>q&&q.v&&qf(q.v)>=5&&qf(q.v)<=45?P_r21auto5(q,[40,45,50,60,75,80,90,100,120,150].map(R=>({R})),F_r21auto5_pull,W_r21auto5_pull,PULL_r21auto5):null,
+  p=>'that is the steady speed of a car round a level bend of radius '+p.R+' m; every kilogram of it must be pulled toward the centre by the speed squared over the radius: find that sideways pull in metres a second gained each second',
+  F_r21auto5_pull,W_r21auto5_pull);
+/* two-wheel: the sideways pull to the whole sideways force on the folded car, the mass times the pull */
+const F_r21auto5_force=(p,x)=>qm(x,Q(p.m)),
+  W_r21auto5_force=(p,x)=>V_r21auto5(F_r21auto5_force(p,x),'newtons',[[qd(Q(p.m),x),'the mass is divided by the pull'],[qm(x,Q(p.m,1000)),'the mass is taken in tonnes'],[qm(x,Q(p.m,2)),'only one axle’s half is counted, as if the axles shared it evenly'],[qd(qm(x,Q(p.m)),Q(10)),'the force is turned into shares of g as well']]);
+T('21·auto5.force','21·auto5',PULL_r21auto5,'newtons','the two-wheel technique',
+  q=>q&&q.v&&qf(q.v)>=1/2&&qf(q.v)<=12?P_r21auto5(q,[1000,1200,1300,1500,1600,1800,2000].map(m=>({m})),F_r21auto5_force,W_r21auto5_force,'newtons'):null,
+  p=>'that is the sideways pull on a car of '+p.m.toLocaleString('en-US')+' kg in a steady bend, its two tyres on each axle folded into one wheel on its middle line; the two axles’ sideways forces must add to the mass times the pull: find that whole sideways force in newtons',
+  F_r21auto5_force,W_r21auto5_force);
+/* two-wheel: the whole sideways force to the front axle's share, by the lever products about the balance point, b over L */
+const F_r21auto5_front=(p,x)=>qm(x,qd(p.b,qa(p.a,p.b))),
+  W_r21auto5_front=(p,x)=>V_r21auto5(F_r21auto5_front(p,x),'newtons',[[qd(x,Q(2)),'the force is split evenly between the axles'],[qm(x,qd(p.a,qa(p.a,p.b))),'the two distances are swapped, giving the front the rear’s share'],[qm(x,qd(p.b,p.a)),'the force is multiplied by the arms’ ratio, not by the share']]);
+T('21·auto5.front','21·auto5','newtons','newtons','the two-wheel technique',
+  q=>q&&q.v&&qf(q.v)>=100&&qf(q.v)<=60000?P_r21auto5(q,[[Q(1),Q(3,2)],[Q(6,5),Q(9,5)],[Q(3,2),Q(1)],[Q(1),Q(7,5)],[Q(6,5),Q(3,2)],[Q(9,10),Q(9,5)],[Q(11,10),Q(8,5)],[Q(5,4),Q(5,4)]].map(([a,b])=>({a,b})),F_r21auto5_front,W_r21auto5_front,'newtons'):null,
+  p=>'that is the whole sideways force on a car in a steady bend, its balance point '+qs(p.a)+' m behind the front axle and '+qs(p.b)+' m ahead of the rear; the two axles’ forces must have equal lever products about it: find the front axle’s force in newtons',
+  F_r21auto5_front,W_r21auto5_front);
+/* circle: the steering wheel's angle to the road wheels' steer, over the steering ratio */
+const F_r21auto5_ratio=(p,x)=>qd(x,Q(p.n)),
+  W_r21auto5_ratio=(p,x)=>V_r21auto5(F_r21auto5_ratio(p,x),'degrees of angle',[[qm(x,Q(p.n)),'the angle is multiplied by the ratio'],[qd(x,Q(2*p.n)),'the steer is shared between the two front wheels'],[qd(x,Q(p.n-1)),'the ratio is taken one too small']]);
+T('21·auto5.ratio','21·auto5','degrees of angle','degrees of angle','the circle technique',
+  (q,c)=>q&&q.v&&qf(q.v)>=6&&qf(q.v)<=720?P_r21auto5(q,[12,14,15,16,18,20].map(n=>({n})),F_r21auto5_ratio,W_r21auto5_ratio,'degrees of angle'):null,
+  p=>'that is how far a driver turns the steering wheel on a fixed test circle, and the steering ratio is '+p.n+': find the road wheels’ steer, in degrees',
+  F_r21auto5_ratio,W_r21auto5_ratio);
+/* answer-speed: the answer speed to the turning rate a held steer gives there, the speed over 2L for each radian */
+const F_r21auto5_peak=(p,x)=>qm(p.d,qd(x,qm(Q(2),p.L))),
+  W_r21auto5_peak=(p,x)=>V_r21auto5(F_r21auto5_peak(p,x),'radians a second',[[qm(p.d,qd(x,p.L)),'the crawl’s answer, the speed over L, is used and the 2 left out'],[qd(x,qm(Q(2),p.L)),'the steer is left out'],[qd(p.d,qd(x,qm(Q(2),p.L))),'the steer is divided by the answer'],[qm(p.d,qd(x,qm(Q(4),p.L))),'the wheelbase is doubled twice']]);
+T('21·auto5.peak','21·auto5','metres a second','radians a second','the answer-speed technique',
+  (q,c)=>q&&q.v&&qf(q.v)>=5&&qf(q.v)<=60?P_r21auto5(q,[[Q(5,2),Q(1,10)],[Q(2),Q(1,20)],[Q(5,2),Q(1,20)],[Q(27,10),Q(1,20)],[Q(14,5),Q(1,20)],[Q(3),Q(1,10)],[Q(12,5),Q(1,25)],[Q(5,2),Q(1,25)],[Q(3),Q(1,20)],[Q(14,5),Q(1,50)]].map(([L,d])=>({L,d})),F_r21auto5_peak,W_r21auto5_peak,'radians a second'):null,
+  p=>'that is an understeering car’s answer speed, where its turning answer to a fixed steer is greatest, the speed over twice the wheelbase for each radian; the wheelbase is '+qs(p.L)+' m and the car holds a road-wheel steer of '+qs(p.d)+' radian: find its turning rate in radians a second',
+  F_r21auto5_peak,W_r21auto5_peak);
+/* -- r21auto6.js -- */
+const OK_r21auto6=(v,u)=>{ if(!v||!(v.p>0)||!(v.q>=1)||!Number.isInteger(v.p)) return false; const B={joules:[-9,9],watts:[-9,9],volts:[-9,9],amps:[-9,9],newtons:[-6,9],pascals:[-3,9],hertz:[0,9],ohms:[-3,9],metres:[-9,3],grams:[-6,3],seconds:[-9,0],litres:[-3,0]};
+  const m=/^([a-z-]+)/.exec(String(u)), T=BigInt(10); if(m) for(const [w,e] of [['giga',9],['mega',6],['kilo',3],['',0],['milli',-3],['micro',-6],['nano',-9]]){ if(!m[1].startsWith(w)) continue; const b=m[1].slice(w.length); if(!B[b]) continue; const [lo,hi]=B[b];
+    for(const E of [-9,-6,-3,0,3,6,9]){ if(E<lo||E>hi) continue; const k=e-E+1; let n=BigInt(v.p), d=BigInt(v.q); if(k>=0) n*=T**BigInt(k); else d*=T**BigInt(-k); if(n%d!==BigInt(0)) continue; const t=n/d; if(t>=BigInt(10)&&t<BigInt(10000)) return true; } return false; }
+  return v.q<=12&&v.p<=60000; };
+const V_r21auto6=(r,u,c)=>{ const o=[]; for(const [v,why] of c){ if(!OK_r21auto6(v,u)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const P_r21auto6=(q,cs,F,W,u)=>{ if(!q||!q.v||!(q.v.p>0)||!(q.v.q>=1)) return null; const ok=cs.filter(p=>OK_r21auto6(F(p,q.v),u)&&W(p,q.v).length>=3); return ok.length?pk(ok):null; };
+const LEANS_r21auto6=[{tn:Q(3,4),c:Q(4,5),s:'3 across for 4 up'},{tn:Q(4,3),c:Q(3,5),s:'4 across for 3 up'},{tn:Q(5,12),c:Q(12,13),s:'5 across for 12 up'}];
+/* lean: the weight of machine and rider to the inward part of the road's push, the weight times tan θ */
+const F_r21auto6_inward=(p,x)=>qm(x,p.tn),
+  W_r21auto6_inward=(p,x)=>V_r21auto6(F_r21auto6_inward(p,x),'newtons',[[qd(x,p.tn),'the weight is divided by the tangent'],[x,'the inward part is taken as the weight itself'],[p.c?qd(x,p.c):qm(x,Q(2)),p.c?'the whole push along the lean line is given, not its inward part':'the up and inward parts are added'],[qm(x,qm(p.tn,p.tn)),'the tangent is squared']]);
+T('21·auto6.inward','21·auto6','newtons','newtons','the lean technique',
+  (q,c)=>q&&q.v&&qf(q.v)>=100&&qf(q.v)<=20000?P_r21auto6(q,LEANS_r21auto6,F_r21auto6_inward,W_r21auto6_inward,'newtons'):null,
+  p=>'that is the weight of a motorcycle and its rider in a steady level turn, leaning so that the line from the tyre patches to the mass centre runs '+p.s+'; the road’s push lies along that line, its up part holds the weight and its inward part turns the machine: find the inward part in newtons',
+  F_r21auto6_inward,W_r21auto6_inward);
+/* lean: the weight to the whole push along the lean line, the weight over cos θ */
+const LEANC_r21auto6=LEANS_r21auto6.filter(L=>L.c);
+const F_r21auto6_push=(p,x)=>qd(x,p.c),
+  W_r21auto6_push=(p,x)=>V_r21auto6(F_r21auto6_push(p,x),'newtons',[[qm(x,p.c),'the weight is multiplied by the cosine'],[qm(x,p.tn),'the inward part alone is given'],[qa(x,qm(x,p.tn)),'the up and inward parts are added as plain numbers'],[x,'the push is taken as the weight']]);
+T('21·auto6.push','21·auto6','newtons','newtons','the lean technique',
+  (q,c)=>q&&q.v&&qf(q.v)>=100&&qf(q.v)<=20000?P_r21auto6(q,LEANC_r21auto6,F_r21auto6_push,W_r21auto6_push,'newtons'):null,
+  p=>'that is the weight of a motorcycle and its rider in a steady level turn, leaning so that the line from the tyre patches to the mass centre runs '+p.s+', so the cosine of its lean from upright is '+qs(p.c)+'; the road’s push lies along that line and its up part holds the weight: find the whole push in newtons',
+  F_r21auto6_push,W_r21auto6_push);
+/* patch: a tyre's load to its patch, the load over the pressure, in square centimetres (1 kPa = 1000 N a square metre) */
+const F_r21auto6_patch=(p,x)=>qd(qm(x,Q(10)),Q(p.k)),
+  W_r21auto6_patch=(p,x)=>V_r21auto6(F_r21auto6_patch(p,x),'square centimetres',[[qd(x,Q(p.k)),'the kilopascals are taken as tenths of a newton a square centimetre'],[qm(x,Q(p.k)),'the load is multiplied by the pressure'],[qd(qm(x,Q(100)),Q(p.k)),'a square metre is taken as a thousand square centimetres'],[qd(Q(p.k),x),'the pressure is divided by the load']]);
+T('21·auto6.patch','21·auto6','newtons','square centimetres','the patch technique',
+  q=>q&&q.v&&qf(q.v)>=200&&qf(q.v)<=8000?P_r21auto6(q,[200,220,250,280,300,240,320].map(k=>({k})),F_r21auto6_patch,W_r21auto6_patch,'square centimetres'):null,
+  p=>'that is the load on a motorcycle tyre pumped to '+p.k+' kilopascals; to a first guess the air carries the load, so the patch on the road is the load over the pressure: find the patch in square centimetres',
+  F_r21auto6_patch,W_r21auto6_patch);
+/* countersteer: the machine's speed to the patch's sideways rate, the speed times the sine of the steer */
+const F_r21auto6_counter=(p,x)=>qm(x,p.s),
+  W_r21auto6_counter=(p,x)=>V_r21auto6(F_r21auto6_counter(p,x),'metres a second',[[qd(x,p.s),'the speed is divided by the sine'],[qd(p.s,x),'the sine is divided by the speed'],[qm(x,qm(p.s,Q(2))),'both wheels’ patches are added'],[x,'the patch is taken to move sideways at the full speed']]);
+T('21·auto6.counter','21·auto6','metres a second','metres a second','the countersteer technique',
+  (q,c)=>q&&q.v&&qf(q.v)>=2&&qf(q.v)<=50?P_r21auto6(q,[Q(1,50),Q(1,20),Q(1,100),Q(1,25),Q(1,40)].map(s=>({s})),F_r21auto6_counter,W_r21auto6_counter,'metres a second'):null,
+  p=>'that is a motorcycle’s speed as its rider presses one grip forward to start a turn, steering the front wheel briefly away from the turn by an angle whose sine is '+qs(p.s)+'; the front patch runs out sideways at the speed times that sine: find that sideways rate in metres a second',
+  F_r21auto6_counter,W_r21auto6_counter);
+/* -- r21auto7.js -- */
+const OK_r21auto7=(v,u)=>{ if(!v||!(v.p>0)||!(v.q>=1)||!Number.isInteger(v.p)) return false; const B={joules:[-9,9],watts:[-9,9],volts:[-9,9],amps:[-9,9],newtons:[-6,9],pascals:[-3,9],hertz:[0,9],ohms:[-3,9],metres:[-9,3],grams:[-6,3],seconds:[-9,0],litres:[-3,0]};
+  const m=/^([a-z-]+)/.exec(String(u)), T=BigInt(10); if(m) for(const [w,e] of [['giga',9],['mega',6],['kilo',3],['',0],['milli',-3],['micro',-6],['nano',-9]]){ if(!m[1].startsWith(w)) continue; const b=m[1].slice(w.length); if(!B[b]) continue; const [lo,hi]=B[b];
+    for(const E of [-9,-6,-3,0,3,6,9]){ if(E<lo||E>hi) continue; const k=e-E+1; let n=BigInt(v.p), d=BigInt(v.q); if(k>=0) n*=T**BigInt(k); else d*=T**BigInt(-k); if(n%d!==BigInt(0)) continue; const t=n/d; if(t>=BigInt(10)&&t<BigInt(10000)) return true; } return false; }
+  return v.q<=12&&v.p<=60000; };
+const V_r21auto7=(r,u,c)=>{ const o=[]; for(const [v,why] of c){ if(!OK_r21auto7(v,u)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const P_r21auto7=(q,cs,F,W,u)=>{ if(!q||!q.v||!(q.v.p>0)||!(q.v.q>=1)) return null; const ok=cs.filter(p=>{ const r=F(p,q.v); return r&&r.p>0&&OK_r21auto7(r,u)&&W(p,q.v).length>=3; }); return ok.length?pk(ok):null; };
+const SUB_r21auto7=(a,b)=>qa(a,qn(b));
+/* trail: the fork offset d to the trail, (r cos α − d)/sin α with cos α = 7/25, sin α = 24/25, so (7r − 25d)/24 */
+const F_r21auto7_trail=(p,x)=>qd(SUB_r21auto7(qm(Q(p.r),Q(7,25)),x),Q(24,25)),
+  W_r21auto7_trail=(p,x)=>V_r21auto7(F_r21auto7_trail(p,x),'millimetres',[[qd(qa(qm(Q(p.r),Q(7,25)),x),Q(24,25)),'the offset is added, not taken away'],[SUB_r21auto7(qd(qm(Q(p.r),Q(7,25)),Q(24,25)),x),'the offset is taken off without being laid on the road, over sin α'],[qd(qm(Q(p.r),Q(7,25)),Q(24,25)),'the offset is left out'],[SUB_r21auto7(qm(Q(p.r),Q(7,25)),x),'the whole is not divided by sin α']]);
+T('21·auto7.trail','21·auto7','millimetres','millimetres','the trail technique',
+  (q,c)=>q&&q.v&&qf(q.v)>=10&&qf(q.v)<=80?P_r21auto7(q,[300,312,336,348,360,384].map(r=>({r})),F_r21auto7_trail,W_r21auto7_trail,'millimetres'):null,
+  p=>'that is the fork offset of a bicycle, the axle’s distance ahead of the steering line measured square to it; the wheel’s radius is '+p.r+' mm and the steering line stands at α from level with cos α = 7/25 and sin α = 24/25: find the trail in millimetres',
+  F_r21auto7_trail,W_r21auto7_trail,{par:1});
+/* fall-catching: the front wheel's load to the turning effect about the steering line, load × sin(lean) × reach */
+const F_r21auto7_catch=(p,x)=>qm(qm(x,p.s),p.k),
+  W_r21auto7_catch=(p,x)=>V_r21auto7(F_r21auto7_catch(p,x),'newton metres of turning push',[[qm(x,p.k),'the whole load is used, not its part square to the frame'],[qd(qm(x,p.s),p.k),'the push is divided by the reach'],[qm(qm(x,p.s),qd(p.k,Q(24,25))),'the trail is used, not its reach square to the steering line'],[qm(x,p.s),'the reach is left out']]);
+T('21·auto7.catch','21·auto7','newtons','newton metres of turning push','the fall-catching technique',
+  q=>q&&q.v&&qf(q.v)>=50&&qf(q.v)<=3000?P_r21auto7(q,[[Q(1,10),Q(3,50)],[Q(1,10),Q(1,20)],[Q(1,20),Q(3,50)],[Q(1,12),Q(6,125)],[Q(1,10),Q(6,125)],[Q(1,20),Q(1,20)],[Q(1,5),Q(1,25)]].map(([s,k])=>({s,k})),F_r21auto7_catch,W_r21auto7_catch,'newton metres of turning push'):null,
+  p=>'that is the load on a moving bicycle’s front wheel as it leans by an angle whose sine is '+qs(p.s)+'; that share of the road’s push acts square to the frame, at the patch '+qs(qm(p.k,Q(1000)))+' mm from the steering line measured square to it: find its turning effect about the steering line in newton metres',
+  F_r21auto7_catch,W_r21auto7_catch);
+SING['newton metres of turning push']=SING['newton metres of turning push']||'newton metre of turning push';
+/* bicycle countersteer: the speed to the patch's sideways rate, the speed times the sine of the steer, in cm/s */
+const F_r21auto7_lat=(p,x)=>qm(qm(x,p.s),Q(100)),
+  W_r21auto7_lat=(p,x)=>V_r21auto7(F_r21auto7_lat(p,x),'centimetres a second',[[qm(qd(x,p.s),Q(100)),'the speed is divided by the sine'],[qm(x,p.s),'the metres are not turned into centimetres'],[qm(x,Q(100)),'the patch is taken to move sideways at the full speed'],[qm(qm(x,qm(p.s,p.s)),Q(100)),'the sine is squared']]);
+T('21·auto7.lat','21·auto7','metres a second','centimetres a second','the bicycle countersteer technique',
+  q=>q&&q.v&&qf(q.v)>=1&&qf(q.v)<=20?P_r21auto7(q,[Q(1,20),Q(1,50),Q(1,10),Q(1,25),Q(1,40),Q(1,80)].map(s=>({s})),F_r21auto7_lat,W_r21auto7_lat,'centimetres a second'):null,
+  p=>'that is a bicycle’s speed as its rider steers briefly away from a turn by an angle whose sine is '+qs(p.s)+'; the front patch runs out sideways at the speed times that sine: find that sideways rate in centimetres a second',
+  F_r21auto7_lat,W_r21auto7_lat);
+/* wobble: the speed to the road covered in one shake, the speed over the shakes a second */
+const F_r21auto7_shake=(p,x)=>qd(x,Q(p.f)),
+  W_r21auto7_shake=(p,x)=>V_r21auto7(F_r21auto7_shake(p,x),'metres',[[qm(x,Q(p.f)),'the speed is multiplied by the shakes a second'],[qd(Q(p.f),x),'the shakes a second are divided by the speed'],[qd(x,Q(2*p.f)),'one swing to one side is taken as the whole shake']]);
+T('21·auto7.shake','21·auto7','metres a second','metres','the wobble technique',
+  q=>q&&q.v&&qf(q.v)>=5&&qf(q.v)<=40?P_r21auto7(q,[4,5,6,8,10].map(f=>({f})),F_r21auto7_shake,W_r21auto7_shake,'metres'):null,
+  p=>'that is a bicycle’s speed down a long hill as its front wheel begins a wobble, shaking from side to side '+p.f+' times a second: find the road covered in one shake, in metres',
+  F_r21auto7_shake,W_r21auto7_shake);
+/* -- r21bio2.js -- */
+const OK_r21bio2=(v,u)=>{ if(!v||!(v.p>0)||!(v.q>=1)||!Number.isInteger(v.p)) return false; const B={joules:[-9,9],watts:[-9,9],volts:[-9,9],amps:[-9,9],newtons:[-6,9],pascals:[-3,9],hertz:[0,9],ohms:[-3,9],metres:[-9,3],grams:[-6,3],seconds:[-9,0],litres:[-3,0]};
+  const m=/^([a-z-]+)/.exec(String(u)), T=BigInt(10); if(m) for(const [w,e] of [['giga',9],['mega',6],['kilo',3],['',0],['milli',-3],['micro',-6],['nano',-9]]){ if(!m[1].startsWith(w)) continue; const b=m[1].slice(w.length); if(!B[b]) continue; const [lo,hi]=B[b];
+    for(const E of [-9,-6,-3,0,3,6,9]){ if(E<lo||E>hi) continue; const k=e-E+1; let n=BigInt(v.p), d=BigInt(v.q); if(k>=0) n*=T**BigInt(k); else d*=T**BigInt(-k); if(n%d!==BigInt(0)) continue; const t=n/d; if(t>=BigInt(10)&&t<BigInt(10000)) return true; } return false; }
+  return v.q<=12&&v.p<=60000; };
+const V_r21bio2=(r,u,c)=>{ const o=[]; for(const [v,why] of c){ if(!OK_r21bio2(v,u)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const P_r21bio2=(q,cs,F,W,u)=>{ if(!q||!q.v||!(q.v.p>0)||!(q.v.q>=1)) return null; const ok=cs.filter(p=>OK_r21bio2(F(p,q.v),u)&&W(p,q.v).length>=3); return ok.length?pk(ok):null; };
+/* blind-spot: the patch on the paper to the gap on the eye's screen, shrunk by the eye's depth, 17 mm, over D */
+const F_r21bio2_gap=(p,x)=>qd(qm(x,Q(170)),Q(p.D)),
+  W_r21bio2_gap=(p,x)=>V_r21bio2(F_r21bio2_gap(p,x),'millimetres',[[qd(qm(x,Q(17)),Q(p.D)),'the centimetres are not turned into millimetres'],[qd(qm(x,Q(p.D)),Q(17)),'the patch is grown by D over the eye’s depth, not shrunk'],[qm(x,Q(10)),'the patch is taken to be the same size inside the eye'],[qd(qm(x,Q(170)),Q(2*p.D)),'the gap is halved, as if each half of the patch were the whole']]);
+T('21·bio2.gap','21·bio2','centimetres','millimetres','the blind-spot technique',
+  q=>q&&q.v&&qf(q.v)>=1/2&&qf(q.v)<=30?P_r21bio2(q,[17,34,51,68,85,20,25,30,40].map(D=>({D})),F_r21bio2_gap,W_r21bio2_gap,'millimetres'):null,
+  p=>'that is the width of the patch on a sheet where a pencil tip vanishes, the eye held '+p.D+' cm from the sheet; lines of sight cross 17 mm in front of the eye’s screen, so the gap there is the patch shrunk by 17 mm over the eye’s distance: find the gap on the eye’s screen in millimetres',
+  F_r21bio2_gap,W_r21bio2_gap);
+/* leading-eye: the eyes' spacing to how far the other eye's line misses the hole, e(1 − n/f) */
+const F_r21bio2_miss=(p,x)=>qm(x,qa(Q(1),qn(p.k))),
+  W_r21bio2_miss=(p,x)=>V_r21bio2(F_r21bio2_miss(p,x),'centimetres',[[qm(x,p.k),'the share n over f is used, not one less it'],[x,'the miss is taken as the whole spacing of the eyes'],[qm(x,qa(Q(1),p.k)),'the share is added, not taken away'],[qd(x,Q(2)),'the miss is taken as half the spacing']]);
+T('21·bio2.miss','21·bio2','centimetres','centimetres','the leading-eye technique',
+  q=>q&&q.v&&qf(q.v)>=2&&qf(q.v)<=20?P_r21bio2(q,[[60,600],[50,500],[60,300],[50,200],[60,480],[60,240],[75,300]].map(([n,f])=>({n,f,k:Q(n,f)})),F_r21bio2_miss,W_r21bio2_miss,'centimetres'):null,
+  p=>'that is the spacing of a person’s eyes as they frame a far handle through a small hole held '+p.n+' cm out, the handle '+qs(Q(p.f,100))+' m away; the other eye’s line of sight misses the middle of the hole by the spacing times (1 − n/f): find that miss in centimetres',
+  F_r21bio2_miss,W_r21bio2_miss);
+/* ring-reflection: the reflected ring's radius h to the ball's radius, close to 2dh over r */
+const F_r21bio2_ring=(p,x)=>qm(x,Q(2*p.d,p.r)),
+  W_r21bio2_ring=(p,x)=>V_r21bio2(F_r21bio2_ring(p,x),'millimetres',[[qm(x,Q(p.d,p.r)),'the 2 is left out, as if the radius did not split the angle'],[qm(x,Q(p.r,2*p.d)),'the ring’s size and distance are swapped'],[qm(x,Q(4*p.d,p.r)),'the angle is halved twice'],[qd(x,Q(2*p.d,p.r)),'the reflected ring is divided by 2d over r']]);
+T('21·bio2.ring','21·bio2','millimetres','millimetres','the ring-reflection technique',
+  q=>q&&q.v&&qf(q.v)>=1/2&&qf(q.v)<=20?P_r21bio2(q,[[50,10],[40,10],[60,10],[30,10],[100,20],[50,20]].map(([d,r])=>({d,r})),F_r21bio2_ring,W_r21bio2_ring,'millimetres'):null,
+  p=>'that is the radius of the small bright ring seen in a shiny ball when a ring lamp '+p.r+' cm in radius shines on it from '+p.d+' cm, small against its distance; the ball’s radius is close to 2dh over r: find the ball’s radius in millimetres',
+  F_r21bio2_ring,W_r21bio2_ring);
+/* -- r21bio3.js -- */
+const OK_r21bio3=(v,u)=>{ if(!v||!(v.p>0)||!(v.q>=1)||!Number.isInteger(v.p)) return false; const B={joules:[-9,9],watts:[-9,9],volts:[-9,9],amps:[-9,9],newtons:[-6,9],pascals:[-3,9],hertz:[0,9],ohms:[-3,9],metres:[-9,3],grams:[-6,3],seconds:[-9,0],litres:[-3,0]};
+  const m=/^([a-z-]+)/.exec(String(u)), T=BigInt(10); if(m) for(const [w,e] of [['giga',9],['mega',6],['kilo',3],['',0],['milli',-3],['micro',-6],['nano',-9]]){ if(!m[1].startsWith(w)) continue; const b=m[1].slice(w.length); if(!B[b]) continue; const [lo,hi]=B[b];
+    for(const E of [-9,-6,-3,0,3,6,9]){ if(E<lo||E>hi) continue; const k=e-E+1; let n=BigInt(v.p), d=BigInt(v.q); if(k>=0) n*=T**BigInt(k); else d*=T**BigInt(-k); if(n%d!==BigInt(0)) continue; const t=n/d; if(t>=BigInt(10)&&t<BigInt(10000)) return true; } return false; }
+  return v.q<=12&&v.p<=60000; };
+const V_r21bio3=(r,u,c)=>{ const o=[]; for(const [v,why] of c){ if(!OK_r21bio3(v,u)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const P_r21bio3=(q,cs,F,W,u)=>{ if(!q||!q.v||!(q.v.p>0)||!(q.v.q>=1)) return null; const ok=cs.filter(p=>OK_r21bio3(F(p,q.v),u)&&W(p,q.v).length>=3); return ok.length?pk(ok):null; };
+/* sight-line: a thing's height to its drawn height on an upright frame d from the eye, the thing at depth z: d/z */
+const F_r21bio3_draw=(p,x)=>qm(x,Q(p.d,p.z)),
+  W_r21bio3_draw=(p,x)=>V_r21bio3(F_r21bio3_draw(p,x),'centimetres',[[qm(x,Q(p.z,p.d)),'the depth is put over the frame’s distance'],[qm(x,Q(p.d,p.z-p.d)),'the depth is measured from the frame, not the eye'],[x,'the picture is taken to keep the thing’s own size'],[qm(x,Q(p.d,2*p.z)),'the frame’s distance is halved']]);
+T('21·bio3.draw','21·bio3','centimetres','centimetres','the sight-line technique',
+  q=>q&&q.v&&qf(q.v)>=5&&qf(q.v)<=500?P_r21bio3(q,[[50,100],[50,150],[40,120],[30,90],[60,150],[50,200],[40,100]].map(([d,z])=>({d,z})),F_r21bio3_draw,W_r21bio3_draw,'centimetres'):null,
+  p=>'that is the height of a thing standing '+p.z+' cm from one eye point, drawn on an upright frame '+p.d+' cm from the eye where its sight lines cross the frame, at d·y/z up: find its height on the frame in centimetres',
+  F_r21bio3_draw,W_r21bio3_draw);
+/* edge-motion: a card's speed straight across to the speed seen through a hole on stripes square to n, v · n */
+const F_r21bio3_seen=(p,x)=>qm(x,p.a),
+  W_r21bio3_seen=(p,x)=>V_r21bio3(F_r21bio3_seen(p,x),'centimetres a second',[[x,'the stripes are taken to show the whole motion'],[qm(x,p.b),'the other part of n is used'],[qd(x,p.a),'the speed is divided by the part of n'],[qm(x,qa(p.a,p.b)),'both parts of n are added']]);
+T('21·bio3.seen','21·bio3','centimetres a second','centimetres a second','the edge-motion technique',
+  q=>q&&q.v&&qf(q.v)>=1/2&&qf(q.v)<=100?P_r21bio3(q,[[Q(3,5),Q(4,5)],[Q(4,5),Q(3,5)],[Q(5,13),Q(12,13)],[Q(12,13),Q(5,13)]].map(([a,b])=>({a,b})),F_r21bio3_seen,W_r21bio3_seen,'centimetres a second'):null,
+  p=>'that is the speed of a striped card dragged straight to the right behind a small hole; the stripes are slanted so the direction of length 1 square to them is ('+qs(p.a)+', '+qs(p.b)+'), and the hole shows only the dot product v · n: find the speed the stripes seem to move at, in centimetres a second',
+  F_r21bio3_seen,W_r21bio3_seen);
+/* colour-depth: the page's distance D to where a colour seems to lie, De/(e + δ) crossed or De/(e − δ) uncrossed, in mm */
+const F_r21bio3_depth=(p,x)=>qm(x,Q(p.e,p.e+p.c*p.s)),
+  W_r21bio3_depth=(p,x)=>V_r21bio3(F_r21bio3_depth(p,x),'centimetres',[[qm(x,Q(p.e,p.e-p.c*p.s)),p.c>0?'the shift is taken as uncrossed, so the colour is put behind the page':'the shift is taken as crossed, so the colour is put in front of the page'],[x,'the colour is taken to lie on the page'],[qm(x,Q(p.s,p.e+p.c*p.s)),'the gap to the page is given, not the distance'],[qm(x,Q(p.e+p.c*p.s,p.e)),'the fraction is turned over']]);
+SING['centimetres a second']=SING['centimetres a second']||'centimetre a second';
+T('21·bio3.depth','21·bio3','centimetres','centimetres','the colour-depth technique',
+  q=>q&&q.v&&qf(q.v)>=20&&qf(q.v)<=500?P_r21bio3(q,[[64,8,1],[64,16,1],[60,4,1],[64,8,-1],[60,12,-1],[66,6,-1],[60,12,1],[64,4,-1]].map(([e,s,c])=>({e,s,c})),F_r21bio3_depth,W_r21bio3_depth,'centimetres'):null,
+  p=>'that is the distance of a flat poster from a viewer whose eyes are '+p.e+' mm apart; the two eyes see one colour shifted sideways by '+p.s+' mm in all, '+(p.c>0?'crossed, so the lines of sight meet in front of the page, at De over (e + δ)':'uncrossed, so the lines of sight meet beyond the page, at De over (e − δ)')+': find how far off the colour seems to lie, in centimetres',
+  F_r21bio3_depth,W_r21bio3_depth);
+/* pitch-circle: n steps of a twelfth of an octave multiply every partial by 2^(n/12); twelve steps double it */
+const F_r21bio3_octave=(p,x)=>qm(x,Q(Math.pow(2,p.n/12))),
+  W_r21bio3_octave=(p,x)=>V_r21bio3(F_r21bio3_octave(p,x),'hertz',[[x,'the tone is taken to come back, so the partial is left where it was'],[qm(x,Q(p.n)),'each step is taken to add one partial’s worth, not a twelfth of a turn'],[qd(x,Q(Math.pow(2,p.n/12))),'the steps are taken downward'],[qa(x,Q(p.n*55,12)),'each step is taken to add a twelfth of 55 a second']]);
+T('21·bio3.octave','21·bio3','hertz','hertz','the pitch-circle technique',
+  q=>q&&q.v&&qf(q.v)>=20&&qf(q.v)<=8000?P_r21bio3(q,[12,24,36].map(n=>({n})),F_r21bio3_octave,W_r21bio3_octave,'hertz'):null,
+  p=>'that is the frequency of one partial of a tone built from partials an octave apart; it is raised '+p.n+' steps of a twelfth of an octave, each step multiplying it by 2 to the power 1/12: find its new frequency in hertz',
+  F_r21bio3_octave,W_r21bio3_octave);
+/* -- r21bio4.js -- */
+const OK_r21bio4=(v,u)=>{ if(!v||!(v.p>0)||!(v.q>=1)||!Number.isInteger(v.p)) return false; const B={joules:[-9,9],watts:[-9,9],volts:[-9,9],amps:[-9,9],newtons:[-6,9],pascals:[-3,9],hertz:[0,9],ohms:[-3,9],metres:[-9,3],grams:[-6,3],seconds:[-9,0],litres:[-3,0]};
+  const m=/^([a-z-]+)/.exec(String(u)), T=BigInt(10); if(m) for(const [w,e] of [['giga',9],['mega',6],['kilo',3],['',0],['milli',-3],['micro',-6],['nano',-9]]){ if(!m[1].startsWith(w)) continue; const b=m[1].slice(w.length); if(!B[b]) continue; const [lo,hi]=B[b];
+    for(const E of [-9,-6,-3,0,3,6,9]){ if(E<lo||E>hi) continue; const k=e-E+1; let n=BigInt(v.p), d=BigInt(v.q); if(k>=0) n*=T**BigInt(k); else d*=T**BigInt(-k); if(n%d!==BigInt(0)) continue; const t=n/d; if(t>=BigInt(10)&&t<BigInt(10000)) return true; } return false; }
+  return v.q<=12&&v.p<=60000; };
+const V_r21bio4=(r,u,c)=>{ const o=[]; for(const [v,why] of c){ if(!OK_r21bio4(v,u)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const P_r21bio4=(q,cs,F,W,u)=>{ if(!q||!q.v||!(q.v.p>0)||!(q.v.q>=1)) return null; const ok=cs.filter(p=>OK_r21bio4(F(p,q.v),u)&&W(p,q.v).length>=3); return ok.length?pk(ok):null; };
+/* drop-angle: a mark's distance from the crossing to the source's distance out from the wall, times tan α, sin α = width/length */
+const F_r21bio4_drop=(p,x)=>qm(x,Q(p.w,p.c)),
+  W_r21bio4_drop=(p,x)=>V_r21bio4(F_r21bio4_drop(p,x),'centimetres',[[qm(x,Q(p.w,p.l)),'the sine, width over length, is used for the tangent'],[qm(x,Q(p.c,p.w)),'the tangent is turned over'],[qm(x,Q(p.l,p.w)),'the sine is read as length over width'],[qm(x,Q(p.c,p.l)),'the cosine is used']]);
+T('21·bio4.drop','21·bio4','centimetres','centimetres','the drop-angle technique',
+  q=>q&&q.v&&qf(q.v)>=5&&qf(q.v)<=300?P_r21bio4(q,[[3,5,4],[6,10,8],[4,5,3],[5,13,12],[12,13,5],[8,17,15],[15,17,8]].map(([w,l,c])=>({w,l,c})),F_r21bio4_drop,W_r21bio4_drop,'centimetres'):null,
+  p=>'that is how far a paint drop’s mark lies from the spot where the marks’ long axes cross; the mark is '+p.w+' mm wide and '+p.l+' mm long, so the sine of its landing angle is '+p.w+'/'+p.l+', and the brush stands out from that spot by the distance times the tangent of the landing angle: find how far out, in centimetres',
+  F_r21bio4_drop,W_r21bio4_drop);
+/* dot-field: the viewing distance D to the patch's distance from the page, sD/(a + s) in front or sD/(a − s) behind */
+const F_r21bio4_dot=(p,x)=>qm(x,Q(p.s,p.a+p.c*p.s)),
+  W_r21bio4_dot=(p,x)=>V_r21bio4(F_r21bio4_dot(p,x),'centimetres',[[qm(x,Q(p.s,p.a-p.c*p.s)),p.c>0?'the copies are taken as not crossing, so the patch is put behind':'the copies are taken as crossing, so the patch is put in front'],[qm(x,Q(p.s,p.a)),'the slide is left out of the bottom'],[qm(x,Q(p.a,p.a+p.c*p.s)),'the distance of the crossing from the eyes is given, not from the page'],[qm(x,Q(p.a+p.c*p.s,p.s)),'the fraction is turned over']]);
+T('21·bio4.dot','21·bio4','centimetres','centimetres','the dot-field technique',
+  q=>q&&q.v&&qf(q.v)>=20&&qf(q.v)<=300?P_r21bio4(q,[[66,6,1],[64,8,1],[65,13,1],[60,12,1],[66,6,-1],[65,5,-1],[64,8,-1],[60,10,-1]].map(([a,s,c])=>({a,s,c})),F_r21bio4_dot,W_r21bio4_dot,'centimetres'):null,
+  p=>'that is the distance from the eyes to a dot-field pair, the eyes '+p.a+' mm apart; a patch is slid '+p.s+' mm in one copy, '+(p.c>0?'so the copies cross and the patch floats in front of the page by sD/(a + s)':'so the copies do not cross and the patch sinks behind the page by sD/(a − s)')+': find how far it stands from the page, in centimetres',
+  F_r21bio4_dot,W_r21bio4_dot);
+/* seen-size: the distance of the surface an afterimage is seen on to its seen size, the angle times the distance */
+const F_r21bio4_seen=(p,x)=>qm(x,p.t),
+  W_r21bio4_seen=(p,x)=>V_r21bio4(F_r21bio4_seen(p,x),'centimetres',[[qd(x,p.t),'the distance is divided by the angle'],[qd(p.t,x),'the angle is divided by the distance'],[qm(x,qm(p.t,Q(2))),'the angle is taken as the half-angle and doubled'],[qm(x,qd(p.t,Q(2))),'the angle is halved, as if measured from the middle']]);
+T('21·bio4.seen','21·bio4','centimetres','centimetres','the seen-size technique',
+  q=>q&&q.v&&qf(q.v)>=20&&qf(q.v)<=2000?P_r21bio4(q,[Q(1,50),Q(1,100),Q(1,20),Q(1,25),Q(3,100),Q(1,40)].map(t=>({t})),F_r21bio4_seen,W_r21bio4_seen,'centimetres'):null,
+  p=>'that is the distance of a surface on which an afterimage is seen, the tired patch of the eye filling an angle of '+qs(p.t)+' radian; a thing filling an angle θ at distance D is about θD across: find the afterimage’s seen size in centimetres',
+  F_r21bio4_seen,W_r21bio4_seen);
+/* same-gap: a time gap between the ears to the difference of the two paths, the speed of sound times the gap, 343 m/s */
+const F_r21bio4_path=(p,x)=>qm(x,Q(343,1000)),
+  W_r21bio4_path=(p,x)=>V_r21bio4(F_r21bio4_path(p,x),'millimetres',[[qm(x,Q(343,100)),'the microseconds are taken as hundred-thousandths of a second'],[qd(x,Q(343,1000)),'the gap is divided by the speed'],[qm(x,Q(343,2000)),'the gap is halved, as if each ear took half'],[qm(x,Q(343,500)),'both paths are counted, so the gap is doubled'],[qm(x,Q(343)),'the gap is read as milliseconds']]);
+T('21·bio4.path','21·bio4','microseconds','millimetres','the same-gap technique',
+  q=>q&&q.v&&qf(q.v)>=20&&qf(q.v)<=20000?P_r21bio4(q,[{}],F_r21bio4_path,W_r21bio4_path,'millimetres'):null,
+  ()=>'that is the gap between a click’s arrival at one of two ears or microphones and at the other; sound covers 343 metres each second, which is 343 thousandths of a millimetre each microsecond, and the difference of the two paths is the speed times the gap: find that path difference in millimetres',
+  F_r21bio4_path,W_r21bio4_path);
+/* height-in-view: an eye's height above flat ground to the distance of a post seen δ below the horizon, h over tan δ */
+const F_r21bio4_view=(p,x)=>qd(x,p.t),
+  W_r21bio4_view=(p,x)=>V_r21bio4(F_r21bio4_view(p,x),'metres',[[qm(x,p.t),'the height is multiplied by the tangent'],[qd(p.t,x),'the tangent is divided by the height'],[qd(x,qm(p.t,Q(2))),'the tangent is doubled'],[qd(qm(x,Q(2)),p.t),'the eye’s height is counted twice, up and back down']]);
+T('21·bio4.view','21·bio4','metres','metres','the height-in-view technique',
+  q=>q&&q.v&&qf(q.v)>=1/2&&qf(q.v)<=20?P_r21bio4(q,[Q(2,25),Q(1,20),Q(1,10),Q(1,50),Q(1,100),Q(1,40),Q(1,25)].map(t=>({t})),F_r21bio4_view,W_r21bio4_view,'metres'):null,
+  p=>'that is the height of an eye above a flat field, and the foot of a fence post is seen below the level line to the horizon by an angle whose tangent is '+qs(p.t)+': find the post’s distance in metres',
+  F_r21bio4_view,W_r21bio4_view);
+/* -- r21bio5.js -- */
+const F_r21bio5=a=>a.p/a.q;
+const V_r21bio5=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||!nice(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* scale-bar: millimetres on a print to micrometres of real size, by a bar B mm long labelled L µm */
+T('21·bio5.bar','21·bio5','millimetres','micrometres','the scale-bar technique',
+  q=>{ const c=pk([[12,10],[20,10],[10,5],[24,20],[15,50],[25,100]].filter(([B,L])=>{ const v=qm(q.v,Q(L,B)); return nice(v)&&F_r21bio5(q.v)<=300; })); return c?{B:c[0],L:c[1]}:null; },
+  p=>'that is the size of a thing on a printed microscope picture whose scale bar is '+p.B+' mm long and labelled '+p.L+' µm; the real size is the picture size over the bar’s length, times the length the bar stands for: find the real size in micrometres',
+  (p,x)=>qm(x,Q(p.L,p.B)),
+  (p,x)=>V_r21bio5(qm(x,Q(p.L,p.B)),[[qm(x,Q(p.B,p.L)),'the bar is read upside down, its length over what it stands for'],[qm(x,Q(1000)),'the picture size is turned to micrometres and taken as the real size'],[qm(x,Q(p.L)),'the bar is taken to be 1 mm long'],[qm(x,Q(p.B*p.L)),'the picture size is multiplied by both the bar and its label']]));
+/* finest-detail: a wavelength to the finest spacing a lens shows, λ/(2 n sin α) */
+T('21·bio5.finest','21·bio5','nanometres','nanometres','the finest-detail technique',
+  q=>{ const v=F_r21bio5(q.v); if(v<350||v>750) return null; const c=pk([['a dry lens, air between slide and lens, its cone’s half angle having sine 4/5',Q(1),Q(4,5)],['a dry lens, air between slide and lens, its cone’s half angle having sine 3/5',Q(1),Q(3,5)],['a water lens, water of bend number 4/3 in the gap, its cone’s half angle having sine 3/4',Q(4,3),Q(3,4)],['an oil lens, oil of bend number 3/2 in the gap, its cone’s half angle having sine 4/5',Q(3,2),Q(4,5)]].filter(c=>nice(qd(q.v,qm(Q(2),qm(c[1],c[2])))))); return c?{d:c[0],n:c[1],s:c[2]}:null; },
+  p=>'that is the wavelength of the light under '+p.d+'; its light-gathering number is n sin α, and with the light slanted in at one edge of the cone the finest spacing it can show is the wavelength over twice that number: find the finest spacing in nanometres',
+  (p,x)=>qd(x,qm(Q(2),qm(p.n,p.s))),
+  (p,x)=>V_r21bio5(qd(x,qm(Q(2),qm(p.n,p.s))),[[qd(x,qm(p.n,p.s)),'the light slanted in at one edge is forgotten, so the number is not doubled'],[qd(x,qm(Q(2),p.s)),'the bend number of what fills the gap is left out'],[qd(x,qm(Q(2),p.n)),'the sine is left out'],[qm(x,qm(Q(2),qm(p.n,p.s))),'the wavelength is multiplied by twice the number']]));
+/* crossed-filter: micrometres of slice to nanometres of path difference, thickness × difference of bend numbers */
+T('21·bio5.retard','21·bio5','micrometres','nanometres','the crossed-filter technique',
+  q=>{ const v=F_r21bio5(q.v); if(v<5||v>100) return null; const c=pk([['0.009',Q(9)],['0.035',Q(35)],['0.17',Q(170)]].filter(c=>nice(qm(q.v,c[1])))); return c?{s:c[0],k:c[1]}:null; },
+  p=>'that is the thickness of a slice of rock, and a grain in it has two bend numbers differing by '+p.s+'; between crossed shake filters its path difference is the thickness times that difference: find the path difference in nanometres',
+  (p,x)=>qm(x,p.k),
+  (p,x)=>V_r21bio5(qm(x,p.k),[[qm(x,qd(p.k,Q(10))),'a micrometre is taken as a hundred nanometres'],[qm(x,qm(p.k,Q(10))),'a micrometre is taken as ten thousand nanometres'],[qm(x,Q(1000)),'the thickness alone is taken as the path difference']]));
+/* line-pair: metres of an animal's smaller size to the farthest range for a count of line pairs, size ÷ (2 × dot angle × count) */
+T('21·bio5.range','21·bio5','metres','metres','the line-pair technique',
+  q=>{ const v=F_r21bio5(q.v); if(v<0.1||v>5) return null; const c=pk([[2,Q(1),'find that something is there'],[2,Q(4),'say what kind of animal it is'],[2,Q(32,5),'say exactly which animal it is'],[5,Q(1),'find that something is there'],[5,Q(4),'say what kind of animal it is']].filter(c=>{ const r=qd(q.v,qm(Q(2*c[0],10000),c[1])); return nice(r)&&F_r21bio5(r)<=20000; })); return c?{a:c[0],c:c[1],t:c[2]}:null; },
+  p=>'that is the smaller size of an animal watched by a camera whose dots each cover 0.000'+p.a+' rad, a line pair being two dots side by side; about '+qs(p.c)+' line pair'+(qe(p.c,Q(1))?'':'s')+' across it let a viewer '+p.t+', and the animal fills its size over the range in radians: find the farthest range for that, in metres',
+  (p,x)=>qd(x,qm(Q(2*p.a,10000),p.c)),
+  (p,x)=>V_r21bio5(qd(x,qm(Q(2*p.a,10000),p.c)),[[qd(x,qm(Q(p.a,10000),p.c)),'one dot is taken as a line pair'],[qd(x,Q(2*p.a,10000)),'the count of line pairs is left out'],[qm(x,qd(p.c,Q(2*p.a,10000))),'the range is multiplied by the count, not divided'],[qd(x,qm(Q(4*p.a,10000),p.c)),'a line pair is taken as four dots']]));
+/* -- r21chem4.js -- */
+SING['unit cells']='unit cell';
+const V_r21chem4=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||!nice(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* face-angle: degrees of inside angle to degrees of face angle, a half turn less the inside angle */
+T('21·chem4.face','21·chem4','degrees of angle','degrees of angle','the face-angle technique',
+  (q,c)=>{ const v=q.v.p/q.v.q; return v>=45&&v<180&&v!==90&&q.v.q<=4?{}:null; },
+  ()=>'that is the inside angle at which two neighbouring faces of a crystal meet; its face angle is the angle between lines square to the two faces, pointing out, a half turn less the inside angle: find the face angle in degrees',
+  (p,x)=>qa(Q(180),qn(x)),
+  (p,x)=>V_r21chem4(qa(Q(180),qn(x)),[[x,'the inside angle is read as the face angle'],[qa(Q(360),qn(x)),'a whole turn is used, not a half turn'],[qd(qa(Q(180),qn(x)),Q(2)),'the face angle is halved, as if each face took half']]),{par:1});
+/* cell-tag: unit cells to atoms, corner atoms 1/8, edge 1/4, face 1/2, inside whole */
+T('21·chem4.cell','21·chem4','unit cells','atoms','the cell-tag technique',
+  (q,c)=>{ if(q.v.q!==1||q.v.p>2000) return null; const m=pk([['copper, tag cF4, with an atom on each of the 8 corners and each of the 6 face centres',4,14,7],['iron, tag cI2, with an atom on each of the 8 corners and one at the centre',2,9,5],['rock salt, tag cF8, with sodium on the 8 corners and 6 face centres and chlorine on the 12 edges and at the centre',8,27,20]]); return {d:m[0],k:m[1],w:m[2],h:m[3]}; },
+  p=>'those cells are of '+p.d+'; an atom on a corner is shared by eight cells, one on an edge by four, one on a face by two, and one inside belongs to its cell alone: find how many atoms they hold',
+  (p,x)=>qm(x,Q(p.k)),
+  (p,x)=>V_r21chem4(qm(x,Q(p.k)),[[qm(x,Q(p.w)),'every atom drawn in the cell is counted whole'],[qm(x,Q(p.h)),'only the corner atoms are shared; edge and face atoms are counted whole'],[qm(x,Q(p.k*2)),'shared atoms are counted as half, whatever their place']]));
+/* -- r21chem5.js -- */
+const V_r21chem5=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||!nice(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const RINGS_r21chem5=[[3,'cyclopropane',115],[4,'cyclobutane',110],[5,'cyclopentane',27],[7,'cycloheptane',26],[8,'cyclooctane',40],[9,'cyclononane',50],[10,'cyclodecane',50]];
+/* ring-price: kJ/mol of heat a CH₂ on burning to the ring price, n × (heat − 658.6) */
+T('21·chem5.ring','21·chem5','kilojoules a mole','kilojoules a mole','the ring-price technique',
+  (q,c)=>{ const v=q.v.p/q.v.q; if(v<=658.6||v>720) return null; const m=q.sub?RINGS_r21chem5.find(r=>r[1]===q.sub):pk(RINGS_r21chem5); if(!m) return null; const r=qm(qa(q.v,Q(-6586,10)),Q(m[0])); return nice(r)?{n:m[0],sub:m[1]}:null; },
+  p=>'that is the heat for each CH₂ when '+p.sub+', a ring of '+p.n+' CH₂ units, burns; an open chain gives 658.6 kJ/mol for each CH₂, and the ring price is the extra heat for each CH₂ times the units in the ring: find the ring price in kilojoules a mole',
+  (p,x)=>qm(qa(x,Q(-6586,10)),Q(p.n)),
+  (p,x)=>V_r21chem5(qm(qa(x,Q(-6586,10)),Q(p.n)),[[qa(x,Q(-6586,10)),'the extra heat is not multiplied by the units in the ring'],[qd(qa(x,Q(-6586,10)),Q(p.n)),'the extra heat is divided by the units, not multiplied'],[qm(qa(x,Q(-6586,10)),Q(p.n-1)),'one unit too few is counted, as if a ring had an end'],[qm(x,Q(p.n)),'the open chain’s heat is not taken off']]),{par:1});
+/* ring-price: moles of a ring to kilojoules of extra heat on burning, moles × ring price */
+T('21·chem5.strain','21·chem5','moles','kilojoules of heat','the ring-price technique',
+  q=>{ const m=q.sub?RINGS_r21chem5.find(r=>r[1]===q.sub):pk(RINGS_r21chem5); if(!m||q.v.p/q.v.q>200) return null; return nice(qm(q.v,Q(m[2])))?{n:m[0],sub:m[1],k:m[2],dealt:!q.sub}:null; },
+  p=>'those moles are of '+p.sub+', a ring of '+p.n+' CH₂ units whose ring price, read from burning heats, is about '+p.k+' kJ/mol: find how much more heat they give on burning than the same CH₂ units in an open chain, in kilojoules',
+  (p,x)=>qm(x,Q(p.k)),
+  (p,x)=>V_r21chem5(qm(x,Q(p.k)),[[qm(x,Q(p.k*p.n)),'the ring price is taken as for each CH₂ and multiplied by the units again'],[qm(x,Q(p.k,p.n)),'the ring price is shared among the units, as if it were for the whole amount'],[Q(p.k),'the moles are left out']]));
+/* clash-ledger: kJ/mol charged to a shape, plus the clash prices one more change of shape adds */
+T('21·chem5.clash','21·chem5','kilojoules a mole','kilojoules a mole','the clash-ledger technique',
+  (q,c)=>{ if(q.v.p/q.v.q>400) return null; const m=pk([['one methyl group is moved onto the ring’s axis, where it meets two hydrogens side by side at 3.8 kJ/mol a pair',Q(38,5),Q(19,5),Q(15)],['two methyl groups three carbons apart are moved onto the axis together; each meets one hydrogen side by side at 3.8 kJ/mol, and the two point straight at each other at 15 kJ/mol',Q(113,5),Q(151,5),Q(38,5)]]); return nice(qa(q.v,m[1]))?{d:m[0],k:m[1],a:m[2],b:m[3]}:null; },
+  p=>'that is the energy charged to one shape of a molecule above its best shape; a further change of shape is made: '+p.d+': find the new total, in kilojoules a mole',
+  (p,x)=>qa(x,p.k),
+  (p,x)=>V_r21chem5(qa(x,p.k),[[qa(x,p.a),qe(p.a,Q(19,5))?'a methyl on the axis is charged for one pair, not two':'each methyl is charged 7.6, as if it met two hydrogens'],[qa(x,p.b),qe(p.b,Q(15))?'the head-on price is charged in place of the side-by-side pairs':'the head-on clash is forgotten'],[p.k,'the energy already charged is left out']]),{par:1});
+/* -- r21chem6.js -- */
+const V_r21chem6=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||!nice(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* cone: degrees of an outer atom’s angle off the axis to degrees of cone, 2(β + arcsin(r/d)), with r/d = 1/2 */
+T('21·chem6.cone','21·chem6','degrees of angle','degrees of angle','the cone technique',
+  (q,c)=>{ const v=q.v.p/q.v.q; return v>0&&v<=60&&q.v.q<=2?{}:null; },
+  ()=>'that is the angle off the axis, seen from the metal, of the centre of the outermost atom of a held molecule; the atom’s radius is half its distance from the metal, and the half-cone is that angle plus the angle whose sine is radius over distance: find the full cone in degrees',
+  (p,x)=>qm(Q(2),qa(x,Q(30))),
+  (p,x)=>V_r21chem6(qm(Q(2),qa(x,Q(30))),[[qa(x,Q(30)),'the half-cone is given, not doubled'],[qm(Q(2),x),'the atom’s own width is left out'],[qa(qm(Q(2),x),Q(30)),'the atom’s width is counted on one side only'],[qa(x,Q(60)),'the centre’s angle is not doubled']]),{par:1});
+/* metal-buffer: mmol/L of holder to mmol/L of calcium to add, holder × target/(target + K) */
+T('21·chem6.buffer','21·chem6','millimoles a litre','millimoles a litre','the metal-buffer technique',
+  q=>{ const c=pk([[Q(1,10),Q(3,20),'0.10','0.15'],[Q(1,10),Q(1,10),'0.10','0.10'],[Q(1,5),Q(1,10),'0.20','0.10'],[Q(1,20),Q(3,20),'0.05','0.15'],[Q(3,10),Q(1,10),'0.30','0.10']].filter(c=>nice(qm(q.v,qd(c[0],qa(c[0],c[1]))))&&q.v.p/q.v.q<=200)); return c?{t:c[0],K:c[1],ts:c[2],Ks:c[3]}:null; },
+  p=>'that is the strength of a holder that wraps calcium; free calcium is the let-go constant, here '+p.Ks+' µmol/L, times bound over free holder, and the target is '+p.ts+' µmol/L free: find how much calcium to add, in millimoles a litre, so that the right share of the holder is bound',
+  (p,x)=>qm(x,qd(p.t,qa(p.t,p.K))),
+  (p,x)=>V_r21chem6(qm(x,qd(p.t,qa(p.t,p.K))),[[qm(x,qd(p.t,p.K)),'the ratio of bound to free is taken as the bound share of all the holder'],[qm(x,qd(p.K,qa(p.t,p.K))),'bound and free are swapped'],[x,'the whole holder is loaded'],[qm(x,Q(1,2)),'the holder is loaded half and half, whatever the target']]));
+/* -- r21chem7.js -- */
+const F_r21chem7=a=>a.p/a.q;
+const V_r21chem7=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||!nice(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* curved-surface: micrometres of radius to kilopascals of push, 2γ/r for a drop and 4γ/r for a bubble */
+T('21·chem7.push','21·chem7','micrometres','kilopascals','the curved-surface technique',
+  (q,c)=>{ const v=F_r21chem7(q.v); if(v<0.5||v>200) return null; const m=pk([['a drop of water, price 0.072 N/m, with one skin',144,2],['a soap bubble, its film’s price 0.025 N/m, with two skins',100,4]].filter(m=>nice(qd(Q(m[1]),q.v)))); return m?{d:m[0],k:m[1],s:m[2]}:null; },
+  p=>'that is the radius of '+p.d+'; the push inside exceeds the outside by '+(p.s===2?'twice':'four times')+' the price over the radius: find that extra push in kilopascals',
+  (p,x)=>qd(Q(p.k),x),
+  (p,x)=>V_r21chem7(qd(Q(p.k),x),[[qd(Q(p.k/2),x),p.s===2?'the 2 is left out':'one skin is counted, not two'],[qd(Q(p.k*2),x),p.s===2?'the drop is given two skins, as a bubble has':'each skin is given four'],[qm(Q(p.k),x),'the push is taken to grow with the radius']]));
+/* climb: millimetres of rise to the rise in a tube k times as fine with a new edge angle, h ∝ cos θ/r */
+T('21·chem7.climb','21·chem7','millimetres','millimetres','the climb technique',
+  q=>{ const v=F_r21chem7(q.v); if(v>400) return null; const m=pk([[2,Q(1),'the same water'],[3,Q(1),'the same water'],[2,Q(4,5),'the same water in a coated tube, where its edge angle has cosine 4/5 in place of 1'],[4,Q(3,5),'the same water in a coated tube, where its edge angle has cosine 3/5 in place of 1']].filter(m=>nice(qm(q.v,qm(Q(m[0]),m[1]))))); return m?{k:m[0],c:m[1],d:m[2]}:null; },
+  p=>'that is how high water fully wetting a fine glass tube climbs in it; the rise is 2γ cos θ over ρ g r, so it goes as the cosine of the edge angle over the radius; a tube '+p.k+' times as fine holds '+p.d+': find its rise in millimetres',
+  (p,x)=>qm(x,qm(Q(p.k),p.c)),
+  (p,x)=>V_r21chem7(qm(x,qm(Q(p.k),p.c)),[[qd(qm(x,p.c),Q(p.k)),'a finer tube is taken to lift less'],[qm(x,qm(Q(p.k*p.k),p.c)),'the rise is taken to go as one over the tube’s area'],[qm(x,Q(p.k)),'the change of edge angle is forgotten'],[qd(qm(x,Q(p.k)),p.c),'the rise is divided by the cosine, not multiplied']]));
+/* plate: millimetres of a thin plate's width to newtons of pull, γ × outline, the outline twice the width */
+T('21·chem7.plate','21·chem7','millimetres','newtons','the plate technique',
+  q=>{ const v=F_r21chem7(q.v); if(v<5||v>100) return null; const m=pk([['water, price 0.072 N/m',Q(72,1000)],['ethanol, price 0.022 N/m',Q(22,1000)]].filter(m=>nice(qm(q.v,qd(m[1],Q(500)))))); return m?{d:m[0],g:m[1]}:null; },
+  p=>'that is the width of a roughened platinum plate so thin that its outline is twice its width; it just touches '+p.d+', which wets it fully, and the pull is the price times the outline times cos 0: find the pull in newtons',
+  (p,x)=>qm(x,qd(p.g,Q(500))),
+  (p,x)=>V_r21chem7(qm(x,qd(p.g,Q(500))),[[qm(x,qd(p.g,Q(1000))),'only one face of the plate is counted'],[qm(x,qd(p.g,Q(250))),'the outline is counted twice over'],[qm(x,qm(p.g,Q(2))),'the millimetres are not turned to metres']]));
+/* puddle: millimetres of √(γ/ρg) to millimetres of puddle, h = 2 sin(θ/2) × that length */
+T('21·chem7.puddle','21·chem7','millimetres','millimetres','the puddle technique',
+  (q,c)=>{ if(q.sub!=='capillary length') return null; const v=F_r21chem7(q.v); if(v<1||v>5) return null; const m=pk([[Q(17,25),Q(2,5)],[Q(7,25),Q(3,5)],[Q(-7,25),Q(4,5)]].filter(m=>nice(qm(q.v,qm(Q(2),m[1]))))); return m?{c:m[0],s:m[1]}:null; },
+  p=>'that is the length √(γ/ρg) for a liquid, set by its price and its weight; a wide puddle of it on a solid where its edge angle has cosine '+qs(p.c)+' stops spreading where half ρ g h² equals γ(1 − cos θ), so by the half-arc line its thickness is 2 sin(θ/2) times that length: find the thickness in millimetres',
+  (p,x)=>qm(x,qm(Q(2),p.s)),
+  (p,x)=>V_r21chem7(qm(x,qm(Q(2),p.s)),[[qm(x,p.s),'the 2 is left out'],[qm(x,qm(Q(2),qm(p.s,p.s))),'the sine is squared, the root not taken'],[qm(x,Q(2)),'the edge angle is taken as a half turn'],[qm(x,qa(Q(1),qn(p.c))),'1 − cos θ is used in place of 2 sin(θ/2)']]));
+/* foam: litres of gas bubbled to square metres of skin made, 6/d of skin to each unit of volume */
+T('21·chem7.skin','21·chem7','litres','square metres','the foam technique',
+  q=>{ const v=F_r21chem7(q.v); if(v>2000) return null; const d=pk([Q(1),Q(2),Q(3),Q(1,2)].filter(d=>nice(qd(qm(q.v,Q(6)),d)))); return d?{d}:null; },
+  p=>'that is the air bubbled up through a soapy column as balls '+qs(p.d)+' mm across; a ball of diameter d has 6/d of skin for each unit of its volume: find the skin made, in square metres',
+  (p,x)=>qd(qm(x,Q(6)),p.d),
+  (p,x)=>V_r21chem7(qd(qm(x,Q(6)),p.d),[[qd(qm(x,Q(12)),p.d),'the radius is put where the diameter goes'],[qd(qm(x,Q(3)),p.d),'the skin is taken as 3/d, as for a ball’s radius'],[qm(qm(x,Q(6)),p.d),'the diameter is multiplied, not divided'],[qd(qm(x,Q(60)),p.d),'a litre is taken as a hundredth of a cubic metre']]));
+/* -- r21chem8.js -- */
+const F_r21chem8=a=>a.p/a.q;
+const V_r21chem8=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||!nice(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* wander: nanometres of diameter to the diameter of a bead that wanders k times as fast, d ∝ 1/D */
+T('21·chem8.bead','21·chem8','nanometres','nanometres','the wander technique',
+  q=>{ const v=F_r21chem8(q.v); if(v<5||v>5000) return null; const k=pk([2,4,5,10].filter(k=>nice(qd(q.v,Q(k))))); return k?{k}:null; },
+  p=>'that is the diameter of a bead found from how fast it wanders; another bead in the same liquid at the same temperature has a wander constant '+p.k+' times as big, and the diameter is kT over 3π times the liquid’s thickness times that constant: find its diameter in nanometres',
+  (p,x)=>qd(x,Q(p.k)),
+  (p,x)=>V_r21chem8(qd(x,Q(p.k)),[[qm(x,Q(p.k)),'a faster bead is taken to be bigger'],[qd(x,Q(p.k*p.k)),'the diameter is taken to fall as the square'],[x,'the wander constant is taken not to depend on size']]));
+/* peak-width: nanometres of crystal to the size of one whose peak is k times as broad at the same angle, τ ∝ 1/β */
+T('21·chem8.peak','21·chem8','nanometres','nanometres','the peak-width technique',
+  q=>{ const v=F_r21chem8(q.v); if(v<2||v>100) return null; const k=pk([Q(2),Q(3),Q(4),Q(1,2)].filter(k=>nice(qd(q.v,k)))); return k?{k}:null; },
+  p=>'that is the size of tiny crystals read from the width of an X-ray peak; another powder gives the same peak '+(qe(p.k,Q(1,2))?'half as broad':qs(p.k)+' times as broad')+', its instrument width already taken away, and the size is Kλ over the width in radians times cos θ: find the other crystals’ size in nanometres',
+  (p,x)=>qd(x,p.k),
+  (p,x)=>V_r21chem8(qd(x,p.k),[[qm(x,p.k),'a broader peak is taken to mean bigger crystals'],[qd(x,qm(p.k,p.k)),'the size is taken to fall as the square of the width'],[x,'the width is taken not to matter, only the angle']]));
+/* blend: kelvin of the softer part to the blend's softening point, 1/T = w/T₁ + (1 − w)/T₂ */
+T('21·chem8.blend','21·chem8','kelvin','kelvin','the blend technique',
+  (q,c)=>{ const v=F_r21chem8(q.v); if(v<200||v>700) return null; const ch=[]; [450,480,600,720].forEach(T2=>{ if(T2<=v) return; [Q(1,2),Q(1,3),Q(2,3),Q(1,4),Q(3,4)].forEach(w=>{ const r=qi(qa(qd(w,q.v),qd(qa(Q(1),qn(w)),Q(T2)))); if(r&&nice(r)&&r.q===1) ch.push({T2,w}); }); }); return ch.length?pk(ch):null; },
+  p=>'that is the softening point of a plastic; it is fully mixed with a second plastic that softens at '+p.T2+' K, '+qs(p.w)+' of the blend by weight being the first, and one over the blend’s softening point is the sum of each share over its own: find the blend’s softening point in kelvin',
+  (p,x)=>qi(qa(qd(p.w,x),qd(qa(Q(1),qn(p.w)),Q(p.T2)))),
+  (p,x)=>V_r21chem8(qi(qa(qd(p.w,x),qd(qa(Q(1),qn(p.w)),Q(p.T2)))),[[qa(qm(p.w,x),qm(qa(Q(1),qn(p.w)),Q(p.T2))),'the plain average by weight is taken'],[qi(qa(qd(qa(Q(1),qn(p.w)),x),qd(p.w,Q(p.T2)))),'the shares are swapped'],[qi(qa(qi(x),qi(Q(p.T2)))),'the reciprocals are added without their shares']]),{par:1});
+/* -- r21chem9.js -- */
+const PR_r21chem9=[['giga',9],['mega',6],['kilo',3],['milli',-3],['micro',-6],['nano',-9],['',0]], BS_r21chem9={grams:[-6,3],metres:[-9,3],newtons:[-6,9],joules:[-9,9],litres:[-3,0],volts:[-9,9],amps:[-9,9],ohms:[-3,9],seconds:[-9,0],pascals:[-3,9],watts:[-3,9]};
+const OK_r21chem9=(v,u)=>{ if(!v||!(v.p>0)||!(v.q>=1)||!Number.isInteger(v.p)||!Number.isInteger(v.q)) return false; const w0=String(u||'').split(' ')[0], T=BigInt(10);
+  for(const [w,e] of PR_r21chem9){ if(!w0.startsWith(w)) continue; const b=w0.slice(w.length); if(!BS_r21chem9[b]) continue; const [lo,hi]=BS_r21chem9[b];
+    for(const E of [-9,-6,-3,0,3,6,9]){ if(E<lo||E>hi) continue; const k=e-E+1; let n=BigInt(v.p), d=BigInt(v.q); if(k>=0) n*=T**BigInt(k); else d*=T**BigInt(-k); if(n%d!==BigInt(0)) continue; const t=n/d; if(t>=BigInt(10)&&t<BigInt(10000)) return true; } return false; }
+  return v.q<=12&&v.p<=60000; };
+const V_r21chem9=(r,u,c)=>{ const o=[]; for(const [v,why] of c){ if(!OK_r21chem9(v,u)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const rt_r21chem9=a=>{ if(!a||!(a.p>0)) return null; const r=n=>{ const m=Math.round(Math.sqrt(n)); return m*m===n?m:null; }; const p=r(a.p), q=r(a.q); return p&&q?Q(p,q):null; };
+/* layer: minutes of sputtering to nanometres of film, the rate in proportion to the ion current (20 nm a minute at 0.5 A) */
+T('21·chem9.layer','21·chem9','minutes','nanometres','the layer technique',
+  q=>{ const c=pk([[Q(1),'1'],[Q(3,2),'1.5'],[Q(2),'2'],[Q(5,2),'2.5'],[Q(3),'3']].filter(([I])=>qf(q.v)<=120&&OK_r21chem9(qm(q.v,qm(I,Q(40))),'nanometres'))); return c?{I:c[0],Is:c[1]}:null; },
+  p=>'that is how long a copper film is laid by knocking atoms off a plate with argon ions, at an ion current of '+p.Is+' A; the rate is in proportion to the current, and at 0.5 A it is 20 nm a minute: find the thickness laid in nanometres',
+  (p,x)=>qm(x,qm(p.I,Q(40))),
+  (p,x)=>V_r21chem9(qm(x,qm(p.I,Q(40))),'nanometres',[[qm(x,Q(20)),'the rate at 0.5 A is used whatever the current'],[qm(x,qm(p.I,Q(20))),'20 nm a minute is taken as the rate for each amp'],[qm(x,qd(Q(10),p.I)),'the current scales the rate the wrong way up'],[qd(x,qm(p.I,Q(40))),'the time is divided by the rate']]));
+/* spin: turns a minute to micrometres of coat, t = t0 √(ω0/ω) */
+T('21·chem9.spin','21·chem9','turns a minute','micrometres','the spin technique',
+  (q,c)=>{ if(qf(q.v)<200||qf(q.v)>40000) return null; const C=pk([[2000,Q(1),'1.0'],[1000,Q(2),'2.0'],[3000,Q(3,2),'1.5']].filter(([w0,t0])=>{ const r=rt_r21chem9(qd(Q(w0),q.v)); return r&&!qe(r,Q(1))&&OK_r21chem9(qm(t0,r),'micrometres'); }));
+    return C?{w0:C[0],t0:C[1],ts:C[2],r:rt_r21chem9(qd(Q(C[0]),q.v))}:null; },
+  p=>'that is the speed a wafer is spun at to coat it with a light-sensitive liquid that leaves a coat '+p.ts+' μm thick at '+p.w0.toLocaleString('en-US')+' turns a minute; the coat goes as one over the square root of the spin speed: find the coat’s thickness in micrometres',
+  (p,x)=>qm(p.t0,p.r),
+  (p,x)=>V_r21chem9(qm(p.t0,p.r),'micrometres',[[qm(p.t0,qm(p.r,p.r)),'the coat is taken to go as one over the speed, in plain proportion'],[qd(p.t0,p.r),'the square root is turned upside down, so faster spinning thickens the coat'],[qm(p.t0,qm(qm(p.r,p.r),qm(p.r,p.r))),'the speed ratio is squared, not rooted']]));
+/* print-limit: nanometres of wavelength to nanometres of finest line, k λ / (n sin θ) */
+T('21·chem9.line','21·chem9','nanometres','nanometres','the print-limit technique',
+  (q,c)=>{ if(qf(q.v)<100||qf(q.v)>700) return null; const C=[]; [[Q(3,10),'0.3'],[Q(1,4),'a quarter, the least one exposure allows'],[Q(2,5),'0.4']].forEach(k=>[[Q(3,4),'0.75'],[Q(6,5),'1.2'],[Q(5,4),'1.25'],[Q(1),'1']].forEach(n=>{ if(OK_r21chem9(qd(qm(k[0],q.v),n[0]),'nanometres')) C.push([k,n]); }));
+    const c0=pk(C); return c0?{k:c0[0][0],ks:c0[0][1],n:c0[1][0],ns:c0[1][1]}:null; },
+  p=>'that is the wavelength of the light that prints a pattern through a lens whose reach, n sin θ, is '+p.ns+', with a printing factor of '+p.ks+'; the finest line is the factor times the wavelength over the reach: find the finest line in nanometres',
+  (p,x)=>qd(qm(p.k,x),p.n),
+  (p,x)=>V_r21chem9(qd(qm(p.k,x),p.n),'nanometres',[[qm(qm(p.k,x),p.n),'the wavelength is multiplied by the reach, not divided'],[qd(x,p.n),'the printing factor is left out'],[qd(qm(p.k,x),qm(p.n,p.n)),'the reach is squared, as in the depth-of-focus rule'],[qm(p.k,x),'the reach is left out']]));
+/* etch: micrometres of trench depth to micrometres of mask, depth ÷ selectivity and half again */
+T('21·chem9.mask','21·chem9','micrometres','micrometres','the etch technique',
+  (q,c)=>{ if(qf(q.v)<1||qf(q.v)>200) return null; const C=pk([[2,'0.05',40],[2,'0.1',20],[3,'0.05',60],[1,'0.02',50]].filter(([a,b,S])=>OK_r21chem9(qm(q.v,Q(3,2*S)),'micrometres'))); return C?{a:C[0],b:C[1],S:C[2]}:null; },
+  p=>'that is the depth of a trench to be cut by a plasma that eats the film at '+p.a+' μm a minute and the coat mask at '+p.b+' μm a minute; the selectivity is the film’s rate over the mask’s, and the mask must be the depth over the selectivity, and half again to spare: find the mask’s thickness in micrometres',
+  (p,x)=>qm(x,Q(3,2*p.S)),
+  (p,x)=>V_r21chem9(qm(x,Q(3,2*p.S)),'micrometres',[[x,'the mask is taken to be as thick as the etch is deep'],[qd(x,Q(p.S)),'the half again to spare is left off'],[qm(x,Q(1,p.S/2)),'the margin is taken as twice, not half again'],[qm(x,Q(3*p.S,2)),'the depth is multiplied by the selectivity']]));
+/* etch: micrometres of trench depth to micrometres of undercut, the sideways rate times the time */
+T('21·chem9.under','21·chem9','micrometres','micrometres','the etch technique',
+  (q,c)=>{ if(qf(q.v)<1||qf(q.v)>200) return null; const C=pk([[2,'0.1',Q(1,20)],[2,'0.2',Q(1,10)],[2,'0.5',Q(1,4)],[3,'0.3',Q(1,10)],[4,'0.2',Q(1,20)]].filter(([a,b,k])=>OK_r21chem9(qm(q.v,k),'micrometres'))); return C?{a:C[0],b:C[1],k:C[2]}:null; },
+  p=>'that is the depth of a trench a plasma cuts at '+p.a+' μm a minute downward while it eats sideways under the mask’s edge at '+p.b+' μm a minute; the undercut is the sideways rate times the time the etch takes: find the undercut in micrometres',
+  (p,x)=>qm(x,p.k),
+  (p,x)=>V_r21chem9(qm(x,p.k),'micrometres',[[x,'the undercut is taken as wide as the trench is deep, as for a liquid that eats every way alike'],[qd(x,p.k),'the two rates are put the wrong way up'],[qm(x,qd(p.k,Q(2))),'the undercut is halved, as if shared between the two walls']]));
+/* polish: nanometres to remove to minutes, the rate 10 P v nm a minute (200 at 20 kPa and 1 m/s) */
+T('21·chem9.polish','21·chem9','nanometres','minutes','the polish technique',
+  q=>{ if(qf(q.v)<20||qf(q.v)>6000) return null; const C=[]; [10,30,40].forEach(P=>[[Q(1,2),'0.5'],[Q(3,2),'1.5'],[Q(2),'2']].forEach(v=>{ if(OK_r21chem9(qd(q.v,qm(Q(10*P),v[0])),'minutes')&&qf(qd(q.v,qm(Q(10*P),v[0])))<=60) C.push([P,v]); })); const c0=pk(C); return c0?{P:c0[0],v:c0[1][0],vs:c0[1][1]}:null; },
+  p=>'that is the film to polish off a wafer pressed on its pad at '+p.P+' kPa and moving across it at '+p.vs+' m/s; the removal rate is in proportion to pressure times speed, and at 20 kPa and 1 m/s it is 200 nm a minute: find the time in minutes',
+  (p,x)=>qd(x,qm(Q(10*p.P),p.v)),
+  (p,x)=>V_r21chem9(qd(x,qm(Q(10*p.P),p.v)),'minutes',[[qd(x,Q(200)),'the rate at 20 kPa and 1 m/s is used unchanged'],[qd(x,Q(10*p.P)),'the speed is left out of the rate'],[qd(x,qm(Q(200),p.v)),'the pressure is left out of the rate'],[qm(x,qd(qm(Q(10*p.P),p.v),Q(1000))),'the thickness is multiplied by the rate']]));
+/* bow: micrometres of rise to metres of bend radius, R = r²/(2δ) (r in mm and δ in μm give metres) */
+T('21·chem9.bow','21·chem9','micrometres','metres','the bow technique',
+  (q,c)=>{ if(qf(q.v)<1||qf(q.v)>200) return null; const C=pk([[50,100],[75,150],[100,200]].filter(([r])=>OK_r21chem9(qd(Q(r*r),qm(Q(2),q.v)),'metres'))); return C?{r:C[0],w:C[1]}:null; },
+  p=>'that is how far the middle of a bowed wafer '+p.w+' mm across rises above its edge; a circle through the edge and the middle gives a right triangle, and since the rise is small the bend’s radius is the wafer’s radius squared over twice the rise: find the bend’s radius in metres',
+  (p,x)=>qd(Q(p.r*p.r),qm(Q(2),x)),
+  (p,x)=>V_r21chem9(qd(Q(p.r*p.r),qm(Q(2),x)),'metres',[[qd(Q(p.r*p.r),x),'the 2 is left out'],[qd(Q(500*p.r),x),'the wafer’s radius is not squared'],[qd(Q(p.r*p.r),qm(Q(2000),x)),'the rise is taken in millimetres'],[qd(Q(p.w*p.w),qm(Q(2),x)),'the wafer’s width is used for its radius']]));
+/* bow: metres of bend radius to megapascals of film stress, σ = M h_s²/(6 R h_f), M = 180 GPa, h_s = 0.5 mm */
+T('21·chem9.stress','21·chem9','metres','megapascals','the bow technique',
+  (q,c)=>{ if(qf(q.v)<5||qf(q.v)>2000) return null; const h=pk([50,100,150,250,500].filter(h=>OK_r21chem9(qd(Q(7500000),qm(q.v,Q(h))),'megapascals'))); return h?{h}:null; },
+  p=>'that is the radius a wafer 0.5 mm thick, of stiffness 180 GPa, is bent to by a film '+p.h+' nm thick on its face; the film’s stress is the stiffness times the wafer’s thickness squared, over six times the radius times the film’s thickness: find the stress in megapascals',
+  (p,x)=>qd(Q(7500000),qm(x,Q(p.h))),
+  (p,x)=>{ const r=qd(Q(7500000),qm(x,Q(p.h))); return V_r21chem9(r,'megapascals',[[qm(r,Q(6)),'the 6 is left out'],[qd(r,Q(36)),'the 6 goes on top, not below'],[qd(r,Q(1000)),'the radius is taken in millimetres'],[qm(r,Q(2000)),'the wafer’s thickness is not squared']]); });
+/* bond-test: newtons on the hook to newtons pulling each leg, T = F/(2 sin θ) */
+T('21·chem9.pull','21·chem9','newtons','newtons','the bond-test technique',
+  (q,c)=>{ if(qf(q.v)>100000) return null; const C=pk([[Q(3,5),'at the angle whose sine is 3/5 above level'],[Q(4,5),'at the angle whose sine is 4/5 above level'],[Q(1),'straight up']].filter(([s])=>OK_r21chem9(qd(q.v,qm(Q(2),s)),'newtons'))); return C?{s:C[0],a:C[1]}:null; },
+  p=>'that is the upward force of a hook lifting the middle of a wire’s loop until it breaks, both legs of the loop rising '+p.a+'; the force is twice the pull in a leg times the sine of its angle: find the pull in the wire in newtons',
+  (p,x)=>qd(x,qm(Q(2),p.s)),
+  (p,x)=>V_r21chem9(qd(x,qm(Q(2),p.s)),'newtons',[[x,'the hook’s force is taken as the pull on the wire'],[qd(x,Q(2)),'the sine is left out'],[qd(qm(x,p.s),Q(2)),'the force is multiplied by the sine, not divided'],[qd(x,p.s),'the two legs are forgotten']]));
+/* -- r21chme.js -- */
+const PR_r21chme=[['giga',9],['mega',6],['kilo',3],['milli',-3],['micro',-6],['nano',-9],['',0]], BS_r21chme={grams:[-6,3],metres:[-9,3],newtons:[-6,9],joules:[-9,9],litres:[-3,0],volts:[-9,9],amps:[-9,9],ohms:[-3,9],seconds:[-9,0],pascals:[-3,9],watts:[-3,9]};
+const OK_r21chme=(v,u)=>{ if(!v||!(v.p>0)||!(v.q>=1)||!Number.isInteger(v.p)||!Number.isInteger(v.q)) return false; const w0=String(u||'').split(' ')[0], T=BigInt(10);
+  for(const [w,e] of PR_r21chme){ if(!w0.startsWith(w)) continue; const b=w0.slice(w.length); if(!BS_r21chme[b]) continue; const [lo,hi]=BS_r21chme[b];
+    for(const E of [-9,-6,-3,0,3,6,9]){ if(E<lo||E>hi) continue; const k=e-E+1; let n=BigInt(v.p), d=BigInt(v.q); if(k>=0) n*=T**BigInt(k); else d*=T**BigInt(-k); if(n%d!==BigInt(0)) continue; const t=n/d; if(t>=BigInt(10)&&t<BigInt(10000)) return true; } return false; }
+  return v.q<=12&&v.p<=60000; };
+const V_r21chme=(r,u,c)=>{ const o=[]; for(const [v,why] of c){ if(!OK_r21chme(v,u)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const sub_r21chme=(a,b)=>qa(a,qn(b));
+/* hopper: newtons pressing a cell on a coupon of the wall to the newtons of shear at which it slides, shear = load × tan φw */
+T('21·chme.wall','21·chme','newtons','newtons','the hopper technique',
+  (q,c)=>{ if(qf(q.v)>100000) return null; const C=pk([[Q(1,4),'1/4'],[Q(2,5),'0.4'],[Q(1,2),'0.5'],[Q(3,4),'0.75'],[Q(3,5),'0.6']].filter(([m])=>OK_r21chme(qm(q.v,m),'newtons'))); return C?{m:C[0],ms:C[1]}:null; },
+  p=>'that is the load pressing a cell of powder on a coupon of a hopper’s wall sheet; the wall friction factor, the tangent of the wall friction angle, is '+p.ms+', and the cell slides when the shear reaches the load times that tangent: find the shear in newtons',
+  (p,x)=>qm(x,p.m),
+  (p,x)=>V_r21chme(qm(x,p.m),'newtons',[[qd(x,p.m),'the load is divided by the tangent'],[x,'the shear is taken as the load'],[qm(x,sub_r21chme(Q(1),p.m)),'one less the factor is used'],[qm(x,qm(p.m,p.m)),'the tangent is squared']]));
+/* arch: kilopascals of standing strength to metres of least outlet, B = factor × strength ÷ weight a cubic metre */
+T('21·chme.arch','21·chme','kilopascals','metres','the arch technique',
+  q=>{ if(qf(q.v)<0.2||qf(q.v)>30) return null; const C=[]; [[Q(21,10),'a round outlet under a cone 6° from upright, where the factor is 2 + 6 ÷ 60'],[Q(11,5),'a round outlet under a cone 12° from upright, where the factor is 2 + 12 ÷ 60'],[Q(5,2),'a round outlet under a cone 30° from upright, where the factor is 2 + 30 ÷ 60'],[Q(12,5),'a round outlet under a cone 24° from upright, where the factor is 2 + 24 ÷ 60'],[Q(1),'a long slot, where the factor is 1']].forEach(H=>[5000,6000,7000,8000,10000].forEach(g=>{ const B=qd(qm(qm(H[0],q.v),Q(1000)),Q(g)); if(OK_r21chme(B,'metres')&&qf(B)<=10) C.push([H,g]); }));
+    const c0=pk(C); return c0?{H:c0[0][0],Hs:c0[0][1],g:c0[1]}:null; },
+  p=>'that is the standing strength of a cohesive powder near a hopper’s outlet; the powder weighs '+p.g.toLocaleString('en-US')+' newtons a cubic metre, its bulk density times g, and the outlet is '+p.Hs+'; the least outlet is the factor times the strength over the weight a cubic metre: find the least outlet in metres',
+  (p,x)=>qd(qm(qm(p.H,x),Q(1000)),Q(p.g)),
+  (p,x)=>{ const r=qd(qm(qm(p.H,x),Q(1000)),Q(p.g)); return V_r21chme(r,'metres',[[qd(qm(x,Q(1000)),Q(p.g)),'the factor is left out'],[qd(r,Q(1000)),'the kilopascals are not turned into pascals'],[qd(qm(x,Q(1000)),qm(Q(p.g),p.H)),'the factor divides instead of multiplying'],[qe(p.H,Q(1))?qm(r,Q(2)):qd(r,p.H),qe(p.H,Q(1))?'the round outlet’s factor of 2 is used for a slot':'the slot’s factor of 1 is used for a round outlet']]); });
+/* slice: metres of silo width to metres of depth scale, L = D ÷ (4 μ K) */
+T('21·chme.depth','21·chme','metres','metres','the slice technique',
+  (q,c)=>{ if(qf(q.v)<2||qf(q.v)>40) return null; const C=pk([[Q(2,5),Q(2,5),'0.4','0.4'],[Q(1,2),Q(2,5),'0.5','0.4'],[Q(1,4),Q(1,2),'0.25','0.5'],[Q(3,5),Q(1,2),'0.6','0.5'],[Q(3,10),Q(1,2),'0.3','0.5'],[Q(2,5),Q(1,4),'0.4','0.25']].filter(([m,K])=>OK_r21chme(qd(q.v,qm(Q(4),qm(m,K))),'metres')));
+    return C?{m:C[0],K:C[1],ms:C[2],Ks:C[3]}:null; },
+  p=>'that is the width of a tall round silo of grain whose wall friction factor is '+p.ms+' and whose sideways share, sideways pressure over downward, is '+p.Ks+'; a balance on a thin slice gives the depth L = width ÷ (4 × friction factor × sideways share), over which the gap to the ceiling pressure shrinks by the same factor again and again: find L in metres',
+  (p,x)=>qd(x,qm(Q(4),qm(p.m,p.K))),
+  (p,x)=>V_r21chme(qd(x,qm(Q(4),qm(p.m,p.K))),'metres',[[qd(x,qm(p.m,p.K)),'the 4 is left out'],[qd(x,qm(Q(4),p.m)),'the sideways share is left out'],[qm(x,qm(Q(4),qm(p.m,p.K))),'the width is multiplied, not divided'],[qd(x,qm(Q(2),qm(p.m,p.K))),'the area is taken as πD²/2']]));
+/* slice: metres of depth scale to kilopascals of ceiling pressure, weight a cubic metre × L */
+T('21·chme.ceiling','21·chme','metres','kilopascals','the slice technique',
+  q=>{ if(qf(q.v)<0.5||qf(q.v)>60) return null; const g=pk([6000,7000,7500,8000,9000].filter(g=>OK_r21chme(qm(q.v,Q(g,1000)),'kilopascals'))); return g?{g}:null; },
+  p=>'that is the depth L of a silo’s slice balance, the width over four times the friction factor times the sideways share, for grain that weighs '+p.g.toLocaleString('en-US')+' newtons a cubic metre; however deep the grain, the downward pressure closes on a ceiling of that weight a cubic metre times L: find the ceiling in kilopascals',
+  (p,x)=>qm(x,Q(p.g,1000)),
+  (p,x)=>V_r21chme(qm(x,Q(p.g,1000)),'kilopascals',[[qm(x,Q(p.g)),'the pascals are read as kilopascals'],[qm(x,Q(p.g,4000)),'L is divided by 4 again'],[qm(x,Q(p.g,1000000)),'the pascals are turned into megapascals'],[qm(x,Q(p.g,500)),'L is doubled, as if the ceiling were twice the closing depth']]));
+/* slice: kilopascals of downward pressure to kilopascals on the wall, K times it */
+T('21·chme.side','21·chme','kilopascals','kilopascals','the slice technique',
+  (q,c)=>{ if(qf(q.v)>5000) return null; const C=pk([[Q(2,5),'0.4',Q(2,5),'0.4'],[Q(1,2),'0.5',Q(2,5),'0.4'],[Q(1,3),'1/3',Q(1,2),'0.5'],[Q(3,5),'0.6',Q(1,4),'0.25']].filter(([K])=>OK_r21chme(qm(q.v,K),'kilopascals'))); return C?{K:C[0],Ks:C[1],m:C[2],ms:C[3]}:null; },
+  p=>'that is the downward pressure in a silo at some depth; the sideways share there is '+p.Ks+' and the wall friction factor '+p.ms+', and the sideways pressure on the wall is the sideways share of the downward pressure: find it in kilopascals',
+  (p,x)=>qm(x,p.K),
+  (p,x)=>V_r21chme(qm(x,p.K),'kilopascals',[[x,'the downward pressure is taken as the wall’s, as in a liquid'],[qm(x,qm(p.K,p.m)),'the friction factor is put in too, giving the rub on the wall'],[qd(x,p.K),'the pressure is divided by the share'],[qm(x,p.m),'the friction factor is used for the sideways share']]));
+/* -- r21comp3.js -- */
+const PR_r21comp3=[['giga',9],['mega',6],['kilo',3],['milli',-3],['micro',-6],['nano',-9],['',0]], BS_r21comp3={grams:[-6,3],metres:[-9,3],newtons:[-6,9],joules:[-9,9],litres:[-3,0],volts:[-9,9],amps:[-9,9],ohms:[-3,9],seconds:[-9,0],pascals:[-3,9],watts:[-3,9]};
+const OK_r21comp3=(v,u)=>{ if(!v||!(v.p>0)||!(v.q>=1)||!Number.isInteger(v.p)||!Number.isInteger(v.q)) return false; const w0=String(u||'').split(' ')[0], T=BigInt(10);
+  for(const [w,e] of PR_r21comp3){ if(!w0.startsWith(w)) continue; const b=w0.slice(w.length); if(!BS_r21comp3[b]) continue; const [lo,hi]=BS_r21comp3[b];
+    for(const E of [-9,-6,-3,0,3,6,9]){ if(E<lo||E>hi) continue; const k=e-E+1; let n=BigInt(v.p), d=BigInt(v.q); if(k>=0) n*=T**BigInt(k); else d*=T**BigInt(-k); if(n%d!==BigInt(0)) continue; const t=n/d; if(t>=BigInt(10)&&t<BigInt(10000)) return true; } return false; }
+  return v.q<=12&&v.p<=60000; };
+const V_r21comp3=(r,u,c)=>{ const o=[]; for(const [v,why] of c){ if(!OK_r21comp3(v,u)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* area-wheel: centimetres rolled by the wheel to square centimetres inside the outline, the arm's length times the roll */
+T('21·comp3.wheel','21·comp3','centimetres','square centimetres','the area-wheel technique',
+  q=>{ if(qf(q.v)<0.2||qf(q.v)>40) return null; const L=pk([10,12,15,20,25].filter(L=>OK_r21comp3(qm(q.v,Q(L)),'square centimetres'))); return L?{L}:null; },
+  p=>'that is how far the small wheel of an area-measuring arm '+p.L+' cm long rolled while its pointer went once round an outline, its other end kept in a straight groove; the area inside is the arm’s length times the roll: find it in square centimetres',
+  (p,x)=>qm(x,Q(p.L)),
+  (p,x)=>V_r21comp3(qm(x,Q(p.L)),'square centimetres',[[qm(x,Q(p.L,2)),'the area is halved, as for the thin slice of a turn'],[x,'the arm’s length is left out'],[qm(x,Q(p.L*p.L)),'the arm’s length is squared'],[qd(x,Q(p.L)),'the roll is divided by the arm']]));
+/* map scale: square centimetres on the map to square metres on the ground, 1 cm to s m */
+T('21·comp3.scale','21·comp3','square centimetres','square metres','the area-wheel technique',
+  q=>{ const s=pk([10,20,50,5].filter(s=>OK_r21comp3(qm(q.v,Q(s*s)),'square metres')&&qf(q.v)*s*s<=99999)); return s?{s}:null; },
+  p=>'that is an area measured on a map on which 1 cm stands for '+p.s+' m on the ground, so one square centimetre stands for '+p.s+' m times '+p.s+' m: find the ground area in square metres',
+  (p,x)=>qm(x,Q(p.s*p.s)),
+  (p,x)=>V_r21comp3(qm(x,Q(p.s*p.s)),'square metres',[[qm(x,Q(p.s)),'the scale is not squared'],[qm(x,Q(2*p.s)),'the scale is doubled, not squared'],[qm(x,Q(p.s*p.s,100)),'the scale is taken as 1 cm to '+p.s+' cm'],[qd(x,Q(p.s*p.s)),'the scale is used the wrong way']]));
+/* -- r21cvl.js -- */
+const PR_r21cvl=[['giga',9],['mega',6],['kilo',3],['milli',-3],['micro',-6],['nano',-9],['',0]], BS_r21cvl={grams:[-6,3],metres:[-9,3],newtons:[-6,9],joules:[-9,9],litres:[-3,0],volts:[-9,9],amps:[-9,9],ohms:[-3,9],seconds:[-9,0],pascals:[-3,9],watts:[-3,9]};
+const OK_r21cvl=(v,u)=>{ if(!v||!(v.p>0)||!(v.q>=1)||!Number.isInteger(v.p)||!Number.isInteger(v.q)) return false; const w0=String(u||'').split(' ')[0], T=BigInt(10);
+  for(const [w,e] of PR_r21cvl){ if(!w0.startsWith(w)) continue; const b=w0.slice(w.length); if(!BS_r21cvl[b]) continue; const [lo,hi]=BS_r21cvl[b];
+    for(const E of [-9,-6,-3,0,3,6,9]){ if(E<lo||E>hi) continue; const k=e-E+1; let n=BigInt(v.p), d=BigInt(v.q); if(k>=0) n*=T**BigInt(k); else d*=T**BigInt(-k); if(n%d!==BigInt(0)) continue; const t=n/d; if(t>=BigInt(10)&&t<BigInt(10000)) return true; } return false; }
+  return v.q<=12&&v.p<=60000; };
+const V_r21cvl=(r,u,c)=>{ const o=[]; for(const [v,why] of c){ if(!OK_r21cvl(v,u)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* offset: metres between square offsets to square metres between line and boundary, by the strip sum */
+T('21·cvl.offset','21·cvl','metres','square metres','the offset technique',
+  q=>{ if(qf(q.v)<1||qf(q.v)>50) return null; const C=pk([[[0,8,12,11,6,0]],[[4,9,12,10,6]],[[2,5,7,6,4,2]],[[6,10,14,12,8]]].map(a=>a[0]).filter(o=>{ const t=o.slice(1,-1).reduce((a,b)=>a+b,0)+(o[0]+o[o.length-1])/2; return OK_r21cvl(qm(q.v,Q(2*t,2)),'square metres'); })); if(!C) return null;
+    const inner=C.slice(1,-1).reduce((a,b)=>a+b,0), ends=C[0]+C[C.length-1]; return {o:C,inner,ends,t:Q(2*inner+ends,2)}; },
+  p=>'that is the spacing along a measured line at which square offsets are taped out to a boundary, reading '+p.o.join(', ')+' m; the area between line and boundary is the strip sum, the spacing times the offsets with the two end ones halved: find it in square metres',
+  (p,x)=>qm(x,p.t),
+  (p,x)=>V_r21cvl(qm(x,p.t),'square metres',[[qm(x,Q(p.inner+p.ends)),'the end offsets are counted whole'],[qm(x,Q(p.inner)),'the end offsets are left out'],[qm(x,qd(p.t,Q(2))),'every offset is halved'],[qm(x,Q(2*p.inner+p.ends)),'each strip is taken as the spacing times the sum of its two offsets, not their average'],[qm(x,Q(Math.max(...p.o)*(p.o.length-1))),'the largest offset is taken across the whole line']]));
+/* drawing-board: metres on the ground to centimetres on the sheet, at 1 to S */
+T('21·cvl.board','21·cvl','metres','centimetres','the drawing-board technique',
+  q=>{ if(qf(q.v)>2000) return null; const S=pk([200,250,500,1000].filter(S=>OK_r21cvl(qm(q.v,Q(100,S)),'centimetres')&&qf(q.v)*100/S>=0.5&&qf(q.v)*100/S<=60)); return S?{S}:null; },
+  p=>'that is a distance taped along a sighted ray on the ground, to be drawn on a set drawing board at 1 to '+p.S+': find its length on the sheet in centimetres',
+  (p,x)=>qm(x,Q(100,p.S)),
+  (p,x)=>V_r21cvl(qm(x,Q(100,p.S)),'centimetres',[[qd(x,Q(p.S)),'the length is left in metres and read as centimetres'],[qm(x,Q(1000,p.S)),'millimetres are taken for centimetres'],[qm(x,Q(10,p.S)),'a metre is taken as 10 cm'],[qd(Q(p.S),x),'the scale is turned upside down']]));
+/* height: metres of level distance to metres of height, distance × (tan up + tan down) */
+T('21·cvl.height','21·cvl','metres','metres','the height technique',
+  (q,c)=>{ if(qf(q.v)<2||qf(q.v)>500) return null; const C=[]; [[Q(3,4),Q(3,5)],[Q(4,3),Q(4,5)],[Q(1,2),null]].forEach(u=>[Q(1,12),Q(1,20),Q(1,10),Q(1,6)].forEach(d=>{ if(OK_r21cvl(qm(q.v,qa(u[0],d)),'metres')) C.push([u,d]); }));
+    const c0=pk(C); return c0?{tu:c0[0][0],su:c0[0][1],td:c0[1]}:null; },
+  p=>'that is the level distance to a mast; the sight to its top rises at the angle whose tangent is '+qs(p.tu)+', and the sight to its foot falls at the angle whose tangent is '+qs(p.td)+'; the height above the eye is the level distance times the tangent up, and the foot below adds the distance times the tangent down: find the mast’s height in metres',
+  (p,x)=>qm(x,qa(p.tu,p.td)),
+  (p,x)=>V_r21cvl(qm(x,qa(p.tu,p.td)),'metres',[[qm(x,p.tu),'the part below the eye is forgotten'],[p.su?qm(x,qa(p.su,p.td)):null,'the sine is used with a level distance'],[qm(x,qa(p.tu,qn(p.td))),'the part below the eye is taken away'],[qd(x,qa(p.tu,p.td)),'the distance is divided by the tangents']]));
+/* loop: metres of a leg to metres east or north, d sin θ or d cos θ */
+T('21·cvl.leg','21·cvl','metres','metres','the loop technique',
+  (q,c)=>{ if(qf(q.v)<5||qf(q.v)>2000) return null; const C=pk([[Q(3,5),Q(4,5),'whose sine is 3/5 and cosine 4/5','east'],[Q(3,5),Q(4,5),'whose sine is 3/5 and cosine 4/5','north'],[Q(4,5),Q(3,5),'whose sine is 4/5 and cosine 3/5','east'],[Q(4,5),Q(3,5),'whose sine is 4/5 and cosine 3/5','north']].filter(([s,co,b,d])=>OK_r21cvl(qm(q.v,d==='east'?s:co),'metres')));
+    return C?{s:C[0],c:C[1],b:C[2],d:C[3]}:null; },
+  p=>'that is the length of a leg of a loop survey, run on a bearing '+p.b+', measured from north turning toward east; the leg goes its length times the sine of the bearing east and times the cosine north: find how far it goes '+p.d+', in metres',
+  (p,x)=>qm(x,p.d==='east'?p.s:p.c),
+  (p,x)=>{ const k=p.d==='east'?p.s:p.c, o=p.d==='east'?p.c:p.s; return V_r21cvl(qm(x,k),'metres',[[o?qm(x,o):null,'the sine and cosine are swapped'],[x,'the whole leg is taken'],[qd(x,k),'the leg is divided by the '+(p.d==='east'?'sine':'cosine')],[p.s&&p.c?qm(x,qa(p.s,p.c)):null,'the east and north parts are added']]); });
+/* gap-sharing: metres of a leg to metres of its correction, gap × leg ÷ loop */
+T('21·cvl.share','21·cvl','metres','metres','the gap-sharing technique',
+  q=>{ if(qf(q.v)<10||qf(q.v)>1000) return null; const C=[]; [400,500,600,800,1000].forEach(L=>{ if(qf(q.v)>=L/2) return; [[Q(1,10),'0.1'],[Q(1,5),'0.2'],[Q(3,10),'0.3'],[Q(2,5),'0.4']].forEach(g=>{ if(OK_r21cvl(qm(q.v,qd(g[0],Q(L))),'metres')) C.push([L,g]); }); });
+    const c0=pk(C); return c0?{L:c0[0],g:c0[1][0],gs:c0[1][1],n:pk([4,5])}:null; },
+  p=>'that is the length of one leg of a loop of '+p.n+' legs and '+p.L+' m in all, whose east parts add to '+p.gs+' m instead of nothing; the gap is shared by length, each leg taking the gap times its length over the loop’s: find this leg’s east correction in metres',
+  (p,x)=>qm(x,qd(p.g,Q(p.L))),
+  (p,x)=>V_r21cvl(qm(x,qd(p.g,Q(p.L))),'metres',[[qd(p.g,Q(p.n)),'the gap is shared equally among the legs'],[p.g,'the whole gap is put on this leg'],[qd(qm(p.g,Q(p.L)),x),'the ratio is turned upside down'],[qm(x,qd(p.g,Q(2*p.L))),'the gap is halved first']]));
+/* two-hair: metres of staff between the hairs to metres of level distance or rise, 100 s cos² θ or 50 s sin 2θ */
+T('21·cvl.hair','21·cvl','metres','metres','the two-hair technique',
+  (q,c)=>{ if(qf(q.v)<0.05||qf(q.v)>4) return null; const C=pk([['level distance','on a level sight',Q(100),[[Q(1000),'the stretch is taken in millimetres'],[Q(50),'the constant is halved'],[Q(1),'the constant of 100 is left out']]],
+      ['level distance','on a sight tilted up at the angle whose cosine is 4/5',Q(64),[[Q(100),'the tilt is ignored'],[Q(80),'the cosine is used once, not squared'],[Q(36),'the sine is squared, not the cosine']]],
+      ['rise','on a sight tilted up at the angle whose sine is 3/5 and cosine 4/5',Q(48),[[Q(60),'the rise is taken as 100 s times the sine'],[Q(96),'the half is left off'],[Q(64),'the level distance is given, not the rise']]]].filter(a=>OK_r21cvl(qm(q.v,a[2]),'metres')));
+    return C?{what:C[0],how:C[1],k:C[2],w:C[3]}:null; },
+  p=>'that is the stretch of an upright staff read between the two short hairs of a levelling telescope whose constant is 100, '+p.how+'; '+(p.what==='rise'?'the rise is half the constant times the stretch times the sine of twice the tilt, sin 2θ = 2 sin θ cos θ':p.k.p===100?'the level distance is the constant times the stretch':'the level distance is the constant times the stretch times the square of the cosine of the tilt')+': find the '+p.what+' in metres',
+  (p,x)=>qm(x,p.k),
+  (p,x)=>V_r21cvl(qm(x,p.k),'metres',p.w.map(([k,why])=>[qm(x,k),why])));
+/* three-mark: metres between two known marks to metres of radius of the circle the observer stands on, AB ÷ (2 sin θ) */
+T('21·cvl.mark','21·cvl','metres','metres','the three-mark technique',
+  (q,c)=>{ if(qf(q.v)<10||qf(q.v)>3000) return null; const C=pk([[Q(3,5),Q(4,5),'at an angle whose sine is 3/5'],[Q(4,5),Q(3,5),'at an angle whose sine is 4/5']].filter(([s])=>OK_r21cvl(qd(q.v,qm(Q(2),s)),'metres'))); return C?{s:C[0],c:C[1],a:C[2]}:null; },
+  p=>'that is the distance between two known marks, which an observer at an unknown point sees '+p.a+'; every point that sees them so lies on one circle through them, whose chord between them is twice its radius times the sine of that angle: find the circle’s radius in metres',
+  (p,x)=>qd(x,qm(Q(2),p.s)),
+  (p,x)=>V_r21cvl(qd(x,qm(Q(2),p.s)),'metres',[[qd(x,p.s),'the 2 is left out'],[p.c?qd(x,qm(Q(2),p.c)):null,'the cosine is used for the sine'],[qd(qm(x,p.s),Q(2)),'the chord is multiplied by the sine'],[qd(x,Q(2)),'the chord is taken as a diameter']]));
+/* bend: metres of radius to metres of tangent length, R tan(Δ/2) */
+T('21·cvl.tangent','21·cvl','metres','metres','the bend technique',
+  (q,c)=>{ if(qf(q.v)<20||qf(q.v)>3000) return null; const C=pk([[Q(3,4),Q(1,3)],[Q(4,3),Q(1,2)],[Q(5,12),Q(1,5)],[Q(12,5),Q(2,3)]].filter(([t,h])=>OK_r21cvl(qm(q.v,h),'metres'))); return C?{t:C[0],h:C[1]}:null; },
+  p=>'that is the radius of a circular bend joining two straights that turn by the angle whose tangent is '+qs(p.t)+', so that half the turn has tangent '+qs(p.h)+'; the bend starts and ends the radius times the tangent of half the turn from where the straights meet: find that tangent length in metres',
+  (p,x)=>qm(x,p.h),
+  (p,x)=>V_r21cvl(qm(x,p.h),'metres',[[qm(x,p.t),'the whole turn is used, not half'],[qm(x,qm(Q(2),p.h)),'the two tangent lengths are taken together'],[qd(x,p.h),'the radius is divided by the tangent']]));
+/* bend: metres along the arc to radians turned off the straight, s/(2R) */
+T('21·cvl.deflect','21·cvl','metres','radians','the bend technique',
+  q=>{ if(qf(q.v)<1||qf(q.v)>500) return null; const R=pk([20,25,40,50,60,100,150,200,250,300,500].filter(R=>OK_r21cvl(qd(q.v,Q(2*R)),'radians'))); return R?{R}:null; },
+  p=>'that is the distance along a circular bend of radius '+p.R+' m from its start to a peg; the chord to the peg turns off the straight by half the angle at the centre, which is the arc over the radius: find the turn off the straight in radians',
+  (p,x)=>qd(x,Q(2*p.R)),
+  (p,x)=>V_r21cvl(qd(x,Q(2*p.R)),'radians',[[qd(x,Q(p.R)),'the angle at the centre is used'],[qd(Q(2*p.R),x),'the arc and the radius are swapped'],[qd(x,Q(4*p.R)),'the angle is halved twice'],[qd(x,Q(p.R,2)),'the arc is doubled over the radius']]));
+/* easing: metres from the start of an easing curve to metres off the straight, s³/(6RE) */
+T('21·cvl.easing','21·cvl','metres','metres','the easing technique',
+  (q,c)=>{ if(qf(q.v)<5||qf(q.v)>120) return null; const s3=qm(qm(q.v,q.v),q.v); const C=pk([[300,60],[200,60],[250,48],[100,60],[400,45],[150,40]].filter(([R,E])=>qf(q.v)<=E&&OK_r21cvl(qd(s3,Q(6*R*E)),'metres'))); return C?{R:C[0],E:C[1],s3}:null; },
+  p=>'that is the distance from the start of an easing curve '+p.E+' m long, whose bend grows in step with distance from 0 to that of a circle of radius '+p.R+' m; it leaves the straight by the cube of the distance over six times the radius times the length: find how far it is off the straight, in metres',
+  (p,x)=>qd(p.s3,Q(6*p.R*p.E)),
+  (p,x)=>V_r21cvl(qd(p.s3,Q(6*p.R*p.E)),'metres',[[qd(qm(x,x),Q(2*p.R*p.E)),'the direction, s²/(2RE), is given for the offset'],[qd(p.s3,Q(2*p.R*p.E)),'the 6 is taken as 2'],[qd(p.s3,Q(p.R*p.E)),'the 6 is left out'],[qd(qm(x,x),Q(6*p.R*p.E)),'the distance is squared, not cubed']]));
+/* crest: metres of vertical curve to metres along it to the top, g₁L/(g₁ − g₂) */
+T('21·cvl.crest','21·cvl','metres','metres','the crest technique',
+  (q,c)=>{ if(qf(q.v)<20||qf(q.v)>2000) return null; const C=pk([[4,2],[3,3],[5,3],[2,4],[6,2],[3,1]].filter(([a,b])=>OK_r21cvl(qm(q.v,Q(a,a+b)),'metres'))); return C?{a:C[0],b:C[1]}:null; },
+  p=>'that is the length of a curve joining a road climbing at '+p.a+' in 100 to one falling at '+p.b+' in 100, its slope changing by the same amount every metre; its top is where the slope is zero, at the first grade times the length over the change of grade: find how far along the curve the top is, in metres',
+  (p,x)=>qm(x,Q(p.a,p.a+p.b)),
+  (p,x)=>V_r21cvl(qm(x,Q(p.a,p.a+p.b)),'metres',[[qd(x,Q(2)),'the top is taken at the middle'],[p.a>p.b?qm(x,Q(p.a,p.a-p.b)):null,'the falling grade’s sign is dropped'],[qm(x,Q(p.b,p.a+p.b)),'the grades are swapped'],[qm(x,Q(p.a+p.b,p.a)),'the fraction is turned upside down'],[qm(x,Q(p.a,2*(p.a+p.b))),'the length is halved first'],[x,'the top is taken at the end']]));
+/* -- r21cvl2.js -- */
+const PR_r21cvl2=[['giga',9],['mega',6],['kilo',3],['milli',-3],['micro',-6],['nano',-9],['',0]], BS_r21cvl2={grams:[-6,3],metres:[-9,3],newtons:[-6,9],joules:[-9,9],litres:[-3,0],volts:[-9,9],amps:[-9,9],ohms:[-3,9],seconds:[-9,0],pascals:[-3,9],watts:[-3,9]};
+const OK_r21cvl2=(v,u)=>{ if(!v||!(v.p>0)||!(v.q>=1)||!Number.isInteger(v.p)||!Number.isInteger(v.q)) return false; const w0=String(u||'').split(' ')[0], T=BigInt(10);
+  for(const [w,e] of PR_r21cvl2){ if(!w0.startsWith(w)) continue; const b=w0.slice(w.length); if(!BS_r21cvl2[b]) continue; const [lo,hi]=BS_r21cvl2[b];
+    for(const E of [-9,-6,-3,0,3,6,9]){ if(E<lo||E>hi) continue; const k=e-E+1; let n=BigInt(v.p), d=BigInt(v.q); if(k>=0) n*=T**BigInt(k); else d*=T**BigInt(-k); if(n%d!==BigInt(0)) continue; const t=n/d; if(t>=BigInt(10)&&t<BigInt(10000)) return true; } return false; }
+  return v.q<=12&&v.p<=60000; };
+const V_r21cvl2=(r,u,c)=>{ const o=[]; for(const [v,why] of c){ if(!OK_r21cvl2(v,u)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* hook: kilonewtons of string weight in air to kilonewtons on the hook, times the mud share 1 − ρ_mud/ρ_steel */
+T('21·cvl2.hook','21·cvl2','kilonewtons','kilonewtons','the hook technique',
+  (q,c)=>{ if(qf(q.v)<10||qf(q.v)>10000) return null; const C=pk([['1,570',Q(1,5)],['1,962.5',Q(1,4)],['1,177.5',Q(3,20)]].filter(([m,r])=>OK_r21cvl2(qm(q.v,qa(Q(1),qn(r))),'kilonewtons'))); return C?{m:C[0],r:C[1]}:null; },
+  p=>'that is the weight in air of a steel drill string, steel of 7,850 kg a cubic metre, hanging full of mud of '+p.m+' kg a cubic metre and in it; the mud share is 1 less the mud’s density over the steel’s: find the pull on the hook in kilonewtons, leaving out the blocks',
+  (p,x)=>qm(x,qa(Q(1),qn(p.r))),
+  (p,x)=>V_r21cvl2(qm(x,qa(Q(1),qn(p.r))),'kilonewtons',[[x,'the weight in air is taken, as if the mud lifted nothing'],[qm(x,p.r),'the mud’s lift is given, not what is left'],[qm(x,qa(Q(1),p.r)),'the lift is added to the weight']]));
+/* turning-point: kilonewtons on the bit to metres above the bit, bit weight ÷ collars' weight in mud a metre (share 4/5) */
+T('21·cvl2.turn','21·cvl2','kilonewtons','metres','the turning-point technique',
+  q=>{ if(qf(q.v)<10||qf(q.v)>400) return null; const w=pk([1000,1500,2000].filter(w=>OK_r21cvl2(qd(q.v,Q(4*w,5000)),'metres')&&qf(q.v)/(0.8*w/1000)<=300)); return w?{w}:null; },
+  p=>'that is the weight a drill string sets on its bit through collars weighing '+p.w.toLocaleString('en-US')+' N a metre in air, in mud of 1,570 kg a cubic metre against steel of 7,850, so a share of 4/5 of their weight is left in the mud; the string is neither pulled nor pushed at the bit weight over the collars’ weight in mud a metre: find that height above the bit in metres',
+  (p,x)=>qd(x,Q(4*p.w,5000)),
+  (p,x)=>V_r21cvl2(qd(x,Q(4*p.w,5000)),'metres',[[qd(x,Q(p.w,1000)),'the collars’ weight in air is used'],[qd(x,Q(p.w,5000)),'the mud’s lift is used as the weight'],[qm(x,Q(4*p.w,5000)),'the bit weight is multiplied by the weight a metre']]));
+/* free-length: metres of extra rise to metres of free pipe, E A × rise ÷ extra pull (E A = 6.8 × 10⁸ N) */
+T('21·cvl2.free','21·cvl2','metres','metres','the free-length technique',
+  (q,c)=>{ if(qf(q.v)<0.05||qf(q.v)>3) return null; const F=pk([100,170,200,400].filter(F=>OK_r21cvl2(qm(q.v,Q(680000,F)),'metres')&&qf(q.v)*680000/F<=8000)); return F?{F}:null; },
+  p=>'that is how much more the top of a stuck string of steel pipe rises when '+p.F+' kN more than its hanging weight is pulled on it; only the free pipe above the stuck place stretches, steel’s stiffness is 200 GPa and the pipe wall’s area 3,400 mm², and the free length is the stiffness times the area times the rise over the extra pull: find the free length in metres',
+  (p,x)=>qm(x,Q(680000,p.F)),
+  (p,x)=>{ const r=qm(x,Q(680000,p.F)); return V_r21cvl2(r,'metres',[[qd(r,Q(10)),'the area is read as 340 mm²'],[qd(r,Q(2)),'the stretch is taken to be shared with the stuck pipe below'],[qm(r,Q(2)),'the extra pull is halved, as if shared by two ends'],[qd(Q(p.F,680),x),'the sum is turned upside down']]); });
+/* balance: megapascals at the surface to metres of pipe before it hangs, P A ÷ (weight − lift a metre) */
+T('21·cvl2.balance','21·cvl2','megapascals','metres','the balance technique',
+  q=>{ if(qf(q.v)<1||qf(q.v)>60) return null; const C=pk([[2500,50,25],[3000,70,30],[2000,80,30],[4000,65,40]].filter(([A,w,l])=>OK_r21cvl2(qd(qm(q.v,Q(A)),Q(w-l)),'metres'))); return C?{A:C[0],w:C[1],l:C[2]}:null; },
+  p=>'that is the pressure at the top of a live well into which closed, empty pipe is pushed through a seal; the pipe’s outside cross-section is '+p.A.toLocaleString('en-US')+' mm², it weighs '+p.w+' N a metre in air and the well’s fluid lifts it '+p.l+' N a metre; it is pushed out until its weight in the fluid a metre times its length equals the pressure times the area: find that length in metres',
+  (p,x)=>qd(qm(x,Q(p.A)),Q(p.w-p.l)),
+  (p,x)=>V_r21cvl2(qd(qm(x,Q(p.A)),Q(p.w-p.l)),'metres',[[qd(qm(x,Q(p.A)),Q(p.w)),'the fluid’s lift is left out'],[qd(qm(x,Q(p.A)),Q(p.w+p.l)),'the lift is added to the weight'],[qd(qm(x,Q(p.A)),Q(p.l)),'the weight is left out, only the lift used']]));
+/* wall: megapascals of steel strength to megapascals of burst rating, 2σt/D */
+T('21·cvl2.burst','21·cvl2','megapascals','megapascals','the wall technique',
+  (q,c)=>{ if(qf(q.v)<100||qf(q.v)>1500) return null; const C=pk([[10,250],[12,240],[11,220],[8,200],[15,250]].filter(([t,D])=>OK_r21cvl2(qm(q.v,Q(2*t,D)),'megapascals'))); return C?{t:C[0],D:C[1]}:null; },
+  p=>'that is the stress at which the steel of a lining pipe '+p.D+' mm across with walls '+p.t+' mm thick yields; cut along its middle, pressure inside pushes the halves apart over the width and two walls hold them, so the burst rating is twice the stress times the wall over the width: find it in megapascals',
+  (p,x)=>qm(x,Q(2*p.t,p.D)),
+  (p,x)=>V_r21cvl2(qm(x,Q(2*p.t,p.D)),'megapascals',[[qm(x,Q(p.t,p.D)),'only one wall is counted'],[qm(x,Q(4*p.t,p.D)),'the radius is used for the width'],[qm(x,Q(p.D,2*p.t)),'the width and the wall are swapped']]));
+/* cement: metres of ring height to cubic metres of cement, ring area × height × 6/5 */
+T('21·cvl2.ring','21·cvl2','metres','cubic metres','the cement technique',
+  q=>{ if(qf(q.v)<10||qf(q.v)>3000) return null; const C=pk([[Q(3,100),'0.03'],[Q(1,40),'0.025'],[Q(1,25),'0.04'],[Q(1,20),'0.05']].filter(([A])=>OK_r21cvl2(qm(q.v,qm(A,Q(6,5))),'cubic metres'))); return C?{A:C[0],As:C[1]}:null; },
+  p=>'that is the height of the ring between a lining pipe and its hole to be filled with cement; the ring is '+p.As+' square metres across, and a fifth is added for a hole wider than the bit: find the cement in cubic metres',
+  (p,x)=>qm(x,qm(p.A,Q(6,5))),
+  (p,x)=>V_r21cvl2(qm(x,qm(p.A,Q(6,5))),'cubic metres',[[qm(x,p.A),'the fifth for a widened hole is left out'],[qm(x,qm(p.A,Q(7,5))),'the fifth is added twice'],[qm(x,qm(p.A,Q(4,5))),'a fifth is taken off, not added']]));
+/* cement: cubic metres of mix to bags, over the yield a bag */
+T('21·cvl2.bags','21·cvl2','cubic metres','bags','the cement technique',
+  q=>{ if(qf(q.v)<0.2||qf(q.v)>200) return null; const C=pk([[Q(1,25),'0.04'],[Q(1,20),'0.05'],[Q(1,40),'0.025']].filter(([y])=>{ const b=qd(q.v,y); return b.q===1&&b.p<=9999; })); return C?{y:C[0],ys:C[1]}:null; },
+  p=>'that is the cement mix a lining needs, and one bag of cement makes '+p.ys+' cubic metres of mix, its yield: find how many bags it takes',
+  (p,x)=>qd(x,p.y),
+  (p,x)=>V_r21cvl2(qd(x,p.y),'bags',[[qm(x,p.y),'the volume is multiplied by the yield'],[qm(qd(x,p.y),Q(6,5)),'the fifth for a widened hole is added again'],[qm(qd(x,p.y),Q(5,6)),'the fifth for a widened hole is taken off again']]));
+/* -- r21cvl3.js -- */
+const OK_r21cvl3=(v,u)=>{ if(!v||!(v.p>0)||!(v.q>=1)||!Number.isInteger(v.p)||!nice(v)) return false; const B={grams:[-6,3],metres:[-9,3],newtons:[-6,9],joules:[-9,9],litres:[-3,0],volts:[-9,9],amps:[-9,9],ohms:[-3,9],seconds:[-9,0],pascals:[-3,9],watts:[-3,9]};
+  const w0=String(u||'').split(' ')[0], T=BigInt(10);
+  for(const [w,e] of [['giga',9],['mega',6],['kilo',3],['milli',-3],['micro',-6],['nano',-9],['',0]]){ if(!w0.startsWith(w)) continue; const b=w0.slice(w.length); if(!B[b]) continue; const [lo,hi]=B[b];
+    for(const E of [-9,-6,-3,0,3,6,9]){ if(E<lo||E>hi) continue; const k=e-E+1; let n=BigInt(v.p), d=BigInt(v.q); if(k>=0) n*=T**BigInt(k); else d*=T**BigInt(-k); if(n%d!==BigInt(0)) continue; const t=n/d; if(t>=BigInt(10)&&t<BigInt(10000)) return true; } return false; }
+  return true; };
+const V_r21cvl3=(r,u,c)=>{ const o=[]; for(const [v,why] of c){ if(!OK_r21cvl3(v,u)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const sub_r21cvl3=(a,b)=>qa(a,qn(b)), gt_r21cvl3=(a,b)=>a.p*b.q>b.p*a.q;
+/* balance: the drill-pipe column plus the shut-in pipe pressure is the rock's pressure at the bottom */
+T('21·cvl3.rock','21·cvl3','megapascals','megapascals','the balance technique',
+  (q,c)=>{ const s=pk([2,3,4,5,6].filter(s=>gt_r21cvl3(q.v,Q(s+1))&&qf(q.v)<=200&&OK_r21cvl3(qa(q.v,Q(s)),'megapascals'))); return s?{s}:null; },
+  p=>'that is the push of the mud column in the drill pipe at the bottom of a shut well, straight down; with the pumps stopped the drill-pipe gauge settles at '+p.s+' MPa, and the rock’s pressure at the bottom is the column plus that gauge: find the rock’s pressure in megapascals',
+  (p,x)=>qa(x,Q(p.s)),
+  (p,x)=>V_r21cvl3(qa(x,Q(p.s)),'megapascals',[[sub_r21cvl3(x,Q(p.s)),'the gauge is taken off the column, not added'],[x,'the gauge is left out, as if the column alone met the rock'],[qa(x,Q(2*p.s)),'the gauge is counted twice, once for the pipe and once for the ring'],[Q(p.s),'the gauge alone is taken as the rock’s pressure']]),{par:1});
+/* limit: what the rock below the lining bore, less today's mud column to that depth, is the surface limit */
+T('21·cvl3.limit','21·cvl3','megapascals','megapascals','the limit technique',
+  (q,c)=>{ const k=pk([5,8,10,12,15,18,20].filter(k=>gt_r21cvl3(q.v,Q(k+1))&&qf(q.v)<=60&&OK_r21cvl3(sub_r21cvl3(q.v,Q(k)),'megapascals'))); return k?{k}:null; },
+  p=>'that is the pressure the rock just below the last lining bore when it began to take mud in the test; today’s mud column down to that depth pushes '+p.k+' MPa, and the shut well may show at the top only what the rock bears less that column: find the surface limit in megapascals',
+  (p,x)=>sub_r21cvl3(x,Q(p.k)),
+  (p,x)=>V_r21cvl3(sub_r21cvl3(x,Q(p.k)),'megapascals',[[qa(x,Q(p.k)),'the column is added, not taken off'],[x,'the column is left out, as if the top bore all of it'],[Q(p.k),'the column itself is read as the limit']]),{par:1});
+/* bottle: a bottle of volume V filled with gas at P₀ gives V P₀ (1/P_least − 1/P_full) of fluid */
+T('21·cvl3.bottle','21·cvl3','litres','litres','the bottle technique',
+  q=>{ const c=pk([[70,210,84],[60,240,120],[80,240,120],[100,300,150],[50,200,100],[90,270,135]].filter(([a,b,m])=>qf(q.v)<=400&&OK_r21cvl3(qm(q.v,Q(a*(b-m),b*m)),'litres'))); return c?{a:c[0],b:c[1],m:c[2],k:Q(c[0]*(c[1]-c[2]),c[1]*c[2])}:null; },
+  p=>'that is the volume of a bottle for a well’s valves, first filled with gas alone at '+p.a+' bar, then pumped with fluid until the gas is squeezed to '+p.b+' bar; the valves need at least '+p.m+' bar, and by the gas law the bottle gives its volume × '+p.a+' × (1/'+p.m+' − 1/'+p.b+'): find the usable fluid in litres',
+  (p,x)=>qm(x,p.k),
+  (p,x)=>V_r21cvl3(qm(x,p.k),'litres',[[x,'the bottle is taken to give its whole volume'],[qm(x,Q(p.a,p.b)),'the gas’s volume at full charge is given, not the fluid'],[qm(x,Q(p.a,p.m)),'the gas’s volume at the least pressure is given'],[qm(x,Q(p.b-p.a,p.b)),'all the fluid pumped in is counted, though the gas keeps some of it back']]));
+/* acid: the splitting pressure is the pore pressure plus the sideways share of the weight above less the pore pressure */
+T('21·cvl3.split','21·cvl3','megapascals','megapascals','the acid technique',
+  (q,c)=>{ const o=[]; [20,25,30].forEach(a=>[Q(2,5),Q(1,2),Q(1,3)].forEach(k=>{ if(gt_r21cvl3(q.v,Q(a+5))&&qf(q.v)<=120&&OK_r21cvl3(qa(Q(a),qm(k,sub_r21cvl3(q.v,Q(a)))),'megapascals')) o.push([a,k]); })); const z=pk(o); return z?{a:z[0],k:z[1]}:null; },
+  p=>'that is the pressure of the rock’s weight above at the depth of a well’s limestone; the water in its pores is at '+p.a+' MPa, and the rock passes sideways a share '+qs(p.k)+' of the weight above less the pore pressure: find the pressure that would split the rock, in megapascals',
+  (p,x)=>qa(Q(p.a),qm(p.k,sub_r21cvl3(x,Q(p.a)))),
+  (p,x)=>V_r21cvl3(qa(Q(p.a),qm(p.k,sub_r21cvl3(x,Q(p.a)))),'megapascals',[[qm(p.k,x),'the pore pressure is left out'],[qa(Q(p.a),qm(p.k,x)),'the pore pressure is not taken from the weight above'],[x,'the weight above is taken as the splitting pressure'],[qm(p.k,sub_r21cvl3(x,Q(p.a))),'the pore pressure is not added back']]));
+/* acid: two moles of hydrochloric acid take one of limestone, 100 grams a mole */
+T('21·cvl3.dissolve','21·cvl3','moles','grams','the acid technique',
+  q=>qf(q.v)<=1000&&OK_r21cvl3(qm(q.v,Q(50)),'grams')?{}:null,
+  ()=>'those are moles of hydrochloric acid soaking into limestone round a well; CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂, so two moles of acid take one of rock, and a mole of limestone is 100 grams: find the grams of limestone the acid dissolves',
+  (p,x)=>qm(x,Q(50)),
+  (p,x)=>V_r21cvl3(qm(x,Q(50)),'grams',[[qm(x,Q(100)),'the two to one of the reaction is forgotten'],[qm(x,Q(200)),'the two to one is turned over'],[qm(x,Q(73,2)),'the acid’s own 36.5 grams a mole is used']]));
+/* plug: the drop needed is the plug curve's temperature less the line's coldest, with a margin */
+T('21·cvl3.plug','21·cvl3','degrees','degrees','the plug technique',
+  (q,c)=>{ const k=pk([2,4,6].filter(k=>gt_r21cvl3(q.v,Q(k))&&qf(q.v)<=40&&nice(qa(sub_r21cvl3(q.v,Q(k)),Q(3))))); return k?{k}:null; },
+  p=>'that is the highest temperature at which the ice-like solid can form in a gas line at its pressure, read from the line’s plug curve; the line’s coldest water is at '+p.k+' °C, and the curve must be lowered past that with 3 degrees to spare: find the drop needed, in degrees',
+  (p,x)=>qa(sub_r21cvl3(x,Q(p.k)),Q(3)),
+  (p,x)=>V_r21cvl3(qa(sub_r21cvl3(x,Q(p.k)),Q(3)),'degrees',[[sub_r21cvl3(x,Q(p.k)),'the margin is left out'],[qa(x,Q(3)),'the line’s coldest point is ignored'],[sub_r21cvl3(x,Q(p.k+3)),'the margin is taken off, not added'],[qa(x,Q(p.k+3)),'the coldest temperature is added, not taken off']]));
+/* lifting: the lifting speed goes as the fourth root of the surface pull over the root of the gas's density */
+T('21·cvl3.lift','21·cvl3','metres a second','metres a second','the lifting technique',
+  (q,c)=>{ const C=pk([['the gas in it is 4 times as dense',Q(1,2),[[Q(1,4),'the speed is taken to fall as the gas’s density itself'],[Q(2),'a denser gas is taken to need faster gas'],[Q(1),'the gas’s density is taken to cancel out']]],
+      ['the gas in it is a quarter as dense',Q(2),[[Q(4),'the speed is taken to grow as one over the density itself'],[Q(1,2),'a lighter gas is taken to need slower gas'],[Q(1),'the gas’s density is taken to cancel out']]],
+      ['foam cuts the water’s surface pull to one sixteenth',Q(1,2),[[Q(1,16),'the speed is taken to go as the surface pull itself'],[Q(1,4),'the square root is taken where the fourth root belongs'],[Q(2),'a weaker pull is taken to need faster gas']]],
+      ['foam cuts the water’s surface pull to one eighty-first',Q(1,3),[[Q(1,9),'the square root is taken where the fourth root belongs'],[Q(1,81),'the speed is taken to go as the surface pull itself'],[Q(3),'a weaker pull is taken to need faster gas']]]]
+      .filter(C=>qf(q.v)<=40&&OK_r21cvl3(qm(q.v,C[1]),'metres a second'))); return C?{s:C[0],k:C[1],w:C[2]}:null; },
+  p=>'that is the least gas speed that carries the largest surviving water drop up a well; the lifting speed goes as the fourth root of g, the surface pull and the density difference, over the square root of the gas’s density, and now '+p.s+', all else the same: find the new lifting speed in metres a second',
+  (p,x)=>qm(x,p.k),
+  (p,x)=>V_r21cvl3(qm(x,p.k),'metres a second',p.w.map(([k,why])=>[qm(x,k),why])));
+/* -- r21cvl4.js -- */
+const OK_r21cvl4=(v,u)=>{ if(!v||!(v.p>0)||!(v.q>=1)||!Number.isInteger(v.p)||!nice(v)) return false; const B={grams:[-6,3],metres:[-9,3],newtons:[-6,9],joules:[-9,9],litres:[-3,0],volts:[-9,9],amps:[-9,9],ohms:[-3,9],seconds:[-9,0],pascals:[-3,9],watts:[-3,9]};
+  const w0=String(u||'').split(' ')[0], T=BigInt(10);
+  for(const [w,e] of [['giga',9],['mega',6],['kilo',3],['milli',-3],['micro',-6],['nano',-9],['centi',-2],['',0]]){ if(!w0.startsWith(w)) continue; const b=w0.slice(w.length); if(!B[b]) continue; const [lo,hi]=B[b];
+    for(const E of [-9,-6,-3,0,3,6,9]){ if(E<lo||E>hi) continue; const k=e-E+1; let n=BigInt(v.p), d=BigInt(v.q); if(k>=0) n*=T**BigInt(k); else d*=T**BigInt(-k); if(n%d!==BigInt(0)) continue; const t=n/d; if(t>=BigInt(10)&&t<BigInt(10000)) return true; } return false; }
+  return true; };
+const V_r21cvl4=(r,u,c)=>{ const o=[]; for(const [v,why] of c){ if(!OK_r21cvl4(v,u)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const ce_r21cvl4=v=>Math.ceil(v.p/v.q), fl_r21cvl4=v=>Math.floor(v.p/v.q);
+/* scale-up: centimetres on paper to metres on the ground, k times larger */
+T('21·cvl4.scale','21·cvl4','centimetres','metres','the scale-up technique',
+  q=>{ const k=pk([50,100,200,500].filter(k=>{ const v=qm(q.v,Q(k,100)); return qf(q.v)<=200&&qf(v)<=2000&&OK_r21cvl4(v,'metres'); })); return k?{k}:null; },
+  p=>'that is a length on a drawing to be laid out '+p.k+' times larger on the ground with stakes and cord, every length growing '+p.k+' times and every angle kept: find the length on the ground in metres',
+  (p,x)=>qm(x,Q(p.k,100)),
+  (p,x)=>V_r21cvl4(qm(x,Q(p.k,100)),'metres',[[qm(x,Q(p.k)),'the centimetres are not turned into metres'],[qm(x,Q(p.k*p.k,100)),'the length is grown by the square of the scale, as an area is'],[qd(x,Q(p.k)),'the length is divided by the scale']]));
+/* scale-up: square centimetres on paper to square metres on the ground, k² times */
+T('21·cvl4.area','21·cvl4','square centimetres','square metres','the scale-up technique',
+  q=>{ const k=pk([50,200,300,500].filter(k=>{ const v=qm(q.v,Q(k*k,10000)); return qf(q.v)<=2000&&qf(v)<=50000&&nice(v); })); return k?{k}:null; },
+  p=>'that is the area of a figure on a drawing to be laid out '+p.k+' times larger on a field; every length grows '+p.k+' times, so every area grows '+p.k+'² times: find the area to be chalked, in square metres',
+  (p,x)=>qm(x,Q(p.k*p.k,10000)),
+  (p,x)=>V_r21cvl4(qm(x,Q(p.k*p.k,10000)),'square metres',[[qm(x,Q(p.k,10000)),'the area is grown by the scale, as a length is'],[qm(x,Q(p.k*p.k)),'the square centimetres are not turned into square metres'],[qm(x,Q(p.k*p.k,100)),'a square metre is taken as 100 square centimetres']]));
+/* scale-up: a reach from the centre stake split into its parts by a 3-4-5 cord loop */
+T('21·cvl4.parts','21·cvl4','metres','metres','the scale-up technique',
+  (q,c)=>{ const C=pk([['along the base line',Q(4,5),Q(3,5)],['square off the base line',Q(3,5),Q(4,5)]].filter(C=>qf(q.v)<=500&&OK_r21cvl4(qm(q.v,C[1]),'metres'))); return C?{s:C[0],k:C[1],o:C[2]}:null; },
+  p=>'that is a point’s reach from a centre stake, at an angle from the base line whose cosine is 4/5 and sine 3/5, set out with a cord loop knotted 3, 4 and 5; the part along the line is the reach times the cosine and the part square off it the reach times the sine: find the part '+p.s+', in metres',
+  (p,x)=>qm(x,p.k),
+  (p,x)=>V_r21cvl4(qm(x,p.k),'metres',[[qm(x,p.o),'the other part is given'],[x,'the whole reach is laid along one line'],[qm(x,qd(p.k,p.o)),'the tangent is used in place of the '+(p.k.p===4?'cosine':'sine')]]));
+/* ranging: a slip e over a leg L turns the line by e/L, and it is off by that times the distance */
+T('21·cvl4.range','21·cvl4','metres','centimetres','the ranging technique',
+  (q,c)=>{ const o=[]; [1,2,5].forEach(e=>[20,50,100,200].forEach(L=>{ const v=qm(q.v,Q(e,L)); if(qf(q.v)>=20&&qf(q.v)<=5000&&OK_r21cvl4(v,'centimetres')&&qf(v)<=500) o.push([e,L]); })); const z=pk(o); return z?{e:z[0],L:z[1]}:null; },
+  p=>'that is how far a ranged line runs on past a leg of '+p.L+' m in which a pole was set '+p.e+' cm to one side; the slip over the leg is the angle the line turns by, so small it is its own sine, and the line ends off by that angle times the distance: find how far off it ends, in centimetres',
+  (p,x)=>qm(x,Q(p.e,p.L)),
+  (p,x)=>V_r21cvl4(qm(x,Q(p.e,p.L)),'centimetres',[[Q(p.e),'the slip itself is taken as the error at the end'],[qm(x,Q(2*p.e,p.L)),'the slip is counted on both sides of the line'],[qm(x,Q(p.e,10*p.L)),'the centimetres are taken as millimetres']]),{par:1});
+/* hill-figure: an uphill length is stretched by one over the sine of the angle between slope and sight line */
+T('21·cvl4.hill','21·cvl4','metres','metres','the hill-figure technique',
+  q=>{ const C=pk([['30°, whose sine is 1/2',Q(1,2)],['an angle whose sine is 3/5',Q(3,5)],['an angle whose sine is 4/5',Q(4,5)]].filter(C=>qf(q.v)<=300&&OK_r21cvl4(qd(q.v,C[1]),'metres'))); return C?{s:C[0],k:C[1]}:null; },
+  p=>'that is a length of a hillside figure as it should look from the village below; it runs straight up the slope, and the slope and the village’s sight line meet at '+p.s+', so it looks that sine times as long: find the length to lay up the slope, in metres',
+  (p,x)=>qd(x,p.k),
+  (p,x)=>V_r21cvl4(qd(x,p.k),'metres',[[qm(x,p.k),'the length is shortened by the sine, not stretched'],[x,'the uphill length is laid as drawn, like a length across the slope'],[qa(x,qd(x,p.k)),'the stretch is added on top of the length']]));
+/* sledge: a pull of μW on the level, W(sin α + μ cos α) up a ramp */
+T('21·cvl4.sledge','21·cvl4','kilonewtons','kilonewtons','the sledge technique',
+  (q,c)=>{ const C=pk([['on level dry sand, grip share 1/2',Q(1,2),[[Q(1,4),'the damp sand’s share is used'],[Q(1),'the whole weight is taken as the pull'],[Q(2),'the weight is divided by the grip share']]],
+      ['on level damp sand, grip share 1/4',Q(1,4),[[Q(1,2),'the dry sand’s share is used'],[Q(1),'the whole weight is taken as the pull'],[Q(4),'the weight is divided by the grip share']]],
+      ['up a damp ramp whose angle has sine 7/25 and cosine 24/25, grip share 1/4, so the pull is W(sin α + μ cos α)',Q(13,25),[[Q(7,25),'the grip on the ramp is left out'],[Q(1,4),'the level rule is used on the ramp'],[Q(53,100),'the cosine is left off the grip']]]]
+      .filter(C=>qf(q.v)<=5000&&OK_r21cvl4(qm(q.v,C[1]),'kilonewtons'))); return C?{s:C[0],k:C[1],w:C[2]}:null; },
+  p=>'that is the weight of a stone on a wooden sledge dragged '+p.s+': find the pull needed, in kilonewtons',
+  (p,x)=>qm(x,p.k),
+  (p,x)=>V_r21cvl4(qm(x,p.k),'kilonewtons',p.w.map(([k,why])=>[qm(x,k),why])));
+/* sledge: the team is the pull over one hauler's steady 300 N, rounded up */
+T('21·cvl4.team','21·cvl4','kilonewtons','people','the sledge technique',
+  (q,c)=>qf(q.v)>=1&&qf(q.v)<=250?{}:null,
+  ()=>'that is the pull needed to haul a sledge, and each hauler keeps up a steady pull of 300 newtons: find how many haulers are needed',
+  (p,x)=>Q(ce_r21cvl4(qm(x,Q(10,3)))),
+  (p,x)=>V_r21cvl4(Q(ce_r21cvl4(qm(x,Q(10,3)))),'people',[[Q(fl_r21cvl4(qm(x,Q(10,3)))),'the count is rounded down, leaving the team short'],[Q(ce_r21cvl4(qm(x,Q(5,3)))),'each hauler is taken to pull 600 newtons, about a hauler’s own weight'],[Q(ce_r21cvl4(qm(x,Q(20,3)))),'each hauler is taken to pull 150 newtons'],[Q(ce_r21cvl4(qm(x,Q(10,3)))+1),'one hauler too many is counted after rounding up']]));
+/* crib-and-pivot: half the weight lifted at one end, through a lever of ratio r */
+T('21·cvl4.lever','21·cvl4','kilonewtons','newtons','the crib-and-pivot technique',
+  q=>{ const r=pk([10,19,20,25].filter(r=>qf(q.v)<=200&&OK_r21cvl4(qm(q.v,Q(1000,2*r)),'newtons'))); return r?{r}:null; },
+  p=>'that is the weight of a block, lifted at one end by tipping it about its far bottom edge, so the lift is half the weight; a lever gives a ratio of '+p.r+' to 1: find the push on the lever in newtons',
+  (p,x)=>qm(x,Q(1000,2*p.r)),
+  (p,x)=>V_r21cvl4(qm(x,Q(1000,2*p.r)),'newtons',[[qm(x,Q(1000,p.r)),'the whole weight is taken as the lift'],[qm(x,Q(500)),'the lever is forgotten'],[qm(x,Q(1000,2*(p.r+1))),'the whole lever over the short arm is taken as the ratio']]));
+/* rocking: a sideways rope at height h tips a stone onto a corner with W × (b/2) ÷ h */
+T('21·cvl4.rock','21·cvl4','kilonewtons','kilonewtons','the rocking technique',
+  (q,c)=>{ const C=pk([[Q(4,5),Q(14,5)],[Q(1),Q(5,2)],[Q(4,5),Q(2)],[Q(6,5),Q(3)],[Q(1),Q(2)],[Q(3,5),Q(3)]].filter(([b,h])=>qf(q.v)<=1000&&OK_r21cvl4(qd(qm(q.v,qd(b,Q(2))),h),'kilonewtons'))); return C?{b:C[0],h:C[1]}:null; },
+  p=>'that is the weight of a tall standing stone whose base is '+qs(p.b).replace('4/5','0.8').replace('6/5','1.2').replace('3/5','0.6')+' m wide from side to side, with a side rope tied '+qs(p.h).replace('14/5','2.8').replace('5/2','2.5')+' m up; the rope’s turning effect about a bottom corner must match the weight’s, half the base away: find the pull that tips it, in kilonewtons',
+  (p,x)=>qd(qm(x,qd(p.b,Q(2))),p.h),
+  (p,x)=>V_r21cvl4(qd(qm(x,qd(p.b,Q(2))),p.h),'kilonewtons',[[qd(qm(x,p.b),p.h),'the whole base width is used, not half'],[qd(qm(x,p.h),qd(p.b,Q(2))),'the two arms are swapped'],[qm(x,qd(p.b,Q(2))),'the rope’s height is left out']]));
+/* rolling-loop: two strands hold a round load, so the pull is W sin α ÷ 2 */
+T('21·cvl4.loop','21·cvl4','kilonewtons','kilonewtons','the rolling-loop technique',
+  q=>{ const s=pk([Q(1,5),Q(1,10),Q(1,4)].filter(s=>qf(q.v)<=2000&&OK_r21cvl4(qm(q.v,qd(s,Q(2))),'kilonewtons'))); return s?{s}:null; },
+  p=>'that is the weight of a round stone rolled up a ramp whose angle has sine '+qs(p.s)+', in a loop of rope fixed at the top and hauled from the top, so two strands hold it and it rolls, not slides: find the haulers’ pull in kilonewtons',
+  (p,x)=>qm(x,qd(p.s,Q(2))),
+  (p,x)=>V_r21cvl4(qm(x,qd(p.s,Q(2))),'kilonewtons',[[qm(x,p.s),'one strand is taken to hold it all'],[qd(x,Q(2)),'the sine of the ramp is forgotten'],[qm(x,qd(p.s,Q(4))),'each strand is halved again']]));
+/* tilt-up: a level pull at the top of W × a ÷ L × cot θ */
+T('21·cvl4.tilt','21·cvl4','kilonewtons','kilonewtons','the tilt-up technique',
+  (q,c)=>{ const o=[]; [[5,12],[6,12],[4,10]].forEach(([a,L])=>[['an angle whose tangent is 3/4',Q(4,3),Q(3,4)],['an angle whose tangent is 4/3',Q(3,4),Q(4,3)],['45°',Q(1),Q(1)]].forEach(([s,ct,t])=>{ const v=qm(qm(q.v,Q(a,L)),ct); if(qf(q.v)<=2000&&OK_r21cvl4(v,'kilonewtons')) o.push({a,L,s,ct,t}); })); return pk(o)||null; },
+  p=>'that is the weight of a long stone '+p.L+' m long, its balance point '+p.a+' m from its base, pivoting on its base edge at '+p.s+' above the ground; a level rope at its top must give W × '+p.a+' ÷ '+p.L+' × cot θ: find the pull in kilonewtons',
+  (p,x)=>qm(qm(x,Q(p.a,p.L)),p.ct),
+  (p,x)=>V_r21cvl4(qm(qm(x,Q(p.a,p.L)),p.ct),'kilonewtons',[[qm(qm(x,Q(p.a,p.L)),p.t),'the tangent is used in place of the cotangent'],[qm(x,Q(p.a,p.L)),'the angle is left out, as if the pull were the same at every angle'],[qm(x,p.ct),'the balance point is taken at the top']]));
+/* low-sun: a bank of height h casts a shadow h ÷ tan of the sun's height */
+T('21·cvl4.shadow','21·cvl4','metres','metres','the low-sun technique',
+  q=>{ const t=pk([Q(3,4),Q(4,3),Q(1,2),Q(1,3),Q(2,3)].filter(t=>qf(q.v)<=50&&OK_r21cvl4(qd(q.v,t),'metres'))); return t?{t}:null; },
+  p=>'that is the height of a ploughed-down bank, and the sun stands at '+(p.t.p===1&&p.t.q===1?'45°':'a height whose tangent is '+qs(p.t))+': find the length of its shadow along the ground, in metres',
+  (p,x)=>qd(x,p.t),
+  (p,x)=>V_r21cvl4(qd(x,p.t),'metres',[[qm(x,p.t),'the height is multiplied by the tangent'],[x,'the shadow is taken as long as the bank is high'],[qa(x,qd(x,p.t)),'the bank’s height is added to the shadow'],[qm(x,Q(2)),'the shadow is taken as twice the height']]));
+/* -- r21elec.js -- */
+const OK_r21elec=(v,u)=>{ if(!v||!(v.p>0)||!(v.q>=1)||!Number.isInteger(v.p)||!nice(v)) return false; const B={grams:[-6,3],metres:[-9,3],newtons:[-6,9],joules:[-9,9],litres:[-3,0],volts:[-9,9],amps:[-9,9],ohms:[-3,9],seconds:[-9,0],pascals:[-3,9],watts:[-3,9]};
+  const w0=String(u||'').split(' ')[0], T=BigInt(10);
+  for(const [w,e] of [['giga',9],['mega',6],['kilo',3],['milli',-3],['micro',-6],['nano',-9],['',0]]){ if(!w0.startsWith(w)) continue; const b=w0.slice(w.length); if(!B[b]) continue; const [lo,hi]=B[b];
+    for(const E of [-9,-6,-3,0,3,6,9]){ if(E<lo||E>hi) continue; const k=e-E+1; let n=BigInt(v.p), d=BigInt(v.q); if(k>=0) n*=T**BigInt(k); else d*=T**BigInt(-k); if(n%d!==BigInt(0)) continue; const t=n/d; if(t>=BigInt(10)&&t<BigInt(10000)) return true; } return false; }
+  return true; };
+const V_r21elec=(r,u,c)=>{ const o=[]; for(const [v,why] of c){ if(!OK_r21elec(v,u)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const sub_r21elec=(a,b)=>qa(a,qn(b)), gt_r21elec=(a,b)=>a.p*b.q>b.p*a.q;
+/* heating-value: a sine of peak V_p heats a resistor R at V_p²/(2R) on average, the mean of sin² being 1/2 */
+T('21·elec.heat','21·elec','volts','watts','the heating-value technique',
+  (q,c)=>{ const R=pk([2,4,5,8,10,25,50].filter(R=>qf(q.v)<=400&&OK_r21elec(qd(qm(q.v,q.v),Q(2*R)),'watts'))); return R?{R}:null; },
+  p=>'that is the peak of a voltage swinging as a sine across a resistor of '+p.R+' ohms; at each instant the resistor turns V²/R into heat, and the mean of sin² over a cycle is 1/2: find the average heat in watts',
+  (p,x)=>qd(qm(x,x),Q(2*p.R)),
+  (p,x)=>V_r21elec(qd(qm(x,x),Q(2*p.R)),'watts',[[qd(qm(x,x),Q(p.R)),'the peak is used as if it were a steady voltage'],[qd(qm(x,x),Q(4*p.R)),'the peak is halved before squaring, not the square'],[qd(x,Q(2*p.R)),'the voltage is not squared']]));
+/* wave-shaping: a diode with a steady voltage in series cuts a wave flat at that voltage plus 0.6 */
+T('21·elec.clip','21·elec','volts','volts','the wave-shaping technique',
+  (q,c)=>qf(q.v)>=1&&qf(q.v)<=50&&OK_r21elec(qa(q.v,Q(3,5)),'volts')?{}:null,
+  ()=>'that is a steady voltage set in series with a silicon diode from a signal’s output to ground, and the diode conducts once 0.6 V stands across it: find the voltage at which the wave is cut flat, in volts',
+  (p,x)=>qa(x,Q(3,5)),
+  (p,x)=>V_r21elec(qa(x,Q(3,5)),'volts',[[x,'the diode’s own 0.6 V is forgotten'],[sub_r21elec(x,Q(3,5)),'the diode’s 0.6 V is taken off, not added'],[qa(x,Q(6,5)),'two diodes’ drops are counted']]),{par:1});
+/* stacking: a ladder of n stages charges to 2n times the peak less 2n diode drops */
+T('21·elec.stack','21·elec','volts','volts','the stacking technique',
+  (q,c)=>{ const n=pk([1,2,3].filter(n=>gt_r21elec(q.v,Q(2))&&qf(q.v)<=100&&OK_r21elec(qm(Q(2*n),sub_r21elec(q.v,Q(3,5))),'volts'))); return n?{n}:null; },
+  p=>'that is the peak of a winding swinging fifty times a second, feeding a ladder of '+p.n+' stage'+(p.n===1?'':'s')+' of diodes and capacitors with no load; n stages give 2n times the peak less one 0.6 V drop for each of the 2n diodes: find the output in volts',
+  (p,x)=>qm(Q(2*p.n),sub_r21elec(x,Q(3,5))),
+  (p,x)=>V_r21elec(qm(Q(2*p.n),sub_r21elec(x,Q(3,5))),'volts',[[qm(x,Q(2*p.n)),'the diode drops are forgotten'],[sub_r21elec(qm(x,Q(2*p.n)),Q(3,5)),'only one diode drop is taken off'],[qm(Q(p.n),sub_r21elec(x,Q(3,5))),'each stage is taken to add the peak once, not twice']]));
+/* stacking: under a load I the ladder falls by I/(fC) times 2/3 n³ + 1/2 n² − 1/6 n, that is 1, 7, 22 */
+T('21·elec.fall','21·elec','milliamps','volts','the stacking technique',
+  (q,c)=>{ const o=[]; [[50,100],[50,1000],[1000,100],[50,200]].forEach(([f,C])=>[[1,1],[2,7],[3,22]].forEach(([n,s])=>{ const v=qm(q.v,Q(1000*s,f*C)); if(qf(q.v)<=50&&OK_r21elec(v,'volts')&&qf(v)<=100) o.push({f,C,n,s}); })); return pk(o)||null; },
+  p=>'that is the current a ladder of '+p.n+' stage'+(p.n===1?'':'s')+' of diodes and capacitors feeds, swung '+p.f+' times a second with capacitors of '+p.C+' µF; each cycle a capacitor loses I/f of charge and falls by that over C, and the accepted estimate multiplies I/(fC) by 2/3 n³ + 1/2 n² − 1/6 n: find the fall in volts',
+  (p,x)=>qm(x,Q(1000*p.s,p.f*p.C)),
+  (p,x)=>V_r21elec(qm(x,Q(1000*p.s,p.f*p.C)),'volts',[[qm(x,Q(1000*p.n,p.f*p.C)),'the fall is taken to grow as the stages, not their cube'],[qm(x,Q(1000,p.f*p.C)),'the stages are left out, as for one doubler'],[qm(x,Q(p.s,p.f*p.C)),'the milliamps are read as microamps']]));
+/* regulator: the volts held back times the current is heat */
+T('21·elec.reg','21·elec','amps','watts','the regulator technique',
+  q=>{ const C=pk([[12,5],[9,5],[15,12],[24,12],[12,9],[5,3]].filter(([a,b])=>qf(q.v)<=20&&OK_r21elec(qm(q.v,Q(a-b)),'watts'))); return C?{a:C[0],b:C[1]}:null; },
+  p=>'that is the current a series regulator passes, taking it in at '+p.a+' V and handing it on at a steady '+p.b+' V; the same current flows in and out: find the heat it turns out, in watts',
+  (p,x)=>qm(x,Q(p.a-p.b)),
+  (p,x)=>V_r21elec(qm(x,Q(p.a-p.b)),'watts',[[qm(x,Q(p.b)),'the power handed on is given'],[qm(x,Q(p.a)),'the power taken in is given'],[qm(x,Q(p.a+p.b)),'the voltages are added, not taken one from the other']]));
+/* regulator: the case's rise is the heat times its leak figure in degrees a watt */
+T('21·elec.fin','21·elec','watts','degrees','the regulator technique',
+  q=>{ const k=pk([5,10,20,60].filter(k=>qf(q.v)<=20&&nice(qm(q.v,Q(k)))&&qf(q.v)*k<=400)); return k?{k}:null; },
+  p=>'that is the heat a regulator must shed through its case, and the case '+(p.k===60?'with no fin':'on its fin')+' leaks heat at '+p.k+' °C for each watt: find how far it rises above the air, in degrees',
+  (p,x)=>qm(x,Q(p.k)),
+  (p,x)=>V_r21elec(qm(x,Q(p.k)),'degrees',[[qd(x,Q(p.k)),'the heat is divided by the figure'],[qa(x,Q(p.k)),'the heat is added to the figure'],[qm(x,Q(p.k===60?10:60)),p.k===60?'the fin’s figure is used for the bare case':'the bare case’s figure is used']]));
+/* regulator: its efficiency is at most the output voltage over the input voltage */
+T('21·elec.eff','21·elec','volts','percent','the regulator technique',
+  (q,c)=>{ const b=pk([3,5,12].filter(b=>gt_r21elec(q.v,Q(b))&&qf(q.v)<=100&&nice(qd(Q(100*b),q.v)))); return b?{b}:null; },
+  p=>'that is the input voltage of a series regulator holding its output at '+p.b+' V; it passes the load current at the input voltage, so its efficiency is at most out over in: find that efficiency in percent',
+  (p,x)=>qd(Q(100*p.b),x),
+  (p,x)=>V_r21elec(qd(Q(100*p.b),x),'percent',[[qd(qm(Q(100),sub_r21elec(x,Q(p.b))),x),'the share lost is given'],[qd(qm(Q(100),sub_r21elec(x,Q(p.b))),Q(p.b)),'the volts held back are set over the output'],[qd(Q(100*p.b),qa(x,Q(p.b))),'the two voltages are added below the line']]));
+/* safe-area: on a resistor's load line the greatest heat is at half the supply, V²/(4R) */
+T('21·elec.top','21·elec','volts','watts','the safe-area technique',
+  (q,c)=>{ const R=pk([2,4,8,16].filter(R=>qf(q.v)<=200&&OK_r21elec(qd(qm(q.v,q.v),Q(4*R)),'watts'))); return R?{R}:null; },
+  p=>'that is the supply feeding a transistor in series with a speaker taken as '+p.R+' ohms, so its current and voltage move along the load line I = (supply − V)/'+p.R+'; its heat V × I is greatest where the slope is zero, at half the supply: find that greatest heat in watts',
+  (p,x)=>qd(qm(x,x),Q(4*p.R)),
+  (p,x)=>V_r21elec(qd(qm(x,x),Q(4*p.R)),'watts',[[qd(qm(x,x),Q(p.R)),'the whole supply is taken across the transistor with the full current'],[qd(qm(x,x),Q(2*p.R)),'the heat is taken at half the supply, but with the full current'],[qd(qm(x,x),Q(8*p.R)),'the half is applied twice to each factor']]));
+/* self-switching: the on-time is L times the peak current over the input voltage */
+T('21·elec.ton','21·elec','milliamps','microseconds','the self-switching technique',
+  q=>{ const C=pk([[100,Q(3,2)],[150,Q(3,2)],[100,Q(1)],[200,Q(3,2)],[300,Q(3)]].filter(([L,V])=>qf(q.v)<=500&&OK_r21elec(qd(qm(q.v,Q(L,1000)),V),'microseconds'))); return C?{L:C[0],V:C[1]}:null; },
+  p=>'that is the peak current at which a self-switching converter’s transistor lets go; its main coil is '+p.L+' µH and its cell gives '+qs(p.V).replace('3/2','1.5')+' V, so the current ramps up at V/L: find the on-time, L I_p over V, in microseconds',
+  (p,x)=>qd(qm(x,Q(p.L,1000)),p.V),
+  (p,x)=>V_r21elec(qd(qm(x,Q(p.L,1000)),p.V),'microseconds',[[qm(x,Q(p.L,1000)),'the cell’s voltage is left out'],[qm(qm(x,Q(p.L,1000)),p.V),'the voltage is multiplied, not divided'],[qd(qm(x,Q(p.L)),p.V),'the milliamps are taken as amps']]));
+/* -- r21eng10.js -- */
+const OK_r21eng10=(v,u)=>{ if(!v||!(v.p>0)||!(v.q>=1)||!Number.isInteger(v.p)||!nice(v)) return false; const B={metres:[-9,3]};
+  const w0=String(u||'').split(' ')[0], T=BigInt(10);
+  for(const [w,e] of [['kilo',3],['milli',-3],['micro',-6],['nano',-9],['',0]]){ if(!w0.startsWith(w)) continue; const b=w0.slice(w.length); if(!B[b]) continue; const [lo,hi]=B[b];
+    for(const E of [-9,-6,-3,0,3]){ if(E<lo||E>hi) continue; const k=e-E+1; let n=BigInt(v.p), d=BigInt(v.q); if(k>=0) n*=T**BigInt(k); else d*=T**BigInt(-k); if(n%d!==BigInt(0)) continue; const t=n/d; if(t>=BigInt(10)&&t<BigInt(10000)) return true; } return false; }
+  return true; };
+const V_r21eng10=(r,u,c)=>{ const o=[]; for(const [v,why] of c){ if(!OK_r21eng10(v,u)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* turn-catch: a stream at speed v sends to the wall every drop whose turning limit is below v²/r, so the bend's radius may be at most v² over that limit */
+T('21·eng10.bend','21·eng10','metres a second','metres','the turn-catch technique',
+  (q,c)=>{ const L=pk([200,500,1000,2000].filter(L=>qf(q.v)<=60&&OK_r21eng10(qd(qm(q.v,q.v),Q(L)),'metres')&&qf(qd(qm(q.v,q.v),Q(L)))<=5)); return L?{L}:null; },
+  p=>'that is the speed of gas through a baffled bend, and the drops to be caught have a turning limit of '+p.L+' newtons for each kilogram; the bend asks a pull of v² over r, and a drop meets the wall when that is more than its limit: find the largest radius of bend that still catches them, in metres',
+  (p,x)=>qd(qm(x,x),Q(p.L)),
+  (p,x)=>V_r21eng10(qd(qm(x,x),Q(p.L)),'metres',[[qd(x,Q(p.L)),'the speed is not squared'],[qd(Q(p.L),qm(x,x)),'the limit is set over the speed squared'],[qd(qm(x,x),Q(2*p.L)),'the bend is taken to need twice the limit']]));
+/* -- r21eng11.js -- */
+const OK_r21eng11=(v,u)=>{ if(!v||!(v.p>0)||!(v.q>=1)||!Number.isInteger(v.p)||!nice(v)) return false; const B={newtons:[-6,9]};
+  const w0=String(u||'').split(' ')[0], T=BigInt(10);
+  for(const [w,e] of [['kilo',3],['milli',-3],['mega',6],['',0]]){ if(!w0.startsWith(w)) continue; const b=w0.slice(w.length); if(!B[b]) continue; const [lo,hi]=B[b];
+    for(const E of [-6,-3,0,3,6,9]){ if(E<lo||E>hi) continue; const k=e-E+1; let n=BigInt(v.p), d=BigInt(v.q); if(k>=0) n*=T**BigInt(k); else d*=T**BigInt(-k); if(n%d!==BigInt(0)) continue; const t=n/d; if(t>=BigInt(10)&&t<BigInt(10000)) return true; } return false; }
+  return true; };
+const V_r21eng11=(r,u,c)=>{ const o=[]; for(const [v,why] of c){ if(!OK_r21eng11(v,u)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* self-locking: raising, the push square to the axis is W tan(λ + φ) = W (t + μ)/(1 − tμ) */
+T('21·eng11.raise','21·eng11','kilonewtons','kilonewtons','the self-locking technique',
+  (q,c)=>{ const C=pk([[5,3],[7,3],[8,5],[13,4],[17,3],[12,3]].filter(([n,m])=>qf(q.v)<=1000&&OK_r21eng11(qm(q.v,qd(Q(m+n),Q(n*m-1))),'kilonewtons'))); return C?{n:C[0],m:C[1],k:qd(Q(C[1]+C[0]),Q(C[0]*C[1]-1))}:null; },
+  p=>'that is the load on a screw whose lead angle has tangent 1/'+p.n+', its thread gripping with a share of 1/'+p.m+'; the push square to the axis that raises it is the load times tan(λ + φ), by the tangent of a sum: find the push in kilonewtons',
+  (p,x)=>qm(x,p.k),
+  (p,x)=>V_r21eng11(qm(x,p.k),'kilonewtons',[[qm(x,Q(1,p.n)),'the rubbing is left out, as for a perfect screw'],[qm(x,Q(p.n+p.m,p.n*p.m)),'the tangents are simply added'],[qm(x,qd(Q(p.n-p.m),Q(p.n*p.m+1))),'the lowering rule, tan(φ − λ), is used']]));
+/* self-locking: lowering, the push needed is W tan(φ − λ) = W (μ − t)/(1 + tμ) while λ < φ */
+T('21·eng11.lower','21·eng11','kilonewtons','kilonewtons','the self-locking technique',
+  (q,c)=>{ const C=pk([[5,3],[7,3],[8,3],[13,3],[17,7],[18,5]].filter(([n,m])=>qf(q.v)<=1000&&OK_r21eng11(qm(q.v,qd(Q(n-m),Q(n*m+1))),'kilonewtons'))); return C?{n:C[0],m:C[1],k:qd(Q(C[0]-C[1]),Q(C[0]*C[1]+1))}:null; },
+  p=>'that is the load on a screw jack whose lead angle has tangent 1/'+p.n+', its thread gripping with a share of 1/'+p.m+', so the lead angle lies inside the friction angle and the load cannot run back; to lower it, a push of the load times tan(φ − λ) must be given: find that push in kilonewtons',
+  (p,x)=>qm(x,p.k),
+  (p,x)=>V_r21eng11(qm(x,p.k),'kilonewtons',[[qm(x,qd(Q(p.n+p.m),Q(p.n*p.m-1))),'the raising rule, tan(λ + φ), is used'],[qm(x,Q(p.n-p.m,p.n*p.m)),'the tangents are simply taken one from the other'],[qm(x,Q(1,p.m)),'the lead is left out, as for a block on the level']]));
+/* -- r21eng12.js -- */
+const OK_r21eng12=(v,u)=>{ if(!v||!(v.p>0)||!(v.q>=1)||!Number.isInteger(v.p)||!nice(v)) return false; const B={metres:[-9,3],seconds:[-9,0]};
+  const w0=String(u||'').split(' ')[0], T=BigInt(10);
+  for(const [w,e] of [['kilo',3],['milli',-3],['micro',-6],['nano',-9],['',0]]){ if(!w0.startsWith(w)) continue; const b=w0.slice(w.length); if(!B[b]) continue; const [lo,hi]=B[b];
+    for(const E of [-9,-6,-3,0,3]){ if(E<lo||E>hi) continue; const k=e-E+1; let n=BigInt(v.p), d=BigInt(v.q); if(k>=0) n*=T**BigInt(k); else d*=T**BigInt(-k); if(n%d!==BigInt(0)) continue; const t=n/d; if(t>=BigInt(10)&&t<BigInt(10000)) return true; } return false; }
+  return true; };
+const V_r21eng12=(r,u,c)=>{ const o=[]; for(const [v,why] of c){ if(!OK_r21eng12(v,u)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* step: each part spends n steps on a carrier of n stations */
+T('21·eng12.dwell','21·eng12','seconds','seconds','the step technique',
+  q=>{ const n=pk([4,6,8,10,12].filter(n=>qf(q.v)<=600&&OK_r21eng12(qm(q.v,Q(n)),'seconds'))); return n?{n}:null; },
+  p=>'that is the time of one step of a turning table with '+p.n+' stations, every station working at each rest; a part put on at the first station comes off after one full turn of steps: find how long each part spends on the table, in seconds',
+  (p,x)=>qm(x,Q(p.n)),
+  (p,x)=>V_r21eng12(qm(x,Q(p.n)),'seconds',[[x,'one part a step is taken as the time each part spends'],[qd(x,Q(p.n)),'the step’s time is shared among the stations'],[qm(x,Q(p.n-1)),'the step that brings it back to the start is left out']]));
+/* slot-wheel: with six slots the crank is the centre distance times the sine of half a step, sin 30° = 1/2 */
+T('21·eng12.crank','21·eng12','millimetres','millimetres','the slot-wheel technique',
+  q=>qf(q.v)>=10&&qf(q.v)<=2000&&OK_r21eng12(qd(q.v,Q(2)),'millimetres')?{}:null,
+  ()=>'that is the distance between the centres of a crank and a slot wheel of six slots; the pin enters each slot square to the crank, so the crank is the centre distance times the sine of half a step, sin 30° = 1/2: find the crank’s length in millimetres',
+  (p,x)=>qd(x,Q(2)),
+  (p,x)=>V_r21eng12(qd(x,Q(2)),'millimetres',[[x,'the crank is taken as long as the centre distance'],[qd(x,Q(6)),'the distance is shared among the six slots'],[qd(x,Q(3)),'the sine is taken as a third, as if the step were shared by the crank and the two slots it touches']]));
+/* hold: an angle error of a step at radius r puts the work r times that angle off */
+T('21·eng12.off','21·eng12','metres','millimetres','the hold technique',
+  q=>{ const e=pk([1,2,5].filter(e=>qf(q.v)<=20&&OK_r21eng12(qm(q.v,Q(e)),'millimetres'))); return e?{e}:null; },
+  p=>'that is the radius at which a station sits on an indexing table that stops within '+p.e+' thousandth'+(p.e===1?'':'s')+' of a radian of true; the arc at that radius is the radius times the angle: find how far off the work may sit, in millimetres',
+  (p,x)=>qm(x,Q(p.e)),
+  (p,x)=>V_r21eng12(qm(x,Q(p.e)),'millimetres',[[qm(x,Q(p.e,1000)),'the metres are not turned into millimetres'],[qm(x,Q(2*p.e)),'the diameter is used, not the radius'],[qd(Q(p.e),x),'the angle is divided by the radius']]));
 /* -- r21math3.js -- */
 /* larger-plus-smaller: the larger part to the estimate of the long side, larger plus half the smaller; added, not walked back */
 T('21·math3.larger','21·math3','metres','metres','the larger-plus-smaller technique',
@@ -59453,6 +60531,131 @@ S('20·math2.s_paper','20·math2','millimetres','a sheet of paper',()=>{ const n
 /* -- r20phys2.js -- */
 S('20·phys2.s_puppet','20·phys2','centimetres','a shadow puppet',()=>{ const n=pk([6,8,10,12,15,20]), w=pk(WHO); return {v:Q(n),story:w+' cuts a card puppet for a shadow show at '+AT()+': it is '+n+' centimetres tall.'}; });
 S('20·phys2.s_board','20·phys2','millimetres','a twisted board',()=>{ const n=pk([1,2,3,4]), w=pk(WHO); return {v:Q(n),story:w+' finds a board twisted at '+AT()+': one end rises '+n+' mm across its width against the other.'}; });
+
+/* -- r21aero.js -- */
+S('21·aero.s_wing','21·aero','square metres','a wing to fit a tail to',()=>{ const n=pk([12,15,16,18,20,24,30,36]), w=pk(WHO); return {v:Q(n),story:w+' draws a wing for a small aircraft at '+AT()+': its area is '+n+' square metres.'}; });
+S('21·aero.s_kite','21·aero','newtons','a kite’s lift',()=>{ const n=pk([10,12,14,16,17,20,22,27]), w=pk(WHO); return {v:Q(n),story:w+' hangs a flat kite from a spring balance in a steady wind at '+AT()+' and reads its lift: '+n+' newtons.'}; });
+S('21·aero.s_leg','21·aero','centimetres','a bridle leg',()=>{ const n=pk([40,50,60,70]), w=pk(WHO); return {v:Q(n),story:w+' ties the front leg of a kite’s bridle at '+AT()+': it is '+n+' centimetres long.'}; });
+
+/* -- r21aero2.js -- */
+S('21·aero2.s_fly','21·aero2','metres a second','a helicopter’s forward speed',()=>{ const n=pk([20,30,40,50,60,70]), w=pk(WHO); return {v:Q(n),story:w+' flies a light helicopter level over '+AT()+' at '+n+' metres a second.'}; });
+S('21·aero2.s_plate','21·aero2','millimetres','a swashplate raised',()=>{ const n=pk([2,3,4,5,6,8,10]), w=pk(WHO); return {v:Q(n),story:w+' raises the collective lever on a helicopter at '+AT()+', and the swashplate rises '+n+' millimetres.'}; });
+
+/* -- r21auto.js -- */
+S('21·auto.s_pump','21·auto','millimetres','a pump’s pistons',()=>{ const n=pk([30,35,40,45,50]), w=pk(WHO); return {v:Q(n),story:w+' opens a car’s air-conditioning pump at '+AT()+': its pistons sit '+n+' millimetres from the shaft’s line.'}; });
+S('21·auto.s_circle','21·auto','metres','a grip-test circle',()=>{ const n=pk([20,25,30,40,50]), w=pk(WHO); return {v:Q(n),story:w+' paints a level circle for a grip test at '+AT()+': its radius is '+n+' metres.'}; });
+S('21·auto.s_spoke','21·auto','newtons','a spoke’s pull',()=>{ const n=pk([640,800,900,1000,1200]), w=pk(WHO); return {v:Q(n),story:w+' trues a bicycle wheel at '+AT()+' and sets one spoke to a pull of '+n.toLocaleString('en-US')+' newtons.'}; });
+
+/* -- r21auto2.js -- */
+S('21·auto2.s_shaft','21·auto2','turns a minute','a drive shaft’s rate',()=>{ const n=pk([1200,1500,2400,3000,3600,4000]), w=pk(WHO); return {v:Q(n),story:w+' drives a pickup steadily at '+AT()+', and its drive shaft turns '+n.toLocaleString('en-US')+' times a minute.'}; });
+S('21·auto2.s_tube','21·auto2','millimetres','a tube off balance',()=>{ const n=pk([1,2,3,4,6]), w=pk(WHO); return {v:Q(n),story:w+' spins a drive tube on a balancing machine at '+AT()+' and finds its mass centre '+n+' millimetre'+(n===1?'':'s')+' off the line of its bearings.'}; });
+
+/* -- r21auto3.js -- */
+S('21·auto3.s_rev','21·auto3','turns a minute','an engine’s speed',()=>{ const n=pk([1800,2400,3000,4500,6000]), w=pk(WHO); return {v:Q(n),story:w+' runs a four-cylinder engine on a test stand at '+AT()+' at '+n.toLocaleString('en-US')+' turns a minute.'}; });
+S('21·auto3.s_throw','21·auto3','kilograms','a crank throw’s spinning mass',()=>{ const n=pk([[Q(6,5),'1.2'],[Q(2),'2'],[Q(3,2),'1.5'],[Q(4,5),'0.8']]), w=pk(WHO); return {v:n[0],story:w+' weighs the pin, webs and big-end part of the rod for one crank throw at '+AT()+': '+n[1]+' kilograms go round.'}; });
+
+/* -- r21auto4.js -- */
+S('21·auto4.s_wheel','21·auto4','radians a second','a wheel’s turning rate',()=>{ const n=pk([40,60,75,80,90,100]), w=pk(WHO); return {v:Q(n),story:w+' reads a wheel’s turning rate from its sensor ring at '+AT()+': '+n+' radians a second.'}; });
+S('21·auto4.s_angle','21·auto4','radians','a tyre’s slip angle',()=>{ const n=pk([[Q(1,50),'0.02'],[Q(1,40),'0.025'],[Q(3,100),'0.03'],[Q(1,25),'0.04'],[Q(1,20),'0.05']]), w=pk(WHO); return {v:n[0],story:w+' runs a tyre on a belt-testing machine at '+AT()+' at a slip angle of '+n[1]+' radians.'}; });
+S('21·auto4.s_side','21·auto4','metres a second','a wheel carried sideways',()=>{ const n=pk([[Q(1,4),'0.25'],[Q(2,5),'0.4'],[Q(1,2),'0.5'],[Q(3,5),'0.6']]), w=pk(WHO); return {v:n[0],story:w+' steers into a long bend at '+AT()+', and a front wheel’s centre is carried '+n[1]+' metres a second sideways across its heading.'}; });
+
+/* -- r21auto5.js -- */
+S('21·auto5.s_wheel','21·auto5','degrees of angle','a steering wheel on a test circle',()=>{ const n=pk([30,45,60,90,120,180]), w=pk(WHO); return {v:Q(n),story:w+' holds a car steady on a painted test circle at '+AT()+' with the steering wheel turned '+n+' degrees.'}; });
+S('21·auto5.s_speed','21·auto5','metres a second','a car on a steady bend',()=>{ const n=pk([12,15,18,20,24,25,30]), w=pk(WHO); return {v:Q(n),story:w+' drives a car round a steady level bend at '+AT()+' at '+n+' metres a second.'}; });
+S('21·auto5.s_pull','21·auto5','metres a second gained each second','a meter on a test circle',()=>{ const n=pk([2,3,4,5,6]), w=pk(WHO); return {v:Q(n),story:w+' reads the meter in a car on a test circle at '+AT()+': a sideways pull of '+n+' metres a second gained each second.'}; });
+
+/* -- r21auto6.js -- */
+S('21·auto6.s_speed','21·auto6','metres a second','a motorcycle in a bend',()=>{ const n=pk([10,15,20,25,30]), w=pk(WHO); return {v:Q(n),story:w+' rides a motorcycle steadily round a bend at '+AT()+' at '+n+' metres a second.'}; });
+S('21·auto6.s_load','21·auto6','newtons','a rear tyre’s load',()=>{ const n=pk([1200,1400,1500,1600,2000,1000]), w=pk(WHO); return {v:Q(n),story:w+' weighs the rear wheel of a loaded motorcycle at '+AT()+': it carries '+n.toLocaleString('en-US')+' newtons.'}; });
+
+/* -- r21auto7.js -- */
+S('21·auto7.s_fork','21·auto7','millimetres','a bicycle’s fork',()=>{ const n=pk([24,36,48,48,36,60]), w=pk(WHO); return {v:Q(n),story:w+' measures a bicycle’s fork offset at '+AT()+': '+n+' millimetres.'}; });
+S('21·auto7.s_load','21·auto7','newtons','a bicycle’s front wheel',()=>{ const n=pk([250,300,320,360,400]), w=pk(WHO); return {v:Q(n),story:w+' sets a loaded bicycle’s front wheel on scales at '+AT()+': it carries '+n+' newtons.'}; });
+
+/* -- r21bio2.js -- */
+S('21·bio2.s_patch','21·bio2','centimetres','a blind spot on paper',()=>{ const n=pk([2,3,4,5,6]), w=pk(WHO); return {v:Q(n),story:w+' maps the blind spot of one eye on a sheet of paper at '+AT()+': the pencil tip is hidden over '+n+' centimetres.'}; });
+S('21·bio2.s_ring','21·bio2','millimetres','a ring seen in a steel ball',()=>{ const n=pk([1,2,3,4,5]), w=pk(WHO); return {v:Q(n),story:w+' photographs a ring lamp reflected in a steel ball at '+AT()+': the bright ring is '+n+' '+(n===1?'millimetre':'millimetres')+' in radius.'}; });
+
+/* -- r21bio3.js -- */
+S('21·bio3.s_card','21·bio3','centimetres a second','stripes behind a hole',()=>{ const n=pk([3,5,6,10,12,15,20]), w=pk(WHO); return {v:Q(n),story:w+' drags a striped card behind a hole cut in paper at '+AT()+', straight to the right at '+n+' centimetres a second.'}; });
+S('21·bio3.s_tone','21·bio3','hertz','a partial of a tone',()=>{ const n=pk([55,110,220,440,880]), w=pk(WHO); return {v:Q(n),story:w+' builds a tone on a computer at '+AT()+'; its lowest partial is '+n+' hertz.'}; });
+S('21·bio3.s_poster','21·bio3','centimetres','a poster on a wall',()=>{ const n=pk([60,66,80,90,100,120]), w=pk(WHO); return {v:Q(n),story:w+' stands in front of a poster of red letters on blue at '+AT()+', '+n+' centimetres from it.'}; });
+
+/* -- r21bio4.js -- */
+S('21·bio4.s_mark','21·bio4','centimetres','a paint mark on a wall',()=>{ const n=pk([20,30,40,50,60]), w=pk(WHO); return {v:Q(n),story:w+' measures a paint mark on a sheet pinned to a studio wall at '+AT()+': it lies '+n+' centimetres from where the marks’ long axes cross.'}; });
+S('21·bio4.s_gap','21·bio4','microseconds','a click heard by two ears',()=>{ const n=pk([200,300,400,500,500]), w=pk(WHO); return {v:Q(n),story:w+' records a click with a small microphone in each ear at '+AT()+': it reaches one '+n+' microseconds before the other.'}; });
+S('21·bio4.s_mics','21·bio4','microseconds','a clap heard by two microphones',()=>{ const n=pk([1000,2000,4000,2000]), w=pk(WHO); return {v:Q(n),story:w+' sets two microphones some metres apart on a field at '+AT()+' and claps: the sound reaches one '+n.toLocaleString('en-US')+' microseconds before the other.'}; });
+S('21·bio4.s_eye','21·bio4','metres','an eye above a field',()=>{ const c=pk([[Q(3,2),'1.5'],[Q(8,5),'1.6'],[Q(9,5),'1.8'],[Q(2),'2'],[Q(6,5),'1.2']]), w=pk(WHO); return {v:c[0],story:w+' stands on a flat field at '+AT()+' with an eye '+c[1]+' metres above the ground.'}; });
+
+/* -- r21bio5.js -- */
+S('21·bio5.s_print','21·bio5','millimetres','a grain on a printed picture',()=>{ const n=pk([12,18,24,30,36,48,60]), w=pk(WHO); return {v:Q(n),story:w+' prints a microscope picture of a pollen grain at '+AT()+': on the print the grain is '+n+' mm across.'}; });
+S('21·bio5.s_lamp','21·bio5','nanometres','light through a coloured filter',()=>{ const n=pk([400,450,480,500,540,600,640]), w=pk(WHO); return {v:Q(n),story:w+' puts a coloured filter over a microscope lamp at '+AT()+': it passes light of wavelength '+n+' nanometres.'}; });
+S('21·bio5.s_slice','21·bio5','micrometres','a thin slice of rock',()=>{ const n=pk([20,30,30,40]), w=pk(WHO); return {v:Q(n),story:w+' grinds a slice of rock thin enough to see through at '+AT()+': it is '+n+' micrometres thick.'}; });
+S('21·bio5.s_deer','21·bio5','metres','an animal a camera watches for',()=>{ const n=pk([Q(1),Q(1),Q(1,2),Q(2),Q(3,2)]), w=pk(WHO); return {v:n,story:w+' sets a camera at the edge of a wood at '+AT()+' to watch for an animal whose smaller size is '+qs(n)+' m.'}; });
+
+/* -- r21chem4.js -- */
+S('21·chem4.s_faces','21·chem4','degrees of angle','two faces of a crystal',()=>{ const n=pk([120,120,105,75,135,150]), w=pk(WHO); return {v:Q(n),story:w+' lays a hinged arm inside the edge where two side faces of a crystal meet at '+AT()+': the inside angle is '+n+' degrees.'}; });
+S('21·chem4.s_grain','21·chem4','unit cells','a speck of metal',()=>{ const n=pk([10,20,50,100,125,1000]), w=pk(WHO); return {v:Q(n),story:w+' models a speck of metal at '+AT()+' as '+n.toLocaleString('en-US')+' unit cells.'}; });
+
+/* -- r21chem5.js -- */
+S('21·chem5.s_burn','21·chem5','kilojoules a mole','a ring burned in a calorimeter',()=>{ const m=pk([[3,'cyclopropane',6971],[4,'cyclobutane',6862],[5,'cyclopentane',6640],[7,'cycloheptane',6623],[8,'cyclooctane',6636],[9,'cyclononane',6641],[10,'cyclodecane',6636]]), w=pk(WHO); return {v:Q(m[2],10),sub:m[1],story:w+' burns '+m[1]+' in a calorimeter at '+AT()+': it gives '+(m[2]/10).toFixed(1)+' kJ/mol for each CH₂.'}; });
+S('21·chem5.s_ring','21·chem5','moles','a bottle of a ring compound',()=>{ const m=pk(['cyclopropane','cyclobutane','cyclopentane','cycloheptane','cyclooctane']), n=pk([1,2,3,4,5,10]), w=pk(WHO); return {v:Q(n),sub:m,story:w+' has '+n+' mole'+(n===1?'':'s')+' of '+m+' to burn at '+AT()+'.'}; });
+
+/* -- r21chem6.js -- */
+S('21·chem6.s_holder','21·chem6','millimoles a litre','a holder solution',()=>{ const n=pk([5,10,10,15,20,30]), w=pk(WHO); return {v:Q(n),story:w+' makes up a solution of a calcium holder at '+AT()+': '+n+' millimoles a litre.'}; });
+S('21·chem6.s_ligand','21·chem6','degrees of angle','a held molecule’s outer atom',()=>{ const n=pk([30,35,40,45,50,55]), w=pk(WHO); return {v:Q(n),story:w+' builds a model of a phosphine held by a nickel atom at '+AT()+': seen from the nickel, the centre of its outermost atom lies '+n+' degrees off the axis.'}; });
+
+/* -- r21chem7.js -- */
+S('21·chem7.s_mist','21·chem7','micrometres','a fine mist',()=>{ const n=pk([1,2,3,4,5,10]), w=pk(WHO); return {v:Q(n),story:w+' sprays a fine water mist at '+AT()+': its drops are '+n+' micrometre'+(n===1?'':'s')+' in radius.'}; });
+S('21·chem7.s_tube','21·chem7','millimetres','water up a glass tube',()=>{ const n=pk([10,15,20,30,40,60]), w=pk(WHO); return {v:Q(n),story:w+' dips a fine glass tube into water at '+AT()+': the water climbs '+n+' mm up it.'}; });
+S('21·chem7.s_cap','21·chem7','millimetres','a liquid’s price and weight',()=>{ const n=pk([Q(2),Q(5,2),Q(3),Q(3,2),Q(4)]), w=pk(WHO); return {v:n,sub:'capillary length',story:w+' works out √(γ/ρg) for a liquid at '+AT()+': '+qs(n)+' mm.'}; });
+S('21·chem7.s_air','21·chem7','litres','air through soapy water',()=>{ const n=pk([1,2,3,5,6,10,12]), w=pk(WHO); return {v:Q(n),story:w+' bubbles '+n+' litre'+(n===1?'':'s')+' of air through dilute soapy water at '+AT()+'.'}; });
+
+/* -- r21chem8.js -- */
+S('21·chem8.s_bead','21·chem8','nanometres','a speck filmed in water',()=>{ const n=pk([50,80,100,100,200,400]), w=pk(WHO); return {v:Q(n),story:w+' films specks jittering in a drop of water at '+AT()+' and works out that one bead is '+n+' nanometres across.'}; });
+S('21·chem8.s_gold','21·chem8','nanometres','a powder of tiny crystals',()=>{ const n=pk([8,12,16,17,20,40]), w=pk(WHO); return {v:Q(n),story:w+' reads the width of an X-ray peak from a gold powder at '+AT()+': its crystals are about '+n+' nanometres thick.'}; });
+S('21·chem8.s_plastic','21·chem8','kelvin','a plastic’s softening point',()=>{ const n=pk([300,360,373,400]), w=pk(WHO); return {v:Q(n),story:w+' warms a strip of plastic at '+AT()+' and finds it turns from glassy to rubbery at '+n+' kelvin.'}; });
+
+/* -- r21chem9.js -- */
+S('21·chem9.s_spin','21·chem9','turns a minute','a spinner’s speed',()=>{ const n=pk([500,4500,8000,18000,32000]), w=pk(WHO); return {v:Q(n),story:w+' sets a wafer spinner at '+AT()+' to '+n.toLocaleString('en-US')+' turns a minute.'}; });
+S('21·chem9.s_rise','21·chem9','micrometres','a bowed wafer',()=>{ const n=pk([[Q(5),'5'],[Q(10),'10'],[Q(25,2),'12.5'],[Q(20),'20'],[Q(25),'25']]), w=pk(WHO); return {v:n[0],story:w+' measures how far the middle of a bowed wafer rises at '+AT()+': '+n[1]+' micrometres.'}; });
+
+/* -- r21chme.js -- */
+S('21·chme.s_silo','21·chme','metres','a silo’s width',()=>{ const n=pk([4,5,6,8,10,12]), w=pk(WHO); return {v:Q(n),story:w+' measures a tall round grain silo at '+AT()+': it is '+n+' metres across.'}; });
+S('21·chme.s_powder','21·chme','kilopascals','a powder’s standing strength',()=>{ const n=pk([[Q(1),'1'],[Q(7,5),'1.4'],[Q(2),'2'],[Q(5,2),'2.5'],[Q(3),'3']]), w=pk(WHO); return {v:n[0],story:w+' presses a column of damp powder in a mould at '+AT()+' and finds it crumbles at a standing strength of '+n[1]+' kilopascals.'}; });
+
+/* -- r21comp3.js -- */
+S('21·comp3.s_roll','21·comp3','centimetres','a wheel’s roll round a lake on a map',()=>{ const n=pk([[Q(2),'2'],[Q(16,5),'3.2'],[Q(4),'4'],[Q(5),'5'],[Q(6),'6'],[Q(12,5),'2.4']]), w=pk(WHO); return {v:n[0],story:w+' takes an area-measuring arm round a lake drawn on a map at '+AT()+', and its wheel rolls '+n[1]+' centimetres.'}; });
+
+/* -- r21cvl.js -- */
+S('21·cvl.s_leg','21·cvl','metres','a taped length',()=>{ const n=pk([20,40,60,80,100,120,150,200,300]), w=pk(WHO); return {v:Q(n),story:w+' tapes a length on level ground at '+AT()+': '+n+' metres.'}; });
+S('21·cvl.s_bend','21·cvl','metres','a road bend’s radius',()=>{ const n=pk([100,150,200,300,500]), w=pk(WHO); return {v:Q(n),story:w+' is given the radius of a road bend to peg out at '+AT()+': '+n+' metres.'}; });
+
+/* -- r21cvl2.js -- */
+S('21·cvl2.s_string','21·cvl2','kilonewtons','a drill string’s weight in air',()=>{ const n=pk([400,500,800,1000,1200,1600,2000]), w=pk(WHO); return {v:Q(n),story:w+' adds up the weight in air of a drill string at '+AT()+': '+n.toLocaleString('en-US')+' kilonewtons.'}; });
+S('21·cvl2.s_well','21·cvl2','megapascals','a live well’s pressure',()=>{ const n=pk([5,8,10,12,15,20,25]), w=pk(WHO); return {v:Q(n),story:w+' reads the pressure at the top of a live well at '+AT()+': '+n+' megapascals.'}; });
+
+/* -- r21cvl3.js -- */
+S('21·cvl3.s_column','21·cvl3','megapascals','the mud column in a shut well',()=>{ const n=pk([20,24,25,30,32,35,40]), w=pk(WHO); return {v:Q(n),story:w+' works out the push of the mud column in the drill pipe of a shut well at '+AT()+': '+n+' megapascals at the bottom.'}; });
+S('21·cvl3.s_bottle','21·cvl3','litres','a bottle for a valve stack',()=>{ const n=pk([20,40,60,80]), w=pk(WHO); return {v:Q(n),story:w+' checks a gas bottle that pushes a well’s valves shut, at '+AT()+': it holds '+n+' litres.'}; });
+
+/* -- r21cvl4.js -- */
+S('21·cvl4.s_block','21·cvl4','kilonewtons','a stone to be moved',()=>{ const n=pk([20,40,43,60,100,120,200]), w=pk(WHO); return {v:Q(n),story:w+' weighs up a stone to be moved without machines at '+AT()+': about '+n+' kilonewtons.'}; });
+S('21·cvl4.s_draw','21·cvl4','centimetres','a figure on squared paper',()=>{ const n=pk([10,20,24,30,40,60]), w=pk(WHO); return {v:Q(n),story:w+' draws a figure on squared paper at '+AT()+' to be laid out on a field: it is '+n+' cm from end to end.'}; });
+
+/* -- r21elec.js -- */
+S('21·elec.s_wind','21·elec','volts','a winding’s peak',()=>{ const n=pk([6,10,12,20,24,30]), w=pk(WHO); return {v:Q(n),story:w+' looks at a transformer winding on a scope at '+AT()+': it swings with a peak of '+n+' volts.'}; });
+S('21·elec.s_load','21·elec','amps','a board’s current',()=>{ const n=pk([[Q(1,2),'0.5'],[Q(1),'1'],[Q(2),'2'],[Q(1,4),'0.25'],[Q(3,2),'1.5']]), w=pk(WHO); return {v:n[0],story:w+' measures the current a small board draws at '+AT()+': '+n[1]+' amps.'}; });
+
+/* -- r21eng10.js -- */
+S('21·eng10.s_gas','21·eng10','metres a second','gas through a separator',()=>{ const n=pk([5,10,15,20,30]), w=pk(WHO); return {v:Q(n),story:w+' measures the gas leaving an evaporator through its baffles at '+AT()+': '+n+' metres a second.'}; });
+
+/* -- r21eng11.js -- */
+S('21·eng11.s_jack','21·eng11','kilonewtons','a load on a screw jack',()=>{ const n=pk([7,10,14,20,21,30,40]), w=pk(WHO); return {v:Q(n),story:w+' raises a trailer on a screw jack at '+AT()+': the jack carries '+n+' kilonewtons.'}; });
+
+/* -- r21eng12.js -- */
+S('21·eng12.s_step','21·eng12','seconds','a step of a turning table',()=>{ const n=pk([3,4,5,6,8,10]), w=pk(WHO); return {v:Q(n),story:w+' times a turning table making floor tiles at '+AT()+': it steps once every '+n+' seconds.'}; });
+S('21·eng12.s_table','21·eng12','metres','a table’s radius',()=>{ const n=pk([[Q(1,2),'0.5'],[Q(1),'1'],[Q(3,2),'1.5'],[Q(2),'2'],[Q(3,4),'0.75']]), w=pk(WHO); return {v:n[0],story:w+' measures an indexing table at '+AT()+': its stations sit '+n[1]+' metres from the centre.'}; });
 
 /* -- r21math3.js -- */
 S('21·math3.s_robot','21·math3','metres','a robot away from its dock',()=>{ const n=pk([4,6,8,10,12,20]), w=pk(WHO); return {v:Q(n),story:w+'’s toy robot at '+AT()+' finds it is '+n+' metres across from its dock.'}; });
@@ -82864,6 +84067,671 @@ nl('20·phys2.slant',{cite:'the slant-picture technique',mk:()=>({g:pick([2,3,4,
   w:(x,p)=>W3_r20phys2(qd(x,Q(p.g)),[['the fraction is turned over, gap over height',qd(Q(p.g),x)],['height and gap are multiplied',qm(x,Q(p.g))],['the ridge is taken to hide only half its stretch',qd(x,Q(2*p.g))]]),
   ln:(x,p,r)=>'m ≤ h ÷ g = '+qs(x)+' ÷ '+p.g+' = '+r});
 sd('20·phys2.counts','20·phys2','faces, turns and ridge heights',()=>pick([1,2,3,4,5,6,Q(1,2),Q(1,4),Q(3,2)]));
+/* -- r21aero.js -- */
+/* line-angle: the tangent of the line's climb at the kite, (lift − weight) ÷ drag */
+nl('21·aero.climb',{cite:'the line-angle technique',mk:()=>({d:pick([2,3,4,5,6,8,10]),w:pick([1,2,3])}),
+  say:(p,x,nm)=>'a flat kite held still in a steady wind has a lift of '+nm+' newtons, a drag of '+p.d+' newtons and a weight of '+p.w+' newton'+(p.w===1?'':'s')+'; give the tangent of the angle its line climbs at, at the kite',
+  f:(x,p)=>qpos(x)&&qlt(Q(p.w),x)&&x.q===1&&x.p<=200?qd(qsub(x,Q(p.w)),Q(p.d)):null,
+  w:(x,p)=>[['the weight is left out',qd(x,Q(p.d))],['the tangent is turned over, drag over lift',qd(Q(p.d),qsub(x,Q(p.w)))],['the weight is added to the lift, not taken from it',qd(qa(x,Q(p.w)),Q(p.d))]],
+  ln:(x,p,r)=>'tan θ = (lift − weight) ÷ drag = ('+qs(x)+' − '+p.w+') ÷ '+p.d+' = '+r});
+/* trailing-hose: the slope at a point is the weight hanging below it over the basket's drag */
+nl('21·aero.hose',{cite:'the trailing-hose technique',mk:()=>pick([{h:100,B:200,D:1000},{h:100,B:300,D:1200},{h:80,B:160,D:800},{h:50,B:150,D:600},{h:100,B:400,D:2000}]),
+  say:(p,x,nm)=>'a refuelling hose weighing '+p.h+' newtons a metre trails from a drum, with '+nm+' metres of it hanging below a point; the basket at its end weighs '+p.B+' newtons and the air drags it back with '+p.D.toLocaleString('en-US')+' newtons; give the hose’s slope at that point, rise over run',
+  f:(x,p)=>qpos(x)&&x.q===1&&x.p<=60?qd(qa(Q(p.B),qm(x,Q(p.h))),Q(p.D)):null,
+  w:(x,p)=>[['the hose’s own weight below the point is left out',Q(p.B,p.D)],['the basket’s weight is left out',qd(qm(x,Q(p.h)),Q(p.D))],['the slope is turned over, drag over weight',qd(Q(p.D),qa(Q(p.B),qm(x,Q(p.h))))]],
+  ln:(x,p,r)=>'slope = weight below ÷ drag = ('+p.B+' + '+p.h+' × '+qs(x)+') ÷ '+p.D+' = '+r});
+sd('21·aero.kites','21·aero','kite lifts in newtons and hose lengths in metres',()=>pick([4,5,6,7,8,10,12,14,16,20,25]));
+/* -- r21aero2.js -- */
+const F_r21aero2=a=>a.p/a.q;
+/* cyclic: A cos ψ + B sin ψ folds into one wave of size √(A² + B²), on 3-4-5 and 5-12-13 triangles */
+nl('21·aero2.wave',{cite:'the cyclic technique',mk:()=>{ const t=pick([[3,4,5],[4,3,5],[5,12,13],[12,5,13]]); return {a:t[0],b:t[1],c:t[2]}; },
+  say:(p,x,nm)=>'a blade’s pitch is the collective setting plus A cos ψ + B sin ψ, with A = '+nm+' degrees and B = '+qs(qm(x,Q(p.b,p.a)))+' degrees; give the size of the one wave they fold into, the swing above the collective setting, in degrees',
+  f:(x,p)=>{ const k=qd(x,Q(p.a)); return qpos(x)&&k.q===1&&F_r21aero2(x)<=24?qm(k,Q(p.c)):null; },
+  w:(x,p)=>{ const B=qm(x,Q(p.b,p.a)); return [['the two parts are added as they stand',qa(x,B)],['only the sine part is kept',B],['the wave is taken to peak at A, its part over the tail',x]]; },
+  ln:(x,p,r)=>'C = √(A² + B²) = √('+qs(x)+'² + '+qs(qm(x,Q(p.b,p.a)))+'²) = '+r});
+/* phase: the blade flaps highest a quarter turn after its greatest pitch */
+nl('21·aero2.lag',{cite:'the phase technique',mk:()=>({}),
+  say:(p,x,nm)=>'a blade hinged at the mast takes its greatest pitch '+nm+' degrees past the tail, counted the way the rotor turns; give where in the turn it flaps highest, in degrees past the tail',
+  f:x=>{ const n=wh(x); return n&&n>0&&n<360&&n!==270?Q(n<270?n+90:n-270):null; },
+  w:x=>{ const n=x.p, m=v=>Q(((v%360)+360)%360||360); return [['the flap is taken to answer at once',x],['the flap is taken to come a quarter turn early',m(n-90)],['the flap is taken to come half a turn on',m(n+180)]]; },
+  ln:(x,p,r)=>'a quarter turn later: '+qs(x)+' + 90'+(x.p+90>=360?' = '+(x.p+90)+', less a whole turn of 360, = ':' = ')+r});
+/* dissymmetry: lift goes as the speed squared, so the advancing tip's lift over the retreating tip's is the speed ratio squared */
+const W3_r21aero2=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||v.q>12||v.p>999||qe(v,r)||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+nl('21·aero2.lift',{cite:'the dissymmetry technique',mk:()=>({}),
+  say:(p,x,nm)=>'in forward flight a rotor’s advancing tip meets air '+nm+' times as fast as its retreating tip; with the same pitch all round, give how many times the retreating tip’s lift the advancing tip gets, lift going as the speed squared',
+  f:x=>qpos(x)&&qlt(Q(1),x)&&F_r21aero2(x)<=30?qpow(x,2):null,
+  w:x=>W3_r21aero2(qpow(x,2),[['the speed ratio is not squared',x],['the ratio is doubled instead of squared',qm(x,Q(2))],['the ratio is cubed, as for power',qpow(x,3)],['the squared ratio is turned over',qi(qpow(x,2))]]),
+  ln:(x,p,r)=>'lift ratio = (speed ratio)² = '+qs(x)+'² = '+r});
+/* retreating-stall: the speed share, forward speed over tip speed */
+nl('21·aero2.share',{cite:'the retreating-stall technique',mk:()=>({t:pick([150,180,200,210,240])}),
+  say:(p,x,nm)=>'a helicopter flies forward at '+nm+' m/s, and its rotor’s tips turn at '+p.t+' m/s; give its speed share, the forward speed over the tip speed',
+  f:(x,p)=>qpos(x)&&qlt(x,Q(p.t,2))?qd(x,Q(p.t)):null,
+  w:(x,p)=>[['the share is turned over',qd(Q(p.t),x)],['the retreating tip’s speed is used, not the tip speed',qd(x,qsub(Q(p.t),x))],['the advancing tip’s speed is used',qd(x,qa(Q(p.t),x))]],
+  ln:(x,p,r)=>'μ = V ÷ ΩR = '+qs(x)+' ÷ '+p.t+' = '+r});
+sd('21·aero2.speeds','21·aero2','rotor tip speeds, forward speeds and pitch angles',()=>pick([3,4,5,6,9,12,30,40,45,50,60,75,90,120,150,180,200,240]));
+/* -- r21auto.js -- */
+const F_r21auto=a=>a.p/a.q;
+/* two-turn: the seal's greatest lean has sine 3e over R, R given as so many offsets */
+nl('21·auto.lean',{cite:'the two-turn technique',mk:()=>({}),
+  say:(p,x,nm)=>'a rotary engine’s rotor has its corners '+nm+' times its offset from the rotor’s centre; give the sine of the greatest lean of a corner’s seal from square to the housing, 3e over R',
+  f:x=>qpos(x)&&qlt(Q(3),x)&&F_r21auto(x)<=12?qd(Q(3),x):null,
+  w:x=>[['the 3 is left out, as if the short arrow turned with the rotor',qd(Q(1),x)],['the fraction is turned over',qd(x,Q(3))],['the short arrow is taken to turn twice as fast, not three times',qd(Q(2),x)]],
+  ln:(x,p,r)=>'sin φ = 3e ÷ R = 3 ÷ '+qs(x)+' = '+r});
+/* spoke-length: the lead is the crossings times two whole turns over the spoke count */
+nl('21·auto.lead',{cite:'the spoke-length technique',mk:()=>({n:pick([24,32,36,48])}),
+  say:(p,x,nm)=>'a wheel with '+p.n+' spokes is laced so that each spoke crosses '+(x&&x.q===1&&x.p===1?'one other':nm+' others')+' from its own flange; give each spoke’s lead, the angle at the axle between its hub hole and its rim hole, in degrees',
+  f:(x,p)=>{ const c=wh(x); return c&&c>=1&&c*720<180*p.n?qd(Q(720*c),Q(p.n)):null; },
+  w:(x,p)=>[['one whole turn is used, not two',qd(Q(360*x.p),Q(p.n))],['the crossings are left out',qd(Q(720),Q(p.n))],['the spoke’s own hole is counted as a crossing',qd(Q(720*(x.p+1)),Q(p.n))]],
+  ln:(x,p,r)=>'lead = '+qs(x)+' × 720° ÷ '+p.n+' = '+r});
+sd('21·auto.counts','21·auto','crossings and corner reaches in offsets',()=>pick([1,2,3,4,5,6,7,8]));
+/* -- r21auto3.js -- */
+/* balance-shaft: each weight's mass times reach, m r² ÷ 2l, for a four */
+nl('21·auto3.bal',{cite:'the balance-shaft technique',mk:()=>pick([{r:40,l:160},{r:50,l:200},{r:45,l:150},{r:40,l:200},{r:30,l:150},{r:42,l:147}]),
+  say:(p,x,nm)=>'one cylinder of a four has a sliding mass of '+nm+' kg, a crank reach of '+p.r+' mm and a rod of '+p.l+' mm between centres; give each balance-shaft weight’s mass times reach, m r² over 2l, in kilogram millimetres',
+  f:(x,p)=>qpos(x)?qm(x,Q(p.r*p.r,2*p.l)):null,
+  w:(x,p)=>[['the 2 is left out, as if one shaft did the work of both',qm(x,Q(p.r*p.r,p.l))],['the reach is not squared',qm(x,Q(p.r,2*p.l))],['the weights are sized for the once-a-turn pull, m r',qm(x,Q(p.r))]],
+  ln:(x,p,r)=>qs(x)+' × '+p.r+'² ÷ (2 × '+p.l+') = '+r});
+sd('21·auto3.masses','21·auto3','sliding masses in kilograms',()=>pick([Q(1,2),Q(2,5),Q(3,5),Q(4,5),Q(1),Q(6,5),Q(3,2)]));
+/* -- r21auto4.js -- */
+/* slip-ratio: a driven wheel's slip along the road, (tread speed − road speed) ÷ road speed */
+nl('21·auto4.slip',{cite:'the slip-ratio technique',mk:()=>({v:pick([5,6,8,9,10,12,15,20,24,25,30])}),
+  say:(p,x,nm)=>'a driven wheel’s tread moves at '+nm+' m/s while the road passes under it at '+p.v+' m/s; give its slip along the road, tread speed less road speed over road speed',
+  f:(x,p)=>qpos(x)&&qlt(Q(p.v),x)&&qlt(x,Q(2*p.v))?qd(qsub(x,Q(p.v)),Q(p.v)):null,
+  w:(x,p)=>[['the shortfall is divided by the tread speed, not the road speed',qd(qsub(x,Q(p.v)),x)],['the speeds are divided without taking one from the other',qd(x,Q(p.v))],['the difference is not divided by anything',qsub(x,Q(p.v))]],
+  ln:(x,p,r)=>'κ = ('+qs(x)+' − '+p.v+') ÷ '+p.v+' = '+r});
+/* tyre-curve: B from the start's stiffness, B = stiffness ÷ (C × D) */
+nl('21·auto4.B',{cite:'the tyre-curve technique',mk:()=>pick([{C:Q(3,2),Cs:'1.5',D:4000},{C:Q(3,2),Cs:'1.5',D:3000},{C:Q(3,2),Cs:'1.5',D:5000},{C:Q(5,3),Cs:'5/3',D:3000},{C:Q(5,4),Cs:'1.25',D:4000}]),
+  say:(p,x,nm)=>'a tyre’s sideways stiffness at the start is '+nm+' thousand newtons a radian, and it is fitted by the tyre curve D sin(C arctan(Bα)) with peak force D = '+p.D.toLocaleString('en-US')+' newtons and shape number C = '+p.Cs+'; the slope at the start is B times C times D: give B',
+  f:(x,p)=>qpos(x)&&x.q===1&&x.p>=10&&x.p<=200?qd(qm(x,Q(1000)),qm(p.C,Q(p.D))):null,
+  w:(x,p)=>[['C is left out of the slope',qd(qm(x,Q(1000)),Q(p.D))],['the slope is taken to be D alone, so the stiffness is divided by C only',qd(qm(x,Q(1000)),p.C)],['C multiplies the stiffness instead of dividing it',qd(qm(qm(x,Q(1000)),p.C),Q(p.D))]],
+  ln:(x,p,r)=>'B = '+qs(x)+' × 1000 ÷ ('+p.Cs+' × '+p.D+') = '+r});
+sd('21·auto4.speeds','21·auto4','tread speeds and stiffnesses',()=>pick([12,15,16,18,21,22,25,27,30,35,40,45,50,60,70,80]));
+/* -- r21auto5.js -- */
+const W3_r21auto5=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!sm(v)||!(v.p>0)||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* circle: the rise in road-wheel steer between two steady pulls, over the pull's rise, is the extra-steer figure */
+nl('21·auto5.circle',{cite:'the circle technique',mk:()=>pick([[Q(1,5),Q(2,5)],[Q(1,10),Q(3,10)],[Q(1,4),Q(1,2)],[Q(1,5),Q(1,2)],[Q(1,10),Q(1,2)]]),
+  say:(p,x,nm)=>'on a fixed circle a car’s road-wheel steer rises by '+nm+' degrees from a steady sideways pull of '+qs(p[0])+' g to one of '+qs(p[1])+' g; give its extra-steer figure, in degrees for each g',
+  f:(x,p)=>qpos(x)?qd(x,qsub(p[1],p[0])):null,
+  w:(x,p)=>W3_r21auto5(qd(x,qsub(p[1],p[0])),[['the rise in steer is taken as the figure itself',x],['the rise is multiplied by the rise in pull',qm(x,qsub(p[1],p[0]))],['the rise is divided by the higher pull alone',qd(x,p[1])],['the rise is divided by the two pulls added',qd(x,qa(p[0],p[1]))]]),
+  ln:(x,p,r)=>'K = '+qs(x)+' ÷ ('+qs(p[1])+' − '+qs(p[0])+') = '+r});
+/* extra-steer: the steer added is the figure times the pull in shares of g */
+nl('21·auto5.extra',{cite:'the extra-steer technique',mk:()=>({a:pick([Q(1,2),Q(1,4),Q(2,5),Q(3,4),Q(3,10),Q(1,5)])}),
+  say:(p,x,nm)=>'a car’s extra-steer figure is '+nm+' degrees for each g, and it rounds a steady bend with a sideways pull of '+qs(p.a)+' g; give the road-wheel steer added on top of the slow car’s, in degrees',
+  f:(x,p)=>qpos(x)?qm(x,p.a):null,
+  w:(x,p)=>W3_r21auto5(qm(x,p.a),[['the figure is divided by the pull',qd(x,p.a)],['the figure is taken as the steer added at any pull',x],['the steering wheel’s turn, at a steering ratio of 15, is given instead of the road wheels’',qm(qm(x,p.a),Q(15))]]),
+  ln:(x,p,r)=>qs(x)+' × '+qs(p.a)+' = '+r});
+/* answer-speed: an understeering car at r times its answer speed has a bottom L(1 + r²), so its answer is the crawl rule's over 1 + r² */
+nl('21·auto5.answer',{cite:'the answer-speed technique',mk:()=>({r:pick([Q(1),Q(2),Q(1,2),Q(3)])}),
+  say:(p,x,nm)=>'an understeering car runs at '+(qe(p.r,Q(1))?'its answer speed':qlt(p.r,Q(1))?qs(p.r)+' of its answer speed':qs(p.r)+' times its answer speed')+', where the crawl’s rule, the speed over the wheelbase, gives a turning answer of '+nm+' per second for each radian of steer; the K part makes the bottom L(1 + r²) with r the speed over the answer speed: give the true answer, per second',
+  f:(x,p)=>qpos(x)?qd(x,qa(Q(1),qm(p.r,p.r))):null,
+  w:(x,p)=>W3_r21auto5(qd(x,qa(Q(1),qm(p.r,p.r))),[['the K part is left out, as for a car at a crawl',x],['the speed’s share is not squared',qd(x,qa(Q(1),p.r))],['the bottom is multiplied in, not divided',qm(x,qa(Q(1),qm(p.r,p.r)))]]),
+  ln:(x,p,r)=>qs(x)+' ÷ (1 + '+qs(p.r)+'²) = '+r});
+/* runaway-speed: an oversteering car at r times its runaway speed has a bottom L(1 − r²), so its answer grows to the crawl rule's over 1 − r² */
+nl('21·auto5.runaway',{cite:'the runaway-speed technique',mk:()=>({r:pick([Q(1,2),Q(1,3),Q(2,3),Q(3,4)])}),
+  say:(p,x,nm)=>'an oversteering car runs at '+qs(p.r)+' of its runaway speed, where the crawl’s rule, the speed over the wheelbase, gives a turning answer of '+nm+' per second for each radian of steer; its K below nothing makes the bottom L(1 − r²) with r that share: give the true answer, per second',
+  f:(x,p)=>qpos(x)?qd(x,qsub(Q(1),qm(p.r,p.r))):null,
+  w:(x,p)=>W3_r21auto5(qd(x,qsub(Q(1),qm(p.r,p.r))),[['the K part is left out, as for a car at a crawl',x],['the share is not squared',qd(x,qsub(Q(1),p.r))],['the bottom is multiplied in, not divided',qm(x,qsub(Q(1),qm(p.r,p.r)))],['the K part is added, as for an understeering car',qd(x,qa(Q(1),qm(p.r,p.r)))]]),
+  ln:(x,p,r)=>qs(x)+' ÷ (1 − '+qs(p.r)+'²) = '+r});
+sd('21·auto5.counts','21·auto5','extra-steer figures and turning answers',()=>pick([1,2,3,4,5,6,8,10,12,15]));
+/* -- r21auto6.js -- */
+const W3_r21auto6=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!sm(v)||!(v.p>0)||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* crown: the extra lean's sine, t sin θ over h − t, from the mass centre's height h in mm */
+nl('21·auto6.crown',{cite:'the crown technique',mk:()=>pick([{t:90,s:Q(3,5),c:'3-4-5'},{t:60,s:Q(3,5),c:'3-4-5'},{t:100,s:Q(4,5),c:'3-4-5'},{t:80,s:Q(3,5),c:'3-4-5'},{t:65,s:Q(12,13),c:'5-12-13'},{t:90,s:Q(4,5),c:'3-4-5'},{t:50,s:Q(3,5),c:'3-4-5'},{t:100,s:Q(3,5),c:'3-4-5'},{t:40,s:Q(4,5),c:'3-4-5'}]),
+  say:(p,x,nm)=>'a motorcycle’s mass centre stands '+nm+' mm above the road, its tyre’s crown radius is '+p.t+' mm, and the line from patch to mass centre leans so that sin θ = '+qs(p.s)+' (a '+p.c+' triangle); give sin(φ − θ), the sine of the extra lean the machine itself needs',
+  f:(x,p)=>{ const n=wh(x); if(!n||n<=p.t||n>2000) return null; const r=qd(qm(Q(p.t),p.s),Q(n-p.t)); return qlt(r,Q(1,2))?r:null; },
+  w:(x,p)=>{ const n=wh(x); if(!n||n<=p.t) return []; return W3_r21auto6(qd(qm(Q(p.t),p.s),Q(n-p.t)),[['the crown radius is not taken off the height',qd(qm(Q(p.t),p.s),Q(n))],['sin θ is left out',qd(Q(p.t),Q(n-p.t))],['the crown radius is added to the height',qd(qm(Q(p.t),p.s),Q(n+p.t))],['the fraction is turned over',qd(Q(n-p.t),qm(Q(p.t),p.s))]]); },
+  ln:(x,p,r)=>p.t+' × '+qs(p.s)+' ÷ ('+qs(x)+' − '+p.t+') = '+r});
+/* lean: the least grip share is tan θ = v²/(gr); a whole-number lean tangent from speed and radius, g = 9.8 */
+nl('21·auto6.tan',{cite:'the lean technique',mk:()=>({r:pick([10,20,40,5,30,90])}),
+  say:(p,x,nm)=>'a motorcycle rides a steady level turn of radius '+p.r+' m at '+nm+' m/s; with g = 9.8 m/s², give tan θ for the line from its patches to its mass centre, which is also the least sideways grip share its tyres need',
+  f:(x,p)=>qpos(x)&&qlt(x,Q(61))?qd(qm(x,x),qm(Q(49,5),Q(p.r))):null,
+  w:(x,p)=>W3_r21auto6(qd(qm(x,x),qm(Q(49,5),Q(p.r))),[['the speed is not squared',qd(x,qm(Q(49,5),Q(p.r)))],['g is left out',qd(qm(x,x),Q(p.r))],['the fraction is turned over',qd(qm(Q(49,5),Q(p.r)),qm(x,x))],['the radius is left out',qd(qm(x,x),Q(49,5))]]),
+  ln:(x,p,r)=>qs(x)+'² ÷ (9.8 × '+p.r+') = '+r});
+sd('21·auto6.heights','21·auto6','mass-centre heights in mm and speeds',()=>pick([pick([360,420,450,500,600,540,400,300]),pick([7,14,21,28]),pick([7,14,21,28])]));
+/* -- r21auto7.js -- */
+const W3_r21auto7=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!sm(v)||!(v.p>0)||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* fall-catching: the trail to the patch's reach from the steering line, trail × sin α with sin α = 24/25 */
+nl('21·auto7.reach',{cite:'the fall-catching technique',mk:()=>({}),
+  say:(p,x,nm)=>'a bicycle’s trail is '+nm+' mm and its steering line stands at an angle α from level with sin α = 24/25; give how far the patch sits from the steering line, measured square to it, in mm',
+  f:x=>qpos(x)&&qlt(x,Q(1000))?qm(x,Q(24,25)):null,
+  w:x=>W3_r21auto7(qm(x,Q(24,25)),[['the trail is divided by sin α',qd(x,Q(24,25))],['the cosine, 7/25, is used',qm(x,Q(7,25))],['the trail is taken as the reach itself',x]]),
+  ln:(x,p,r)=>qs(x)+' × 24/25 = '+r});
+/* wobble: the time of one shake, one over the shakes a second */
+nl('21·auto7.period',{cite:'the wobble technique',mk:()=>({}),
+  say:(p,x,nm)=>'a bicycle’s front wheel shakes from side to side '+nm+' times a second in a wobble; give the time of one shake, in seconds',
+  f:x=>{ const n=wh(x); return n&&n>=2&&n<=12?Q(1,n):null; },
+  w:x=>{ const n=wh(x); return n?W3_r21auto7(Q(1,n),[['the shakes a second are given as the time',x],['a shake is taken as half a swing, so the time is halved',Q(1,2*n)],['the time is taken as a shake each way, so doubled',Q(2,n)]]):[]; },
+  ln:(x,p,r)=>'1 ÷ '+qs(x)+' = '+r});
+sd('21·auto7.counts','21·auto7','trails in mm and shakes a second',()=>pick([pick([50,75,100,25,125]),pick([4,5,6,8,10])]));
+/* -- r21bio2.js -- */
+const W3_r21bio2=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!sm(v)||!(v.p>0)||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+const SQ_r21bio2=n=>{ const s=Math.round(Math.sqrt(n)); return s*s===n?s:null; };
+const LG_r21bio2=n=>{ let k=0; while(n>1&&n%2===0){ n/=2; k++; } return n===1?k:null; };
+/* two-slope: dim light, the smallest step noticed is 0.5 √B */
+nl('21·bio2.dim',{cite:'the two-slope technique',mk:()=>({}),
+  say:(p,x,nm)=>'a dim wall has brightness '+nm+', below the hand-over at 100, where the smallest step noticed is half the square root of the brightness; give that smallest step',
+  f:x=>{ const n=wh(x); const s=n&&n>0&&n<100?SQ_r21bio2(n):null; return s?Q(s,2):null; },
+  w:x=>{ const n=wh(x), s=n?SQ_r21bio2(n):null; return s?W3_r21bio2(Q(s,2),[['the bright rule, a twentieth of the brightness, is used',Q(n,20)],['the half is left off',Q(s)],['the brightness is halved, not its square root',Q(n,2)]]):[]; },
+  ln:(x,p,r)=>'0.5 × √'+qs(x)+' = '+r});
+/* two-slope: bright light, the smallest step noticed is 0.05 B, a fixed share */
+nl('21·bio2.bright',{cite:'the two-slope technique',mk:()=>({}),
+  say:(p,x,nm)=>'a bright wall has brightness '+nm+', above the hand-over at 100, where the smallest step noticed is a fixed share, 0.05 of the brightness; give that smallest step',
+  f:x=>qpos(x)&&qlt(Q(99),x)&&qlt(x,Q(20000))?qm(x,Q(1,20)):null,
+  w:x=>{ const n=wh(x), s=n?SQ_r21bio2(n):null; return W3_r21bio2(qm(x,Q(1,20)),[['the share is read as 0.5',qm(x,Q(1,2))],['the share is read as 0.005',qm(x,Q(1,200))],['the dim rule, half the square root, is used',s?Q(s,2):null],['the brightness is divided by 5',qm(x,Q(1,5))]]); },
+  ln:(x,p,r)=>'0.05 × '+qs(x)+' = '+r});
+/* two-slope: the slope on log rulers, ln(step ratio) over ln(brightness ratio), exact for powers of two */
+nl('21·bio2.slope',{cite:'the two-slope technique',mk:()=>({b:pick([4,16,64,256])}),
+  say:(p,x,nm)=>'between two wall brightnesses '+p.b+' times apart, the smallest step noticed grows '+nm+' times; give the slope of the line through the two points on log rulers',
+  f:(x,p)=>{ const n=wh(x), a=n&&n>1?LG_r21bio2(n):null, b=LG_r21bio2(p.b); return a&&a<=b?Q(a,b):null; },
+  w:(x,p)=>{ const n=wh(x), a=n?LG_r21bio2(n):null, b=LG_r21bio2(p.b); return a?W3_r21bio2(Q(a,b),[['the slope is turned over',Q(b,a)],['the ratios themselves are divided, not their logs',Q(n,p.b)],['the step’s growth is taken as the slope',x],['the logs are taken away, not divided',a<b?Q(b-a):null]]):[]; },
+  ln:(x,p,r)=>'ln '+qs(x)+' ÷ ln '+p.b+' = '+r});
+sd('21·bio2.counts','21·bio2','wall brightnesses and step ratios',()=>pick([pick([1,4,9,16,25,36,49,64,81]),pick([4,9,16,25,36,49,64,81]),pick([100,200,400,1600,1000]),pick([2,4,8,16])]));
+/* -- r21bio3.js -- */
+const W3_r21bio3=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!sm(v)||!(v.p>0)||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+const LG_r21bio3=n=>{ let k=0; while(n>1&&n%2===0){ n/=2; k++; } return n===1?k:null; };
+/* edge-motion: upright stripes give the across part v₁; slanted stripes with n = (3/5, 4/5) give s; the up part is (s − 3v₁/5) ÷ 4/5 */
+nl('21·bio3.edge',{cite:'the edge-motion technique',mk:()=>({s:pick([3,4,5,6,8,10,13])}),
+  say:(p,x,nm)=>'through a small hole, upright stripes seem to move right at '+nm+' cm/s and slanted stripes, square to (3/5, 4/5), seem to move at '+p.s+' cm/s along that direction, both from one card; give the card’s upward speed, in cm/s',
+  f:(x,p)=>{ if(!qpos(x)) return null; const r=qd(qsub(Q(p.s),qm(x,Q(3,5))),Q(4,5)); return qpos(r)?r:null; },
+  w:(x,p)=>W3_r21bio3(qd(qsub(Q(p.s),qm(x,Q(3,5))),Q(4,5)),[['the slanted stripes’ speed is taken as the upward speed',Q(p.s)],['the parts 3/5 and 4/5 are swapped',qd(qsub(Q(p.s),qm(x,Q(4,5))),Q(3,5))],['the across part is not taken off',qd(Q(p.s),Q(4,5))],['the result is multiplied by 4/5, not divided',qm(qsub(Q(p.s),qm(x,Q(3,5))),Q(4,5))]]),
+  ln:(x,p,r)=>'('+p.s+' − 3/5 × '+qs(x)+') ÷ 4/5 = '+r});
+/* pitch-circle: a partial's frequency to its turns round the circle above 55 Hz, log₂(f/55) */
+nl('21·bio3.turns',{cite:'the pitch-circle technique',mk:()=>({f0:pick([55,55,110,1,2,5,10,25])}),
+  say:(p,x,nm)=>'a partial sounds at '+nm+' vibrations a second; on the pitch circle a note sits at log₂(f/f₀) turns from f₀ = '+p.f0+' a second, an octave a whole turn: give how many whole turns it has made',
+  f:(x,p)=>{ const n=wh(x); if(!n||n<2*p.f0||n%p.f0) return null; const k=LG_r21bio3(n/p.f0); return k?Q(k):null; },
+  w:(x,p)=>{ const n=wh(x), k=n&&n%p.f0===0?LG_r21bio3(n/p.f0):null; return k?W3_r21bio3(Q(k),[['the frequency’s share of '+p.f0+' is given, not its log',Q(n/p.f0)],['each octave is taken as twelve turns, one a step',Q(12*k)],['the turns are counted from 0 as one',Q(k+1)],['the share is halved, not its log taken',Q(n/(2*p.f0))],['each turn is counted as six whole steps',Q(6*k)]]):[]; },
+  ln:(x,p,r)=>'log₂('+qs(x)+' ÷ '+p.f0+') = '+r});
+nl('21·bio3.mirror',{cite:'the flipped-eye technique',mk:()=>pick([{a:1,b:2},{a:2,b:3},{a:1,b:4},{a:3,b:4},{a:2,b:6}]),
+  say:(p,x,nm)=>'a flat mirror lies along y = 0, one eye is at (0, '+p.a+') and another at ('+p.b+', '+nm+'); flip the second eye across the mirror and give the x where the straight line from the first eye to the flipped eye meets the mirror',
+  f:(x,p)=>qpos(x)?qd(Q(p.a*p.b),qa(Q(p.a),x)):null,
+  w:(x,p)=>W3_r21bio3(qd(Q(p.a*p.b),qa(Q(p.a),x)),[['only the second eye’s height is put below',qd(Q(p.a*p.b),x)],['the bounce is taken half-way across',Q(p.b,2)],['the heights are swapped',qd(qm(x,Q(p.b)),qa(Q(p.a),x))]]),
+  ln:(x,p,r)=>p.a+' × '+p.b+' ÷ ('+p.a+' + '+qs(x)+') = '+r});
+/* fading-turn: the felt rate halves every T ln 2; after k halvings it is a 2ᵏ-th */
+nl('21·bio3.fade',{cite:'the fading-turn technique',mk:()=>({k:pick([1,2,3,4])}),
+  say:(p,x,nm)=>'a chair is set turning steadily and its turning is felt at first as '+nm+' degrees a second; the felt rate halves every T ln 2 seconds: give the felt rate after '+p.k+' such halving time'+(p.k===1?'':'s')+', in degrees a second',
+  f:(x,p)=>qpos(x)?qd(x,Q(Math.pow(2,p.k))):null,
+  w:(x,p)=>W3_r21bio3(qd(x,Q(Math.pow(2,p.k))),[['each halving time is taken to take off half of the first rate',p.k<2?null:qsub(x,qm(x,Q(p.k,2)))],['the rate is halved once only',qd(x,Q(2))],['the rate is divided by the number of halvings, not halved that many times',p.k>1?qd(x,Q(p.k)):null],['the rate is doubled each time, as if the feeling grew',qm(x,Q(Math.pow(2,p.k)))],['the halvings are taken one too many',qd(x,Q(Math.pow(2,p.k+1)))]]),
+  ln:(x,p,r)=>qs(x)+' ÷ 2'+['','','²','³','⁴'][p.k]+' = '+r});
+/* felt-tilt: tan φ = a/g with g = 9.8 */
+nl('21·bio3.tilt',{cite:'the felt-tilt technique',mk:()=>({}),
+  say:(p,x,nm)=>'a plane in cloud speeds up at '+nm+' m/s² in level flight; give the tangent of the felt tilt back, the push over gravity, with g = 9.8 m/s²',
+  f:x=>qpos(x)?qd(x,Q(49,5)):null,
+  w:x=>W3_r21bio3(qd(x,Q(49,5)),[['the tangent is turned over, gravity over the push',qd(Q(49,5),x)],['gravity is left out',x],['gravity is added to the push below',qd(x,qa(x,Q(49,5)))]]),
+  ln:(x,p,r)=>qs(x)+' ÷ 9.8 = '+r});
+sd('21·bio3.counts','21·bio3','frequencies, speeds and felt rates',()=>pick([pick([110,220,440,880,1760,3520,7040]),pick([110,220,440,880,1760]),pick([1,2,3,4,5]),pick([Q(49,10),Q(147,10),Q(98,5),Q(147,20)]),pick([16,24,32,40,48])]));
+/* -- r21bio4.js -- */
+const W3_r21bio4=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!sm(v)||!(v.p>0)||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+const SQ_r21bio4=n=>{ const s=Math.round(Math.sqrt(n)); return s*s===n?s:null; };
+/* two-angle depth: the difference falls with the square of the distance, so k times smaller means √k times as far */
+nl('21·bio4.far',{cite:'the two-angle depth technique',mk:()=>({}),
+  say:(p,x,nm)=>'one depth gap is seen from two places, and at the second its two-eye difference is '+nm+' times smaller than at the first; give how many times as far off the gap is at the second',
+  f:x=>{ const n=wh(x); const s=n&&n>=4?SQ_r21bio4(n):null; return s?Q(s):null; },
+  w:x=>{ const n=wh(x), s=n?SQ_r21bio4(n):null; return s?W3_r21bio4(Q(s),[['the difference is taken to fall as the distance, not its square',x],['the difference is taken to fall as the cube of the distance',null],['the distance is taken to be the square of the ratio',Q(n*n)],['the ratio is halved, as if a square meant twice',Q(n,2)]]):[]; },
+  ln:(x,p,r)=>'√'+qs(x)+' = '+r});
+/* agreeing-curve: two pins at p and q, wrongly paired, are seen side by side at 2pq/(p + q) */
+nl('21·bio4.pair',{cite:'the agreeing-curve technique',mk:()=>({q:pick([2,3,4,6,12,60])}),
+  say:(p,x,nm)=>'two pins stand straight ahead, one '+nm+' and one '+p.q+' units from the eyes; paired the wrong way, they are seen side by side at the depth 2pq over (p + q): give that depth',
+  f:(x,p)=>qpos(x)&&!qe(x,Q(p.q))?qd(qm(Q(2*p.q),x),qa(x,Q(p.q))):null,
+  w:(x,p)=>W3_r21bio4(qd(qm(Q(2*p.q),x),qa(x,Q(p.q))),[['the plain average of the two depths is given',qd(qa(x,Q(p.q)),Q(2))],['the 2 is left out',qd(qm(Q(p.q),x),qa(x,Q(p.q)))],['the nearer pin’s depth is given',qlt(x,Q(p.q))?x:Q(p.q)]]),
+  ln:(x,p,r)=>'2 × '+qs(x)+' × '+p.q+' ÷ ('+qs(x)+' + '+p.q+') = '+r});
+/* same-gap: far off, cos θ is the path difference over the receivers' spacing */
+nl('21·bio4.cos',{cite:'the same-gap technique',mk:()=>({a:pick([200,150,180,240,300])}),
+  say:(p,x,nm)=>'a click’s paths to two ears '+p.a+' mm apart differ by '+nm+' mm; far from the head, give cos θ for the angle θ of the same-gap cone from the line through the ears',
+  f:(x,p)=>qpos(x)&&qlt(x,Q(p.a))?qd(x,Q(p.a)):null,
+  w:(x,p)=>W3_r21bio4(qd(x,Q(p.a)),[['the fraction is turned over',qd(Q(p.a),x)],['the spacing is halved, as from the middle of the head',qd(x,Q(p.a,2))],['the cosine is taken as one less the share',qsub(Q(1),qd(x,Q(p.a)))]]),
+  ln:(x,p,r)=>qs(x)+' ÷ '+p.a+' = '+r});
+/* time-left: the angle an image fills over the rate it grows is the time left */
+nl('21·bio4.left',{cite:'the time-left technique',mk:()=>({g:pick([1,2,4,5])}),
+  say:(p,x,nm)=>'a ball coming steadily nearer fills '+nm+' hundredths of a radian and that angle grows by '+p.g+' hundredth'+(p.g===1?'':'s')+' of a radian each second; give the time left until it arrives, in seconds',
+  f:(x,p)=>qpos(x)&&qlt(x,Q(100))?qd(x,Q(p.g)):null,
+  w:(x,p)=>W3_r21bio4(qd(x,Q(p.g)),[['the rate is divided by the angle',qd(Q(p.g),x)],['the angle is multiplied by the rate',qm(x,Q(p.g))],['the angle is taken off the rate’s time, as for a gap closing',null],['half the angle is used, as if the ball’s radius mattered',qd(x,Q(2*p.g))]]),
+  ln:(x,p,r)=>qs(x)+' ÷ '+p.g+' = '+r});
+/* fade: in even haze contrast falls by equal factors over equal distances; k halvings at h km each lie k·h km off */
+nl('21·bio4.fade',{cite:'the fade technique',mk:()=>({k:pick([1,2,3,4,5])}),
+  say:(p,x,nm)=>'in even haze a dark hill’s contrast against the sky halves over each stretch of '+nm+' km, and a far hill shows '+['','a half','a quarter','an eighth','a sixteenth','a thirty-second'][p.k]+' of the contrast of the same hill close by; give how far off it is, in km',
+  f:(x,p)=>qpos(x)?qm(x,Q(p.k)):null,
+  w:(x,p)=>W3_r21bio4(qm(x,Q(p.k)),[['the share is used as the number of halvings',qm(x,Q(Math.pow(2,p.k)))],['the halving length is divided by the halvings',qd(x,Q(p.k))],['the contrast is taken to fall by equal steps, not equal factors',qm(x,qd(qsub(Q(1),Q(1,Math.pow(2,p.k))),Q(1,2)))],['one halving too many is counted',qm(x,Q(p.k+1))]]),
+  ln:(x,p,r)=>qs(x)+' × log₂ '+Math.pow(2,p.k)+' = '+qs(x)+' × '+p.k+' = '+r});
+sd('21·bio4.counts','21·bio4','ratios, depths and angles',()=>pick([pick([4,9,16,25,36,100]),pick([1,2,3,4,5,6,8,10,12]),pick([50,100,150])]));
+/* -- r21bio5.js -- */
+const W_r21bio5=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||v.p>999||v.q>12||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* eyepiece-ruler: marks spanned to micrometres, one mark = stage length between coinciding marks over the eyepiece marks between them */
+nl('21·bio5.marks',{cite:'the eyepiece-ruler technique',mk:()=>pick([{o:40,e:25,s:10},{o:10,e:25,s:40},{o:100,e:25,s:4},{o:20,e:25,s:20}]),
+  say:(p,x,nm)=>'a thing under the microscope spans '+nm+' eyepiece marks; under the '+p.o+' times objective '+p.e+' eyepiece marks line up with '+p.s+' stage marks of 10 µm each; give its real length in µm',
+  f:(x,p)=>x.p>0&&x.q<=2&&x.p<=200?qm(x,Q(10*p.s,p.e)):null,
+  w:(x,p)=>W_r21bio5(qm(x,Q(10*p.s,p.e)),[['each eyepiece mark is taken as one stage mark of 10 µm',qm(x,Q(10))],['the line-up is read upside down, eyepiece marks over stage length',qm(x,Q(p.e,10*p.s))],['the calibration made under the 40 times objective is used for every objective',p.o===40?null:qm(x,Q(4))],['the 10 µm of a stage mark is left out',qm(x,Q(p.s,p.e))]]),
+  ln:(x,p,r)=>'one mark = '+p.s+' × 10 µm ÷ '+p.e+' = '+qs(Q(10*p.s,p.e))+' µm; '+qs(x)+' × '+qs(Q(10*p.s,p.e))+' = '+r});
+/* oil: the light-gathering number n sin α, n the bend number of what fills the gap between slide and lens */
+nl('21·bio5.gather',{cite:'the oil technique',mk:()=>pick([{m:'oil matched to glass, bend number 3/2',n:Q(3,2),k:'oil'},{m:'water, bend number 4/3',n:Q(4,3),k:'water'}]),
+  say:(p,x,nm)=>'a lens catches a cone of light whose half angle has sine '+nm+', with '+p.m+', between slide and lens; give its light-gathering number',
+  f:(x,p)=>x.p>0&&x.p<x.q?qm(x,p.n):null,
+  w:(x,p)=>W_r21bio5(qm(x,p.n),[['the '+p.k+' is left out, as if the gap held air',x],['the sine is divided by the bend number',qd(x,p.n)],['the sine is left out, as if the cone were a half turn wide',p.n]]),
+  ln:(x,p,r)=>'n sin α = '+qs(p.n)+' × '+qs(x)+' = '+r});
+sd('21·bio5.counts','21·bio5','marks spanned and sines of cone angles',()=>pick([pick([12,18,20,25,30,40,50]),pick([Q(3,5),Q(4,5),Q(1,2),Q(9,10),Q(3,4)])]));
+/* -- r21chem4.js -- */
+const W_r21chem4=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||v.p>999||v.q>12||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* face-angle: faces that meet at one face angle all round close after 360° ÷ that angle */
+nl('21·chem4.round',{cite:'the face-angle technique',mk:()=>({}),
+  say:(p,x,nm)=>'neighbouring side faces of a crystal meet at a face angle of '+nm+' degrees, the angle between lines square to them, all the way round; give how many side faces close round',
+  f:x=>{ const n=wh(x); return n&&n>=30&&n<=120&&360%n===0?Q(360/n):null; },
+  w:x=>{ const n=wh(x); return W_r21chem4(Q(360/n),[['a half turn is shared out, not a whole turn',Q(180/n)],['the number is taken as the inside angle, so 180° less it is shared',n<180&&360%(180-n)===0?Q(360/(180-n)):null],['the turn is shared out in right angles',Q(4)]]); },
+  ln:(x,p,r)=>'360° ÷ '+qs(x)+'° = '+r});
+/* whole-ratio: a face cutting the axes at a and n, beside the third, is square to (1/a, 1/n, 0); against the face (1 0 0) its tangent is a/n */
+nl('21·chem4.tan',{cite:'the whole-ratio technique',mk:()=>({a:pick([1,1,2,3])}),
+  say:(p,x,nm)=>'on a cubic crystal, with the cube’s edge as the unit, a face cuts the first axis at '+p.a+' and the second at '+nm+' and runs beside the third; give the tangent of its face angle against a cube face square to the first axis',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=1&&n<=12&&n!==p.a?Q(p.a,n):null; },
+  w:(x,p)=>W_r21chem4(Q(p.a,wh(x)),[['the cuts are used, not their reciprocals',Q(wh(x),p.a)],['the first cut is taken as 1',p.a===1?null:Q(1,wh(x))],['the reciprocals are added, not set one over the other',qa(Q(1,p.a),Q(1,wh(x)))],['the angle is taken against the second axis',Q(wh(x),p.a)]]),
+  ln:(x,p,r)=>'square to the face: (1/'+p.a+', 1/'+qs(x)+', 0); tan φ = (1/'+qs(x)+') ÷ (1/'+p.a+') = '+r});
+/* between-number: τ = (β − α)/60° from the two largest angles at a five-neighbour centre */
+nl('21·chem4.tau',{cite:'the between-number technique',mk:()=>({a:pick([120,130,140,150,155,160])}),
+  say:(p,x,nm)=>'at a metal centre with five neighbours the largest angle between bonds is '+nm+' degrees and the next largest '+p.a+' degrees; give its between number τ',
+  f:(x,p)=>{ const n=wh(x); return n&&n>p.a&&n<=180?Q(n-p.a,60):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r21chem4(Q(n-p.a,60),[['the scale is read the wrong way round, 0 for the triangle',qa(Q(1),qn(Q(n-p.a,60)))],['the largest angle is taken as the ideal 180°',Q(180-p.a,60)],['the difference is divided by 90°',Q(n-p.a,90)],['the difference is divided by 30°',Q(n-p.a,30)]]); },
+  ln:(x,p,r)=>'τ = ('+qs(x)+' − '+p.a+') ÷ 60 = '+r});
+/* pole-swap: n neighbours give n(n − 1)/2 pairs that could be the poles */
+nl('21·chem4.poles',{cite:'the pole-swap technique',mk:()=>({}),
+  say:(p,x,nm)=>'a centre has '+nm+' labelled neighbours, two of which sit at the poles; give how many different pole pairs there are',
+  f:x=>{ const n=wh(x); return n&&n>=3&&n<=44?Q(n*(n-1)/2):null; },
+  w:x=>{ const n=wh(x); return W_r21chem4(Q(n*(n-1)/2),[['each pair is counted in both orders',Q(n*(n-1))],['each neighbour is counted as a pair with itself too',Q(n*(n+1)/2)],['one pair is counted for each neighbour',Q(n)]]); },
+  ln:(x,p,r)=>'choose 2 of '+qs(x)+': '+qs(x)+' · '+(wh(x)-1)+' ÷ 2 = '+r});
+sd('21·chem4.angles','21·chem4','face angles, cuts, largest angles and neighbours',()=>pick([pick([30,36,40,45,60,72,90,120]),pick([30,40,45,60,72,90,120]),pick([2,3,4,5,6]),pick([165,170,175,180]),pick([165,170,175,180]),pick([165,170,175,180]),pick([5,6,7,8,9])]));
+/* -- r21chem5.js -- */
+const W_r21chem5=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||v.p>999||v.q>12||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* clash-ledger: a shape k times as common as another lies 5.7 log₁₀ k kJ/mol below it */
+nl('21·chem5.gap',{cite:'the clash-ledger technique',mk:()=>({}),
+  say:(p,x,nm)=>'at room temperature one shape of a molecule is '+nm+' times as common as another, and each 5.7 kJ/mol of gap makes the lower shape ten times as common; give the gap in kJ/mol',
+  f:x=>{ const n=wh(x); if(!n) return null; const k=[10,100,1000,10000].indexOf(n); return k<0?null:Q(57*(k+1),10); },
+  w:x=>{ const k=String(wh(x)).length-1; return W_r21chem5(Q(57*k,10),[['the 5.7 kJ/mol is left out and the power of ten given',Q(k)],['the 1 of an even split is counted as one more power of ten',Q(57*(k+1),10)],['the gap is counted twice, once for each shape',Q(57*k,5)],['the gap is halved, as if shared by the two shapes',Q(57*k,20)]]); },
+  ln:(x,p,r)=>'log₁₀ '+qs(x)+' = '+(String(wh(x)).length-1)+'; '+(String(wh(x)).length-1)+' × 5.7 = '+r});
+/* bond-shuffle: each double traded for two singles gains 2 × 348 − 614 = 82 kJ/mol of bond depth */
+nl('21·chem5.trade',{cite:'the bond-shuffle technique',mk:()=>({}),
+  say:(p,x,nm)=>'a bond-shuffle partner of a molecule has '+nm+' fewer double bonds between carbons, each traded for two single ones of 348 kJ/mol in place of a double of 614; give the bond depth it gains, in kJ/mol',
+  f:x=>{ const n=wh(x); return n&&n>=1&&n<=12?Q(82*n):null; },
+  w:x=>{ const n=wh(x); return W_r21chem5(Q(82*n),[['the double’s depth is not taken off',Q(696*n)],['one single is counted for each double',Q(266*n)],['the gain is shared by the two carbons of each bond',Q(41*n)]]); },
+  ln:(x,p,r)=>qs(x)+' × (2 × 348 − 614) = '+qs(x)+' × 82 = '+r});
+/* bond-shuffle: CₙHₙ, each carbon with one hydrogen, has rings plus doubles (2n + 2 − n)/2 */
+nl('21·chem5.rings',{cite:'the bond-shuffle technique',mk:()=>({}),
+  say:(p,x,nm)=>'a formula has '+nm+' carbons, each holding exactly one hydrogen; give the count of rings plus double bonds that every way of joining them must have',
+  f:x=>{ const n=wh(x); return n&&n>=2&&n<=60&&n%2===0?Q((n+2)/2):null; },
+  w:x=>{ const n=wh(x); return W_r21chem5(Q((n+2)/2),[['the hydrogens are left out',Q(n+1)],['the 2 is left out',Q(n/2)],['the sum is not halved',Q(n+2)]]); },
+  ln:(x,p,r)=>'(2 · '+qs(x)+' + 2 − '+qs(x)+') ÷ 2 = '+r});
+sd('21·chem5.counts','21·chem5','shares and counts of carbons and doubles',()=>pick([pick([10,100,1000,10000]),pick([1,2,3]),pick([4,6,8,10,12])]));
+/* -- r21chem6.js -- */
+const W_r21chem6=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||v.p>999||v.q>12||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* cone: the bite of a two-armed molecule, cos A = 1 − gap²/(2 arm²) by the cosine-side line */
+nl('21·chem6.bite',{cite:'the cone technique',mk:()=>({a:pick([2,3])}),
+  say:(p,x,nm)=>'a two-armed molecule holds a metal by two atoms, each '+p.a+' Å from the metal and '+nm+' Å from each other; give the cosine of its bite, the angle at the metal between them',
+  f:(x,p)=>{ if(!(x.p>0)) return null; const r=qa(Q(1),qn(qd(qm(x,x),Q(2*p.a*p.a)))); return r.p>0?r:null; },
+  w:(x,p)=>W_r21chem6(qa(Q(1),qn(qd(qm(x,x),Q(2*p.a*p.a)))),[['the 1 is left off, so the gap’s share is given',qd(qm(x,x),Q(2*p.a*p.a))],['the lengths are not squared',qa(Q(1),qn(qd(x,Q(2*p.a))))],['the 2 is left out',qa(Q(1),qn(qd(qm(x,x),Q(p.a*p.a))))],['the gap’s share is added, not taken away',qa(Q(1),qd(qm(x,x),Q(2*p.a*p.a)))]]),
+  ln:(x,p,r)=>'cos A = ('+p.a+'² + '+p.a+'² − '+qs(x)+'²) ÷ (2 · '+p.a+' · '+p.a+') = '+r});
+/* newcomer: the electron count, the metal’s electrons plus one for each held carbon, less the charge */
+nl('21·chem6.count',{cite:'the newcomer technique',mk:()=>pick([{a:5,b:6,z:1,d:'a flat five-ring held by all 5 of its carbons and a benzene ring held by all 6, the whole carrying a charge of +1'},{a:5,b:5,z:0,d:'two flat five-rings each held by all 5 carbons, the whole carrying no charge'},{a:6,b:6,z:0,d:'two benzene rings each held by all 6 carbons, the whole carrying no charge'},{a:5,b:5,z:0,d:'a flat five-ring held by all 5 of its carbons and a benzene ring that has taken a hydride and is now held by 5, the whole carrying no charge'}]),
+  say:(p,x,nm)=>'a metal atom brings '+nm+' electrons and holds '+p.d+'; give its electron count',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=1&&n<=12?Q(n+p.a+p.b-p.z):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r21chem6(Q(n+p.a+p.b-p.z),[['the charge is added, not taken away',p.z?Q(n+p.a+p.b+p.z):null],['the charge is forgotten',p.z?Q(n+p.a+p.b):null],['each held carbon is taken to bring two electrons',Q(n+2*(p.a+p.b)-p.z)],['the rings are counted by their carbons but the metal’s own electrons left out',Q(p.a+p.b-p.z)],['only one ring is counted',Q(n+p.b-p.z)]]); },
+  ln:(x,p,r)=>qs(x)+' + '+p.a+' + '+p.b+(p.z?' − '+p.z:'')+' = '+r});
+/* metal-buffer: p[Ca] = pK + log₁₀(free/bound) */
+nl('21·chem6.pca',{cite:'the metal-buffer technique',mk:()=>pick([{r:'10 times',l:1},{r:'100 times',l:2},{r:'a tenth of',l:-1}]),
+  say:(p,x,nm)=>'a metal buffer’s holder has pK '+nm+', and the free holder is '+p.r+' the bound; give p[Ca], the minus log of the free calcium',
+  f:(x,p)=>{ if(!(x.p>0)||x.q>2) return null; const r=qa(x,Q(p.l)); return r.p>0?r:null; },
+  w:(x,p)=>W_r21chem6(qa(x,Q(p.l)),[['the ratio is turned over, bound over free',qa(x,Q(-p.l))],['the ratio itself is added, not its log',qa(x,p.l===1?Q(10):p.l===2?Q(100):Q(1,10))],['the pK is left out',p.l>0?Q(p.l):null],['the log is multiplied by the pK, not added',qm(x,Q(Math.abs(p.l)))]]),
+  ln:(x,p,r)=>'p[Ca] = '+qs(x)+' + log₁₀ '+(p.l===1?'10':p.l===2?'100':'(1/10)')+' = '+r});
+sd('21·chem6.counts','21·chem6','gaps in Å, metal electrons and pK values',()=>pick([pick([1,2,3]),pick([6,7,8,9,10]),pick([5,6,7,Q(13,2),Q(15,2)])]));
+/* -- r21chem7.js -- */
+const W_r21chem7=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||v.p>999||v.q>12||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* stay-up: the reach goes as one over the root of the salt, so k² times the salt gives a reach k times shorter */
+nl('21·chem7.reach',{cite:'the stay-up technique',mk:()=>pick([{k:2,s:4},{k:3,s:9},{k:10,s:100}]),
+  say:(p,x,nm)=>'the charge cloud round fine clay particles reaches '+nm+' nm, and the reach goes as one over the square root of the salt; give the reach when the water is made '+p.s+' times as salty, in nm',
+  f:(x,p)=>x.p>0?qd(x,Q(p.k)):null,
+  w:(x,p)=>W_r21chem7(qd(x,Q(p.k)),[['the reach is taken to shrink as the salt itself',qd(x,Q(p.s))],['salt is taken to lengthen the reach',qm(x,Q(p.k))],['the reach is taken to shrink as the square of the salt',qd(x,Q(p.s*p.s))]]),
+  ln:(x,p,r)=>qs(x)+' ÷ √'+p.s+' = '+qs(x)+' ÷ '+p.k+' = '+r});
+/* rough-surface: a rough solid filled by liquid shows cos θ* = r cos θ */
+nl('21·chem7.rough',{cite:'the rough-surface technique',mk:()=>({r:pick([Q(5,4),Q(6,5),Q(3,2),Q(4,3)])}),
+  say:(p,x,nm)=>'a liquid meets a smooth solid with an edge angle whose cosine is '+nm+'; the same solid made rough, its true area '+qs(p.r)+' times its flat area, is filled by the liquid; give the cosine of the edge angle the drop now shows',
+  f:(x,p)=>{ if(!(x.p>0)||x.p>=x.q) return null; const r=qm(x,p.r); return r.p<=r.q?r:null; },
+  w:(x,p)=>W_r21chem7(qm(x,p.r),[['the cosine is divided by the roughness',qd(x,p.r)],['the roughness is squared',qm(x,qm(p.r,p.r))],['the roughness is added to the cosine, less one',qa(x,qa(p.r,Q(-1)))]]),
+  ln:(x,p,r)=>'cos θ* = '+qs(p.r)+' × '+qs(x)+' = '+r});
+/* spreading-price: run the line of cos θ against the liquid's price to cos θ = 1 */
+nl('21·chem7.spread',{cite:'the spreading-price technique',mk:()=>pick([{c:Q(4,5),s:30},{c:Q(3,5),s:25},{c:Q(9,10),s:20},{c:Q(7,10),s:30}]),
+  say:(p,x,nm)=>'a liquid of price '+nm+' mN/m shows an edge angle of cosine '+qs(p.c)+' on a plastic, and on that plastic the cosine rises by 1/'+p.s+' for each mN/m cheaper the liquid; give the plastic’s spreading price, in mN/m',
+  f:(x,p)=>{ const r=qa(x,qn(qm(qa(Q(1),qn(p.c)),Q(p.s)))); return x.p>0&&r.p>0?r:null; },
+  w:(x,p)=>W_r21chem7(qa(x,qn(qm(qa(Q(1),qn(p.c)),Q(p.s)))),[['the line is run the wrong way, to dearer liquids',qa(x,qm(qa(Q(1),qn(p.c)),Q(p.s)))],['the step to a cosine of 1 is given, not the price there',qm(qa(Q(1),qn(p.c)),Q(p.s))],['the line is run to a cosine of 0, not 1',qa(x,qn(qm(p.c,Q(p.s))))]]),
+  ln:(x,p,r)=>qs(x)+' − (1 − '+qs(p.c)+') × '+p.s+' = '+r});
+/* corner: γ = A − B log₁₀ c meets the flat run γ = F at log₁₀ c = (A − F)/B */
+nl('21·chem7.corner',{cite:'the corner technique',mk:()=>pick([{A:60,F:40},{A:59,F:39},{A:70,F:40},{A:50,F:30}]),
+  say:(p,x,nm)=>'a soap solution’s price falls as '+p.A+' − '+nm+' log₁₀ c mN/m, with c in mmol/L, then stays flat at '+p.F+' mN/m; give its clumping point, in mmol/L',
+  f:(x,p)=>{ const n=wh(x); if(!n||n<=0||(p.A-p.F)%n) return null; const k=(p.A-p.F)/n; return k>=1&&k<=2?Q(Math.pow(10,k)):null; },
+  w:(x,p)=>{ const n=wh(x), k=(p.A-p.F)/n; return W_r21chem7(Q(Math.pow(10,k)),[['the log is given, not the amount',Q(k)],['the slope is left out',Q(p.A-p.F)],['the flat price is left out',p.A%n===0&&p.A/n<=2?Q(Math.pow(10,p.A/n)):null],['ten is multiplied by the log, not raised to it',Q(10*k)],['the amount is read where the falling line starts, not at the corner',Q(1)],['the corner is read one tenfold too early',k>1?Q(Math.pow(10,k-1)):null],['the corner is read one tenfold too late',Q(Math.pow(10,k+1))],['the gap is multiplied by the slope, not divided',Q((p.A-p.F)*n)]]); },
+  ln:(x,p,r)=>'log₁₀ c = ('+p.A+' − '+p.F+') ÷ '+qs(x)+'; c = '+r});
+/* foam: enrichment = 1 + soap carried on skins ÷ soap carried in the lifted liquid */
+nl('21·chem7.enrich',{cite:'the foam technique',mk:()=>({l:pick([2,4,5,8,10])}),
+  say:(p,x,nm)=>'a foaming column carries off '+nm+' nanomoles of soap each second on its bubble skins and '+p.l+' nanomoles in the liquid the foam lifts; give the enrichment',
+  f:(x,p)=>x.p>0?qa(Q(1),qd(x,Q(p.l))):null,
+  w:(x,p)=>W_r21chem7(qa(Q(1),qd(x,Q(p.l))),[['the 1 for the soap in the liquid is left out',qd(x,Q(p.l))],['the ratio is turned over',qa(Q(1),qd(Q(p.l),x))],['the two flows are added',qa(x,Q(p.l))]]),
+  ln:(x,p,r)=>'1 + '+qs(x)+' ÷ '+p.l+' = '+r});
+sd('21·chem7.counts','21·chem7','reaches, cosines, prices and flows',()=>pick([pick([3,6,10,20,30]),pick([Q(1,2),Q(3,5),Q(2,3),Q(4,5)]),pick([40,50,55,60,70,80]),pick([10,15,20,30]),pick([20,40,60,100,200])]));
+/* -- r21chem8.js -- */
+const W_r21chem8=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||v.p>999||v.q>12||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* exact whole roots: n^(a/b) when it is a whole number, else null */
+const RT_r21chem8=(n,a,b)=>{ const r=Math.round(Math.pow(n,1/b)); if(Math.pow(r,b)!==n) return null; const v=Math.pow(r,a); return v<=99999?v:null; };
+/* thickening: a chain k times as heavy thickens k^a times as much per gram */
+nl('21·chem8.thick',{cite:'the thickening technique',mk:()=>pick([{a:1,b:2,d:'a solvent that neither swells nor shrinks the chain, power 1/2'},{a:4,b:5,d:'a solvent that swells the chain, power 4/5'}]),
+  say:(p,x,nm)=>'in '+p.d+', the thickening per gram goes as the molar mass to that power; give how many times as much a sample '+nm+' times as heavy thickens per gram',
+  f:(x,p)=>{ const n=wh(x); if(!n||n<2) return null; const v=RT_r21chem8(n,p.a,p.b); return v===null?null:Q(v); },
+  w:(x,p)=>{ const n=wh(x), v=RT_r21chem8(n,p.a,p.b); return W_r21chem8(Q(v),[['the power is taken as 1, so one sample would be enough',x],['the mass ratio is multiplied by the power, not raised to it',qm(x,Q(p.a,p.b))],['the other solvent’s power is used',p.b===2?(RT_r21chem8(n,4,5)!==null?Q(RT_r21chem8(n,4,5)):null):(RT_r21chem8(n,1,2)!==null?Q(RT_r21chem8(n,1,2)):null)],['the power is turned over',RT_r21chem8(n,p.b,p.a)!==null?Q(RT_r21chem8(n,p.b,p.a)):null]]); },
+  ln:(x,p,r)=>qs(x)+'^('+p.a+'/'+p.b+') = '+r});
+/* thickening, run backwards: a sample that thickens k times as much is k^(1/a) times as heavy */
+nl('21·chem8.mass',{cite:'the thickening technique',mk:()=>pick([{a:1,b:2,d:'a solvent that neither swells nor shrinks the chain, power 1/2'},{a:4,b:5,d:'a solvent that swells the chain, power 4/5'}]),
+  say:(p,x,nm)=>'in '+p.d+', the thickening per gram goes as the molar mass to that power; an unknown sample thickens '+nm+' times as much per gram as a known one: give how many times as heavy it is',
+  f:(x,p)=>{ const n=wh(x); if(!n||n<2) return null; const v=RT_r21chem8(n,p.b,p.a); return v===null?null:Q(v); },
+  w:(x,p)=>{ const n=wh(x), v=RT_r21chem8(n,p.b,p.a); return W_r21chem8(Q(v),[['the power is used forwards, not run backwards',RT_r21chem8(n,p.a,p.b)!==null?Q(RT_r21chem8(n,p.a,p.b)):null],['the power is taken as 1',x],['the ratio is divided by the power, not raised to its reciprocal',qm(x,Q(p.b,p.a))]]); },
+  ln:(x,p,r)=>qs(x)+'^('+p.b+'/'+p.a+') = '+r});
+/* swelling: a chain k times as long is k^(3/5), k^(1/2) or k^(1/3) times as big */
+nl('21·chem8.swell',{cite:'the swelling technique',mk:()=>pick([{a:3,b:5,d:'a solvent that swells it, its beads kept apart'},{a:1,b:2,d:'a solvent that exactly cancels the beads’ dislike of each other'},{a:1,b:3,d:'a solvent in which the beads prefer each other, so it collapses to a ball'}]),
+  say:(p,x,nm)=>'a polymer chain sits in '+p.d+'; give how many times as big a chain '+nm+' times as long is',
+  f:(x,p)=>{ const n=wh(x); if(!n||n<2) return null; const v=RT_r21chem8(n,p.a,p.b); return v===null?null:Q(v); },
+  w:(x,p)=>{ const n=wh(x); const o=[['the size is taken to grow as the length',x]]; [[3,5,'the swollen chain’s three fifths power is used'],[1,2,'the square root of a chain with no swelling is used'],[1,3,'the collapsed ball’s cube root is used']].forEach(([a,b,why])=>{ if(a===p.a&&b===p.b) return; const v=RT_r21chem8(n,a,b); if(v!==null) o.push([why,Q(v)]); }); return W_r21chem8(Q(RT_r21chem8(n,p.a,p.b)),o); },
+  ln:(x,p,r)=>qs(x)+'^('+p.a+'/'+p.b+') = '+r});
+/* glow-slope: minus the slope of ln I against q² is S²/3, so S = √(3 × slope) */
+nl('21·chem8.glow',{cite:'the glow-slope technique',mk:()=>({}),
+  say:(p,x,nm)=>'at small angles the log of the scattered intensity from a protein falls by '+nm+' for each nm⁻² of q²; give the protein’s spread, in nm',
+  f:x=>{ if(!(x.p>0)) return null; const t=qm(x,Q(3)), a=Math.round(Math.sqrt(t.p)), b=Math.round(Math.sqrt(t.q)); return a*a===t.p&&b*b===t.q?Q(a,b):null; },
+  w:x=>{ const t=qm(x,Q(3)), a=Math.round(Math.sqrt(t.p)), b=Math.round(Math.sqrt(t.q)), rt=v=>{ const c=Math.round(Math.sqrt(v.p)), d=Math.round(Math.sqrt(v.q)); return c*c===v.p&&d*d===v.q?Q(c,d):null; };
+    return W_r21chem8(Q(a,b),[['the spread squared is given, the root not taken',t],['the 3 is left out',rt(x)],['the slope is divided by 3, not multiplied',rt(qd(x,Q(3)))],['the slope is taken as the spread itself',x]]); },
+  ln:(x,p,r)=>'S² = 3 × '+qs(x)+' = '+qs(qm(x,Q(3)))+'; S = '+r});
+/* zero-angle: the height left at zero angle and zero concentration, in 10⁻⁶ mol/g, is 1/M, so M = 1000/height kg/mol */
+nl('21·chem8.zero',{cite:'the zero-angle technique',mk:()=>({}),
+  say:(p,x,nm)=>'scattered light from a polymer, run to zero angle and then to zero concentration, leaves a height of '+nm+' × 10⁻⁶ mol/g; give the molar mass in kg/mol',
+  f:x=>x.p>0?qd(Q(1000),x):null,
+  w:x=>W_r21chem8(qd(Q(1000),x),[['the height is taken as the mass',x],['a power of ten is lost: the millionth is taken as a hundred-thousandth',qd(Q(100),x)],['the mass is given in g/mol over a hundred',qd(Q(10000),x)]]),
+  ln:(x,p,r)=>'M = 1 ÷ ('+qs(x)+' × 10⁻⁶) g/mol = '+r+' kg/mol'});
+/* wander: the mean squared step on a flat picture is 4 D t, t = 1/30 s */
+nl('21·chem8.wander',{cite:'the wander technique',mk:()=>({}),
+  say:(p,x,nm)=>'a bead filmed at 30 frames a second has a mean squared step from frame to frame of '+nm+' µm²; give its wander constant, in µm² a second',
+  f:x=>x.p>0?qm(x,Q(15,2)):null,
+  w:x=>W_r21chem8(qm(x,Q(15,2)),[['the 4 of a flat picture is left out',qm(x,Q(30))],['2 is used, as for steps along a line',qm(x,Q(15))],['the time is put on top',qm(x,Q(2,15))]]),
+  ln:(x,p,r)=>'D = '+qs(x)+' ÷ (4 × 1/30) = '+r});
+/* settling: the lift of the liquid, 1 − v̄ρ, divides the mass worked out without it */
+nl('21·chem8.lift',{cite:'the settling technique',mk:()=>pick([{v:'3/4',f:Q(1,4)},{v:'7/10',f:Q(3,10)},{v:'4/5',f:Q(1,5)}]),
+  say:(p,x,nm)=>'a protein’s settling number and wander constant give s R T/D = '+nm+' kg/mol; the protein takes '+p.v+' mL a gram and the water 1 g a mL; give its molar mass, in kg/mol',
+  f:(x,p)=>x.p>0?qd(x,p.f):null,
+  w:(x,p)=>W_r21chem8(qd(x,p.f),[['the lift is left out',x],['the mass is multiplied by 1 − v̄ρ, not divided',qm(x,p.f)],['v̄ρ is used, not one less it',qd(x,qa(Q(1),qn(p.f)))]]),
+  ln:(x,p,r)=>qs(x)+' ÷ (1 − '+p.v+' × 1) = '+qs(x)+' ÷ '+qs(p.f)+' = '+r});
+sd('21·chem8.counts','21·chem8','ratios, slopes, heights and steps',()=>pick([pick([4,9,16,25,32,64,100,243]),pick([8,27,32,64,243]),pick([3,12,27,Q(4,3),Q(1,3),300]),pick([2,4,5,8,10]),pick([Q(1,2),1,2,4]),pick([10,17,20,40])]));
+/* -- r21chem9.js -- */
+/* spin: to make a coat thinner by a factor, scale the speed by that factor's square */
+nl('21·chem9.spinfac',{cite:'the spin technique',mk:()=>({}),
+  say:(p,x,nm)=>'a spun coat goes as one over the square root of the spin speed, and it is to be made thinner by a factor of '+nm+'; give the factor by which the spin speed must be raised',
+  f:x=>qpos(x)&&qlt(Q(1),x)&&x.p<=30?qm(x,x):null,
+  w:x=>[['the coat is taken to go in proportion to one over the speed',x],['the factor is doubled, not squared',qm(x,Q(2))],['the speed is lowered by the square, not raised',qi(qm(x,x))]],
+  ln:(x,p,r)=>'thickness ∝ ω^(−1/2), so ω scales by '+qs(x)+'² = '+r});
+sd('21·chem9.factors','21·chem9','factors a coat is thinned by',()=>pick([2,3,4,Q(3,2),Q(4,3),5,Q(5,2)]));
+/* -- r21chme.js -- */
+const W_r21chme=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)&&v>0?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.p>999||q.q>12||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const rt_r21chme=a=>{ if(!a||!(a.p>0)) return null; const r=n=>{ const m=Math.round(Math.sqrt(n)); return m*m===n?m:null; }; const p=r(a.p), q=r(a.q); return p&&q?Q(p,q):null; };
+/* outlet: the flow goes as the working width to the power five halves */
+nl('21·chme.outlet',{cite:'the outlet technique',mk:()=>({}),
+  say:(p,x,nm)=>'a bin’s outlet, less one and a half grain sizes, is made '+nm+' times as wide; the flow of a free-flowing grain goes as that width to the power five halves: give the factor by which the flow grows',
+  f:x=>{ const r=qpos(x)?rt_r21chme(x):null; return r&&!qe(r,Q(1))?qm(qm(x,x),r):null; },
+  w:x=>{ const r=rt_r21chme(x); return W_r21chme(qm(qm(x,x),r),[['the flow is taken to grow in proportion to the width, as a slot’s length would',x],['the flow is taken to go as the area, the width squared',qm(x,x)],['the power is taken as three halves',qm(x,r)],['the power is taken as three',qm(qm(x,x),x)]]); },
+  ln:(x,p,r)=>'flow ∝ width^(5/2): '+qs(x)+'^(5/2) = '+qs(x)+'² × √'+qs(x)+' = '+r});
+/* evenness: grains a sample needs for chance's spread to be a share e of the recipe share p: (1 − p)/(p e²) */
+nl('21·chme.grains',{cite:'the evenness technique',mk:()=>pick([{e:Q(1,10),es:'a tenth'},{e:Q(1,5),es:'a fifth'},{e:Q(1,4),es:'a quarter'},{e:Q(1,3),es:'a third'},{e:Q(1,2),es:'a half'}]),
+  say:(p,x,nm)=>'a small ingredient is '+nm+' per cent of a mix, counted in grains of one size; give how many grains a sample must hold for chance’s best spread of the shares to be '+p.es+' of the recipe share',
+  f:(x,p)=>{ const n=wh(x); if(!n||n<1||n>=100) return null; const r=qd(Q(100-n,n),qm(p.e,p.e)); return r.q===1?r:null; },
+  w:(x,p)=>{ const n=wh(x), e2=qm(p.e,p.e); return W_r21chme(qd(Q(100-n,n),e2),[['one less the share is left out',qd(Q(100,n),e2)],['the evenness is not squared',qd(Q(100-n,n),p.e)],['the share and one less it are swapped',qd(Q(n,100-n),e2)],['the spread is taken to fall as one over the grains, not their root',qd(Q(100-n,n),p.e)]]); },
+  ln:(x,p,r)=>{ const n=wh(x); return 'N = (1 − p) ÷ (p e²) = ('+(100-n)+'/100) ÷ ('+n+'/100 × '+qs(p.e)+'²) = '+r; }});
+sd('21·chme.counts','21·chme','width factors and recipe shares',()=>pick([4,9,10,20,25,50,5,4,9]));
+/* -- r21comp2.js -- */
+const W_r21comp2=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||q.p===0||!(q.q>=1)||Math.abs(q.p)>999||q.q>12||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* band: the turn test D(A, B, C) for A = (0, 0), B = (b1, b2), C = (x, c) */
+nl('21·comp2.turn',{cite:'the band technique',mk:()=>({b1:pick([3,4,5,6]),b2:pick([1,2,3]),c:pick([2,3,4,5])}),
+  say:(p,x,nm)=>'a walk goes from A = (0, 0) to B = ('+p.b1+', '+p.b2+') and on to C, whose first coordinate is '+nm+' and second '+p.c+'; give the turn test D(A, B, C) = (B − A)₁(C − A)₂ − (B − A)₂(C − A)₁, positive for a left turn',
+  f:(x,p)=>{ if(!qpos(x)) return null; const r=qsub(Q(p.b1*p.c),qm(Q(p.b2),x)); return qpos(r)?r:null; },
+  w:(x,p)=>{ const r=qsub(Q(p.b1*p.c),qm(Q(p.b2),x)); return W_r21comp2(r,[['the two products are taken the wrong way round',qn(r)],['C’s two coordinates are swapped',qsub(qm(Q(p.b1),x),Q(p.b2*p.c))],['the two products are added',qa(Q(p.b1*p.c),qm(Q(p.b2),x))]]); },
+  ln:(x,p,r)=>p.b1+' · '+p.c+' − '+p.b2+' · '+qs(x)+' = '+r});
+/* turning-jaws: the gap from a side along 3x − 4y = 0 (or 4x − 3y = 0) to the farthest corner (x, 0) */
+nl('21·comp2.width',{cite:'the turning-jaws technique',mk:()=>pick([{a:3,b:4},{a:4,b:3}]),
+  say:(p,x,nm)=>'one jaw lies along a side of the band on the line '+p.a+'x − '+p.b+'y = 0, and the farthest corner across is at (x, 0) with x '+nm+'; give the gap between the jaws, the corner’s distance from the line',
+  f:(x,p)=>qpos(x)?qm(x,Q(p.a,5)):null,
+  w:(x,p)=>W_r21comp2(qm(x,Q(p.a,5)),[['the line’s value at the corner is not divided by √('+p.a+'² + '+p.b+'²)',qm(x,Q(p.a))],['it is divided by '+p.a+'² + '+p.b+'², not its root',qm(x,Q(p.a,25))],['the corner’s distance from the origin is taken',x],['the other number of the line is used',qm(x,Q(p.b,5))]]),
+  ln:(x,p,r)=>'|'+p.a+' · '+qs(x)+' − '+p.b+' · 0| ÷ √('+p.a+'² + '+p.b+'²) = '+r});
+/* smallest-circle: two points at the ends of the diameter, one x east and k·x north of the other */
+nl('21·comp2.circle',{cite:'the smallest-circle technique',mk:()=>pick([{k:Q(3,4),h:Q(5,4)},{k:Q(4,3),h:Q(5,3)},{k:Q(5,12),h:Q(13,12)},{k:Q(12,5),h:Q(13,5)}]),
+  say:(p,x,nm)=>'the smallest circle round two pots has them at the ends of a diameter; one pot is '+nm+' m east of the other and '+qs(p.k)+' as far north; give the sprinkler’s reach, the circle’s radius, in metres',
+  f:(x,p)=>qpos(x)?qm(x,qd(p.h,Q(2))):null,
+  w:(x,p)=>W_r21comp2(qm(x,qd(p.h,Q(2))),[['the north part is forgotten',qd(x,Q(2))],['the east and north parts are added, not squared and rooted',qm(x,qd(qa(Q(1),p.k),Q(2)))],['the diameter is given, not the radius',qm(x,p.h)]]),
+  ln:(x,p,r)=>'½ √('+qs(x)+'² + ('+qs(p.k)+' · '+qs(x)+')²) = ½ · '+qs(p.h)+' · '+qs(x)+' = '+r});
+/* empty-circle: centre equally far from trees at (s, 0), (s, 6) and (2, 3): x = (s² + 5)/(2(s − 2)) */
+nl('21·comp2.empty',{cite:'the empty-circle technique',mk:()=>({}),
+  say:(p,x,nm)=>'two trees stand at (s, 0) and (s, 6), with s '+nm+', and a third at (2, 3); the biggest empty circle is centred on y = 3, equally far from all three; give the first coordinate of its centre',
+  f:x=>{ const s=wh(x); return s&&s>=3&&s<=8?Q(s*s+5,2*(s-2)):null; },
+  w:x=>{ const s=wh(x); return W_r21comp2(Q(s*s+5,2*(s-2)),[['the centre is put midway between the third tree and the pair',Q(s+2,2)],['the 2 is dropped in solving',Q(s*s+5,s-2)],['the 9 is put on the wrong side',Q(s*s-13,2*(s-2))],['the radius is given, not the centre',Q(s*s-4*s+13,2*(s-2))]]); },
+  ln:(x,p,r)=>'(x − '+qs(x)+')² + 9 = (x − 2)²: x = ('+qs(x)+'² + 5) ÷ (2('+qs(x)+' − 2)) = '+r});
+/* the stack: the biggest rectangle under three bars a, x, b */
+nl('21·comp2.bars',{cite:'the stack method for the biggest empty rectangle',mk:()=>({a:rint(1,9),b:rint(1,9)}),
+  say:(p,x,nm)=>'three bars stand side by side, '+p.a+', '+nm+' and '+p.b+' free squares tall, the runs of free grid ending at one row; give the area of the biggest rectangle under them',
+  f:(x,p)=>{ const m=wh(x); if(!m||m<1||m>20) return null; const h=[p.a,m,p.b]; let best=0; for(let i=0;i<3;i++) for(let j=i;j<3;j++) best=Math.max(best,Math.min(...h.slice(i,j+1))*(j-i+1)); return Q(best); },
+  w:(x,p)=>{ const m=wh(x), h=[p.a,m,p.b]; let best=0; for(let i=0;i<3;i++) for(let j=i;j<3;j++) best=Math.max(best,Math.min(...h.slice(i,j+1))*(j-i+1)); return W_r21comp2(Q(best),[['the tallest bar alone is taken',Math.max(...h)],['the lowest bar is run across all three, though a narrower one wins',3*Math.min(...h)],['the bars are added',p.a+m+p.b],['the middle bar alone is taken',m]]); },
+  ln:(x,p,r)=>{ const m=wh(x), h=[p.a,m,p.b], c=[]; for(let i=0;i<3;i++) for(let j=i;j<3;j++) c.push(Math.min(...h.slice(i,j+1))+' · '+(j-i+1)); return 'largest of '+c.join(', ')+' = '+r; }});
+/* empty-disc outline: the disc's centre stands √(α² − (|AB|/2)²) above the midpoint, α a set share of the gap */
+nl('21·comp2.alpha',{cite:'the empty-disc outline technique',mk:()=>pick([{k:Q(5,8),h:Q(3,8),ks:'five eighths'},{k:Q(5,6),h:Q(2,3),ks:'five sixths'}]),
+  say:(p,x,nm)=>'two daisies are '+nm+' m apart, and the outline is tested with a disc whose radius is '+p.ks+' of that gap; give how far the disc’s centre stands from the midpoint of the two, along their perpendicular bisector, in metres',
+  f:(x,p)=>qpos(x)?qm(x,p.h):null,
+  w:(x,p)=>W_r21comp2(qm(x,p.h),[['the radius itself is given',qm(x,p.k)],['half the gap is given',qd(x,Q(2))],['the half gap is taken from the radius before squaring',qsub(qm(x,p.k),qd(x,Q(2)))]]),
+  ln:(x,p,r)=>'√(('+qs(p.k)+' · '+qs(x)+')² − ('+qs(x)+'/2)²) = '+r});
+/* farthest-point, least-area way: the triangle a point makes with its two neighbours */
+nl('21·comp2.area',{cite:'the farthest-point technique',mk:()=>({d:pick([2,3,4,5,6,8,10])}),
+  say:(p,x,nm)=>'a point of a recorded walk stands '+nm+' units off the straight line through its two neighbours, which are '+p.d+' units apart; give the area of the triangle the three make, the score the least-area way drops points by',
+  f:(x,p)=>qpos(x)?qm(x,Q(p.d,2)):null,
+  w:(x,p)=>W_r21comp2(qm(x,Q(p.d,2)),[['the half is left off',qm(x,Q(p.d))],['the gap between the neighbours is left out',qd(x,Q(2))],['the base and height are added',qa(x,Q(p.d))]]),
+  ln:(x,p,r)=>'½ · '+p.d+' · '+qs(x)+' = '+r});
+sd('21·comp2.coords','21·comp2','coordinates, gaps and bar heights',()=>pick([2,3,4,5,6,7,8,10,12,Q(1,2),Q(3,2)]));
+
+/* -- r21comp3.js -- */
+const W_r21comp3=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)&&v>0?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.p>999||q.q>12||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* bead: a digit added to a rod with no room for it: one up on the next rod, the partner 10 − d off this one */
+nl('21·comp3.bead',{cite:'the bead technique',mk:()=>({}),
+  say:(p,x,nm)=>'on a bead frame, the digit '+nm+' is added to a units rod that has no room for it, so one bead goes up on the tens rod; give how many the units rod must lose, the digit’s partner',
+  f:x=>{ const d=wh(x); return d&&d>=1&&d<=9?Q(10-d):null; },
+  w:x=>{ const d=wh(x); return W_r21comp3(Q(10-d),[['the nines partner is taken, 9 less the digit',9-d],['the digit itself is taken off',d],['the digit is added to ten',10+d],['the tens rod’s bead is counted as five',5-d>0?5-d:null]]); },
+  ln:(x,p,r)=>'partner of '+qs(x)+' = 10 − '+qs(x)+' = '+r});
+/* carry: adding 1 to the wheels trips a lever for every 9 at the right end */
+nl('21·comp3.carry',{cite:'the carry technique',mk:()=>({}),
+  say:(p,x,nm)=>'the result wheels of a desk calculator show '+nm+', and one is added at the units; each wheel passing from 9 to 0 trips a lever that moves the next wheel on: give how many levers trip',
+  f:x=>{ const n=wh(x); if(!n||n<9||n>99999||n%10!==9) return null; let k=0, m=n; while(m%10===9){ k++; m=Math.floor(m/10); } return Q(k); },
+  w:x=>{ const n=wh(x); let k=0, m=n; while(m%10===9){ k++; m=Math.floor(m/10); } const nines=String(n).split('').filter(c=>c==='9').length; return W_r21comp3(Q(k),[['every wheel is taken to trip',String(n).length],['the next wheel moved on is counted as one more trip',k+1],['every 9 is counted, not only the run at the right',nines],['only one carry is allowed for',1]]); },
+  ln:(x,p,r)=>qs(x)+' + 1: the 9s at the right end each pass to 0, so '+r});
+/* partner: the nines partner of a number on three wheels, 999 less it, digit by digit */
+nl('21·comp3.nines',{cite:'the partner technique',mk:()=>({}),
+  say:(p,x,nm)=>'an adding machine of three wheels is to take '+nm+' away by adding; give the number keyed in first, its nines partner, each digit taken from 9',
+  f:x=>{ const n=wh(x); return n&&n>=10&&n<=989?Q(999-n):null; },
+  w:x=>{ const n=wh(x); return W_r21comp3(Q(999-n),[['the nines partner and one more is given',1000-n],['the number itself is keyed',n],['each digit is taken from 10',+String(n).padStart(3,'0').split('').map(c=>(10-+c)%10).join('')]]); },
+  ln:(x,p,r)=>'999 − '+qs(x)+' = '+r});
+/* shift: turns of the crank to multiply by a two-digit number, the sum of its digits */
+nl('21·comp3.turns',{cite:'the shift technique',mk:()=>({}),
+  say:(p,x,nm)=>'a crank calculator multiplies a set number by '+nm+', turning the crank once for each unit of each digit and shifting the carriage one place between digits; give how many turns it takes',
+  f:x=>{ const n=wh(x); return n&&n>=10&&n<=999&&n%10!==0?Q(String(n).split('').reduce((a,c)=>a+ +c,0)):null; },
+  w:x=>{ const n=wh(x), s=String(n).split('').map(Number), t=s.reduce((a,b)=>a+b,0); return W_r21comp3(Q(t),[['the crank is turned once for every unit of the multiplier',n],['each digit is turned at the units, so the last digit is counted for all',s.length*s[s.length-1]],['only the last digit’s turns are counted',s[s.length-1]],['one turn is counted per digit',s.length]]); },
+  ln:(x,p,r)=>String(wh(x)).split('').join(' + ')+' = '+r});
+/* rod: the tens strip of a two-digit number times a digit: the tens of the units product and the units of the tens product */
+nl('21·comp3.rod',{cite:'the rod technique',mk:()=>({d:rint(2,9)}),
+  say:(p,x,nm)=>'the rods for the two digits of '+nm+' are laid side by side and read along the row for '+p.d+'; give what the slanted tens strip adds to, before any carry',
+  f:(x,p)=>{ const n=wh(x); if(!n||n<10||n>99) return null; const a=Math.floor(n/10), b=n%10, r=Math.floor(b*p.d/10)+(a*p.d)%10; return r>0?Q(r):null; },
+  w:(x,p)=>{ const n=wh(x), a=Math.floor(n/10), b=n%10, r=Math.floor(b*p.d/10)+(a*p.d)%10; return W_r21comp3(Q(r),[['the units strip is read',(b*p.d)%10],['the hundreds strip is read',Math.floor(a*p.d/10)],['only the tens digit’s own units part is taken',(a*p.d)%10],['the two parts in the square for one digit are added',Math.floor(b*p.d/10)+(b*p.d)%10]]); },
+  ln:(x,p,r)=>{ const n=wh(x), a=Math.floor(n/10), b=n%10; return 'tens of '+b+' × '+p.d+' plus units of '+a+' × '+p.d+': '+Math.floor(b*p.d/10)+' + '+(a*p.d)%10+' = '+r; }});
+/* chart: a straight edge crosses a middle upright a share t across at (1 − t) × left + t × right */
+nl('21·comp3.chart',{cite:'the chart technique',mk:()=>pick([{t:Q(1,4),ts:'a quarter'},{t:Q(1,3),ts:'a third'},{t:Q(2,5),ts:'two fifths'},{t:Q(3,4),ts:'three quarters'}].map(o=>Object.assign(o,{b:pick([2,3,4,6,8,10])}))),
+  say:(p,x,nm)=>'on a chart of three upright scales, the middle one stands '+p.ts+' of the way from the left; a straight edge runs from height '+nm+' on the left scale to height '+p.b+' on the right; give the height at which it crosses the middle',
+  f:(x,p)=>qpos(x)?qa(qm(qsub(Q(1),p.t),x),qm(p.t,Q(p.b))):null,
+  w:(x,p)=>W_r21comp3(qa(qm(qsub(Q(1),p.t),x),qm(p.t,Q(p.b))),[['the edge is averaged as if the middle stood midway',qd(qa(x,Q(p.b)),Q(2))],['the shares go to the wrong ends',qa(qm(p.t,x),qm(qsub(Q(1),p.t),Q(p.b)))],['the left height is kept whole',qa(x,qm(p.t,Q(p.b)))]]),
+  ln:(x,p,r)=>'(1 − '+qs(p.t)+') · '+qs(x)+' + '+qs(p.t)+' · '+p.b+' = '+r});
+/* difference: a table of a·t² has the same second difference, 2a, at every step */
+nl('21·comp3.diff',{cite:'the difference technique',mk:()=>({}),
+  say:(p,x,nm)=>'a table lists '+nm+' times t² for t = 0, 1, 2, …; give the second difference, the same at every step, that a difference machine adds',
+  f:x=>qpos(x)?qm(x,Q(2)):null,
+  w:x=>W_r21comp3(qm(x,Q(2)),[['the second difference is taken as a itself',x],['the first difference from 1 to 2 is given',qm(x,Q(3))],['it is halved, not doubled',qd(x,Q(2))]]),
+  ln:(x,p,r)=>'Δ²(a t²) = 2a = 2 · '+qs(x)+' = '+r});
+sd('21·comp3.numbers','21·comp3','digits, wheel readings and multipliers',()=>pick([pick([3,6,7,8,9]),pick([9,19,99,199,299,999,1099]),pick([187,237,46,532,64,75,28]),pick([Q(49,10),5,3,Q(1,2)])]));
+/* -- r21cvl2.js -- */
+const W_r21cvl2=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)&&v>0?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.p>999||q.q>12||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* ray: a layer's ray index, (reading − clean sand) ÷ (shale − clean sand) */
+nl('21·cvl2.ray',{cite:'the ray technique',mk:()=>pick([{c:20,s:120},{c:30,s:130},{c:20,s:100},{c:20,s:80},{c:10,s:70},{c:5,s:65}]),
+  say:(p,x,nm)=>'a trace of natural rays down a hole reads '+p.c+' units on clean sand and '+p.s+' on shale, and a layer reads '+nm+'; give its ray index, its share of shale by a straight-line scale',
+  f:(x,p)=>qpos(x)&&qlt(Q(p.c),x)&&qlt(x,Q(p.s))?qd(qsub(x,Q(p.c)),Q(p.s-p.c)):null,
+  w:(x,p)=>W_r21cvl2(qd(qsub(x,Q(p.c)),Q(p.s-p.c)),[['the clean-sand reading is not taken off',qd(x,Q(p.s))],['the clean-sand reading is taken off the top only',qd(qsub(x,Q(p.c)),Q(p.s))],['the share of clean sand is given',qd(qsub(Q(p.s),x),Q(p.s-p.c))]]),
+  ln:(x,p,r)=>'('+qs(x)+' − '+p.c+') ÷ ('+p.s+' − '+p.c+') = '+r});
+sd('21·cvl2.readings','21·cvl2','ray readings',()=>pick([30,40,45,50,60,70,80,95,110,35,65]));
+/* -- r21cvl3.js -- */
+const W3_r21cvl3=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const ok_r21cvl3=v=>v&&v.p>0&&v.q>=1&&v.q<=12&&v.p<=999?v:null;
+/* schedule: the pipe's litres over the litres a stroke give the strokes until the new mud reaches the bit */
+const L_r21cvl3=x=>{ const n=wh(x); return n&&n>0?[20,25,10,12,8,6,5,4].find(L=>n%L===0&&n/L>=2&&n/L<=999)||null:null; };
+nl('21·cvl3.strokes',{cite:'the schedule technique',mk:()=>({}),
+  say:(p,x,nm)=>'the drill pipe of a shut well holds '+nm+' litres in all, and the pump moves '+(L_r21cvl3(x)||20)+' litres a stroke; give the strokes until the balancing mud reaches the bit',
+  f:x=>{ const L=L_r21cvl3(x); return L?Q(x.p/L):null; },
+  w:x=>{ const L=L_r21cvl3(x); return W3_r21cvl3(qd(x,Q(L)),[['each litre is taken as a stroke',x],['the trip back up the ring is counted too',qd(x,Q(L/2))],['the litres are multiplied by the stroke, not divided',qm(x,Q(L))],['one stroke too few is counted, the first left out',qsub(qd(x,Q(L)),Q(1))]]); },
+  ln:(x,p,r)=>'strokes = '+qs(x)+' ÷ '+L_r21cvl3(x)+' = '+r});
+/* schedule: the pump pressure falls in a straight line in strokes from the start to the end pressure at the bit */
+nl('21·cvl3.sched',{cite:'the schedule technique',mk:()=>({e:pick([3,4,5]),j:pick([Q(1,2),Q(1,4),Q(3,4),Q(1,3),Q(2,3)])}),
+  say:(p,x,nm)=>'a pump schedule starts at '+nm+' MPa and falls in a straight line, in strokes, to '+p.e+' MPa when the balancing mud reaches the bit; give the pump pressure, in MPa, '+qs(p.j)+' of the way to the bit',
+  f:(x,p)=>qpos(x)&&qlt(Q(p.e),x)?ok_r21cvl3(qsub(x,qm(qsub(x,Q(p.e)),p.j))):null,
+  w:(x,p)=>W3_r21cvl3(qsub(x,qm(qsub(x,Q(p.e)),p.j)),[['the start pressure is held all the way down',x],['the line is taken to fall to nothing at the bit',qm(x,qsub(Q(1),p.j))],['the share is counted from the bit’s end',qa(Q(p.e),qm(qsub(x,Q(p.e)),p.j))],['the end pressure is taken at once',Q(p.e)]]),
+  ln:(x,p,r)=>qs(x)+' − ('+qs(x)+' − '+p.e+') × '+qs(p.j)+' = '+r});
+/* bottle: the fluid to close every valve, with half as much again in reserve, over one bottle's usable fluid, rounded up */
+nl('21·cvl3.bottles',{cite:'the bottle technique',mk:()=>({u:pick([10,15,20,30])}),
+  say:(p,x,nm)=>'the valves of a well need '+nm+' litres of fluid to close, and half as much again is kept in reserve; each bottle gives '+p.u+' litres of usable fluid; give how many bottles are needed',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=10&&n<=2000?Q(Math.ceil(3*n/(2*p.u))):null; },
+  w:(x,p)=>{ const n=wh(x), r=Math.ceil(3*n/(2*p.u)); return W3_r21cvl3(Q(r),[['the reserve is left out',Math.ceil(n/p.u)],['the count is rounded down, leaving the valves short',Math.floor(3*n/(2*p.u))],['the reserve is taken as the whole amount again',Math.ceil(2*n/p.u)],['the bottle’s whole volume, not its usable fluid, is counted, taken as twice it',Math.ceil(3*n/(4*p.u))]]); },
+  ln:(x,p,r)=>qs(x)+' × 3/2 ÷ '+p.u+' = '+qs(qd(qm(x,Q(3,2)),Q(p.u)))+', rounded up: '+r});
+/* fall: an output that halves every T years reaches a share 1/2ᵏ of its start after T × log₂ 2ᵏ = kT years */
+nl('21·cvl3.fall',{cite:'the fall technique',mk:()=>({k:pick([2,3,4,5])}),
+  say:(p,x,nm)=>'a gas well losing the same share each year has an output that halves every '+nm+' years; give the years until its output is 1/'+Math.pow(2,p.k)+' of its start',
+  f:(x,p)=>qpos(x)?ok_r21cvl3(qm(x,Q(p.k))):null,
+  w:(x,p)=>W3_r21cvl3(qm(x,Q(p.k)),[['the share’s bottom number is taken as the number of halvings',qm(x,Q(Math.pow(2,p.k)))],['the start is counted as the first halving',qm(x,Q(p.k-1))],['the halvings are counted, not the years',Q(p.k)],['the years are halved, not multiplied',qd(x,Q(p.k))]]),
+  ln:(x,p,r)=>'t = '+qs(x)+' × log₂ '+Math.pow(2,p.k)+' = '+qs(x)+' × '+p.k+' = '+r});
+/* fall: a steady share kept each year makes the output an exponential, x · sⁿ */
+nl('21·cvl3.keep',{cite:'the fall technique',mk:()=>pick([{s:Q(1,2),n:2},{s:Q(1,2),n:3},{s:Q(2,3),n:2},{s:Q(3,4),n:2},{s:Q(4,5),n:2},{s:Q(1,2),n:1}]),
+  say:(p,x,nm)=>'a gas well gives '+nm+' thousand cubic metres a day, and each year it keeps '+qs(p.s)+' of the year before; give its output after '+p.n+' year'+(p.n===1?'':'s')+', in thousand cubic metres a day',
+  f:(x,p)=>qpos(x)?ok_r21cvl3(qm(x,qpow(p.s,p.n))):null,
+  w:(x,p)=>W3_r21cvl3(qm(x,qpow(p.s,p.n)),[['the same amount, not the same share, is taken to go each year',qsub(x,qm(qm(x,qsub(Q(1),p.s)),Q(p.n)))],['only one year’s share is applied',qm(x,p.s)],['the share lost is used in place of the share kept',qm(x,qpow(qsub(Q(1),p.s),p.n))],['the share is multiplied by the years, not raised to them',qm(x,qm(p.s,Q(p.n)))]]),
+  ln:(x,p,r)=>qs(x)+' × ('+qs(p.s)+')'+(p.n===1?'':p.n===2?'²':'³')+' = '+r});
+sd('21·cvl3.counts','21·cvl3','litres, years and pressures for a well',()=>pick([pick([60,120,180,240,300,400,500]),pick([1,2,3,4,6]),pick([6,7,8,9,10,12]),pick([40,60,80,100,120])]));
+/* -- r21cvl4.js -- */
+const W3_r21cvl4=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* seked: 7 times half the base over the height, palms of run for a cubit of rise */
+nl('21·cvl4.seked',{cite:'the seked technique',mk:()=>({h:pick([140,210,280,350])}),
+  say:(p,x,nm)=>'a pyramid’s base is '+nm+' cubits on a side and its height '+p.h+' cubits, and a cubit is 7 palms; give its seked, the palms of run for each cubit of rise',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=40&&n<=999?qd(Q(7*n),Q(2*p.h)):null; },
+  w:(x,p)=>W3_r21cvl4(qd(Q(7*x.p),Q(2*p.h)),[['the run is left in cubits, not turned into palms',qd(x,Q(2*p.h))],['the whole base is used, not half of it',qd(Q(7*x.p),Q(p.h))],['the slope is read as rise over run, turned over',qd(Q(14*p.h),x)]]),
+  ln:(x,p,r)=>'seked = 7 × ('+qs(x)+' ÷ 2) ÷ '+p.h+' = '+r});
+/* seked: the face's slope, the tangent of its angle, is 7 over the seked */
+nl('21·cvl4.slope',{cite:'the seked technique',mk:()=>({}),
+  say:(p,x,nm)=>'a pyramid’s face has a seked of '+nm+' palms, and a cubit is 7 palms; give the face’s slope, rise over run, which is the tangent of the angle it rises at',
+  f:x=>qpos(x)&&qlt(x,Q(29))?qd(Q(7),x):null,
+  w:x=>W3_r21cvl4(qd(Q(7),x),[['the seked is turned over the wrong way, giving run over rise',qd(x,Q(7))],['the 7 palms of a cubit are forgotten',qd(Q(1),x)],['the seked is taken as a rise per cubit of run',qm(x,Q(7))]]),
+  ln:(x,p,r)=>'tan θ = 7 ÷ '+qs(x)+' = '+r});
+sd('21·cvl4.sizes','21·cvl4','pyramid bases and sekeds',()=>pick([pick([280,420,440,560,700,840]),pick([Q(11,2),Q(7),Q(14,3),Q(5),Q(21,4)])]));
+/* -- r21elec.js -- */
+const W3_r21elec=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* always-on: the supply's steady power whatever the music; the best sound is a quarter of it, or a half through a transformer */
+nl('21·elec.classa',{cite:'the always-on technique',mk:()=>pick([{s:'a speaker taken as a plain resistor',k:Q(1,4),o:Q(1,2)},{s:'a speaker fed through a transformer',k:Q(1,2),o:Q(1,4)}]),
+  say:(p,x,nm)=>'an amplifier whose one transistor conducts the whole cycle draws '+nm+' watts from its supply whether loud or silent, driving '+p.s+'; give the most sound power it can give, in watts',
+  f:(x,p)=>qpos(x)?qm(x,p.k):null,
+  w:(x,p)=>W3_r21elec(qm(x,p.k),[['the other way of feeding the speaker is used',qm(x,p.o)],['all the supply’s power is taken to reach the sound',x],['the sound is taken as the silent transistor’s heat, half the supply',p.k.q===2?qm(x,Q(3,4)):qm(x,Q(1,2))],['the share is turned into the power wasted',qm(x,qsub(Q(1),p.k))]]),
+  ln:(x,p,r)=>'best sound = '+qs(x)+' × '+qs(p.k)+' = '+r});
+/* safe-area: the allowed heat falls in a straight line from its 25 °C value to nothing at 150 °C */
+nl('21·elec.derate',{cite:'the safe-area technique',mk:()=>({T:pick([50,75,100,125])}),
+  say:(p,x,nm)=>'a transistor may turn '+nm+' watts into heat with its case at 25 °C, and the allowed heat falls in a straight line to nothing at a case temperature of 150 °C; give the watts allowed with the case at '+p.T+' °C',
+  f:(x,p)=>qpos(x)?qm(x,Q(150-p.T,125)):null,
+  w:(x,p)=>W3_r21elec(qm(x,Q(150-p.T,125)),[['the fall is counted from 0 °C, not from 25 °C',qm(x,Q(150-p.T,150))],['the drop is given, not what is left',qm(x,Q(p.T-25,125))],['the limit is not shrunk for the hot case',x]]),
+  ln:(x,p,r)=>qs(x)+' × (150 − '+p.T+') ÷ 125 = '+r});
+sd('21·elec.powers','21·elec','watts of supply and heat',()=>pick([10,20,25,40,50,60,100]));
+/* -- r21eng10.js -- */
+const W3_r21eng10=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const pw_r21eng10=(a,n)=>{ let r=Q(1); for(let i=0;i<n;i++) r=qm(r,a); return r; };
+/* line-of-sight: a straight slot passes every straight line whose slope is at most its width over its depth */
+nl('21·eng10.slant',{cite:'the line-of-sight technique',mk:()=>({L:pick([5,8,10,12,20])}),
+  say:(p,x,nm)=>'a straight slot through a wall is '+nm+' cm wide and '+p.L+' cm deep; give the slope, the tangent of the angle, of the steepest straight line that passes through it',
+  f:(x,p)=>qpos(x)&&qlt(x,Q(p.L))?qd(x,Q(p.L)):null,
+  w:(x,p)=>W3_r21eng10(qd(x,Q(p.L)),[['the depth is set over the width',qd(Q(p.L),x)],['only half the width is taken, as if the line started from the middle',qd(x,Q(2*p.L))],['the width and depth are added below the line',qd(x,qa(x,Q(p.L)))]]),
+  ln:(x,p,r)=>'tan θ = w ÷ L = '+qs(x)+' ÷ '+p.L+' = '+r});
+/* light-trap: each bounce keeps only the wall's share, so n bounces leave that share to the power n */
+nl('21·eng10.trap',{cite:'the light-trap technique',mk:()=>pick([{k:2,n:2},{k:2,n:3},{k:10,n:2},{k:10,n:3},{k:4,n:2},{k:3,n:2}]),
+  say:(p,x,nm)=>'a beam of '+nm+' milliwatts goes into a dark trap whose walls each throw back 1/'+p.k+' of the light striking them; give the milliwatts that come back out after '+p.n+' bounces',
+  f:(x,p)=>qpos(x)?qd(x,Q(Math.pow(p.k,p.n))):null,
+  w:(x,p)=>W3_r21eng10(qd(x,Q(Math.pow(p.k,p.n))),[['the shares are added, not multiplied',qd(x,Q(p.k*p.n))],['only one bounce is counted',qd(x,Q(p.k))],['the light lost is given, not the light left',qsub(x,qd(x,Q(Math.pow(p.k,p.n))))]]),
+  ln:(x,p,r)=>qs(x)+' × (1/'+p.k+')'+(p.n===2?'²':'³')+' = '+r});
+/* turn-catch: going round a bend of radius r at speed v asks a pull of v² over r for each kilogram */
+nl('21·eng10.pull',{cite:'the turn-catch technique',mk:()=>({r:pick([Q(1,2),Q(1,4),Q(1),Q(2),Q(1,10)])}),
+  say:(p,x,nm)=>'gas carrying fine drops goes round a bend of radius '+qs(p.r).replace('1/2','0.5').replace('1/4','0.25').replace('1/10','0.1')+' m at '+nm+' metres a second; give the pull asked of each drop, in newtons for each kilogram of it',
+  f:(x,p)=>qpos(x)?qd(qm(x,x),p.r):null,
+  w:(x,p)=>W3_r21eng10(qd(qm(x,x),p.r),[['the speed is not squared',qd(x,p.r)],['the radius multiplies instead of divides',qm(qm(x,x),p.r)],['the speed is doubled, not squared',qd(qm(x,Q(2)),p.r)]]),
+  ln:(x,p,r)=>qs(x)+'² ÷ '+qs(p.r)+' = '+r});
+/* turn-catch: n bends in series, each letting through a share s, leave sⁿ */
+nl('21·eng10.series',{cite:'the turn-catch technique',mk:()=>({k:pick([2,2,3])}),
+  say:(p,x,nm)=>'a stream passes '+nm+' baffled bends in series, each letting through 1/'+p.k+' of the drops that reach it; give the share of the drops that gets through them all',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=1&&Math.pow(p.k,n)<=12?Q(1,Math.pow(p.k,n)):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r21eng10(Q(1,Math.pow(p.k,n)),[['the shares are added',Q(n,p.k)],['each bend is taken to take off the same share of the first amount',n<p.k?Q(p.k-n,p.k):null],['the bends are multiplied into the bottom number, not raised',Q(1,p.k*n)],['only the last bend is counted',Q(1,p.k)]]); },
+  ln:(x,p,r)=>'(1/'+p.k+')^'+qs(x)+' = '+r});
+/* sorted-path: a round passage's wall share, its wall's area over its gas's volume, is 2 over its radius */
+nl('21·eng10.wall',{cite:'the sorted-path technique',mk:()=>({}),
+  say:(p,x,nm)=>'a mesh splits a stream into round passages of radius '+nm+' mm; give each passage’s wall share, its wall’s area over the volume of gas it holds, per mm',
+  f:x=>qlt(Q(1,20),x)&&qlt(x,Q(21))?qd(Q(2),x):null,
+  w:x=>W3_r21eng10(qd(Q(2),x),[['the rolled strip is taken as π r wide, not 2π r',qd(Q(1),x)],['the share is turned over',qd(x,Q(2))],['the radius is squared on the wall as well',qd(Q(2),qm(x,x))]]),
+  ln:(x,p,r)=>'2πrL ÷ (πr²L) = 2 ÷ '+qs(x)+' = '+r});
+sd('21·eng10.sizes','21·eng10','slot widths, bounces, speeds and radii',()=>pick([pick([1,2,3,4]),pick([2,3]),pick([5,10,20]),pick([Q(1,4),Q(1,2),Q(1),Q(2)])]));
+/* -- r21eng11.js -- */
+const W3_r21eng11=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* friction-angle: a wedge rubbing on both faces holds while α ≤ 2φ; tan 2φ = 2μ/(1 − μ²) */
+nl('21·eng11.wedge',{cite:'the friction-angle technique',mk:()=>({}),
+  say:(p,x,nm)=>'a wedge rubs on both its faces with a grip share of '+nm+'; give the tangent of the steepest wedge angle that holds itself, twice the friction angle, by the tangent of a sum',
+  f:x=>qpos(x)&&qlt(x,Q(1))?qd(qm(Q(2),x),qsub(Q(1),qm(x,x))):null,
+  w:x=>W3_r21eng11(qd(qm(Q(2),x),qsub(Q(1),qm(x,x))),[['one rubbing face is counted, as for a block on a slope',x],['the tangent is doubled, not the angle',qm(Q(2),x)],['the tangents are added with a plus below the line',qd(qm(Q(2),x),qa(Q(1),qm(x,x)))]]),
+  ln:(x,p,r)=>'tan 2φ = 2 × '+qs(x)+' ÷ (1 − '+qs(x)+'²) = '+r});
+/* self-locking: tan λ is the lead over the screw's circle */
+nl('21·eng11.lead',{cite:'the self-locking technique',mk:()=>({c:pick([40,50,60,80,100])}),
+  say:(p,x,nm)=>'a screw’s thread moves its nut '+nm+' mm a turn, and its middle circle is '+p.c+' mm round; give tan λ, the slope of one turn unrolled',
+  f:(x,p)=>qpos(x)&&qlt(x,Q(p.c))?qd(x,Q(p.c)):null,
+  w:(x,p)=>W3_r21eng11(qd(x,Q(p.c)),[['the circle is set over the lead',qd(Q(p.c),x)],['the lead itself is taken as the slope',x],['the circle is taken as twice as long, as if measured round both sides',qd(x,Q(2*p.c))]]),
+  ln:(x,p,r)=>'tan λ = '+qs(x)+' ÷ '+p.c+' = '+r});
+/* self-locking: the efficiency raising the load is tan λ over tan(λ + φ); tan λ = 1/n, each lead dealt with a grip share whose sum
+   of angles has an exact tangent */
+const M_r21eng11={2:Q(1,3),3:Q(1,5),4:Q(2,9),5:Q(1,8),7:Q(1,3),8:Q(1,5),12:Q(1,17)};
+const ef_r21eng11=(t,m)=>qd(qm(t,qsub(Q(1),qm(t,m))),qa(t,m));
+nl('21·eng11.eff',{cite:'the self-locking technique',mk:()=>({}),
+  say:(p,x,nm)=>'the tangent of a screw’s lead angle is 1 over '+nm+', and its thread grips with a share of '+qs(M_r21eng11[wh(x)]||Q(1,3))+'; give its efficiency raising the load, tan λ over tan(λ + φ), using the tangent of a sum',
+  f:x=>{ const n=wh(x); return n&&M_r21eng11[n]?ef_r21eng11(Q(1,n),M_r21eng11[n]):null; },
+  w:x=>{ const n=wh(x), t=Q(1,n), m=M_r21eng11[n]; return W3_r21eng11(ef_r21eng11(t,m),[['the tangents are added as if tan(λ + φ) were tan λ + tan φ',qd(t,qa(t,m))],['the grip is left out, so the screw is taken as perfect',Q(1)],['tan λ itself is given as the efficiency',t],['the fraction is turned over',qd(Q(1),ef_r21eng11(t,m))]]); },
+  ln:(x,p,r)=>{ const n=wh(x), m=M_r21eng11[n]; return 'tan(λ + φ) = (1/'+n+' + '+qs(m)+') ÷ (1 − 1/'+n+' × '+qs(m)+') = '+qs(qd(qa(Q(1,n),m),qsub(Q(1),qm(Q(1,n),m))))+'; η = 1/'+n+' ÷ that = '+r; }});
+/* pinch: the share of the limit 2φ the chosen pinch angle uses */
+nl('21·eng11.room',{cite:'the pinch technique',mk:()=>({L:pick([16,20,24,30])}),
+  say:(p,x,nm)=>'a roller in a tapered pocket has a pinch angle of '+nm+' hundredths of a radian, and twice the friction angle of its surfaces is '+p.L+' hundredths; give the share of the limit the pinch angle uses',
+  f:(x,p)=>qpos(x)&&qlt(x,Q(p.L))?qd(x,Q(p.L)):null,
+  w:(x,p)=>W3_r21eng11(qd(x,Q(p.L)),[['the limit is set over the pinch angle',qd(Q(p.L),x)],['the pinch angle is set against the friction angle itself, not twice it',qd(x,Q(p.L,2))],['the room left is given, not the share used',qsub(Q(1),qd(x,Q(p.L)))]]),
+  ln:(x,p,r)=>qs(x)+' ÷ '+p.L+' = '+r});
+sd('21·eng11.shares','21·eng11','grip shares, leads and angles',()=>pick([pick([Q(1,2),Q(1,3),Q(1,5)]),pick([2,3,4,5,7,8,12]),pick([8,10,12,15])]));
+/* -- r21eng12.js -- */
+const W3_r21eng12=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* step: a carrier with n equal stations steps by 360° over n */
+nl('21·eng12.step',{cite:'the step technique',mk:()=>({}),
+  say:(p,x,nm)=>'a turning table carries '+nm+' equal stations round a whole turn; give the angle it steps by, in degrees',
+  f:x=>{ const n=wh(x); return n&&n>=2&&n<=72?qd(Q(360),x):null; },
+  w:x=>W3_r21eng12(qd(Q(360),x),[['a half turn is shared out, not a whole one',qd(Q(180),x)],['one station is left out of the count, as the one being worked',x.p>2?qd(Q(360),Q(x.p-1)):null],['the gaps are counted one more than the stations',qd(Q(360),Q(x.p+1))]]),
+  ln:(x,p,r)=>'360° ÷ '+qs(x)+' = '+r});
+/* slot-wheel: the crank is engaged for 180° less a step, so the wheel moves 1/2 − 1/n of each crank turn */
+nl('21·eng12.moving',{cite:'the slot-wheel technique',mk:()=>({}),
+  say:(p,x,nm)=>'a slot wheel has '+nm+' slots, and its pin enters each square to the crank, so the crank is engaged for 180° less one step; give the share of each crank turn in which the wheel moves',
+  f:x=>{ const n=wh(x); return n&&n>=3&&n<=24?qsub(Q(1,2),qd(Q(1),x)):null; },
+  w:x=>W3_r21eng12(qsub(Q(1,2),qd(Q(1),x)),[['the resting share is given',qa(Q(1,2),qd(Q(1),x))],['the engaged angle is set over half a turn, not a whole one',qsub(Q(1),qd(Q(2),x))],['the wheel is taken to move one slot’s share of the turn',qd(Q(1),x)]]),
+  ln:(x,p,r)=>'(180° − 360° ÷ '+qs(x)+') ÷ 360° = 1/2 − 1/'+qs(x)+' = '+r});
+/* select: from tool i to tool j is (j − i) by remainder on n forward, or n less that backward; take the fewer */
+nl('21·eng12.select',{cite:'the select technique',mk:()=>{ const i=rint(1,6); let j=rint(1,6); while(j===i) j=rint(1,6); return {i,j}; },
+  say:(p,x,nm)=>'a turret carries '+nm+' tools numbered round it and turns both ways, one tool a step; tool '+p.i+' is at the station and tool '+p.j+' is wanted; give the fewest steps that bring it round',
+  f:(x,p)=>{ const n=wh(x); if(!n||n<Math.max(p.i,p.j)||n<3||n>40) return null; const fw=((p.j-p.i)%n+n)%n; return Q(Math.min(fw,n-fw)); },
+  w:(x,p)=>{ const n=x.p, fw=((p.j-p.i)%n+n)%n, r=Math.min(fw,n-fw); return W3_r21eng12(Q(r),[['the forward count is always taken',fw],['the backward count is always taken',n-fw],['the tool numbers are added, not taken one from the other',(p.i+p.j)%n],['the whole turn is counted',n]]); },
+  ln:(x,p,r)=>{ const n=x.p, fw=((p.j-p.i)%n+n)%n; return 'forward ('+p.j+' − '+p.i+') by remainder on '+n+' = '+fw+', backward '+n+' − '+fw+' = '+(n-fw)+': the fewer is '+r; }});
+sd('21·eng12.counts','21·eng12','stations, slots and tools',()=>pick([4,5,6,8,10,12,20,24]));
 /* -- r21math3.js -- */
 /* spread: a line whose slope squared is k (rise² over run²) makes a spread k/(1 + k) with the ground, by the spread from directions;
    squares in, so every step stays in fractions */
