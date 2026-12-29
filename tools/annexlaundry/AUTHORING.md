@@ -87,3 +87,5 @@ on the spliced randomizer.js gives the line).
 - 'dollars a year' has no station leading out in the live web: a station ending there is an island.
 - Back walks are built only for proportional stations (the code tests f(2) = 2f(1)): a station like a − b·x gets no .back even with a one-argument mk.
 - A test stage holds only the batch's own drafts, so a unit can look like a dead end there that has ways in and out in the merged web.
+- A number link's say() must not compute from x: in work mode x is undefined and the sentence shows NaN. Use a station with a two-argument mk if the sentence needs x-scaled numbers.
+- Grep the live randomizer.js for the annex's label prefix before writing: some annexes (21·mech) already hold stations.
