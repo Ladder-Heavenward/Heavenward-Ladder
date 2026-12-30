@@ -38,7 +38,7 @@ pos = {s_: k for k, s_ in enumerate(CLIMB)}
 P = {}
 def parse(stem, prev):
     t = rd(stem + '.html')
-    tag = re.search(r'<span class="tag ([a-z]+)">([^<]*)</span>', t)
+    tag = re.search(r'<span class="tag (?!vcls)([a-z]+)">([^<]*)</span>', t)
     techs = []
     for m in re.finditer(r'<p data-pid="([0-9a-f]+)">([A-Z][\w’ -]{1,40}? techniques?): <b>(.*?)</b>', t):
         name = 'the ' + m.group(2)[0].lower() + m.group(2)[1:]
@@ -52,6 +52,7 @@ def pairs(txt): return list(zip(re.findall(r'<section class="class step" data-st
 
 # und.js
 t = rd('und.js'); pre, U, suf = jsobj(t)
+DECK = {k: 'a-eng' for k in 'eng inde chme auto mech elec space marine aero cvl rail strc meas'.split()}; DECK['logic'] = 'a-logi'
 ADDED = {a[0] for a in json.load(open('/mnt/project-files/ladder-work/annexlaundry/added.json'))}
 ANX = [x for x in CLIMB if x in ADDED and x not in U and os.path.exists(D + x + '.html') and '<span class="qid">' in rd(x + '.html')]
 WID = []
@@ -70,7 +71,7 @@ wr('sq/index.js', pre + jsdump(X) + suf)
 # cardmap.js
 t = rd('cardmap.js'); pre, CM, suf = jsobj(t)
 for x in ANX:
-    if x not in CM: CM = ins_after(CM, P[x]['prev'] if P[x]['prev'] in CM else None, {x: [P[x]['sub'], 'a-' + P[x]['kind'], 0]})
+    if x not in CM: CM = ins_after(CM, P[x]['prev'] if P[x]['prev'] in CM else None, {x: [P[x]['sub'], DECK.get(P[x]['kind'], 'a-' + P[x]['kind']), 0]})
 wr('cardmap.js', pre + jsdump(CM) + suf)
 
 # tech/rNN.js

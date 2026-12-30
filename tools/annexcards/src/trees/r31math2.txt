@@ -1,0 +1,108 @@
+## 31·math2.8.1
+a: Say a grid K has rows (1, 1) and (0, 1). With every test equal to 1, what are the largest row sum α and the largest column sum β?
++ α = 2, β = 2 ¦ Rows add to 2 and 1; columns add to 1 and 2. The largest of each is 2.
+- α = 2, β = 1 ¦ β is the largest column sum: the second column, 1 + 1, gives 2.
+- α = 3, β = 3 ¦ That adds every entry of the grid; α and β each take one row or one column.
+- α = 1, β = 1 ¦ Those are the smallest sums; the bound needs the largest.
+b: Row sums at most α = 2 and column sums at most β = 2, all tests 1. What bound does the row-and-column technique give on ‖K‖?
++ ‖K‖ ≤ 2 ¦ ‖K‖ ≤ √(αβ) = √(2 × 2) = 2.
+- ‖K‖ ≤ 4 ¦ That is αβ; the bound is its square root, since the split bounds ‖Kx‖² by αβ‖x‖².
+- ‖K‖ ≤ √2 ¦ That would use one of α, β alone under the root; both enter: √(αβ).
+- ‖K‖ ≤ 1 ¦ That would need α = β = 1, as for a grid whose rows and columns all add to 1.
+c: For K with rows (1, 1) and (0, 1), KᵀK has rows (1, 1) and (1, 2), whose largest stretch is (3 + √5)/2 ≈ 2.618. What is the top stretch σ₁ of K, and how does it compare with the bound 2?
++ σ₁ = (1 + √5)/2 ≈ 1.618, below 2 ¦ σ₁ is the square root of the top stretch of KᵀK: √2.618 ≈ 1.618. The constant tests overshoot by about a quarter.
+- σ₁ ≈ 2.618, above the bound 2 ¦ 2.618 belongs to KᵀK; σ₁ is its square root. A true bound is never below σ₁.
+- σ₁ = 2, so the bound is exact ¦ Constant tests are exact only when they are the top directions; here the top stretch is ≈ 1.618.
+- σ₁ = 1, the largest entry ¦ The largest entry is only a floor: the input (1, 1)/√2 is stretched by √(5/2) ≈ 1.58.
+d: Same grid, rows (1, 1) and (0, 1). Let φ = (1 + √5)/2, so φ² = φ + 1. Take column tests q = (1, φ) and row tests p = (φ, 1). What do they give?
++ α = β = φ, so ‖K‖ ≤ φ, exactly σ₁ ¦ Kq = (1 + φ, φ) = (φ², φ) = φ p, and Kᵀp = (φ, φ + 1) = φ q. Tests taken from the top directions make the bound exact.
+- α = β = φ², so ‖K‖ ≤ φ² ≈ 2.618 ¦ Kq = (φ², φ), which is φ times p = (φ, 1), not φ² times it.
+- α = β = 2, the same as constant tests ¦ The new tests fit the grid: each row and each column comes to exactly φ times its test.
+- α = φ, β = 2, so ‖K‖ ≤ √(2φ) ¦ The columns give Kᵀp = (φ, φ²) = φ q, so β = φ as well.
+
+## 31·math2.8.2
+a: Say a kernel K(x, y) = x/y² when y > x and 0 otherwise, on the half line, with test h(y) = y^(−1/2). What is the row total ∫ₓ^∞ (x/y²) y^(−1/2) dy?
++ (2/3) x^(−1/2) ¦ ∫ₓ^∞ y^(−5/2) dy = (2/3) x^(−3/2); times x gives (2/3) x^(−1/2), so α = 2/3.
+- (2/3) x^(−3/2) ¦ The factor x in front of the total is still to multiply in: x · (2/3) x^(−3/2) = (2/3) x^(−1/2).
+- (2/5) x^(−1/2) ¦ The power climbs from −5/2 to −3/2, so the divisor is 3/2, giving 2/3, not 2/5.
+- 2 x^(−1/2) ¦ That is the running-average kernel's row total; here the y² below gives 2/3.
+b: Same kernel, K(x, y) = x/y² for x < y. With test x^(−1/2), what is the column total ∫₀^y (x/y²) x^(−1/2) dx?
++ (2/3) y^(−1/2) ¦ ∫₀^y x^(1/2) dx = (2/3) y^(3/2); divided by y² gives (2/3) y^(−1/2), so β = 2/3.
+- (3/2) y^(−1/2) ¦ ∫₀^y x^(1/2) dx = y^(3/2)/(3/2) = (2/3) y^(3/2): divide by 3/2, not multiply.
+- (2/3) y^(3/2) ¦ The total still has the 1/y² in front: (2/3) y^(3/2)/y² = (2/3) y^(−1/2).
+- 2 y^(−1/2) ¦ That would need ∫₀^y x^(−1/2) dx; the kernel's x times x^(−1/2) gives x^(1/2).
+c: Row totals give α = 2/3 and column totals β = 2/3, the test above 0. What bound on the stretch size follows?
++ ‖T‖ ≤ 2/3 ¦ √(αβ) = √(4/9) = 2/3.
+- ‖T‖ ≤ 4/9 ¦ That is αβ; the bound is its square root.
+- ‖T‖ ≤ 4/3 ¦ That adds α and β; the technique multiplies them under a root.
+- ‖T‖ ≤ √(2/3) ¦ The root is taken of αβ = 4/9, not of α alone.
+d: With test y^(−s) for 0 < s < 2, the same kernel x/y² on y > x gives rows α = 1/(1 + s) and columns β = 1/(2 − s). Which s gives the least bound?
++ s = ½, giving 2/3 ¦ √(αβ) = 1/√((1 + s)(2 − s)), least where (1 + s)(2 − s) is largest: at s = ½ it is 9/4. A kernel that scales like 1/x gets its best power test at s = ½ on the 2-size.
+- s = 0, giving 1/√2 ¦ α = 1 and β = ½ give √½ ≈ 0.707, more than 2/3.
+- s = 1, giving 1/√2 ¦ α = ½ and β = 1 give √½ ≈ 0.707, more than 2/3.
+- s near 2, giving near 0 ¦ β = 1/(2 − s) grows without end as s nears 2, so the bound does too.
+
+## 31·math2.8.3
+a: Say a grid K ≥ 0 has top stretch σ with top directions u, v: Kv = σu and Kᵀu = σv, both with entries above 0. What do the tests p = u, q = v give?
++ α = β = σ, so the bound is exactly σ ¦ Rows: Kq = σp, so α = σ. Columns: Kᵀp = σq, so β = σ. √(σ · σ) = σ.
+- α = β = σ², so the bound is σ² ¦ Kv = σu: one factor σ for the rows and one for the columns, so √(σ · σ) = σ.
+- α = σ, β = 1, so the bound is √σ ¦ The columns give Kᵀu = σv, so β = σ as well.
+- nothing, since tests must be constant ¦ Tests need only be above 0; they need not be constant.
+b: Say K has no negative entries and ‖Kv‖ = σ‖v‖ for the top stretch σ. Put |v| for the list of sizes of v's entries. What follows?
++ |v| is a top direction too ¦ Each entry of Kv is at most the matching entry of K|v| in size, so ‖K|v|‖ ≥ ‖Kv‖ = σ‖|v|‖, and nothing beats σ. The top direction can be taken with no negative entries.
+- K|v| is shorter, so the signs must stay ¦ With K ≥ 0, sizes only add up: |(Kv)ᵢ| ≤ (K|v|)ᵢ, so K|v| is at least as long.
+- |v| is a different stretch, not the top ¦ ‖K|v|‖/‖|v|‖ is at least σ, and σ is the largest, so it equals σ.
+c: Top directions of a grid K ≥ 0 may still have entries equal to 0, and tests must be above 0. Raise every entry of K by a small δ to get K_δ. Why does this help?
++ K_δ's top directions are above 0, and its tests serve K ¦ Every entry of K_δ is above 0, so K_δ|v| has every entry above 0. Since K ≤ K_δ entry by entry, row and column sums of K are at most those of K_δ, and the bound σ(K_δ) falls to σ(K) as δ goes to 0.
+- K_δ has the same top stretch, so the bound is exact ¦ Raising the entries raises the top stretch a little; it only comes back to σ(K) as δ goes to 0.
+- Tests for K_δ fail for K, since K is smaller ¦ Smaller entries make smaller sums, so a test that holds for K_δ holds for K.
+- It removes rows of 0, which no test can handle ¦ A row of 0 is no trouble: its sum is 0, which is at most αpᵢ for any test.
+d: So every bounded grid with entries never negative has tests giving bounds as close to its stretch size as you like. For a map given by a total with K ≥ 0, what should you look for?
++ tests the map sends to near multiples of each other ¦ In a grid the best tests were the top directions: Kq = σp and Kᵀp = σq. For a total, look for functions the map and its turn-over send to a multiple of each other, or less, as y^(−1/2) does for 1/(x + y).
+- tests equal to 1, since they are always the best ¦ Constant tests gave 2 where the stretch size was 1.618; they are best only when every row and column adds to the same.
+- tests that are 0 where the kernel is largest ¦ The split divides by the tests, so they must be above 0 everywhere.
+- the largest row total alone, since columns follow ¦ The bound needs both rows and columns: √(αβ).
+
+## 31·math2.8.4
+a: Running averages obey ‖A‖ₚ ≤ (p/(p − 1)) ‖a‖ₚ in the p-size. What is the factor at p = 11?
++ 1.1 ¦ 11/(11 − 1) = 1.1.
+- about 2.85 ¦ That is 1.1 to the 11th, the factor on the sums of powers, not on the p-sizes.
+- about 0.91 ¦ That is (p − 1)/p, upside down; the factor is never below 1.
+- 11 ¦ The factor is p/(p − 1), not p.
+b: As the power p grows without end, where does the factor p/(p − 1) head, and where does the factor (p/(p − 1))ᵖ on the sums of powers head?
++ to 1; the power form heads to e ≈ 2.718 ¦ p/(p − 1) = 1 + 1/(p − 1) heads to 1, and (1 + 1/(p − 1))ᵖ heads to e.
+- to 1; the power form heads to 1 as well ¦ A number just above 1 raised to a growing power need not head to 1: (1 + 1/(p − 1))ᵖ heads to e.
+- to 0; the power form heads to 0 as well ¦ p/(p − 1) is always above 1, so it cannot head to 0.
+- to 1; the power form grows without end ¦ (1 + 1/(p − 1))ᵖ stays below about 2.72 as p grows.
+c: As p grows, a list's p-size heads to its largest entry. Say readings are never negative. How does the largest running average compare with the largest reading?
++ It is never larger ¦ Each running average is an average of readings, each at most the largest; the factor 1 at the top end says just this, and the first average equals the first reading.
+- It can be up to e times larger ¦ e is where the factor on the sums of powers heads; the p-size factor heads to 1.
+- It is at most half the largest reading ¦ The first running average is the first reading itself, which may be the largest.
+- It always equals the largest reading ¦ After a single reading of 1 the averages fall as 1/n, below that reading.
+d: The p-size factor p/(p − 1) is 1 at the top end and grows without end as p falls to 1. What does the edge show about the technique?
++ Its cost lies all at small p, not at large ¦ At the top end the bound is the plain fact that an average never passes the largest reading. The factor grows only as p nears 1, where a single reading of 1 already gives Σ 1/n.
+- Its factor is worst at large p, best near 1 ¦ It is the other way: the factor is 1 at the top and grows without end as p nears 1.
+- It fails once the power is large enough ¦ It holds for every p above 1, with a factor nearing 1.
+- Its factor reaches 1 already at p = 2 ¦ At p = 2 the factor on the 2-size is 2.
+
+## 31·math2.8.5
+a: Say Tf(x) = ∫₀¹ min(x, y) f(y) dy on [0, 1], sized by the 2-size. With every test equal to 1, the row total is x − x²/2. What upper bound does the row-and-column technique give?
++ ‖T‖ ≤ ½ ¦ x − x²/2 is largest at x = 1, where it is ½; the kernel is the same both ways, so the columns give ½ too: √(½ · ½) = ½.
+- ‖T‖ ≤ ¼ ¦ That is αβ; the bound is √(αβ) = ½.
+- ‖T‖ ≤ 1 ¦ That is the largest value of the kernel, not the largest row total.
+- ‖T‖ ≤ 1/3 ¦ 1/3 is the average of x − x²/2 over [0, 1]; the bound takes the largest, ½.
+b: Same map. Feed in the test input f = 1, of 2-size 1. Tf(x) = x − x²/2 has 2-size √(2/15). What does that give?
++ a floor: ‖T‖ ≥ √(2/15) ≈ 0.365 ¦ ‖T‖ ≥ ‖Tf‖/‖f‖ for any input f not 0. Now 0.365 ≤ ‖T‖ ≤ 0.5.
+- a ceiling: ‖T‖ ≤ √(2/15) ≈ 0.365 ¦ One input shows only how far T can stretch; it is a floor, not a ceiling.
+- the exact size ‖T‖ = √(2/15) ¦ One input gives a floor; the size is the most over every input.
+- nothing, as f = 1 is not 0 at the ends ¦ Any input not 0 gives a floor.
+c: Same map. Take the output h(x) = x − x²/2 as both the new test function (above 0 for 0 < x ≤ 1) and the new test input. The test gives α = β = 5/12 ≈ 0.417; the input gives a floor near 0.405. How would you close the gap further?
++ Feed each output back as next test and input ¦ Each round brings the test closer to a function the map sends to a multiple of itself: the ceiling falls from 0.5 to 0.417, the floor rises from 0.365 to 0.405. Two more rounds squeeze both near 0.405.
+- Raise the test to a higher power each round ¦ Powers of the test drift from what the map does to it; feeding the output back follows the map.
+- Average the ceiling and the floor and stop ¦ The average is a guess, not a bound; the point is to squeeze both sides.
+- Try more constant tests at other levels ¦ Scaling a test by a constant does not change α or β.
+d: Say a map given by a total K ≥ 0 has a ceiling from a test function and a floor from a test input, and they meet. What does that tell you?
++ The stretch size is found exactly ¦ The floor is at most ‖T‖ and the ceiling at least ‖T‖, so where they meet, ‖T‖ is that number, as π is for the kernel 1/(x + y).
+- Only that the test was badly chosen ¦ A ceiling meeting a floor is the best a test can do.
+- That the floor must be wrong ¦ A floor from an input is always a true floor; one meeting the ceiling pins the size.
+- That ‖T‖ is below both of them ¦ ‖T‖ is at least the floor, so it equals the common value.

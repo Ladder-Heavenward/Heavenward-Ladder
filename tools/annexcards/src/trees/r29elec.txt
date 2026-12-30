@@ -1,0 +1,81 @@
+## 29·elec.12.1
+a: Say x₁′ = x₂ and x₂′ = −x₂ + u. What are B and AB?
++ B = (0, 1), AB = (1, −1) ¦ A has rows (0, 1) and (0, −1); A times (0, 1) is (1, −1).
+- B = (0, 1), AB = (0, −1) ¦ That takes only the second row; the first row of A carries x₂ into x₁′, giving 1.
+- B = (1, 0), AB = (0, 1) ¦ The push enters the second rate, x₂′, so B = (0, 1).
+b: Can the system be brought anywhere?
++ yes: det(B AB) = −1, not 0 ¦ The grid with columns (0, 1) and (1, −1) has det 0 × (−1) − 1 × 1 = −1, so B and AB build the whole plane.
+- no: the push enters only x₂ directly ¦ The law carries the push on from x₂ into x₁; reach is about B, AB together.
+- no: det(B AB) = 0 here ¦ Worked out, det(B AB) is −1.
+c: With u = −k₁x₁ − k₂x₂ the own rates solve λ² + (1 + k₂)λ + k₁ = 0. Which gains put both at −2?
++ k₁ = 4, k₂ = 3 ¦ (λ + 2)² = λ² + 4λ + 4, so 1 + k₂ = 4 and k₁ = 4.
+- k₁ = 4, k₂ = 4 ¦ That forgets the system's own friction, the 1 already in 1 + k₂.
+- k₁ = 2, k₂ = 1 ¦ The rates are the roots; the coefficients come from (λ + 2)², not from −2 itself.
+d: Now let the friction be larger, x₂′ = −5x₂ + u, still wanting both rates at −2. What is k₂, and what does its sign say?
++ k₂ = −1: the loop must undo some friction ¦ 5 + k₂ = 4 gives k₂ = −1. The rates wanted are slower than the system's own, so the push feeds speed back instead of damping it.
+- k₂ = 9: the loop must add more damping ¦ That solves 5 + k₂ = 4 as if the 5 were on the other side.
+- k₂ = −1: the system cannot then be steered ¦ Reach does not depend on the friction here; any sign of gain is allowed.
+
+## 29·elec.12.2
+a: Make up A with rows (−2, 0) and (0, −5), B = (1, 1) and C = (0, 1). Is every direction reached?
++ yes: det(B AB) = −3 ¦ AB = (−2, −5); det of the grid with columns (1, 1) and (−2, −5) is −5 + 2 = −3.
+- no: A has no mixing terms ¦ The push enters both quantities, and unequal rates let it steer them apart.
+- no: det(B AB) = 0 here ¦ That would need equal rates, as AB would then be a multiple of B.
+b: Is every direction seen?
++ no: C and CA both give (1, 0) a zero ¦ C = (0, 1) and CA = (0, −5) both ignore the first quantity, so it never shows.
+- yes: C and CA are not both zero ¦ Seeing needs every direction to show in some row; (1, 0) shows in none.
+- no: C and CA both give (0, 1) a zero ¦ (0, 1) is the quantity the sensor reads directly.
+c: What is its answer to the push, C(sI − A)⁻¹B?
++ 1/(s + 5) ¦ (sI − A)⁻¹B = (1/(s + 2), 1/(s + 5)); C picks the second.
+- 1/(s + 2) ¦ That is the first quantity's part, which C never reads.
+- 1/(s + 2) + 1/(s + 5) ¦ That would need C = (1, 1); only the second quantity is read.
+d: Strip it to the smallest model with the same answer.
++ x′ = −5x + u, y = x ¦ The first quantity is reached but never seen; drop it and the answer 1/(s + 5) is unchanged, with one quantity.
+- x′ = −2x + u, y = x ¦ That keeps the unseen part and drops the seen one; its answer is 1/(s + 2).
+- x′ = −5x + u, y = 5x ¦ The sensor reads the level directly; the 5 belongs to the rate, not the output.
+
+## 29·elec.12.3
+a: A loop's grid M brings every start exactly to rest after N readings. What must M to the N be?
++ the zero grid ¦ Mᴺx₀ = 0 for every start x₀ means every column of Mᴺ is 0.
+- the unit grid ¦ The unit grid leaves every start where it was.
+- a grid of small entries ¦ Small entries leave a small state, not rest exactly.
+b: Say M has an own rate λ with a vector w, so Mw = λw. What is Mᴺw?
++ λᴺw ¦ Each reading multiplies w by λ again.
+- Nλw ¦ The rate multiplies at each reading; it does not add.
+- λw ¦ That is one reading; N readings multiply N times.
+c: So must every own rate be zero?
++ yes: λᴺw = 0 with w not 0 forces λ = 0 ¦ Rest after N readings makes Mᴺ zero, so λᴺ = 0 for each own rate. The converse holds: such a loop is a clear-in-n loop.
+- no: rates below 1 in size also bring it to rest ¦ Rates below 1 shrink the state toward rest but never reach it exactly.
+- no: one rate must be 0, the rest are free ¦ Every own vector must go to 0, so every rate must be 0.
+
+## 29·elec.12.4
+a: With |u| ≤ U on x′ = v, v′ = u, from rest at x₀, push half way and brake half way. What is the time?
++ 2√(x₀/U) ¦ Each half covers x₀/2 = Ut²/2, so t = √(x₀/U), twice over.
+- 2√(x₀U) ¦ A larger push must shorten the time, so U goes in the bottom.
+- √(x₀/U) ¦ That is one half; the brake takes as long as the push.
+b: As the bound U grows without limit, what does the fastest stop become?
++ shorter and shorter, toward a jolt and a catch ¦ 2√(x₀/U) falls to 0: an ever larger push for an ever shorter time.
+- longer, since a large push overshoots the mark ¦ The switching curve is reshaped for the bound, so there is no overshoot.
+- the same, since one switch is still needed ¦ One switch remains, but the time between falls to 0.
+c: The sliding law reaches the line within |s₀|/(M − D). What happens as the margin M − D shrinks to 0?
++ the bound grows without limit ¦ A shrinking margin in the bottom makes the time bound grow past any size; with no margin the line may never be reached.
+- the bound falls to 0 ¦ The margin is in the bottom; less margin means a longer wait.
+- the bound stays near |s₀|/M ¦ The unknown push takes D of the switch away; what is left, M − D, sets the time.
+d: What do both edges show?
++ speed of arrival is bought with push to spare ¦ With unlimited push the stop takes no time; with no push to spare over the unknown, the line takes for ever.
+- a larger push always gives a slower stop ¦ Both bounds fall as the push grows.
+- the unknown push stops mattering in the end ¦ The sliding bound shows it matters more and more as the margin shrinks.
+
+## 29·elec.12.5
+a: Three quantities in a row: x′ = v, v′ = a, a′ = u, with |u| ≤ 1. What should be checked first?
++ that B, AB, A²B build the whole space ¦ B = (0, 0, 1), AB = (0, 1, 0), A²B = (1, 0, 0): they do, so rest can be reached from anywhere.
+- that the twin is set quicker than the loop ¦ A twin matters only when part of the state is not measured; reach comes first.
+- that the push is free of any bound ¦ The task has a bound; the fastest stop is found within it.
+b: The schedule sum is straight in u. What shape is the best push?
++ full one way or the other ¦ A sum straight in a bounded push is least at an end, so the push is always at a limit.
+- zero except at the very start ¦ A push of zero in between wastes time; full push is always better.
+- a smooth sweep through zero ¦ A straight sum gives no least in the middle of the range.
+c: Each price falls at the rate the sum rises with its quantity: p₁ fixed, p₂ a line in time, p₃ a square in time. How many switches at most?
++ two ¦ The push follows the sign of p₃, and a square in time changes sign at most twice: n − 1 switches for n quantities in a row.
+- one ¦ One switch is for two quantities, where p₂ is a line.
+- three ¦ A square in time has at most two roots, so at most two sign changes.

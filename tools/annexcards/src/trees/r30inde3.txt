@@ -1,0 +1,73 @@
+## 30·inde3.8.1
+a: Say 8 runs of a line model give averages with x̄ = 500 and S = 20 an hour; t for seven is 2.36. What is the 0.95 interval?
++ about 483 to 517 ¦ 2.36 × 20/√8 ≈ 2.36 × 7.07 ≈ 16.7 either side.
+- about 453 to 547 ¦ That uses t S without dividing by √R.
+- about 486 to 514 ¦ That uses 1.96 in place of t; with eight runs, t for seven is wider.
+b: If t stayed at 2.36, how many runs in all would halve the width?
++ 32 runs, 24 more ¦ The width falls as one over √R, so half the width needs four times the runs.
+- 16 runs, 8 more ¦ Twice the runs narrows the width by √2, not by 2.
+- 64 runs, 56 more ¦ That is eight times the runs; four times is enough.
+c: With 25 runs, t for 24 is 2.06. What is the half-width then?
++ about 8.2, already half of 16.7 ¦ 2.06 × 20/5 = 8.24. t falls as the runs grow, so fewer than four times the runs can halve the width: 17 more, not 24.
+- about 9.4, not yet half the old width ¦ That keeps t at 2.36; with 25 runs t is smaller.
+- about 16.5, no narrower than before ¦ That leaves out the √R; more runs always narrow the interval.
+
+## 30·inde3.8.2
+a: Make up a line of three machines with two conveyors of 300 each, started with both empty. How do you find the warm-up?
++ average runs step by step and see where it levels ¦ Averaging at each time step shrinks the scatter so the trend shows; the warm-up ends where the curve stops rising.
+- drop a fixed first tenth of one long run ¦ A fixed share ignores how long this line takes to fill; it may drop too little or too much.
+- drop every hour up to the first stop ¦ The first stop says nothing about when the conveyors have filled.
+b: The averaged curve per hour reads 6300, 7600, 7980, 8010, 7990, 8020. What do you drop?
++ the first two hours ¦ From hour three the curve is level within its scatter; hours one and two are still filling.
+- only the first hour ¦ Hour two, at 7600, still lies well below the level of about 8000.
+- nothing, since the runs are averaged ¦ Averaging shrinks the scatter but keeps the lean; every run starts empty.
+c: Would starting with each conveyor half full shorten the warm-up?
++ yes, if half full is typical in steady work ¦ A start near a typical working state has less to forget; read the typical levels from the level part of a long run.
+- no: more runs are the only cure ¦ More runs shrink scatter, not lean; a better start shrinks the lean.
+- yes, whatever the levels in steady work ¦ If the conveyors usually run nearly full, half full is still a start to forget.
+
+## 30·inde3.8.3
+a: Say a model's output matches the line's, within what the test can see. Which flaw could still hide?
++ two errors that cancel in the output ¦ A machine set too slow and a stop chance set too low can give the right total by luck.
+- none, since the outputs agree ¦ Agreement in one output does not check how the model got there.
+- only a typing slip in the program ¦ Build faults are one kind; a drawing that leaves things out is another.
+b: The match used last month's records. Which change could still break it?
++ conditions outside the records, such as a new product ¦ A model matched under some inputs is checked only for those; new inputs may bring out what it leaves out.
+- nothing, since a match holds for all inputs ¦ A match covers the inputs it was run on, not every input.
+- only a change in the model's chance stream ¦ A new stream gives fresh runs of the same model; it does not test new conditions.
+c: So must a model whose output matches the real line be right?
++ no: a match only fails to show a gap ¦ It shows no gap of the size the samples could see, under the inputs tried; the converse does not hold.
+- yes: a model that matches must be right ¦ Cancelling errors and untried inputs both allow a wrong model to match.
+- yes, if at least ten runs were made ¦ More runs sharpen the test; they cannot exclude cancelling errors.
+
+## 30·inde3.8.4
+a: In a single window, the average number held is ρ/(1 − ρ). What is it at ρ = 0.9 and at ρ = 0.99?
++ 9 and 99 ¦ 0.9/0.1 = 9 and 0.99/0.01 = 99.
+- 10 and 100 ¦ That is 1/(1 − ρ).
+- 0.9 and 0.99 ¦ That is ρ itself, the share of time busy.
+b: Starting empty, the model must fill toward that average before it levels. What happens to the warm-up as ρ nears 1?
++ it grows without limit ¦ The level to reach grows as 1/(1 − ρ), and the line drifts toward it ever more slowly.
+- it shrinks to nothing ¦ A fuller line has more to fill, not less.
+- it stays the same length ¦ The warm-up depends on how far the start is from steady work, which grows.
+c: And the spread S of the run averages, as ρ nears 1?
++ it grows, so the runs needed grow as S² ¦ Near full speed, one long stop leaves a long queue, so run averages scatter widely; runs needed go as (t S/h)².
+- it shrinks, so fewer runs are needed ¦ A busier line is more sensitive to each stop, not less.
+- it grows, but the runs needed stay fixed ¦ The runs needed for a set width grow as the square of S.
+d: What does the edge show about simulating a nearly full line?
++ it needs longer runs, a longer warm-up and more of them ¦ Both the lean and the scatter grow without limit as ρ nears 1; a model of a line at full speed can never settle.
+- it needs fewer runs, as its output is steadier ¦ Its output swings more, since each stop leaves a longer queue.
+- it needs no warm-up, as it is always full ¦ It is the empty start that is far from its usual state.
+
+## 30·inde3.8.5
+a: A sensor's count after one machine falls below the model's forecast. Which check comes first?
++ whether the counts before and after it still balance ¦ What enters a stretch must leave it or wait on its conveyor; a count that breaks the balance points at the sensor.
+- whether the model's chance stream has changed ¦ The stream drives the model's runs; it cannot make a real count fall.
+- whether the warm-up was dropped from the runs ¦ A model kept beside the line starts from the live state; there is no warm-up to drop.
+b: The machine's own counter and the next machine's sensor both fall in step with it. What does that suggest?
++ the machine has changed, not the sensor ¦ Several readings that agree with each other point at a real change; update the machine's stop chances from fresh records.
+- the sensor has drifted, not the machine ¦ A drifted sensor would disagree with its neighbours; these agree.
+- the forecast interval was set too wide ¦ The readings fall day after day; the width does not explain a steady fall.
+c: Only that one sensor disagrees with its neighbours' counts. What does that suggest?
++ the sensor has drifted; check it by hand ¦ One reading against several that balance points at the sensor; a count by hand settles it before the model is corrected.
+- the machine has slowed; update its stops ¦ Had it slowed, the next sensor would fall too.
+- the whole line has changed; rebuild the model ¦ The other counts still balance with the forecast.

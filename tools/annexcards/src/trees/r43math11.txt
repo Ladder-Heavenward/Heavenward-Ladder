@@ -1,0 +1,109 @@
+## 43·math11.7.1
+a: Euler's recurrence is p(n) = p(n − 1) + p(n − 2) − p(n − 5) − p(n − 7) + p(n − 12) + p(n − 15) − ⋯. With p(0) to p(9) = 1, 1, 2, 3, 5, 7, 11, 15, 22, 30, what is p(10)?
++ 42 ¦ p(9) + p(8) − p(5) − p(3) = 30 + 22 − 7 − 3 = 42.
+- 52 ¦ The terms at 5 and 7 back come in with minus signs: 52 − 7 − 3 = 42.
+- 45 ¦ p(10 − 7) = p(3) = 3 is subtracted too.
+- 56 ¦ That is p(11); p(10) needs p(9) + p(8) − p(5) − p(3).
+b: Same recurrence. With p(13) = 101, p(12) = 77, p(9) = 30, p(7) = 15 and p(2) = 2, what is p(14)?
++ 135 ¦ p(13) + p(12) − p(9) − p(7) + p(2) = 101 + 77 − 30 − 15 + 2 = 135.
+- 131 ¦ The term 12 back, p(2), comes in with a plus sign: the signs go + +, − −, + +.
+- 178 ¦ p(9) and p(7) are subtracted: 178 − 45 + 2 = 135.
+- 133 ¦ p(14 − 12) = p(2) = 2 is added, not left out.
+c: Which offsets and signs give p(19) from earlier counts?
++ +1, +2, −5, −7, +12, +15 ¦ The offsets are the numbers k(3k − 1)/2 up to 19, signs in pairs: p(19) = 385 + 297 − 135 − 77 + 15 + 5 = 490.
+- +1, −2, +5, −7, +12, −15 ¦ The signs come in pairs, + +, − −, + +, not one by one.
+- +1, +2, −5, −7, +12, −15 ¦ The pairs keep one sign: 12 and 15 both come in with a plus.
+- +1, +4, −9, −16, +25, +36 ¦ The offsets are k(3k − 1)/2, not squares.
+d: The counts at 4, 9, 14 and 19 are 5, 30, 135 and 490, all multiples of 5, as the fifth-place technique says. Push one place further: p(24) = 1575. What more does it show?
++ 25 divides it as well ¦ 1575 = 25 × 63. Ramanujan also showed 25 divides p(25n + 24), a finer pattern on the clock of 25.
+- 5 divides it, but 25 does not ¦ 1575 ÷ 25 = 63, a whole number.
+- 125 divides it as well ¦ 1575 ÷ 125 = 12.6; 25 goes in, but 125 does not.
+- 11 divides it, as 24 is 11n + 2 ¦ The eleventh places are 11n + 6; 1575 ÷ 11 is not whole.
+
+## 43·math11.7.2
+a: For an order of 1 to n, record cₖ, the number of things smaller than k standing to its right. What is the list (c₁, c₂, c₃, c₄) for the order 3, 1, 4, 2?
++ (0, 0, 2, 1) ¦ Nothing is smaller than 1; 2 has nothing to its right; 1 and 2 stand right of 3; 2 stands right of 4.
+- (0, 1, 2, 0) ¦ 2 is last, so nothing stands to its right; 4 has 2 to its right.
+- (2, 0, 1, 0) ¦ That reads the order left to right; the list is indexed by the things 1 to 4.
+- (0, 0, 2, 2) ¦ To the right of 4 stands only 2; the 1 is to its left.
+b: Which lists (c₁, …, cₙ) arise from orders of 1 to n?
++ every list with 0 ≤ cₖ ≤ k − 1 ¦ Thing k has k − 1 smaller things, so cₖ is at most k − 1; and every such list arises, exactly once.
+- every list with 0 ≤ cₖ ≤ n − 1 ¦ Thing k has only k − 1 smaller things, so c₁ is always 0.
+- only lists whose entries all differ ¦ (0, 0, 2, 1) has two 0s; repeats are allowed.
+- only lists that never fall ¦ (0, 0, 2, 1) falls at the end; any list in the bounds arises.
+c: Why does the sum of the list equal the number of inversions?
++ Each inversion is counted once, at its larger thing ¦ An inversion is a larger thing standing left of a smaller one; it is counted in cₖ for the larger thing k, and nowhere else.
+- Each inversion is counted twice, once at each end ¦ cₖ counts only smaller things to k's right, so each pair is counted at its larger thing only.
+- Each thing makes one inversion per place it moves ¦ The list counts pairs the wrong way round, not moves.
+- The sum is the inversions only for orders of four ¦ The counting holds for any n.
+d: The list fixes the order. Build the order of 1 to 4 whose list is (0, 1, 0, 2).
++ 2, 4, 1, 3 ¦ Place 1; put 2 with one smaller to its right: 2, 1; put 3 with none: 2, 1, 3; put 4 with two: 2, 4, 1, 3. Its inversions are (2, 1), (4, 1), (4, 3): three, the sum 0 + 1 + 0 + 2. Placing smallest first is the factor 1 + q + ⋯ + q^(k − 1) at work.
+- 4, 2, 1, 3 ¦ Here 4 has three smaller things to its right, so c₄ would be 3.
+- 2, 1, 4, 3 ¦ Here 4 has only 3 to its right, so c₄ would be 1.
+- 1, 2, 4, 3 ¦ Here 2 has nothing smaller to its right, so c₂ would be 0.
+
+## 43·math11.7.3
+a: The split counts from p(0) are 1, 1, 2, 3, 5, 7, 11, 15, 22, 30, 42, 56, 77, 101, 135. Does five always divide p(5n), at the places 0, 5, 10, …?
++ No: p(5) = 7 ¦ 7 leaves 2 on the clock of 5; and p(0) = 1, p(10) = 42 are no multiples either.
+- Yes: p(5) = 5 ¦ p(5) is 7: 5, 4 + 1, 3 + 2, 3 + 1 + 1, 2 + 2 + 1, 2 + 1 + 1 + 1 and five 1s.
+- Yes: p(10) = 42 ¦ 42 leaves 2 on the clock of 5.
+- No, but only because p(0) = 1 ¦ p(5) = 7 and p(10) = 42 fail too.
+b: Remainder 2: p(2) = 2, p(7) = 15, p(12) = 77. What do you find?
++ 15 is a multiple of five; 2 and 77 are not ¦ Five divides some counts at remainder 2, but not all: p(2) and p(12) fail.
+- All three are multiples of five ¦ 2 and 77 leave 2 on the clock of 5.
+- None of them is a multiple of five ¦ 15 = 3 × 5.
+- 77 is a multiple of five; 2 and 15 are not ¦ 77 = 75 + 2, and 15 = 3 × 5.
+c: Remainders 1 and 3: p(1) = 1, p(6) = 11, p(11) = 56; p(3) = 3, p(8) = 22, p(13) = 101. Does five always divide the counts at either?
++ No: p(1) = 1 and p(3) = 3 fail at once ¦ One count that five does not divide breaks the claim for its remainder; here the first count does.
+- Yes at remainder 1: 1, 11, 56 ¦ None of 1, 11, 56 is a multiple of five.
+- Yes at remainder 3: 3, 22, 101 ¦ None of 3, 22, 101 is a multiple of five.
+- Only for larger n, past the table ¦ "Always" fails with a single count, and p(1), p(3) are counts.
+d: What do you find, turning the fifth-place technique round?
++ Among the five remainders, only 4 always works ¦ Remainders 0, 1, 2 and 3 each have a count five does not divide; five still divides some of them now and then, as p(7) = 15, but not always.
+- Every remainder works once n is large ¦ Each of 0 to 3 already fails in the first few counts.
+- Remainders 4 and 2 both always work ¦ p(2) = 2 and p(12) = 77 break remainder 2.
+- No remainder works, not even 4 ¦ p(4), p(9), p(14) = 5, 30, 135, and the technique proves every one.
+
+## 43·math11.7.4
+a: The q-count shuffle number of 4 and 2 is 1 + q + 2q² + q³ + q⁴. What is it at q = 1?
++ 6 ¦ 1 + 1 + 2 + 1 + 1 = 6, the rows of two ones and two zeros.
+- 35 ¦ That is its value at q = 2, the count over the clock of 2.
+- 5 ¦ Every coefficient counts: the 2q² gives 2, so the total is 6.
+- 4 ¦ That counts the powers that appear, not the coefficients.
+b: Each flat piece has a lowest form with a pattern of leading ones and some free places; a pattern with f free places gives q to the f pieces. At q = 1, how many pieces does each pattern give?
++ one, since q to any power is 1 ¦ 1 to the f is 1, so each pattern of leading ones counts once.
+- f, one for each free place ¦ The count is q to the f, not f; at q = 1 it is 1.
+- none, since the free places vanish ¦ 1 to the 0 is 1 as well: a pattern with no free places still counts.
+- two, one for each hour of the clock ¦ At q = 1 the clock has a single hour, so each free place has one choice.
+c: So at q = 1, what does a flat piece of dimension k in a space of n places become?
++ a choice of k of the n places ¦ Only the pattern of leading ones is left: a row of k ones among n, as if the piece were spanned by k of the n unit lists.
+- a choice of k vectors among qⁿ ¦ At q = 1 there is nothing to choose among but the places.
+- a splitting of n into k parts ¦ The splittings are counted by the coefficients, not by the value at q = 1.
+- the whole space, as every piece is alike ¦ Different patterns stay different: there are 6 for n = 4, k = 2.
+d: What does this edge show about the clock-pieces technique?
++ q marks the free places; q = 1 forgets them ¦ The polynomial counts patterns of leading ones, each weighed by q to its free places. Putting q = 1 drops the weights and leaves the plain count of patterns; the q-Pascal recurrence becomes Pascal's.
+- The count over a clock is the plain count ¦ Over the clock of 2 there are 35 pieces, not 6.
+- q = 1 is a clock like any other ¦ No clock has one hour; q = 1 is read off the polynomial, not from a space.
+- The coefficients become the pieces at q = 1 ¦ The coefficients count splittings in a box; q = 1 adds them up.
+
+## 43·math11.7.5
+a: The split counts p(0) to p(15) are 1, 1, 2, 3, 5, 7, 11, 15, 22, 30, 42, 56, 77, 101, 135, 176. How many are even?
++ 6 of 16 ¦ 2, 22, 30, 42, 56 and 176.
+- 8 of 16, exactly half ¦ Count them: 2, 22, 30, 42, 56, 176 are the even ones.
+- 5 of 16 ¦ 176 is even as well.
+- 4 of 16 ¦ 42 and 56 are even too.
+b: A longer table: of p(0) to p(1000), 472 are even. What does it suggest?
++ near half even, with no plain pattern ¦ 472 of 1001 is about 47%; the evens and odds come in runs with no repeating shape.
+- exactly half even from some point on ¦ A table only suggests; 472 is not 500, and no point is in sight.
+- evens at every fifth place ¦ The fifth places are multiples of 5: 5, 30, 135, 490, odd and even alike.
+- far fewer evens than odds for ever ¦ 47% is near half; the table gives no sign of a lasting gap.
+c: Why does a fact about every fifth place give no help with evenness?
++ Multiples of 5 come odd and even alike ¦ The fifth places give 5, 30, 135, 490: odd, even, odd, even. Knowing a count is a multiple of 5 says nothing of its remainder on the clock of 2.
+- Every fifth place is even ¦ p(4) = 5 and p(14) = 135 are odd.
+- Every fifth place is odd ¦ p(9) = 30 and p(19) = 490 are even.
+- Five and two share a factor ¦ They share none; that is exactly why one says nothing of the other.
+d: Read the storing product on the clock of 2, where (1 − qⁿ)² ≡ 1 − q²ⁿ. The fifth-place proof needed a number with no square root on its clock. Why does that step fail on the clock of 2?
++ On the clock of 2, 0 and 1 are both squares ¦ The fifth-place proof forced a coefficient to vanish because 3 is no square on the clock of 5; on the clock of 2 every number is a square, so nothing is forced, and the evenness question stays open.
+- The square of 1 − qⁿ is 1 − qⁿ there ¦ On the clock of 2 it is 1 − q²ⁿ: the middle term 2qⁿ vanishes.
+- The clock of 2 has no fifth powers ¦ Fifth powers exist; the trouble is that every number there is a square.
+- On the clock of 2 the product is 0 ¦ Its first term is 1, so the product is not 0.

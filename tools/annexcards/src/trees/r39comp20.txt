@@ -1,0 +1,109 @@
+## 39·comp20.11.1
+a: Say y = (a and b) or c, with d the both's output, and ten listed faults: each of a, b, c, d, y stuck at 0 and at 1. The first test is a = 0, b = 0, c = 1. Which faults does it show?
++ c stuck at 0 and y stuck at 0: 2 of 10 ¦ The good output is 1, carried by c. c stuck at 0 or y stuck at 0 makes it 0; with a = b = 0 the both gives 0 whatever, so nothing on a, b or d shows.
+- c stuck at 0 only: 1 of 10 ¦ y stuck at 0 also turns the good 1 into 0, so it shows too.
+- a, b and d stuck at 1, and c at 0: 4 of 10 ¦ With c = 1 the either's output is 1 whatever d is, so nothing behind the both shows.
+- none: the output is 1 as it should be ¦ A test shows a fault when the faulty circuit's output would differ; c stuck at 0 would give 0.
+b: Same circuit, y = (a and b) or c. Add the test a = 1, b = 1, c = 0. Which new faults does it show, and what is the share now?
++ a, b and d stuck at 0: 5 of 10 ¦ The good output is 1 through the both. Any of a, b, d stuck at 0 makes it 0. y stuck at 0 shows too, but it was already shown.
+- a, b, d and y stuck at 0: 6 of 10 ¦ y stuck at 0 was already shown by the first test; the share counts each fault once.
+- a and b stuck at 0: 4 of 10 ¦ d stuck at 0 also turns the both's 1 into 0, so it shows as well.
+- c stuck at 1 and y stuck at 1: 4 of 10 ¦ The good output is already 1, so a fault that forces 1 changes nothing.
+c: Same circuit, y = (a and b) or c. Add a = 0, b = 1, c = 0, then a = 1, b = 0, c = 0. What do they bring the share to?
++ 9 of 10, then 10 of 10 ¦ a = 0, b = 1, c = 0 gives 0; a, c, d or y stuck at 1 makes it 1, four new. a = 1, b = 0, c = 0 then shows b stuck at 1, the last.
+- 8 of 10, then 10 of 10 ¦ The third test shows four new faults: a, c, d and y stuck at 1, from 5 to 9.
+- 9 of 10, then 9 of 10 ¦ a = 1, b = 0 makes the both give 0; b stuck at 1 would give 1, so it is shown.
+- 7 of 10, then 8 of 10 ¦ c and y stuck at 1 also show at a = 0, b = 1, c = 0, since the good output is 0.
+d: Can any three tests catch all ten faults of y = (a and b) or c?
++ No: four is the least ¦ a stuck at 1 needs exactly a = 0, b = 1, c = 0; b stuck at 1 exactly a = 1, b = 0, c = 0; a stuck at 0 exactly a = 1, b = 1, c = 0; and c stuck at 0 needs c = 1, which none of those three has.
+- Yes: a = 1, b = 1, c = 1 shows the most ¦ With c = 1 the output is 1 through c alone; nothing on the both shows.
+- Yes: merging faults leaves only three to catch ¦ Merging leaves six classes, and four of them need four different inputs.
+- No: one test for each wire, five in all ¦ Four suffice: the page's set and this one each use four.
+
+## 39·comp20.11.2
+a: Say a board has 6 tracks, each to get a different code, none all 0s and none all 1s. How many patterns are needed?
++ 3 ¦ 6 + 2 = 8 codes in all, and 2³ = 8: three patterns give exactly enough, with 000 and 111 left out.
+- 2 ¦ 2² = 4 codes, less the two constants, leaves only 2 for 6 tracks.
+- 6 ¦ One pattern per track works, but codes need only log₂(6 + 2) = 3.
+- 4 ¦ Three patterns already give 8 codes; six used and two left out.
+b: With three patterns for 6 tracks, which codes should the tracks get?
++ 001 to 110, the numbers 1 to 6 in twos ¦ Every code differs from the others, and the constants 000 and 111 are left out.
+- 000 to 101, the numbers 0 to 5 in twos ¦ 000 is the constant an open track can read; that track's break would not show.
+- 001, 010, 100, 011, 101 and 111 ¦ 111 is a constant too; an open track reading 1s would look whole.
+- 001, 010, 100 and three copies of 111 ¦ Codes must all differ, or a short between two same-coded tracks shows nothing.
+c: Say tracks with codes 011 and 001 are shorted, and a short reads as the both of the two codes. What does the tester see?
++ Both read 001: the 011 track reads wrong ¦ 011 and 001 give 001. The 001 track reads its own code, but its partner does not, so the short is caught.
+- Both read 011: the 001 track reads wrong ¦ The both of two codes keeps a 1 only where both have one: 001, not 011.
+- Both read their own codes: nothing shows ¦ A short makes the two read the same; with different codes at least one is wrong.
+- Both read 000: the tester sees two opens ¦ The both of 011 and 001 is 001, not 000.
+d: Push further: give each code exactly two 1s. How many patterns does that take for 6 tracks, and what does it gain?
++ 4; both shorted tracks then read wrong ¦ There are six codes of four bits with two 1s. The both of two such codes has at most one 1, so neither reads its own code: the short names both its tracks. An open reads 0000 or 1111, not a code.
+- 3; both shorted tracks then read wrong ¦ Three bits have only three codes with two 1s, not six.
+- 4; it catches opens the plain codes miss ¦ Plain codes already catch every open; the gain is in naming both shorted tracks.
+- 6; every pair of tracks is then apart twice ¦ Four bits already give six codes with two 1s.
+
+## 39·comp20.11.3
+a: Say y = a or (a and b), with d the both's output. Which stuck wire can no input show?
++ d stuck at 0 ¦ To show it, d must be 1, so a = b = 1; then y = 1 through a anyway, so the fault never reaches the output.
+- d stuck at 1 ¦ a = 0 makes the good d = 0 and y = 0; d stuck at 1 gives y = 1, so it shows.
+- a stuck at 0 ¦ a = 1, b = 0 gives y = 1; with a stuck at 0, y = 0, so it shows.
+- y stuck at 1 ¦ Any input with a = 0 gives y = 0, so y stuck at 1 shows.
+b: In y = a or (a and b), no input shows d stuck at 0. What does that say about the circuit?
++ Tie d to 0 and y = a: the both can go ¦ Stuck at 0, the circuit still gives y = a or 0 = a for every input, so the both does nothing the pins can see.
+- The chip is broken and must be thrown away ¦ A fault no input shows marks a part not needed, not a broken chip.
+- The both must be tested by a probe ¦ The point is that the both changes nothing at the pins; there is nothing to see.
+- y = a and b, so the either can go ¦ y = a or (a and b) is just a; the both is the part not needed.
+c: Now y = not(not a): two not gates in a row, with wires a, the middle wire m and y. Can every stuck wire be shown?
++ Yes: each wire carries a or not a, so each shows ¦ a stuck at 0 shows at a = 1; at 1, at a = 0. m carries not a, so m stuck at 1 shows at a = 1 and at 0 at a = 0. y likewise.
+- No: m is hidden behind two not gates ¦ A wire hidden inside is still shown if some input makes the output differ; a = 0 or a = 1 does it for m.
+- No: two not gates cancel, so no fault shows ¦ The gates cancel in the good circuit; a stuck wire breaks that, and y comes out wrong.
+- Yes, but only m stuck at 1 ¦ m stuck at 0 shows at a = 0, where the good m is 1.
+d: Every stuck wire of y = not(not a) can be shown. Is every part needed? What does this say about the converse?
++ No: a plain wire does the same; the converse fails ¦ Every stuck wire shows, yet both not gates can go. Shown stuck wires prove only that no wire can be tied to a constant; a part can still be replaced by a smaller one.
+- Yes: a part whose wires all show is always needed ¦ The two not gates can be replaced by a plain wire, though each of their wires shows.
+- No: the converse fails as d stuck at 0 shows ¦ d stuck at 0 is the fault in y = a or (a and b) that no input shows; here every fault shows.
+- Yes: the converse is the same as the claim ¦ A claim and its converse can differ; here the claim holds and the converse fails.
+
+## 39·comp20.11.4
+a: Say a resting chip has 10⁸ open switches, each leaking 20 pA. What resting current does the leak make?
++ 2 mA ¦ 10⁸ × 20 × 10⁻¹² A = 2 × 10⁻³ A.
+- 2 µA ¦ That is a thousand times too small: 10⁸ × 20 pA = 2 × 10⁻³ A.
+- 20 mA ¦ 10⁸ × 2 × 10⁻¹¹ A is 2 × 10⁻³ A, not 2 × 10⁻² A.
+- 0.2 mA ¦ 10⁸ × 20 pA = 2000 µA, not 200 µA.
+b: Same chip: a 2 mA leak that differs from chip to chip by a fifth either way, and a short that adds 300 µA. Does the short stand out?
++ No: the spread, ±400 µA, hides it ¦ A good chip may draw 2.4 mA and a shorted one 2.1 mA; no fixed limit tells them apart.
+- Yes: 300 µA is far above the 20 µA limit ¦ A 20 µA limit suits a leak of a few µA; with 2 mA of leak every chip fails it.
+- Yes: any short doubles the current ¦ 300 µA on top of 2 mA is a rise of 15%, not a doubling.
+- No: a short draws no current at rest ¦ A short opens a path from supply to ground; it draws current at rest.
+c: Say 10⁸ open switches, leak spreading by a fifth from chip to chip, and a short of 300 µA. Below what leak per switch does the short still stand out of the spread?
++ about 15 pA ¦ The spread is a fifth of 10⁸ × L; it stays below 300 µA while L < 300 µA ÷ (0.2 × 10⁸) = 15 pA.
+- about 3 pA ¦ That makes the whole leak equal to the short; it is the spread, a fifth of the leak, that hides it.
+- about 1.5 pA ¦ The spread is a fifth of the leak, so the leak may be five times the short, not half.
+- about 150 pA ¦ At 150 pA the spread is 3 mA, ten times the short.
+d: As the leak per switch grows, the short sinks into the chip-to-chip spread. What does this edge show about the resting-current test, and what still helps?
++ A fixed limit fails; compare each chip's patterns ¦ The test needs the leak's spread below a short's current. Within one chip the leak changes little from pattern to pattern, so a short still shows as one pattern standing out from that chip's others.
+- It fails at once for any leak above 0 ¦ It works while the leak and its spread stay well below a short's current, as with a few µA.
+- It works for any leak, if the limit is raised ¦ A raised limit lets the small shorts through; the spread, not the limit, is the trouble.
+- It fails only for chips with few switches ¦ More switches give more leak, so large chips are the ones that suffer.
+
+## 39·comp20.11.5
+a: Say y = (a and b) or ((not a) and c), where the wire a feeds both both-gates, once through a not. Which input shows a stuck at 0?
++ a = 1, b = 1, c = 0 ¦ Good: a = 1 gives y = b = 1. Stuck at 0, the circuit reads a = 0 and gives y = c = 0. The outputs differ.
+- a = 1, b = 1, c = 1 ¦ Good gives b = 1, stuck gives c = 1: the same output, so nothing shows.
+- a = 0, b = 1, c = 0 ¦ a is already 0, so a stuck at 0 changes nothing.
+- a = 1, b = 0, c = 0 ¦ Good gives b = 0, stuck gives c = 0: the same output.
+b: In y = (a and b) or ((not a) and c), why is a stuck at 0 harder to test than a wire that reaches the output by one path?
++ Its effect splits and meets again at the either ¦ The fault changes both both-gates at once, one each way; b and c must be chosen so the two changes do not hide each other.
+- It passes through a not gate, which hides faults ¦ A not gate carries a difference through, just turned over.
+- It needs a test chain, as it feeds two gates ¦ The circuit has no memory; it is the meeting of the two paths that makes the choice harder.
+- No input can show it, as the paths cancel ¦ a = 1, b = 1, c = 0 shows it.
+c: Now add a third both: y = (a and b) or ((not a) and c) or (b and c). Which input shows that third both's output stuck at 0?
++ None: b = c = 1 forces another both to 1 ¦ It must be 1, so b = c = 1; then a = 1 makes the first both 1 and a = 0 the second. Either way y = 1, fault or not.
+- a = 0, b = 1, c = 1, which sets it to 1 ¦ The second both, (not a) and c, gives 1, so y = 1 with the fault too.
+- a = 1, b = 1, c = 1, which sets it to 1 ¦ The first both, a and b, gives 1, so y = 1 with the fault too.
+- a = 0, b = 0, c = 0, all three at 0 ¦ The third both is already 0 here, so its stuck at 0 changes nothing.
+d: What made the hard ones hard, and why do programs need search?
++ Paths that split and meet force choices that may clash ¦ Setting and carrying on one path can undo another; and to show that no input works, every choice must be tried, as both values of a were above.
+- The circuits had too many inputs to list ¦ Three inputs is only eight cases; the trouble is in the paths, and it grows fast with size.
+- The not gates turned every fault around ¦ A not gate carries a difference through; it is the paths meeting again that clash.
+- Each fault needed a separate test chain ¦ These circuits have no memory; the clash is in the logic.
