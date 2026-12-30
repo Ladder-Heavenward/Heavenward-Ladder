@@ -71386,6 +71386,57 @@ T('50·comp2.oct','50·comp2','hertz','hertz','the pitch-name technique',
     :k.p===2?[[qm(x,Q(1,2)),'the octave is taken downward'],[qm(x,Q(3,2)),'the ratio of a fifth is used'],[qa(x,Q(12)),'twelve hertz are added for the twelve hours'],[qm(x,Q(12)),'the twelve hours of an octave are taken as a factor of twelve']]
     :[[qm(x,Q(2)),'one octave is counted, not two'],[qm(x,Q(3)),'two octaves are taken as three times'],[qm(x,Q(1,4)),'the octaves are taken downward'],[qm(x,Q(24)),'the twelve hours of each octave are taken as a factor']];
     return c.filter(z=>DS_r50comp2(z[0])&&nice(z[0])).slice(0,3); });
+/* -- r50comp5.js -- */
+const DS_r50comp5=v=>{ if(!v||!(v.p>0)) return false; let f=qf(v); if(!isFinite(f)||f<=0) return false; while(f>=1000) f/=1000; while(f<1) f*=1000; return Math.abs(f*10-Math.round(f*10))<1e-6; };
+/* record-matching: a frequency in the next track to the frequency once it is played at the ratio of the beat rates, old ÷ new */
+T('50·comp5.match','50·comp5','hertz','hertz','the record-matching technique',
+  q=>{ const c=pk([[120,128],[120,125],[120,126],[124,128],[128,120],[125,120],[126,120],[96,100]].filter(([a,b])=>{ const v=qm(q.v,Q(a,b)); return nice(v)&&DS_r50comp5(v)&&qf(v)>=20&&qf(v)<=8000; })); return c?{a:c[0],b:c[1]}:null; },
+  p=>'that is the frequency of a note in a track that runs at '+p.b+' beats a minute; to match its beats to a track at '+p.a+' beats a minute it is played at the ratio of the rates, '+p.a+' over '+p.b+', on a plain turntable that does not hold the pitch: find the note’s new frequency in hertz',
+  (p,x)=>qm(x,Q(p.a,p.b)),
+  (p,x)=>[[qm(x,Q(p.b,p.a)),'the ratio of the rates is turned upside down'],[qa(x,Q(p.a-p.b)),'the gap in beat rates is put on the frequency in hertz, not the ratio used'],[x,'the pitch is taken to hold while the speed changes'],[qa(x,Q(p.b-p.a)),'the gap in beat rates is put on the frequency, and the wrong way']].filter(z=>z[0].p>0&&DS_r50comp5(z[0])&&nice(z[0])&&!qe(z[0],qm(x,Q(p.a,p.b)))).slice(0,3));
+/* -- r50comp6.js -- */
+const DS_r50comp6=v=>{ if(!v||!(v.p>0)) return false; let f=qf(v); if(!isFinite(f)||f<=0) return false; while(f>=1000) f/=1000; while(f<1) f*=1000; return Math.abs(f*10-Math.round(f*10))<1e-6; };
+const V3_r50comp6=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!DS_r50comp6(v)||!nice(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* register-tune: a shift register of n bit cells runs at most 2ⁿ − 1 ticks before its tune repeats */
+T('50·comp6.round','50·comp6','bits','ticks','the register-tune technique',
+  (q,c)=>q.v.q===1&&q.v.p>=2&&q.v.p<=9?{n:q.v.p}:null,
+  p=>'that is the number of cells in a shift register that writes a tune, each cell holding one bit; at each tick every bit moves one cell along and the new first bit is the or-but-not-both of two chosen cells, and the taps are well chosen: find the most ticks it runs before the tune repeats',
+  (p,x)=>Q(Math.pow(2,p.n)-1),
+  (p,x)=>V3_r50comp6(Q(Math.pow(2,p.n)-1),[[Q(Math.pow(2,p.n)),'the all-zero state is counted in the loop'],[Q(2*p.n),'the cells are doubled, not two taken to their power'],[Q(Math.pow(2,p.n-1)),'one cell too few is counted'],[Q(p.n*p.n),'the power is turned round']]));
+/* register-tune: ticks to seconds at a set rate of ticks a second */
+T('50·comp6.time','50·comp6','ticks','seconds','the register-tune technique',
+  q=>{ const r=pk([2,4,5,8,10].filter(r=>{ const v=qd(q.v,Q(r)); return nice(v)&&DS_r50comp6(v); })); return r?{r}:null; },
+  p=>'those are ticks of a music box whose shift register steps '+p.r+' times a second, one note a tick: find how long they last in seconds',
+  (p,x)=>qd(x,Q(p.r)),
+  (p,x)=>V3_r50comp6(qd(x,Q(p.r)),[[qm(x,Q(p.r)),'the ticks are multiplied by the rate, not divided'],[x,'each tick is taken to last a second'],[qm(qd(x,Q(p.r)),Q(60)),'the rate is read as ticks a minute'],[qd(x,Q(p.r*2)),'the rate is doubled']]));
+/* sound-mapping: the frequency for the lowest value to the frequency for a value halfway up or at the top, by hours 0 to 24 */
+T('50·comp6.map','50·comp6','hertz','hertz','the sound-mapping technique',
+  q=>{ const c=pk([[12,'halfway up the range'],[24,'at the top of the range']].filter(([h])=>{ const v=qm(q.v,Q(h===12?2:4)); return nice(v)&&DS_r50comp6(v)&&qf(v)<=8000; })); return c?{h:c[0],d:c[1]}:null; },
+  p=>'that is the pitch given to the lowest value of a column of data; the values are mapped in a line onto hours, the lowest at hour 0 and the highest at hour 24, then to frequency by f₀ · 2^(h/12); a value '+p.d+' is wanted, at hour '+p.h+': find its frequency in hertz',
+  (p,x)=>qm(x,Q(p.h===12?2:4)),
+  (p,x)=>V3_r50comp6(qm(x,Q(p.h===12?2:4)),(p.h===12?[[qm(x,Q(5,2)),'the value is set straight onto frequency in a line, from f₀ up to 4f₀'],[qm(x,Q(4)),'the top of the range is used'],[qm(x,Q(12)),'the hours are taken as a factor'],[qa(x,Q(12)),'twelve hertz are added for the twelve hours']]
+    :[[qm(x,Q(2)),'twenty-four hours are taken as one octave'],[qm(x,Q(3)),'two octaves are taken as f₀ added twice'],[qm(x,Q(24)),'the hours are taken as a factor'],[qa(x,Q(24)),'twenty-four hertz are added for the hours']]).map(z=>[z[0],z[1]])));
+/* -- r50comp7.js -- */
+const DS_r50comp7=v=>{ if(!v||!(v.p>0)) return false; let f=qf(v); if(!isFinite(f)||f<=0) return false; while(f>=1000) f/=1000; while(f<1) f*=1000; return Math.abs(f*10-Math.round(f*10))<1e-6; };
+const V3_r50comp7=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!DS_r50comp7(v)||!nice(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* groove: a note's frequency to the groove spacing in centimetres for a car at v metres a second, d = v/f */
+T('50·comp7.space','50·comp7','hertz','centimetres','the groove technique',
+  (q,c)=>{ const v=pk([10,15,20,25,30].filter(v=>{ const d=qd(Q(100*v),q.v); return nice(d)&&DS_r50comp7(d)&&qf(d)>=1&&qf(d)<=99; })); return v?{v}:null; },
+  p=>'that is the note a road should sing when a car crosses its grooves at '+p.v+' metres a second, '+(p.v*36/10)+' km an hour; each groove gives one bump, so the spacing is the speed over the frequency: find the spacing in centimetres',
+  (p,x)=>qd(Q(100*p.v),x),
+  (p,x)=>V3_r50comp7(qd(Q(100*p.v),x),[[qd(Q(p.v),x),'the metres are not turned into centimetres'],[qd(Q(100*p.v*36/10),x),'the speed in km an hour is put in as if it were metres a second'],[qd(x,Q(p.v)),'the spacing is taken as frequency over speed'],[qd(Q(200*p.v),x),'two bumps are counted for each groove']]));
+/* groove: a car's speed in metres a second to the note sounded by grooves d centimetres apart, f = v/d */
+T('50·comp7.hum','50·comp7','metres a second','hertz','the groove technique',
+  q=>{ const d=pk([4,5,6,8,10].filter(d=>{ const f=qd(qm(q.v,Q(100)),Q(d)); return nice(f)&&DS_r50comp7(f)&&qf(f)>=20&&qf(f)<=4000; })); return d?{d}:null; },
+  p=>'that is the speed of a car crossing grooves cut '+p.d+' cm apart across a road, each groove giving one bump: find the frequency of the note it hears, in hertz',
+  (p,x)=>qd(qm(x,Q(100)),Q(p.d)),
+  (p,x)=>V3_r50comp7(qd(qm(x,Q(100)),Q(p.d)),[[qd(x,Q(p.d)),'the centimetres are not turned into metres'],[qd(Q(p.d),x),'the spacing is divided by the speed'],[qm(x,Q(p.d)),'the speed is multiplied by the spacing'],[qd(qm(x,Q(50)),Q(p.d)),'each groove is taken to give half a bump']]));
+/* groove: a note heard at the posted speed to the note heard at another speed, every frequency times the ratio of speeds */
+T('50·comp7.slow','50·comp7','hertz','hertz','the groove technique',
+  q=>{ const c=pk([[60,50],[60,40],[60,45],[50,40],[80,60],[100,80],[60,80]].filter(([a,b])=>{ const v=qm(q.v,Q(b,a)); return nice(v)&&DS_r50comp7(v)&&qf(v)>=20&&qf(v)<=8000; })); return c?{a:c[0],b:c[1]}:null; },
+  p=>'that is a note a road’s grooves sound for a car at the posted '+p.a+' km an hour; a car crosses them at '+p.b+' km an hour instead, and every note moves by the ratio of the speeds: find the note it hears, in hertz',
+  (p,x)=>qm(x,Q(p.b,p.a)),
+  (p,x)=>V3_r50comp7(qm(x,Q(p.b,p.a)),[[qm(x,Q(p.a,p.b)),'the ratio of the speeds is turned upside down'],[qa(x,Q(p.b-p.a)),'the gap in speeds is put on the frequency in hertz'],[x,'the note is taken not to change with speed'],[qa(x,Q(p.a-p.b)),'the gap in speeds is put on the frequency the wrong way']]));
 /* ===== end annex laundry stations ===== */
 /* --- BACK: each link that multiplies by a stated factor, walked from what it gives to what it took --- */
 const PROBE=[1,2,3,4,5,6,8,10,12,15,20,24,30,44,45,50,60,90,100,120,180,200,240,300,400,500,600,1000,1200,2000].map(n=>Q(n));
@@ -77270,6 +77321,17 @@ S('49·stat2.s_settle','49·stat2','people','a new town’s settlers',()=>{ cons
 
 /* -- r50comp2.js -- */
 S('50·comp2.s_tune','50·comp2','hertz','a tuning note',()=>{ const n=pk([110,220,440,440,880]), w=pk(WHO); return {v:Q(n),story:w+' sounds the tuning note for a choir at '+AT()+': '+n+' hertz.'}; });
+
+/* -- r50comp5.js -- */
+S('50·comp5.s_note','50·comp5','hertz','a note in the next track',()=>{ const n=pk([240,320,400,480,500,600,640]), w=pk(WHO); return {v:Q(n),story:w+' cues up the next track for a party at '+AT()+': its bass note sounds at '+n+' hertz.'}; });
+
+/* -- r50comp6.js -- */
+S('50·comp6.s_box','50·comp6','bits','a music box’s register',()=>{ const n=pk([3,4,5,6,7,8]), w=pk(WHO); return {v:Q(n),story:w+' opens a music box with no stored tune at '+AT()+': its shift register holds '+n+' bits.'}; });
+S('50·comp6.s_low','50·comp6','hertz','the lowest pitch of a data tune',()=>{ const n=pk([110,130,150,165,220,250]), w=pk(WHO); return {v:Q(n),story:w+' sets up a column of river levels to be heard at '+AT()+': the lowest level sounds at '+n+' hertz.'}; });
+
+/* -- r50comp7.js -- */
+S('50·comp7.s_note','50·comp7','hertz','a note for a singing road',()=>{ const n=pk([250,300,400,500,600]), w=pk(WHO); return {v:Q(n),story:w+' plans a road that sings a tune near '+AT()+': its first note is '+n+' hertz.'}; });
+S('50·comp7.s_car','50·comp7','metres a second','a car on a grooved road',()=>{ const n=pk([10,15,20,25,30]), w=pk(WHO); return {v:Q(n),story:w+' drives over a grooved stretch of road near '+AT()+' at '+n+' metres a second.'}; });
 /* ===== end annex laundry sources ===== */
 /* ===== end engweb sources ===== */
 /* ===== engweb scenes (Andrew 2026-11-24 23:14Z one system, step 1: long walks stop drifting off the story). A source sets the story's scene; a station that takes a shared unit
@@ -128366,6 +128428,212 @@ nl('50·comp3.borrow',{cite:'the borrowing technique',mk:()=>pick([{d:'the lower
   w:(x,p)=>{ const h=wh(x), v=(h+p.a)%12; return W3_r50comp3(Q(v),[['the place is taken unlowered, from the major key',p.u==null?null:(h+p.u)%12],['home is not added',p.a],['the sum is not taken round the clock',h+p.a>11?h+p.a:null],['the hours are counted down from home',(h-p.a+12)%12],['one hour too many is counted',(h+p.a+1)%12]]); },
   ln:(x,p,r)=>qs(x)+' + '+p.a+(wh(x)+p.a>11?' − 12':'')+' = '+r});
 sd('50·comp3.hours','50·comp3','hours of roots and homes, and gap numbers',()=>pick([1,2,3,4,5,6,7,8,9,10,11]));
+
+/* -- r50comp4.js -- */
+const WP_r50comp4=x=>{ const n=wh(x); return n!=null&&n>0?n:null; };
+const W3_r50comp4=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||q.q<1||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const WK_r50comp4=[0,2,4,5,7,9,11];
+const GCD_r50comp4=(a,b)=>b?GCD_r50comp4(b,a%b):a;
+/* bass-pattern: the fifth of a chord, 7 hours above its root, goes on the next strong place */
+nl('50·comp4.fifth',{cite:'the bass-pattern technique',mk:()=>({}),
+  say:(p,x,nm)=>'a bass part by rule puts a chord’s root, on hour '+nm+' of the clock of twelve, on the strongest place of its stretch and the chord’s fifth, 7 hours above the root, on the next strong place; give the hour of that fifth',
+  f:x=>{ const r=WP_r50comp4(x); if(!r||r>11) return null; const h=(r+7)%12; return h>0?Q(h):null; },
+  w:x=>{ const r=wh(x), h=(r+7)%12; return W3_r50comp4(Q(h),[['the sum is not taken round the clock',r+7>11?r+7:null],['a fifth is taken as five hours',(r+5)%12],['the third, 4 hours up, is played instead',(r+4)%12],['the hours are counted down from the root',(r-7+12)%12]]); },
+  ln:(x,p,r)=>qs(x)+' + 7'+(wh(x)+7>11?' − 12':'')+' = '+r});
+/* figure: a figure over a bass note is a gap number counted in letters up from it, among the key's notes (here the white keys) */
+nl('50·comp4.figure',{cite:'the figure technique',mk:()=>pick([{g:3,n:'third'},{g:4,n:'fourth'},{g:5,n:'fifth'},{g:6,n:'sixth'}]),
+  say:(p,x,nm)=>'in the key with home at hour 0, whose places 1 to 7 are the white keys 0, 2, 4, 5, 7, 9 and 11, a bass note on place '+nm+' carries the figure '+p.g+', a '+p.n+' counted in letters up from the bass with the bass letter as 1; give the hour of the note that figure calls for, on the clock of twelve',
+  f:(x,p)=>{ const b=WP_r50comp4(x); if(!b||b>7) return null; const h=WK_r50comp4[(b-1+p.g-1)%7]; return h>0?Q(h):null; },
+  w:(x,p)=>{ const b=wh(x), i=b-1, h=WK_r50comp4[(i+p.g-1)%7]; return W3_r50comp4(Q(h),[['the figure is counted in hours above the bass, not letters',(WK_r50comp4[i]+p.g)%12],['the letters are counted from the one above the bass, one letter too far',WK_r50comp4[(i+p.g)%7]],['the letters are counted down from the bass',WK_r50comp4[(i-p.g+1+14)%7]],['the place number is taken as the bass note’s hour',(b+WK_r50comp4[p.g-1])%12]]); },
+  ln:(x,p,r)=>'place '+qs(x)+' is hour '+WK_r50comp4[((((wh(x)||1)-1)%7)+7)%7]+'; count '+p.g+' letters up the white keys from it, the bass as 1: '+r});
+/* passing-chord: a bass walking by steps of the key from one root to the next sets a passing chord on each note strictly between */
+nl('50·comp4.pass',{cite:'the passing-chord technique',mk:()=>({}),
+  say:(p,x,nm)=>'a bass walks by steps of the key from one chord’s root to the next chord’s root, '+nm+' steps in all, and a passing chord is set on each bass note strictly between the two roots; give how many passing chords it takes',
+  f:x=>{ const n=WP_r50comp4(x); return n&&n>=2&&n<=40?Q(n-1):null; },
+  w:x=>{ const n=wh(x); return W3_r50comp4(Q(n-1),[['the arriving root is counted as a passing chord',n],['both roots are counted as passing chords',n+1],['a passing chord is set only on every other step',Math.floor(n/2)]]); },
+  ln:(x,p,r)=>'notes strictly between: '+qs(x)+' − 1 = '+r});
+/* harmonising: each strong note held by k chords, the last two bars fixed way back then home: k to the power (n − 2) paths */
+nl('50·comp4.paths',{cite:'the harmonising technique',mk:()=>({k:pick([2,3])}),
+  say:(p,x,nm)=>'a tune has '+nm+' strong notes, one a bar, and each is held by '+p.k+' of the key’s chords; the last two bars are fixed as way back, then home, and the bars before are free; give how many chord paths fit',
+  f:(x,p)=>{ const n=WP_r50comp4(x); if(!n||n<3) return null; const r=Math.pow(p.k,n-2); return r<=999?Q(r):null; },
+  w:(x,p)=>{ const n=wh(x), r=Math.pow(p.k,n-2); return W3_r50comp4(Q(r),[['the fixed ending is not used, so every bar is free',Math.pow(p.k,n)],['the choices are added, not multiplied',p.k*(n-2)],['only the last bar is fixed',Math.pow(p.k,n-1)]]); },
+  ln:(x,p,r)=>p.k+' to the power ('+qs(x)+' − 2) = '+r});
+/* repeated-bass: a bass of b bars and a tune of n bars start together again after lcm(b, n) bars */
+nl('50·comp4.ground',{cite:'the repeated-bass technique',mk:()=>({b:pick([2,3,4,5,6,8])}),
+  say:(p,x,nm)=>'a repeated bass is '+p.b+' bars long and the tune above it is '+nm+' bars long, both starting together; give after how many bars they start together again',
+  f:(x,p)=>{ const n=WP_r50comp4(x); if(!n||n<2||n>60) return null; const l=n*p.b/GCD_r50comp4(n,p.b); return l<=999?Q(l):null; },
+  w:(x,p)=>{ const n=wh(x), l=n*p.b/GCD_r50comp4(n,p.b); return W3_r50comp4(Q(l),[['the two lengths are multiplied',n*p.b],['the two lengths are added',n+p.b],['the passes of the bass are counted, not the bars',l/p.b]]); },
+  ln:(x,p,r)=>'lcm('+p.b+', '+qs(x)+') = '+r});
+/* rule-voice: under each tune note, the nearest of 0, 4, 7 strictly below it; the gap between them in hours */
+nl('50·comp4.below',{cite:'the rule-voice technique',mk:()=>({}),
+  say:(p,x,nm)=>'a second voice is made by rule: under a tune note on hour '+nm+', between 1 and 11, it sets the nearest note of the home chord 0, 4, 7 strictly below; give the gap between the two voices in hours',
+  f:x=>{ const t=WP_r50comp4(x); if(!t||t>11) return null; const b=t>7?7:t>4?4:0; return Q(t-b); },
+  w:x=>{ const t=wh(x), b=t>7?7:t>4?4:0, a=t>=7?12:t>=4?7:4; return W3_r50comp4(Q(t-b),[['the nearest chord note above is taken',a-t],['the voice’s note is given, not the gap',b],['the gap is counted from the chord’s root, 0, every time',t]]); },
+  ln:(x,p,r)=>{ const t=wh(x), b=t>7?7:t>4?4:0; return 'nearest of 0, 4, 7 below '+qs(x)+' is '+b+': '+qs(x)+' − '+b+' = '+r; }});
+sd('50·comp4.counts','50·comp4','hours of notes, and counts of bars',()=>pick([pick([2,4,5,7,9,11]),pick([1,3,6,8,10]),pick([3,4,5,6,7])]));
+
+/* -- r50comp5.js -- */
+const WP_r50comp5=x=>{ const n=wh(x); return n!=null&&n>0?n:null; };
+const W3_r50comp5=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||q.q<1||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const GCD_r50comp5=(a,b)=>b?GCD_r50comp5(b,a%b):a;
+/* ring-cycle: two cycles of m and n places come round together after lcm(m, n) places */
+nl('50·comp5.meet',{cite:'the ring-cycle technique',mk:()=>({m:pick([3,4,6,8,10,12])}),
+  say:(p,x,nm)=>'a rhythm cycle of '+p.m+' places is laid on a ring against a second cycle of '+nm+' places, both started together; give after how many places they come round together',
+  f:(x,p)=>{ const n=WP_r50comp5(x); if(!n||n<2||n>99) return null; const l=n*p.m/GCD_r50comp5(n,p.m); return l<=999?Q(l):null; },
+  w:(x,p)=>{ const n=wh(x), l=n*p.m/GCD_r50comp5(n,p.m); return W3_r50comp5(Q(l),[['the two lengths are multiplied, not met at their least common multiple',n*p.m],['the largest shared divisor is taken instead',GCD_r50comp5(n,p.m)],['the two lengths are added',n+p.m]]); },
+  ln:(x,p,r)=>'lcm('+p.m+', '+qs(x)+') = '+r});
+/* drum-syllable: k syllables on n places give kⁿ parts */
+nl('50·comp5.parts',{cite:'the drum-syllable technique',mk:()=>({k:pick([2,3,4,5])}),
+  say:(p,x,nm)=>'a drum part is a string over a fixed alphabet of '+p.k+' syllables, one syllable on each of '+nm+' places; give how many parts there are',
+  f:(x,p)=>{ const n=WP_r50comp5(x); if(!n||n<2) return null; const r=Math.pow(p.k,n); return r<=999?Q(r):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r50comp5(Q(Math.pow(p.k,n)),[['the power is turned round',Math.pow(n,p.k)],['the choices are added, not multiplied',p.k*n],['the first place is taken as fixed',Math.pow(p.k,n-1)]]); },
+  ln:(x,p,r)=>p.k+' to the power '+qs(x)+' = '+r});
+/* linear-pattern: k voices and a rest on each of n places, (k + 1)ⁿ patterns */
+nl('50·comp5.linear',{cite:'the linear-pattern technique',mk:()=>({k:pick([1,2,3])}),
+  say:(p,x,nm)=>'a drum pattern on '+nm+' places has '+p.k+' voice'+(p.k===1?'':'s')+', and no two voices ever strike together, so each place holds one voice or a rest; give how many such patterns there are',
+  f:(x,p)=>{ const n=WP_r50comp5(x); if(!n||n<2) return null; const r=Math.pow(p.k+1,n); return r<=999?Q(r):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r50comp5(Q(Math.pow(p.k+1,n)),[['the rest is forgotten',Math.pow(p.k,n)],['the patterns are counted as layered, any set of voices at a place',Math.pow(2,p.k*n)],['the choices are added, not multiplied',(p.k+1)*n]]); },
+  ln:(x,p,r)=>'('+p.k+' + 1) to the power '+qs(x)+' = '+r});
+/* beat-pattern: a quick bar of n beats built of twos and one three is beaten with one stroke a group */
+nl('50·comp5.strokes',{cite:'the beat-pattern technique',mk:()=>({}),
+  say:(p,x,nm)=>'a bar of '+nm+' beats goes too quickly for a stroke on every beat and is built of twos, with a single three if the count is odd; one stroke is given to each group: give the strokes in the bar',
+  f:x=>{ const n=WP_r50comp5(x); return n&&n>=4&&n<=41?Q(Math.floor(n/2)):null; },
+  w:x=>{ const n=wh(x); return W3_r50comp5(Q(Math.floor(n/2)),[['a stroke is given to every beat',n],[n%2?'the three is split into a two and a one':'a three is forced in where none is needed',n%2?(n+1)/2:n/2-1],['the bar is beaten as threes only, with what is left over ignored',Math.floor(n/3)],['a stroke is given to every beat but the last',n-1]]); },
+  ln:(x,p,r)=>{ const n=wh(x); return n%2?qs(x)+' = 3 + 2 × '+((n-3)/2)+': 1 + '+((n-3)/2)+' = '+r:qs(x)+' = 2 × '+(n/2)+': '+r; }});
+/* level: k levels, each a two or a three, give 2ᵏ metres */
+nl('50·comp5.metres',{cite:'the level technique',mk:()=>({}),
+  say:(p,x,nm)=>'old notes come in shapes over '+nm+' levels, and a sign sets each level to two or to three of the next shorter shape; give how many metres the signs can set',
+  f:x=>{ const n=WP_r50comp5(x); return n&&n>=1&&n<=9?Q(Math.pow(2,n)):null; },
+  w:x=>{ const n=wh(x); return W3_r50comp5(Q(Math.pow(2,n)),[['the choices are added, not multiplied',2*n],['the power is turned round',n*n],['the values two and three are multiplied for each level',Math.pow(6,n)]]); },
+  ln:(x,p,r)=>'2 to the power '+qs(x)+' = '+r});
+/* level: a note that should be worth three is read as two beside a single shorter note that completes its group */
+nl('50·comp5.short',{cite:'the level technique',mk:()=>({}),
+  say:(p,x,nm)=>'a note that should be worth three of the next shorter kind, each of those lasting '+nm+' of the shortest notes, stands beside a single note of that next shorter kind, which must complete a group of three; give its length in the shortest notes',
+  f:x=>{ const n=WP_r50comp5(x); return n&&n<=300?Q(2*n):null; },
+  w:x=>{ const n=wh(x); return W3_r50comp5(Q(2*n),[['the neighbour rule is ignored, so it is read as three',3*n],['the note is read as one of the next shorter kind',n],['the neighbour is taken off in shortest notes, not in its own kind',3*n-1]]); },
+  ln:(x,p,r)=>'read as two: 2 × '+qs(x)+' = '+r});
+/* unequal-cycle: over lcm(n, m) notes each pitch meets m ÷ gcd(n, m) of the m lengths */
+nl('50·comp5.lengths',{cite:'the unequal-cycle technique',mk:()=>({n:pick([12,7,8,6,10])}),
+  say:(p,x,nm)=>'a tune of '+p.n+' pitches and a rhythm of '+nm+' lengths are repeated together, note k taking pitch k on a clock of '+p.n+' and length k on a clock of the rhythm’s count; give how many different lengths each pitch ever meets',
+  f:(x,p)=>{ const m=WP_r50comp5(x); return m&&m>=2&&m<=60?Q(m/GCD_r50comp5(m,p.n)):null; },
+  w:(x,p)=>{ const m=wh(x); return W3_r50comp5(Q(m/GCD_r50comp5(m,p.n))||null,[['every pitch is taken to meet every length',m],['the largest shared divisor is given',GCD_r50comp5(m,p.n)],['the notes until both restart are given',m*p.n/GCD_r50comp5(m,p.n)]]); },
+  ln:(x,p,r)=>qs(x)+' ÷ gcd('+p.n+', '+qs(x)+') = '+qs(x)+' ÷ '+GCD_r50comp5(wh(x),p.n)+' = '+r});
+/* record-matching: a key k fifths up shares 7 − k of the seven notes, for k up to 5 */
+nl('50·comp5.shared',{cite:'the record-matching technique',mk:()=>({}),
+  say:(p,x,nm)=>'the next track’s key has its home '+nm+' fifths up from the key now playing, each fifth up changing one more of the seven notes, up to five fifths; give how many notes the two keys share',
+  f:x=>{ const k=WP_r50comp5(x); return k&&k<=5?Q(7-k):null; },
+  w:x=>{ const k=wh(x); return W3_r50comp5(Q(7-k),[['each fifth is taken to change two notes',7-2*k],['the keys are taken to share all seven',7],['the changed notes are given, not the shared',k]]); },
+  ln:(x,p,r)=>'7 − '+qs(x)+' = '+r});
+sd('50·comp5.counts','50·comp5','cycle lengths, places and levels',()=>pick([pick([2,3,4,5,6]),pick([5,7,9,11]),pick([4,5,6,8,9,10,12,15])]));
+/* -- r50comp6.js -- */
+const WP_r50comp6=x=>{ const n=wh(x); return n!=null&&n>0?n:null; };
+const W3_r50comp6=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||q.q<1||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const FA_r50comp6=n=>{ let r=1; for(let i=2;i<=n;i++) r*=i; return r; };
+/* unrolling: n bars under a repeat with one-bar first and second endings, a tail of t bars, then from the top to the end */
+nl('50·comp6.unroll',{cite:'the unrolling technique',mk:()=>({t:pick([1,2,3,4])}),
+  say:(p,x,nm)=>'a score has '+nm+' bars under a repeat sign, a first ending of one bar that sends the player back, a second ending of one bar marked “end”, then '+p.t+' more bar'+(p.t===1?'':'s')+' and “from the top, to the end”; after the jump the repeat is not taken again: give the bars actually played',
+  f:(x,p)=>{ const n=WP_r50comp6(x); if(!n||n>60) return null; return Q(3*n+3+p.t); },
+  w:(x,p)=>{ const n=wh(x); return W3_r50comp6(Q(3*n+3+p.t),[['the piece is taken as twice its written bars',2*(n+2+p.t)],['the jump from the top is forgotten',2*n+2+p.t],['the bars after the second ending are played again after the jump',3*n+3+2*p.t],['the repeat is taken again after the jump',4*n+4+p.t]]); },
+  ln:(x,p,r)=>'('+qs(x)+' + 1) + ('+qs(x)+' + 1 + '+p.t+') + ('+qs(x)+' + 1) = '+r});
+/* up-down: a tune of n notes has a code of n − 1 letters over U, D, R: 3ⁿ⁻¹ codes */
+nl('50·comp6.codes',{cite:'the up-down technique',mk:()=>({}),
+  say:(p,x,nm)=>'a tune of '+nm+' notes is written as its up-down code, one letter U, D or R for each note after the first; give how many codes there are for tunes of that length',
+  f:x=>{ const n=WP_r50comp6(x); if(!n||n<2) return null; const r=Math.pow(3,n-1); return r<=999?Q(r):null; },
+  w:x=>{ const n=wh(x); return W3_r50comp6(Q(Math.pow(3,n-1)),[['the first note is given a letter too',Math.pow(3,n)],['the repeat letter is forgotten',Math.pow(2,n-1)],['the choices are added, not multiplied',3*(n-1)]]); },
+  ln:(x,p,r)=>'3 to the power ('+qs(x)+' − 1) = '+r});
+/* nested-score: a bar holding s staves, l layers and n notes is a tree of 1 + s + l + n parts and one link fewer */
+nl('50·comp6.links',{cite:'the nested-score technique',mk:()=>pick([{s:1,l:1},{s:2,l:2},{s:2,l:3},{s:3,l:4}]),
+  say:(p,x,nm)=>'a bar is stored as a tree of nested parts: the bar, '+p.s+' '+(p.s===1?'staff':'staves')+', '+p.l+' layer'+(p.l===1?'':'s')+' and '+nm+' notes, each part inside exactly one other; give how many links the tree has',
+  f:(x,p)=>{ const n=WP_r50comp6(x); return n&&n<=200?Q(p.s+p.l+n):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r50comp6(Q(p.s+p.l+n),[['the parts are counted, not the links',1+p.s+p.l+n],['only the notes are counted',n],['the layers are left out, as if notes sat straight in a staff',p.s+n]]); },
+  ln:(x,p,r)=>'parts 1 + '+p.s+' + '+p.l+' + '+qs(x)+', links one fewer: '+r});
+/* two-form: n free blocks give n! orders; fixing the first and last leaves (n − 2)! */
+nl('50·comp6.orders',{cite:'the two-form technique',mk:()=>pick([{f:0},{f:2}]),
+  say:(p,x,nm)=>'a piece is written as '+nm+' blocks, each complete in itself, played in any order'+(p.f?' except that the first and last blocks are fixed':'')+'; give how many orders there are',
+  f:(x,p)=>{ const n=WP_r50comp6(x); if(!n||n<p.f+2||n>p.f+6) return null; return Q(FA_r50comp6(n-p.f)); },
+  w:(x,p)=>{ const n=wh(x); return W3_r50comp6(Q(FA_r50comp6(n-p.f)),[['the blocks are squared, not taken as a factorial',n*n],[p.f?'the fixed blocks are left free':'one block is taken as fixed',p.f?FA_r50comp6(n):FA_r50comp6(n-1)],['each block is taken as two choices',Math.pow(2,n-p.f)]]); },
+  ln:(x,p,r)=>(p.f?'('+qs(x)+' − 2)!':qs(x)+'!')+' = '+r});
+sd('50·comp6.counts','50·comp6','counts of bars, notes and blocks',()=>pick([pick([2,3,4,5,6]),pick([3,4,5,6,7,8]),pick([4,6,8,9,10,12])]));
+/* -- r50comp7.js -- */
+const WP_r50comp7=x=>{ const n=wh(x); return n!=null&&n>0?n:null; };
+const W3_r50comp7=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||q.q<1||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* retuning: a wanted note on a string open on hour o is fretted at (wanted − open) mod 12 */
+nl('50·comp7.fret',{cite:'the retuning technique',mk:()=>pick([{o:2,d:'turned down to D, hour 2'},{o:4,d:'tuned to E, hour 4'},{o:7,d:'tuned to G, hour 7'},{o:9,d:'tuned to A, hour 9'},{o:11,d:'tuned to B, hour 11'}]),
+  say:(p,x,nm)=>'a guitar string is '+p.d+', and each fret raises it one hour on the clock of twelve; the wanted note is on hour '+nm+': give the fret that plays it on that string',
+  f:(x,p)=>{ const w=WP_r50comp7(x); if(!w||w>11) return null; const k=(w-p.o+12)%12; return k>0?Q(k):null; },
+  w:(x,p)=>{ const w=wh(x), k=(w-p.o+12)%12; return W3_r50comp7(Q(k),[['the open note is taken from the wanted one the wrong way round',(p.o-w+12)%12],['the open note is not taken off',w],['the open note is added, not taken off',(w+p.o)%12],['the usual tuning’s open note is used on the turned-down string',p.o===2?(w-4+12)%12:null]]); },
+  ln:(x,p,r)=>'('+qs(x)+' − '+p.o+') mod 12 = '+r});
+/* reed-layout: a hole whose notes are hours lo and hi gives a bend on each hour strictly between */
+nl('50·comp7.bends',{cite:'the reed-layout technique',mk:()=>pick([{lo:0,d:'0'},{lo:2,d:'2'},{lo:4,d:'4'}]),
+  say:(p,x,nm)=>'a harmonica hole has its lower note on hour '+p.d+' and its higher note on hour '+nm+' of the same octave; bending pulls the higher note down to each hour strictly between the two: give how many bent notes the hole gives',
+  f:(x,p)=>{ const h=WP_r50comp7(x); return h&&h<=12&&h-p.lo>=2?Q(h-p.lo-1):null; },
+  w:(x,p)=>{ const h=wh(x); return W3_r50comp7(Q(h-p.lo-1),[['the lower note is counted as a bend',h-p.lo],['both notes are counted as bends',h-p.lo+1],['the deepest bend, one hour above the lower note, is left out',h-p.lo-2]]); },
+  ln:(x,p,r)=>qs(x)+' − '+p.lo+' − 1 = '+r});
+/* best-fingering: five fingers on n notes, 5ⁿ fingerings */
+nl('50·comp7.routes',{cite:'the best-fingering technique',mk:()=>({}),
+  say:(p,x,nm)=>'a run of '+nm+' notes is played with one hand, each note on one of its five fingers; give how many fingerings there are to choose from',
+  f:x=>{ const n=WP_r50comp7(x); if(!n||n<2) return null; const r=Math.pow(5,n); return r<=999?Q(r):null; },
+  w:x=>{ const n=wh(x); return W3_r50comp7(Q(Math.pow(5,n)),[['the power is turned round',Math.pow(n,5)],['the fingers are added, not multiplied',5*n],['the first note is taken as fixed to the thumb',Math.pow(5,n-1)]]); },
+  ln:(x,p,r)=>'5 to the power '+qs(x)+' = '+r});
+/* best-fingering: n layers of five dots, 25 links between each layer and the next */
+nl('50·comp7.links',{cite:'the best-fingering technique',mk:()=>({}),
+  say:(p,x,nm)=>'a run of '+nm+' notes becomes a graph with one dot for each note and each of five fingers, and a link from every dot of one note to every dot of the next; give how many links one forward pass looks at',
+  f:x=>{ const n=WP_r50comp7(x); return n&&n>=2&&n<=40?Q(25*(n-1)):null; },
+  w:x=>{ const n=wh(x); return W3_r50comp7(Q(25*(n-1)),[['a link is counted for every note, not between notes',25*n],['one link a finger is counted',5*(n-1)],['the dots are counted, not the links',5*n]]); },
+  ln:(x,p,r)=>'('+qs(x)+' − 1) × 25 = '+r});
+/* same-shape: on a grid of steps 2 and 7, the button a right and b up-right is 2a + 7b on the clock of twelve */
+nl('50·comp7.grid',{cite:'the same-shape technique',mk:()=>({b:pick([1,2,3])}),
+  say:(p,x,nm)=>'on a button keyboard one step right raises the note 2 hours and one step up and to the right raises it 7; starting from hour 0, a button '+nm+' steps right and '+p.b+' step'+(p.b===1?'':'s')+' up and right is pressed: give its note on the clock of twelve',
+  f:(x,p)=>{ const a=WP_r50comp7(x); if(!a||a>12) return null; const h=(2*a+7*p.b)%12; return h>0?Q(h):null; },
+  w:(x,p)=>{ const a=wh(x), h=(2*a+7*p.b)%12; return W3_r50comp7(Q(h),[['the two steps are swapped',(7*a+2*p.b)%12],['the sum is not taken round the clock',2*a+7*p.b>11?2*a+7*p.b:null],['each step is taken as one hour',(a+p.b)%12],['the up-and-right step is taken as 5 hours',(2*a+5*p.b)%12]]); },
+  ln:(x,p,r)=>'2 × '+qs(x)+' + 7 × '+p.b+' = '+(2*wh(x)+7*p.b)+(2*wh(x)+7*p.b>11?', round the clock '+r:' = '+r)});
+sd('50·comp7.counts','50·comp7','hours of notes and counts of notes',()=>pick([pick([1,3,5,6,8,10,11]),pick([2,3,4,5,6,7,8]),pick([2,3,4])]));
+/* -- r50comp8.js -- */
+const WP_r50comp8=x=>{ const n=wh(x); return n!=null&&n>0?n:null; };
+const W3_r50comp8=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||q.q<1||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* syllable-count (French): every written syllable, less each silent e before a vowel and the silent e at the line's end */
+nl('50·comp8.french',{cite:'the syllable-count technique',mk:()=>({k:pick([1,2,3])}),
+  say:(p,x,nm)=>'a French line has '+nm+' syllables when every written e is said, but '+p.k+' silent e'+(p.k===1?' stands':'s stand')+' before a vowel inside the line and one more ends the line; give the syllables the line is counted as',
+  f:(x,p)=>{ const n=WP_r50comp8(x); return n&&n<=40&&n-p.k-1>=2?Q(n-p.k-1):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r50comp8(Q(n-p.k-1),[['the silent e at the line’s end is counted',n-p.k],['the silent e’s before a vowel are counted',n-1],['every written e is counted',n],['each silent e before a vowel is taken to drop two syllables',n-2*p.k-1]]); },
+  ln:(x,p,r)=>qs(x)+' − '+p.k+' − 1 = '+r});
+/* syllable-count (Italian): word by word, less one for each meeting of vowels across a word break */
+nl('50·comp8.merge',{cite:'the syllable-count technique',mk:()=>({k:pick([1,2,3])}),
+  say:(p,x,nm)=>'an Italian line has '+nm+' syllables counted word by word, and in '+p.k+' place'+(p.k===1?'':'s')+' one word ends in a vowel and the next begins with one; give the syllables the line is said in',
+  f:(x,p)=>{ const n=WP_r50comp8(x); return n&&n<=40&&n-p.k>=2?Q(n-p.k):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r50comp8(Q(n-p.k),[['the vowels are not merged',n],['each meeting is taken to drop two syllables',n-2*p.k],['each meeting is taken to add a syllable',n+p.k]]); },
+  ln:(x,p,r)=>qs(x)+' − '+p.k+' = '+r});
+/* length-marking: L longs and s shorts last 2L + s shorts */
+nl('50·comp8.length',{cite:'the length-marking technique',mk:()=>({L:pick([1,2,3,4,5,6])}),
+  say:(p,x,nm)=>'a stretch of Latin verse is marked into '+p.L+' long'+(p.L===1?'':'s')+' and '+nm+' shorts, a long lasting as long as two shorts; give how long the stretch lasts, counted in shorts',
+  f:(x,p)=>{ const s=WP_r50comp8(x); return s&&s<=200?Q(2*p.L+s):null; },
+  w:(x,p)=>{ const s=wh(x); return W3_r50comp8(Q(2*p.L+s),[['each syllable is counted as one',p.L+s],['the shorts are counted as two and the longs as one',p.L+2*s],['every syllable is counted as two',2*(p.L+s)]]); },
+  ln:(x,p,r)=>'2 × '+p.L+' + '+qs(x)+' = '+r});
+/* six-feet: of the first four feet, k are long-long; the fifth long-short-short and the sixth two syllables: 17 − k syllables */
+nl('50·comp8.syll',{cite:'the six-feet technique',mk:()=>({}),
+  say:(p,x,nm)=>'a line of six feet has '+nm+' of its first four feet as long-long and the rest long-short-short; the fifth is long-short-short and the sixth a long and one more syllable: give the syllables in the line',
+  f:x=>{ const k=WP_r50comp8(x); return k&&k<=4?Q(17-k):null; },
+  w:x=>{ const k=wh(x); return W3_r50comp8(Q(17-k),[['each long-long foot is taken to drop two syllables',17-2*k],['the long-long feet are taken as three syllables and the others as two',13+k],['the sixth foot is taken as three syllables',18-k]]); },
+  ln:(x,p,r)=>'17 − '+qs(x)+' = '+r});
+/* six-feet: every foot lasts four shorts */
+nl('50·comp8.feet',{cite:'the six-feet technique',mk:()=>({}),
+  say:(p,x,nm)=>'a run of '+nm+' feet of the long Latin line, each a long and two shorts or two longs, a long worth two shorts; give how long the run lasts, counted in shorts',
+  f:x=>{ const n=WP_r50comp8(x); return n&&n<=200?Q(4*n):null; },
+  w:x=>{ const n=wh(x); return W3_r50comp8(Q(4*n),[['each foot is taken as three, one a syllable',3*n],['each foot is taken as two, one a long',2*n],['each foot is taken as five, a long and two shorts counted two each',5*n]]); },
+  ln:(x,p,r)=>qs(x)+' × 4 = '+r});
+/* core: a base of b free places, long or short, gives 2ᵇ fillings */
+nl('50·comp8.base',{cite:'the core technique',mk:()=>({}),
+  say:(p,x,nm)=>'a line of a family is built on its core with a base of '+nm+' free places before it, each long or short; give how many ways the base can be filled',
+  f:x=>{ const b=WP_r50comp8(x); return b&&b<=9?Q(Math.pow(2,b)):null; },
+  w:x=>{ const b=wh(x); return W3_r50comp8(Q(Math.pow(2,b)),[['the choices are added, not multiplied',2*b],['the power is turned round',b*b],['each place is taken to have three choices',Math.pow(3,b)]]); },
+  ln:(x,p,r)=>'2 to the power '+qs(x)+' = '+r});
+/* core: the commonest line with c cores, two free places, c × 4 core places, then short and long */
+nl('50·comp8.cores',{cite:'the core technique',mk:()=>pick([{e:2,d:'the commonest line, ending short and long'},{e:1,d:'the closing line, ending on a long'}]),
+  say:(p,x,nm)=>'a line of the family has a base of two free places, then the core long-short-short-long '+nm+' times over, then the ending of '+p.d+'; give its syllables',
+  f:(x,p)=>{ const c=WP_r50comp8(x); return c&&c<=60?Q(2+4*c+p.e):null; },
+  w:(x,p)=>{ const c=wh(x); return W3_r50comp8(Q(2+4*c+p.e),[['the base is left out',4*c+p.e],['the core is counted once',6+p.e],['the other line’s ending is used',2+4*c+(3-p.e)]]); },
+  ln:(x,p,r)=>'2 + 4 × '+qs(x)+' + '+p.e+' = '+r});
+sd('50·comp8.counts','50·comp8','syllables, feet and places',()=>pick([pick([1,2,3,4]),pick([6,8,10,11,12,13,14]),pick([2,3,4,5,6])]));
 
 
 })();
