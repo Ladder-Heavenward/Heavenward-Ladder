@@ -129145,7 +129145,7 @@ NL('50·cb3.next',['50·cb3'],'the round-song technique',(p,nm)=>'a round has '+
 
 for(let i=QP.length-1;i>=0;i--) if(qmode(QP[i])==='read') QP.splice(i,1); /* the Understanding pools now live in the crosswalk (rgraph) */
 const toggled=()=>[...LINKS,...QP,...OPS,...MOVES];
-function avail(mode){ const oS=SEEDS.filter(s=>s.open()), kinds=oS.map(s=>SKIND[s.id]), oO=OPS.filter(o=>o.open());
+function avail(mode){ const a=availOld(mode); if(a||!STK||mode==='read') return a; try{ const S=(CH.SEEDS||[]).filter(s=>has(s.step)), L=(CH.L||[]).filter(l=>{ const st=l.steps0?l.steps0():[l.id.split('.')[0]]; return st.length&&st.every(has); }); return S.length>0&&L.length>=(mode==='word'?1:2); }catch(e){ return false; } } function availOld(mode){ const oS=SEEDS.filter(s=>s.open()), kinds=oS.map(s=>SKIND[s.id]), oO=OPS.filter(o=>o.open());
   const qp=m=>QP.some(Q=>Q.open()&&qmode(Q)===m);
   if(mode==='proof') return (oS.length>0&&LINKS.filter(l=>l.open()).length>=2)||qp('proof');
   const chainable=oS.some(s=>TERMK.includes(SKIND[s.id])&&s.id!=='3a.letters'&&LINKS.filter(l=>l.open()&&l.rule&&l.kinds.includes(SKIND[s.id])).length>=2);
@@ -129359,7 +129359,7 @@ function stickBuild(mode){ if(!avail(mode)) return null; const use=P=>P.open(); 
   const P={isOff:()=>false, seeds:SEEDS.filter(use), bank:BANK.filter(use), links:LINKS.filter(use), qps:QP.filter(use), ops:OPS.filter(use), cps:[], openL:LINKS.filter(use), moves:MOVES.filter(use), use};
   const q=MAKE[mode](P,{},[]); if(!q||q.closed) return null; q.mode=mode; return tidyQ(q); }
 /* the eight kinds to deal: two of each kind the section's pools can make; a kind the section cannot make gives its places to the others */
-function stickPlan(steps){ return stickWith(steps,null,()=>{ const ok=MODES.map(M=>M.id).filter(m=>{ try{ return avail(m); }catch(e){ return false; } }); if(!ok.length) return [];
+function stickPlan(steps){ return stickWith(steps,null,()=>{ const ok=MODES.map(M=>M.id).filter(m=>{ try{ if(!avail(m)) return false; if(availOld(m)) return true; /* a kind only the web can make (an annex section): kept only if a few quick draws make one */ for(let i=0;i<12;i++){ try{ if(stickBuild(m)) return true; }catch(e){} } return false; }catch(e){ return false; } }); if(!ok.length) return [];
   const out=[]; ok.forEach(m=>out.push(m,m)); let i=0; const sp=shuffle(ok.slice()); while(out.length<8) out.push(sp[i++%sp.length]); return shuffle(out).slice(0,8); }); }
 /* one question of a kind: drawn at full links and terms until one scores at least the norm's mean + 2 sd; drawn a little at a time so the page keeps moving */
 /* full links and terms: the most the section's pools can carry; where five links cannot be chained the dealer falls back to a plain pool, so four, three and two are tried in turn (and a seed of any size where five terms cannot be had; last, the Laundry's own setting, which some word pools need) and the score keeps the fullest */

@@ -1,0 +1,16 @@
+const {chromium}=require('playwright');const serve=require('./srv.js');const fs=require('fs');
+(async()=>{const srv=await serve(process.argv[2]);const port=srv.address().port;
+const b=await chromium.launch();const ctx=await b.newContext({serviceWorkers:'block'});
+await ctx.addInitScript(()=>{try{sessionStorage.setItem('splash','1');localStorage.setItem('ladder:agreed',JSON.stringify({terms:'2026-10-31',at:'x'}));localStorage.setItem('ladder:started','done');localStorage.setItem('ladder:offline','done');}catch(e){}});
+const p=await ctx.newPage();p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto(`http://localhost:${port}/r12c.html`);await p.waitForTimeout(2000);
+await p.addScriptTag({url:'randomizer.js'});await p.waitForTimeout(1500);
+const r=await p.evaluate(async()=>{ if(window.LadderStick) await LadderStick.maps(); const R=window.LadderRandomizer, CM=window.LADDER_CARDMAP||{}, M=window.LADMAP||[];
+ const A=['QP','CARDP','LINKS','SEEDS','OPS','BANK']; const A2=A.concat(['WEB']);
+ const CHW=window.LADDER_CH||window.CH; const cnt=tags=>R.stickWith(tags,null,()=>{ const o={}; A.forEach(k=>{ o[k]=R[k].filter(x=>{ try{ return !!x.open(); }catch(e){ return false; } }).length; }); const has=t=>tags.includes(t); o.WEB=CHW?(CHW.SEEDS||[]).filter(s=>has(s.step)).length+(CHW.L||[]).filter(l=>{ try{ const st=l.steps0?l.steps0():[l.id.split('.')[0]]; return st.length&&st.every(has); }catch(e){ return false; } }).length:0; return o; });
+ const base=cnt([]); const out={}; let steps=0;
+ M.forEach(([fl,rungs])=>rungs.forEach(([r,core,annex])=>core.concat(annex).forEach(([s])=>{ steps++; const t=(CM[s]||[])[0]; if(!t) return; const c=cnt([t]); const d={}; let any=0; A2.forEach(k=>{ const n=c[k]-base[k]; if(n>0){ d[k]=n; any+=n; } }); if(any) out[s]=d; })));
+ return {base,steps,n:Object.keys(out).length,out}; });
+fs.writeFileSync(process.argv[3]||'lnew.json',JSON.stringify(r.out));
+console.log(JSON.stringify(r.base),r.steps,r.n);const ks=Object.keys(r.out);console.log(ks.slice(0,15).map(k=>k+':'+JSON.stringify(r.out[k])).join('\n'));
+await b.close();srv.close();})();
