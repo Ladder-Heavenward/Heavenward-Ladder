@@ -66798,6 +66798,157 @@ T('30·stat24.count','30·stat24','people a minute','people','the changing-rate 
   p=>'that is the rate at which customers come into a shop at opening, one by one at random; the rate climbs steadily to '+(p.k===2?'twice':p.k===3?'three times':'one and a half times')+' that over the next '+p.t+' minutes, and the average count in a stretch is the area under the rate curve: find the people expected in those minutes',
   (p,x)=>qm(x,Q(p.t*(1+p.k)*2,4)),
   (p,x)=>V_r30stat24(qm(x,Q(p.t*(1+p.k)*2,4)),[[qm(x,Q(p.t)),'the rate is taken as steady at its opening value'],[qm(x,Q(p.t*p.k*2,2)),'the top rate is used all through'],[qm(x,Q(p.t*(1+p.k)*2,2)),'the two ends of the rate are added but not halved']]));
+/* -- r30stat26.js -- */
+const OK_r30stat26=v=>{ if(!v||!(v.p>0)||!nice(v)||!isFinite(v.p/v.q)) return false; for(const E of [9,6,3,0,-3,-6,-9]){ const k=1-E; let n=v.p, d=v.q; if(k>=0) n=n*Math.pow(10,k); else d=d*Math.pow(10,-k); if(n%d===0){ const t=n/d; if(t>=10&&t<10000) return true; } } return false; };
+const V_r30stat26=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!OK_r30stat26(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const PK_r30stat26=(s,t,n,m,x)=>{ const l=Q(s*s,t*t); return qd(qa(qm(x,Q(n)),qm(l,Q(m))),qa(Q(n),l)); };
+/* peak-guess: the average of n readings of spread σ², a bell belief near m of spread τ²: (n x̄ + λm) over (n + λ), λ = σ²/τ² */
+T('30·stat26.peak','30·stat26','grams','grams','the peak-guess technique',
+  (q,c)=>{ const x=qf(q.v); if(!(x>=100&&x<=990)) return null; const b=Math.round(x/10)*10;
+    const c2=pk([[10,5,4,10],[10,5,4,-10],[10,5,2,20],[10,10,3,-20],[6,3,2,10],[10,5,6,-10],[8,4,4,20],[6,2,3,-10],[10,10,4,10]].filter(([s,t,n,d])=>b+d>0&&OK_r30stat26(PK_r30stat26(s,t,n,b+d,q.v))));
+    return c2?{s:c2[0],t:c2[1],n:c2[2],m:b+c2[3]}:null; },
+  p=>'that is the average weight of '+p.n+' readings of one true weight, each reading of spread '+p.s+'²; a bell belief before puts the true weight near '+p.m+' grams with spread '+p.t+'², so the charge on straying from '+p.m+' is λ = '+(p.s*p.s)+'/'+(p.t*p.t)+', and the peak guess is ('+p.n+' × average + λ × '+p.m+') ÷ ('+p.n+' + λ): find the peak guess in grams',
+  (p,x)=>PK_r30stat26(p.s,p.t,p.n,p.m,x),
+  (p,x)=>V_r30stat26(PK_r30stat26(p.s,p.t,p.n,p.m,x),[[x,'the belief before is left out, the flat belief’s most likely setting'],[qd(qa(x,Q(p.m)),Q(2)),'the data and the belief are given equal weight'],[qd(qa(qm(Q(p.m),Q(p.n)),qm(Q(p.s*p.s,p.t*p.t),x)),qa(Q(p.n),Q(p.s*p.s,p.t*p.t))),'the weights are swapped, the count going to the belief’s middle'],[qd(qa(qm(x,Q(p.n)),qm(Q(p.t*p.t,p.s*p.s),Q(p.m))),qa(Q(p.n),Q(p.t*p.t,p.s*p.s))),'λ is taken upside down, the belief’s spread over the data’s']]));
+/* lending-strength: a group's average x, grand average g, pull B: g + (1 − B)(x − g) */
+const LN_r30stat26=(x,g,b)=>qa(Q(g),qm(qa(Q(1),qn(b)),qa(x,Q(-g))));
+T('30·stat26.lean','30·stat26','grams','grams','the lending-strength technique',
+  (q,c)=>{ const x=qf(q.v); if(!(x>=40&&x<=990)) return null; const b=Math.round(x/10)*10;
+    const c2=pk([[10,100,2800,10],[10,100,2800,-20],[10,100,3500,10],[8,100,1000,-10],[6,100,900,20],[11,100,3200,-10],[7,25,400,10],[10,100,1400,-10],[9,100,1800,20]].filter(([n,s,t,d])=>{ const g=b+d; return g>0&&qf(q.v)!==g&&OK_r30stat26(LN_r30stat26(q.v,g,Q((n-3)*s,t))); }));
+    return c2?{n:c2[0],s:c2[1],t:c2[2],g:b+c2[3]}:null; },
+  p=>'that is one group’s average weight from a small sample, of spread s² = '+p.s+'; the averages of '+p.n+' such groups have a grand average of '+p.g+' grams and squared misses from it totalling '+p.t.toLocaleString('en-US')+', so the pull is B = (groups − 3) × s² over that total, and the guess after leaning is the grand average plus (1 − B) times the group’s miss from it: find that guess in grams',
+  (p,x)=>LN_r30stat26(x,p.g,Q((p.n-3)*p.s,p.t)),
+  (p,x)=>{ const B=Q((p.n-3)*p.s,p.t); return V_r30stat26(LN_r30stat26(x,p.g,B),[[qa(Q(p.g),qm(B,qa(x,Q(-p.g)))),'the pull share is kept, and the rest pulled'],[(p.n-1)*p.s<p.t?LN_r30stat26(x,p.g,Q((p.n-1)*p.s,p.t)):null,'the p − 1 of a scatter is used for p − 3'],[x,'the group’s own average is kept, as if it were best for it'],[Q(p.g),'the group is pulled all the way to the grand average']]); });
+/* -- r30stat27.js -- */
+const OK_r30stat27=v=>{ if(!v||!(v.p>0)||!nice(v)||!isFinite(v.p/v.q)) return false; for(const E of [9,6,3,0,-3,-6,-9]){ const k=1-E; let n=v.p, d=v.q; if(k>=0) n=n*Math.pow(10,k); else d=d*Math.pow(10,-k); if(n%d===0){ const t=n/d; if(t>=10&&t<10000) return true; } } return false; };
+const V_r30stat27=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!OK_r30stat27(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* even-gaps: the longest M of n waits spread evenly over 0 to θ: the n + 1 gaps are most even at θ = (n + 1)M ÷ n */
+T('30·stat27.gaps','30·stat27','minutes','minutes','the even-gaps technique',
+  q=>{ if(!(qf(q.v)>0&&qf(q.v)<=600)) return null; const n=pk([2,3,4,5,9,4,5].filter(n=>OK_r30stat27(qm(q.v,Q(n+1,n))))); return n?{n}:null; },
+  p=>'that is the longest of '+p.n+' waits for a bus that comes every θ minutes, each wait spread evenly from 0 to θ; the even-gaps rule cuts the chance scale into '+(p.n+1)+' gaps at the sorted waits and makes their product greatest, at θ = '+(p.n+1)+' × longest ÷ '+p.n+': find θ in minutes',
+  (p,x)=>qm(x,Q(p.n+1,p.n)),
+  (p,x)=>V_r30stat27(qm(x,Q(p.n+1,p.n)),[[x,'the most likely setting, the longest wait itself, is given'],[p.n>1?qm(x,Q(p.n,p.n-1)):null,'only '+p.n+' gaps are counted, the one above the longest left out'],[qm(x,Q(p.n,p.n+1)),'the factor is turned upside down'],[qm(x,Q(2)),'the longest wait is doubled, as if it were the middle wait']]));
+/* -- r30stat28.js -- */
+const OK_r30stat28=v=>{ if(!v||!(v.p>0)||!nice(v)||!isFinite(v.p/v.q)) return false; for(const E of [9,6,3,0,-3,-6,-9]){ const k=1-E; let n=v.p, d=v.q; if(k>=0) n=n*Math.pow(10,k); else d=d*Math.pow(10,-k); if(n%d===0){ const t=n/d; if(t>=10&&t<10000) return true; } } return false; };
+const V_r30stat28=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!OK_r30stat28(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* thin-set: a run of n letters from a source of H bits a letter has about 2 to the nH typical runs: the power nH, in bits */
+T('30·stat28.thin','30·stat28','characters','bits','the thin-set technique',
+  q=>{ if(!(q.v.q===1&&q.v.p>=4&&q.v.p<=5000)) return null; const c=pk([[Q(3,2),'A with chance ½ and B and C with ¼ each',3],[Q(7,4),'A with chance ½, B with ¼, and C and D with ⅛ each',4],[Q(2),'A, B, C and D with chance ¼ each',4]].filter(([h])=>OK_r30stat28(qm(q.v,h)))); return c?{h:c[0],s:c[1],k:c[2]}:null; },
+  p=>'that is the length of a run of letters stamped independently by a machine that gives '+p.s+', an average surprise of '+qs(p.h)+' bit'+(qe(p.h,Q(1))?'':'s')+' a letter; nearly all the chance sits on about 2 to the power (length × surprise) typical runs: find that power, in bits',
+  (p,x)=>qm(x,p.h),
+  (p,x)=>V_r30stat28(qm(x,p.h),[[x,'each letter is taken as one bit'],[qd(x,p.h),'the length is divided by the surprise'],[p.k===4?qm(x,Q(2)):null,'all runs are counted, as if every letter were equally likely'],[qm(x,Q(p.k)),'the number of letters the machine stamps is taken as the surprise of each']]));
+/* -- r30stat3.js -- */
+const OK_r30stat3=v=>{ if(!v||!(v.p>0)||!nice(v)||!isFinite(v.p/v.q)) return false; for(const E of [9,6,3,0,-3,-6,-9]){ const k=1-E; let n=v.p, d=v.q; if(k>=0) n=n*Math.pow(10,k); else d=d*Math.pow(10,-k); if(n%d===0){ const t=n/d; if(t>=10&&t<10000) return true; } } return false; };
+const V_r30stat3=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!OK_r30stat3(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const qsub_r30stat3=(a,b)=>qa(a,qn(b));
+const HS_r30stat3={2:[Q(3,2),'1 + 1/2'],3:[Q(11,6),'1 + 1/2 + 1/3'],4:[Q(25,12),'1 + 1/2 + 1/3 + 1/4']};
+/* ratio-split: E M = E[M/T] E T, so the average longest is the average total times (1 + 1/2 + … + 1/n) ÷ n */
+T('30·stat3.split','30·stat3','minutes','minutes','the ratio-split technique',
+  q=>{ if(q.sub&&q.sub!=='four waits') return null; if(!(qf(q.v)>0&&qf(q.v)<=900)) return null; const n=q.sub?(OK_r30stat3(qm(q.v,qd(HS_r30stat3[4][0],Q(4))))?4:null):pk([2,3,4].filter(n=>OK_r30stat3(qm(q.v,qd(HS_r30stat3[n][0],Q(n)))))); return n?{n}:null; },
+  p=>'that is the average total of '+p.n+' waits between buses that come as a rare-arrival stream; the total is a full, blind-spot-free summary of the rate and the longest wait’s share of it is knob-free, so the two are independent; the longest averages '+HS_r30stat3[p.n][1]+' times one wait’s average, and the total '+p.n+' times it: find the average longest wait in minutes',
+  (p,x)=>qm(x,qd(HS_r30stat3[p.n][0],Q(p.n))),
+  (p,x)=>{ const h=HS_r30stat3[p.n][0]; return V_r30stat3(qm(x,qd(h,Q(p.n))),[[qd(x,Q(p.n)),'the longest is taken as an average wait'],[qm(x,h),'the total is taken as one average wait'],[qd(x,Q(2)),'the longest is taken as half the total'],[qm(x,qd(qsub_r30stat3(h,Q(1)),Q(p.n))),'the 1 for the last wait left is dropped']]); });
+/* -- r30stat4.js -- */
+const OK_r30stat4=v=>{ if(!v||!(v.p>0)||!nice(v)||!isFinite(v.p/v.q)) return false; for(const E of [9,6,3,0,-3,-6,-9]){ const k=1-E; let n=v.p, d=v.q; if(k>=0) n=n*Math.pow(10,k); else d=d*Math.pow(10,-k); if(n%d===0){ const t=n/d; if(t>=10&&t<10000) return true; } } return false; };
+const V_r30stat4=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!OK_r30stat4(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* mean-gap: two points dropped evenly on a segment of length L are L/3 apart on average */
+T('30·stat4.gap','30·stat4','metres','metres','the mean-gap technique',
+  q=>qf(q.v)>0&&OK_r30stat4(qd(q.v,Q(3)))?{}:null,
+  ()=>'that is the length of a rail along which two pegs are dropped evenly and independently; the mean gap is the double integral of their distance over all pairs, divided by the length squared, a third of the length: find the mean gap in metres',
+  (p,x)=>qd(x,Q(3)),
+  (p,x)=>V_r30stat4(qd(x,Q(3)),[[qd(x,Q(2)),'the middle of the rail is taken as the average gap'],[qd(x,Q(6)),'the flip across y = x is forgotten, so only half the square is counted'],[x,'the pegs are taken to sit at the two ends']]));
+/* mean-gap: in a square of side s the average squared distance is twice the two spreads s²/12, s²/3 */
+T('30·stat4.sqgap','30·stat4','metres','square metres','the mean-gap technique',
+  (q,c)=>{ const v=qd(qm(q.v,q.v),Q(3)); return qf(q.v)>0&&qf(q.v)<=60&&OK_r30stat4(v)?{}:null; },
+  ()=>'that is the side of a square field in which two points are dropped evenly and independently; along each side their difference has spread s²/12 + s²/12, and the average squared distance adds the two sides’ spreads: find it in square metres',
+  (p,x)=>qd(qm(x,x),Q(3)),
+  (p,x)=>V_r30stat4(qd(qm(x,x),Q(3)),[[qd(qm(x,x),Q(6)),'only one side’s difference is counted'],[qd(qm(x,x),Q(12)),'the spread of one point’s coordinate is given'],[qd(qm(x,x),Q(9)),'the mean gap along a side, s/3, is squared']]));
+/* rule-density: the chord's middle dropped evenly in the disc, density 2p/r², gives an average chord of 4r/3 */
+T('30·stat4.chord','30·stat4','centimetres','centimetres','the rule-density technique',
+  q=>qf(q.v)>0&&OK_r30stat4(qm(q.v,Q(4,3)))?{}:null,
+  ()=>'that is the radius of a circle, and a chord is drawn by dropping its middle evenly in the disc, so the middle’s distance p from the centre has density 2p/r² and the chord is 2√(r² − p²) long; integrated, the average chord is 4r/3: find the average chord in centimetres',
+  (p,x)=>qm(x,Q(4,3)),
+  (p,x)=>V_r30stat4(qm(x,Q(4,3)),[[qm(x,Q(2)),'every chord is taken to pass through the centre'],[qm(x,Q(2,3)),'the half chord √(r² − p²) is averaged, not the whole'],[qm(x,Q(3,4)),'the 4/3 is turned upside down']]));
+/* -- r30stat5.js -- */
+const OK_r30stat5=v=>{ if(!v||!(v.p>0)||!nice(v)||!isFinite(v.p/v.q)) return false; for(const E of [9,6,3,0,-3,-6,-9]){ const k=1-E; let n=v.p, d=v.q; if(k>=0) n=n*Math.pow(10,k); else d=d*Math.pow(10,-k); if(n%d===0){ const t=n/d; if(t>=10&&t<10000) return true; } } return false; };
+const V_r30stat5=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!OK_r30stat5(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* error-bar: the spread width of single readings to the wander bar, width ÷ √n */
+T('30·stat5.wander','30·stat5','centimetres','centimetres','the error-bar technique',
+  q=>{ if(!(qf(q.v)>0)) return null; const n=pk([4,9,16,25,36,64,100].filter(n=>OK_r30stat5(qd(q.v,Q(Math.round(Math.sqrt(n))))))); return n?{n,r:Math.round(Math.sqrt(n))}:null; },
+  p=>'that is the spread width of single readings in a group of '+p.n+', and the wander bar on the group’s plotted average is one width of the average either side, the spread width over the root of the count: find the wander bar in centimetres',
+  (p,x)=>qd(x,Q(p.r)),
+  (p,x)=>V_r30stat5(qd(x,Q(p.r)),[[qd(x,Q(p.n)),'the width is divided by the count, not its root'],[x,'the spread bar of single readings is drawn instead'],[qm(x,Q(p.r)),'the width is multiplied by the root of the count']]));
+/* error-bar: a wander bar to the arm of the 95% interval, 1.96 widths */
+T('30·stat5.arm','30·stat5','centimetres','centimetres','the error-bar technique',
+  q=>qf(q.v)>0&&OK_r30stat5(qm(q.v,Q(49,25)))?{}:null,
+  ()=>'that is the wander bar on a plotted average, one width of the average either side of the dot; a bar for the 95% interval reaches 1.96 widths either side: find the arm of the 95% bar in centimetres',
+  (p,x)=>qm(x,Q(49,25)),
+  (p,x)=>V_r30stat5(qm(x,Q(49,25)),[[x,'the wander bar is read as the 95% interval'],[qm(x,Q(329,200)),'the one-sided 5% point, 1.645, is used'],[qm(x,Q(49,50)),'the 1.96 is split between the two sides']]));
+/* -- r30stat6.js -- */
+const OK_r30stat6=v=>{ if(!v||!(v.p>0)||!(v.q>=1)||!nice(v)) return false; let f=v.p/v.q; if(!isFinite(f)) return false; while(f>=999.95) f/=1000; while(f<1) f*=1000; return f>=1&&f<=999.9&&Math.abs(Math.round(f*10)-f*10)<1e-6; };
+const V_r30stat6=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!OK_r30stat6(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* one-tail: the spread width σ to the least shift u = σ²/a, for a store a kilograms above the average */
+T('30·stat6.shift','30·stat6','kilograms','kilograms','the one-tail technique',
+  (q,c)=>{ if(!(q.v.p>0)||qf(q.v)>60) return null; const a=pk([5,10,15,20,25,30,40].filter(a=>qf(q.v)<2*a&&OK_r30stat6(qd(qm(q.v,q.v),Q(a))))); return a?{a}:null; },
+  p=>'that is the spread width of an amount used each day, with a store kept '+p.a+' kilograms above the average use; before squaring, the one-tail technique shifts by u = σ²/a, the shift that makes the bound least: find u in kilograms',
+  (p,x)=>qd(qm(x,x),Q(p.a)),
+  (p,x)=>V_r30stat6(qd(qm(x,x),Q(p.a)),[[x,'the shift is taken as one spread width'],[Q(p.a),'the shift is taken as the store’s margin itself'],[qd(Q(p.a*p.a),x),'the ratio is turned over, a²/σ']]));
+/* bell-tail: a bell's width to how far above its average the part kept beyond one width averages, φ(1)/T(1) = 1.525 widths */
+T('30·stat6.kept','30·stat6','grams','grams','the bell-tail technique',
+  q=>OK_r30stat6(qm(q.v,Q(61,40)))&&qf(q.v)<=400?{}:null,
+  ()=>'that is the width of a bell of weights, and only the items more than one width above the average are kept; the kept part averages φ(1)/T(1) = 0.2420/0.1587, about 1.525, widths above the average: find how far above the average the kept items average, in grams',
+  (p,x)=>qm(x,Q(61,40)),
+  (p,x)=>V_r30stat6(qm(x,Q(61,40)),[[x,'the kept items are taken to average right at the cut line'],[qm(x,Q(2)),'the far-out rule, a + 1/a, is used at one width'],[qm(x,Q(40,61)),'the ratio is turned over, T(1)/φ(1)']]));
+/* -- r30stat7.js -- */
+const OK_r30stat7=v=>{ if(!v||!(v.p>0)||!(v.q>=1)||!nice(v)) return false; let f=v.p/v.q; if(!isFinite(f)) return false; while(f>=999.95) f/=1000; while(f<1) f*=1000; return f>=1&&f<=999.9&&Math.abs(Math.round(f*10)-f*10)<1e-6; };
+const V_r30stat7=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!OK_r30stat7(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const qsub_r30stat7=(a,b)=>qa(a,qm(Q(-1),b));
+const SQ_r30stat7=n=>{ if(!(n>=0)||!isFinite(n)||n>1e12) return null; const s=Math.round(Math.sqrt(n)); return s*s===n?s:null; };
+/* cut-off: the average size of a signed bell's miss to its width, about 1.25 times */
+T('30·stat7.fold','30·stat7','minutes','minutes','the cut-off technique',
+  q=>OK_r30stat7(qm(q.v,Q(5,4)))&&qf(q.v)<=300?{}:null,
+  ()=>'that is the average size of a miss, early or late alike, where the signed miss is a bell of average 0; folding the bell gives a width about 1.25 times the average miss: find the width in minutes',
+  (p,x)=>qm(x,Q(5,4)),
+  (p,x)=>V_r30stat7(qm(x,Q(5,4)),[[x,'the average miss is taken as the width'],[qm(x,Q(4,5)),'the factor is turned over'],[qm(x,Q(2)),'the fold’s doubling is put on the width']]));
+/* stages: the first stage's average to the width of two forgetting stages in a row, √(a² + b²) */
+T('30·stat7.width','30·stat7','minutes','minutes','the stages technique',
+  (q,c)=>{ if(!(q.v.p>0)||qf(q.v)>200) return null; const b=pk([3,4,5,6,8,12,15,20,24].filter(b=>{ const s=SQ_r30stat7(q.v.p*q.v.p+b*b*q.v.q*q.v.q); return s&&OK_r30stat7(Q(s,q.v.q)); })); return b?{b}:null; },
+  p=>'that is the average of a forgetting stage, and a second forgetting stage of average '+p.b+' minutes follows it in a row; the whole wait’s spread is the sum of the squares of the stage averages: find the width of the whole wait in minutes',
+  (p,x)=>Q(SQ_r30stat7(x.p*x.p+p.b*p.b*x.q*x.q),x.q),
+  (p,x)=>V_r30stat7(Q(SQ_r30stat7(x.p*x.p+p.b*p.b*x.q*x.q),x.q),[[qa(x,Q(p.b)),'the widths are added, not their squares'],[qa(qm(x,x),Q(p.b*p.b)),'the spread is given, not its root'],[qd(qa(x,Q(p.b)),Q(2)),'the two averages are averaged']]));
+/* mixed-stage: the long calls' average to the average call, r × long + (1 − r) × quick */
+T('30·stat7.mixavg','30·stat7','minutes','minutes','the mixed-stage technique',
+  (q,c)=>{ if(!(q.v.p>0)||qf(q.v)>300) return null; const cs=[[Q(1,5),1],[Q(1,5),2],[Q(1,4),2],[Q(1,10),1],[Q(1,4),3]].filter(([r,b])=>OK_r30stat7(qa(qm(r,q.v),qm(qsub_r30stat7(Q(1),r),Q(b))))); const k=pk(cs); return k?{r:k[0],b:k[1]}:null; },
+  p=>'that is the average of a long call at a help line, a forgetting wait; a share '+qs(p.r)+' of calls are long and the rest quick, a forgetting wait of average '+p.b+' minutes, each call picked at random: find the average call in minutes',
+  (p,x)=>qa(qm(p.r,x),qm(qsub_r30stat7(Q(1),p.r),Q(p.b))),
+  (p,x)=>V_r30stat7(qa(qm(p.r,x),qm(qsub_r30stat7(Q(1),p.r),Q(p.b))),[[qd(qa(x,Q(p.b)),Q(2)),'the two averages are averaged as if equally common'],[qa(qm(qsub_r30stat7(Q(1),p.r),x),qm(p.r,Q(p.b))),'the shares are swapped'],[qa(x,Q(p.b)),'the stages are added as if in a row']]),{par:1});
+/* product: average litres used to the average bill, the product of the averages when the two vary separately */
+T('30·stat7.bill','30·stat7','litres','dollars','the product technique',
+  q=>{ const pr=pk([Q(3,2),Q(2),Q(5,2)].filter(pr=>OK_r30stat7(qm(q.v,pr))&&OK_r30stat7(qd(q.v,pr)))); return pr&&qf(q.v)<=2000?{pr}:null; },
+  p=>'that is the average fuel used in a month, and the price, varying separately from it, averages '+qs(p.pr)+' dollars a litre; the average of a product of separate readings is the product of their averages: find the average bill in dollars',
+  (p,x)=>qm(x,p.pr),
+  (p,x)=>V_r30stat7(qm(x,p.pr),[[qd(x,p.pr),'the litres are divided by the price'],[qa(x,p.pr),'the averages are added, not multiplied'],[qm(x,qm(p.pr,p.pr)),'the price is squared, as in the average square']]));
+/* excess-tail: the fitted scale σ to the average excess over the level, σ/(1 − ξ) */
+T('30·stat7.excess','30·stat7','cubic metres a second','cubic metres a second','the excess-tail technique',
+  q=>{ const xi=pk([Q(1,10),Q(1,5),Q(1,4),Q(1,3)].filter(xi=>OK_r30stat7(qd(q.v,qsub_r30stat7(Q(1),xi))))); return xi?{xi}:null; },
+  p=>'that is the scale σ of an excess tail fitted to a river’s flows over a high level, with shape ξ = '+qs(p.xi)+'; the average excess over the level is σ/(1 − ξ): find it in cubic metres a second',
+  (p,x)=>qd(x,qsub_r30stat7(Q(1),p.xi)),
+  (p,x)=>V_r30stat7(qd(x,qsub_r30stat7(Q(1),p.xi)),[[x,'the forgetting tail’s average, ξ = 0, is used'],[qm(x,qsub_r30stat7(Q(1),p.xi)),'the scale is multiplied by 1 − ξ'],[qd(x,qsub_r30stat7(Q(1),qm(Q(2),p.xi))),'the 1 − 2ξ of the spread is used']]));
+/* -- r30stat8.js -- */
+const OK_r30stat8=v=>{ if(!v||!(v.p>0)||!(v.q>=1)||!nice(v)) return false; let f=v.p/v.q; if(!isFinite(f)) return false; while(f>=999.95) f/=1000; while(f<1) f*=1000; return f>=1&&f<=999.9&&Math.abs(Math.round(f*10)-f*10)<1e-6; };
+const V_r30stat8=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!OK_r30stat8(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* sorted-list: the average gap within sorted pairs to ℓ₂, half of it */
+T('30·stat8.ltwo','30·stat8','centimetres','centimetres','the sorted-list technique',
+  q=>OK_r30stat8(qd(q.v,Q(2)))&&qf(q.v)<=500?{}:null,
+  ()=>'that is the average gap between the larger and the smaller of every pair of readings in a list; the sorted-list spread ℓ₂ is half the average gap: find ℓ₂ in centimetres',
+  (p,x)=>qd(x,Q(2)),
+  (p,x)=>V_r30stat8(qd(x,Q(2)),[[x,'the average gap itself is given'],[qm(x,Q(2)),'the gap is doubled, not halved'],[qd(x,Q(3)),'the third meant for ℓ₃ is used']]));
+/* sorted-list: raising the largest of n readings raises ℓ₂ by the change over n */
+T('30·stat8.pull','30·stat8','cubic metres a second','cubic metres a second','the sorted-list technique',
+  q=>{ const n=pk([4,5,6,8,10].filter(n=>OK_r30stat8(qd(q.v,Q(n))))); return n?{n}:null; },
+  p=>'that is how much the largest of '+p.n+' yearly peak flows is raised; the top reading sits in '+(p.n-1)+' of the sorted pairs, so ℓ₂ rises by the change over '+p.n+': find the rise in ℓ₂ in cubic metres a second',
+  (p,x)=>qd(x,Q(p.n)),
+  (p,x)=>V_r30stat8(qd(x,Q(p.n)),[[x,'ℓ₂ is taken to rise by the whole change'],[qd(x,Q(p.n-1)),'the change is shared over the pairs the top sits in'],[qd(x,Q(2*p.n)),'the half is taken twice']]));
 /* -- r33chem3.js -- */
 /* store-front: the cover over the steel to the years for the front to reach it, t = t₀ (x/x₀)²; not walked back (a square) */
 T('33·chem3.front','33·chem3','millimetres','years','the store-front technique',
@@ -71914,6 +72065,39 @@ S('30·stat20.s_guess','30·stat20','kilograms','a guess at a fair',()=>{ const 
 
 /* -- r30stat24.js -- */
 S('30·stat24.s_open','30·stat24','people a minute','customers at opening',()=>{ const n=pk([1,2,3,4,5,6]), w=pk(WHO); return {v:Q(n),story:w+' counts customers coming into a bakery at opening at '+AT()+': '+n+' a minute, one by one at random.'}; });
+
+/* -- r30stat26.js -- */
+S('30·stat26.s_loaf','30·stat26','grams','the average of weighed loaves',()=>{ const n=pk([480,490,495,505,510,520]), w=pk(WHO); return {v:Q(n),story:w+' weighs a few loaves from a bakery at '+AT()+': their average is '+n+' grams.'}; });
+S('30·stat26.s_orchard','30·stat26','grams','an orchard’s average apple',()=>{ const n=pk([175,180,220,230,240,190]), w=pk(WHO); return {v:Q(n),story:w+' weighs a small sample of apples from one orchard at '+AT()+': their average is '+n+' grams.'}; });
+
+/* -- r30stat27.js -- */
+S('30·stat27.s_wait','30·stat27','minutes','the longest wait for a bus',()=>{ const n=pk([8,9,10,12,15,20]), w=pk(WHO); return {v:Q(n),story:w+' notes the waits for a bus at '+AT()+' over a week: the longest was '+n+' minutes.'}; });
+
+/* -- r30stat28.js -- */
+S('30·stat28.s_run','30·stat28','characters','a run of stamped letters',()=>{ const n=pk([40,80,100,200,400,600]), w=pk(WHO); return {v:Q(n),story:w+' lets a letter-stamping machine run at '+AT()+': it stamps '+n+' letters.'}; });
+
+/* -- r30stat3.js -- */
+S('30·stat3.s_buses','30·stat3','minutes','four waits between buses',()=>{ const n=pk([24,36,48,60,72,96]), w=pk(WHO); return {v:Q(n),sub:'four waits',story:w+' times four waits between buses at '+AT()+' on many days: on average the four add up to '+n+' minutes.'}; });
+
+/* -- r30stat4.js -- */
+S('30·stat4.s_rail','30·stat4','metres','a length of fence rail',()=>{ const n=pk([3,6,9,12,15,30]), w=pk(WHO); return {v:Q(n),story:w+' measures a straight run of fence rail at '+AT()+': it is '+n+' metres long.'}; });
+S('30·stat4.s_hoop','30·stat4','centimetres','a circle drawn on the floor',()=>{ const n=pk([3,6,9,12,15,30,45]), w=pk(WHO); return {v:Q(n),story:w+' draws a circle on the floor at '+AT()+' with a radius of '+n+' centimetres.'}; });
+
+/* -- r30stat5.js -- */
+S('30·stat5.s_plants','30·stat5','centimetres','the spread of plant heights',()=>{ const n=pk([4,6,8,10,12,15]), w=pk(WHO); return {v:Q(n),story:w+' measures a group of tomato plants at '+AT()+': their heights spread with a width of '+n+' centimetres.'}; });
+
+/* -- r30stat6.js -- */
+S('30·stat6.s_flour','30·stat6','kilograms','the spread of daily flour use',()=>{ const n=pk([4,6,8,10,12,15,20]), w=pk(WHO); return {v:Q(n),story:w+' looks over the flour used each day at '+AT()+': its spread width is '+n+' kilograms.'}; });
+S('30·stat6.s_apple','30·stat6','grams','the width of apple weights',()=>{ const n=pk([20,40,60,80,100]), w=pk(WHO); return {v:Q(n),story:w+' weighs apples at '+AT()+': their weights follow a bell of width '+n+' grams.'}; });
+
+/* -- r30stat7.js -- */
+S('30·stat7.s_miss','30·stat7','minutes','a delivery van’s misses',()=>{ const n=pk([2,4,6,8,10,12]), w=pk(WHO); return {v:Q(n),story:w+' reads the log of a van’s delivery slots at '+AT()+': it misses by '+n+' minutes on average, early or late alike.'}; });
+S('30·stat7.s_fuel','30·stat7','litres','fuel used in a month',()=>{ const n=pk([30,40,50,60,80]), w=pk(WHO); return {v:Q(n),story:w+' adds up the fuel a car uses at '+AT()+': '+n+' litres a month on average.'}; });
+S('30·stat7.s_flow','30·stat7','cubic metres a second','a fitted excess tail',()=>{ const n=pk([40,80,100,200,400,800]), w=pk(WHO); return {v:Q(n),story:w+' fits an excess tail to a river’s high flows at '+AT()+': its scale is '+n+' cubic metres a second.'}; });
+
+/* -- r30stat8.js -- */
+S('30·stat8.s_gap','30·stat8','centimetres','the average gap of cucumber lengths',()=>{ const n=pk([4,6,8,10,12,20]), w=pk(WHO); return {v:Q(n),story:w+' measures cucumbers at '+AT()+': two of them differ in length by '+n+' centimetres on average, over every pair.'}; });
+S('30·stat8.s_flow','30·stat8','cubic metres a second','a corrected peak flow',()=>{ const n=pk([100,200,300,450,600]), w=pk(WHO); return {v:Q(n),story:w+' corrects a creek’s largest yearly flow at '+AT()+': it was '+n+' cubic metres a second too low.'}; });
 
 /* -- r33chem3.js -- */
 S('33·chem3.s_cover','33·chem3','millimetres','cover over steel bars',()=>{ const n=pk([15,20,25,30,40,50]), w=pk(WHO); return {v:Q(n),story:w+' measures the concrete cover over the steel bars of an old wall at '+AT()+': '+n+' mm.'}; });
@@ -107835,6 +108019,262 @@ nl('30·stat25.ways',{cite:'the even-visit technique',mk:()=>({}),
   w:x=>{ const n=wh(x); return W_r30stat25(Q(n*(n+1)/2),[['only one die is moved up two',n],['only two dice each moved up one are counted',n*(n-1)/2],['each die is taken to have two ways',2*n]]); },
   ln:(x,p,r)=>'one die up two: '+qs(x)+'; two dice up one: '+(wh(x)*(wh(x)-1)/2)+'; '+qs(x)+' + '+(wh(x)*(wh(x)-1)/2)+' = '+r});
 sd('30·stat25.counts','30·stat25','ratios, chances, spreads and dice',()=>pick([pick([Q(1,2),Q(1,3),Q(2,3),Q(1,4),Q(3,4),Q(2),Q(3)]),pick([2,3,4,5,6,10]),pick([Q(1,2),Q(1),Q(2),Q(4)])]));
+
+/* -- r30stat26.js -- */
+const W_r30stat26=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* ruler-belief: k successes in n tries from beta(½, ½): average after (k + ½) over (n + 1) */
+nl('30·stat26.ruler',{cite:'the ruler-belief technique',mk:()=>({k:pick([0,0,1,2])}),
+  say:(p,x,nm)=>'a share is guessed starting from the ruler belief beta(½, ½), and '+(p.k===0?'none':p.k===1?'one':'two')+' of '+nm+' tries succeed'+'; a beta(a, b) belief has average after (a + successes) over (a + b + tries): give that average after',
+  f:(x,p)=>{ const n=wh(x); return n&&n>p.k&&n>=2&&n<=11?Q(2*p.k+1,2*n+2):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r30stat26(Q(2*p.k+1,2*n+2),[['the flat belief, beta(1, 1), is used',Q(p.k+1,n+2)],['the seen share is given, with no belief before',Q(p.k,n)],['the halves are added on top only',Q(2*p.k+1,2*n)],['the half is added to the bottom once, not twice',Q(2*p.k+1,2*n+1)]]); },
+  ln:(x,p,r)=>'('+p.k+' + ½) ÷ (½ + ½ + '+qs(x)+') = '+r});
+/* lending-strength: p groups of spread s² whose averages scatter by a total T: the pull B = (p − 3)s² over T */
+nl('30·stat26.pull',{cite:'the lending-strength technique',mk:()=>pick([{s:100,t:1200},{s:100,t:800},{s:50,t:300},{s:25,t:200},{s:100,t:1000}]),
+  say:(p,x,nm)=>'the averages of '+nm+' groups, each average of spread s² = '+p.s+', scatter about their grand average with squared misses totalling '+p.t.toLocaleString('en-US')+'; give the share that pulls each toward the grand average, (groups − 3) × s² over that total',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=4&&(n-3)*p.s<p.t?Q((n-3)*p.s,p.t):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r30stat26(Q((n-3)*p.s,p.t),[['the p − 1 of a scatter is used',(n-1)*p.s<p.t?Q((n-1)*p.s,p.t):null],['p − 2, the count for a pull toward a fixed point, is used',Q((n-2)*p.s,p.t)],['the share each group keeps is given, not the pull',Q(p.t-(n-3)*p.s,p.t)],['the total is put on top',Q(p.t,(n-3)*p.s)]]); },
+  ln:(x,p,r)=>'('+qs(x)+' − 3) × '+p.s+' ÷ '+p.t+' = '+r});
+sd('30·stat26.counts','30·stat26','tries and groups',()=>pick([pick([2,3,4,5]),pick([4,5,6,7,8,9,10]),pick([4,5,6,7])]));
+/* -- r30stat27.js -- */
+const W_r30stat27=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* many-fillings: M fillings, average spread within W, spread between B: T = W + (1 + 1/M)B */
+nl('30·stat27.fill',{cite:'the many-fillings technique',mk:()=>({a:pick([2,3,4,5,8]),b:pick([2,3,5,6,10])}),
+  say:(p,x,nm)=>'an analysis is finished on each of '+nm+' filled tables; the spread of its answer averages '+p.a+' within the tables, and the answers spread '+p.b+' between them, in the same units; give the total spread, the spread within plus (1 + 1 ÷ fillings) times the spread between',
+  f:(x,p)=>{ const m=wh(x); return m&&m>=2&&m<=12?Q(p.a*m+(m+1)*p.b,m):null; },
+  w:(x,p)=>{ const m=wh(x); return W_r30stat27(Q(p.a*m+(m+1)*p.b,m),[['the 1 ÷ fillings is left off',p.a+p.b],['only the spread within is kept, as if one filling showed all the doubt',p.a],['the spread within is left out',Q((m+1)*p.b,m)],['the spread between is divided by the fillings, not raised',Q(p.a*m+p.b,m)]]); },
+  ln:(x,p,r)=>p.a+' + (1 + 1/'+qs(x)+') × '+p.b+' = '+r});
+/* least-chi: cells less one for the total and one for each knob */
+nl('30·stat27.cells',{cite:'the least-chi technique',mk:()=>({k:pick([1,1,2])}),
+  say:(p,x,nm)=>'counts fall in '+nm+' cells, and a model with '+(p.k===1?'one knob':'two knobs')+' is fitted by the least chi-squared; give the cells counted when the least value is read against the chi-squared line, one fewer for the total and one fewer for each knob',
+  f:(x,p)=>{ const n=wh(x); return n&&n-1-p.k>=1&&n<=40?Q(n-1-p.k):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r30stat27(Q(n-1-p.k),[['the knobs are not counted off',n-1],['the total is not counted off',n-p.k],['every cell is counted',n],['the knobs are counted off twice',n-1-2*p.k]]); },
+  ln:(x,p,r)=>qs(x)+' − 1 − '+p.k+' = '+r});
+/* least-chi: expected counts in the shares p², 2p(1 − p), (1 − p)² */
+nl('30·stat27.expect',{cite:'the least-chi technique',mk:()=>Object.assign(pick([{s:Q(1,2),t:'½'},{s:Q(1,3),t:'⅓'},{s:Q(2,3),t:'⅔'}]),{c:pick([0,1,2])}),
+  say:(p,x,nm)=>'a model puts '+nm+' flowers in three colours with shares p², 2p(1 − p) and (1 − p)², for one share p of a red-making form; at p = '+p.t+', give the expected count of '+['red, the p² cell','pink, the 2p(1 − p) cell','white, the (1 − p)² cell'][p.c],
+  f:(x,p)=>{ const n=wh(x); if(!n||n<3) return null; const s=p.s, u=qsub(Q(1),s), sh=[qm(s,s),qm(Q(2),qm(s,u)),qm(u,u)][p.c]; return qm(x,sh); },
+  w:(x,p)=>{ const s=p.s, u=qsub(Q(1),s), sh=[qm(s,s),qm(Q(2),qm(s,u)),qm(u,u)][p.c];
+    return W_r30stat27(qm(x,sh),[['the share p is used, not squared',qm(x,p.c===2?u:s)],['the three colours are taken as equally likely',qd(x,Q(3))],['the 2 of the middle cell is '+(p.c===1?'left out':'put on this cell too'),qm(x,p.c===1?qm(s,u):qm(Q(2),sh))],['the red and white cells are swapped',p.c===1?null:qm(x,p.c===0?qm(u,u):qm(s,s))]]); },
+  ln:(x,p,r)=>qs(x)+' × '+['p²','2p(1 − p)','(1 − p)²'][p.c]+' at p = '+p.t+' = '+r});
+/* weighted-averages: a count average over t hours at rate λ has spread λ/t, so weight t/λ */
+nl('30·stat27.weight',{cite:'the weighted-averages technique',mk:()=>({l:pick([3,4,5,6])}),
+  say:(p,x,nm)=>'arrivals at a kiosk are counted over '+nm+' hours at a rough rate of '+p.l+' an hour, and the average count an hour has spread rate ÷ hours; give its weight when averages are pushed jointly toward zero, one over its spread',
+  f:(x,p)=>{ const t=wh(x); return t&&t>=1&&t<=60?Q(t,p.l):null; },
+  w:(x,p)=>{ const t=wh(x); return W_r30stat27(Q(t,p.l),[['the spread itself is used as the weight',Q(p.l,t)],['every average is weighted the same',1],['the hours are taken as the weight',t],['the spread is taken as rate ÷ hours squared',Q(t*t,p.l)]]); },
+  ln:(x,p,r)=>'1 ÷ ('+p.l+' ÷ '+qs(x)+') = '+r});
+sd('30·stat27.counts','30·stat27','fillings, cells, flowers and hours',()=>pick([pick([2,3,4,5,6,10]),pick([3,4,5,6,8]),pick([36,45,60,72,90,100,120]),pick([2,3,4,6,8,10,12])]));
+/* -- r30stat28.js -- */
+const W_r30stat28=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const L2_r30stat28=n=>{ let k=0; while(n>1&&n%2===0){ n/=2; k++; } return n===1?k:null; };
+/* spread-surprise: an even spread over width a has h = ln a nats, log₂ a bits */
+nl('30·stat28.even',{cite:'the spread-surprise technique',mk:()=>({}),
+  say:(p,x,nm)=>'an error is spread evenly over a width of '+nm+' millimetres, so its spread surprise is ln of the width in nats; a bit is ln 2 nats: give the spread surprise in bits',
+  f:x=>{ const n=wh(x); const k=n&&n>=2&&n<=1024?L2_r30stat28(n):null; return k?Q(k):null; },
+  w:x=>{ const n=wh(x), k=L2_r30stat28(n); return W_r30stat28(Q(k),[['the width is given, not its log',n],['the square of the width is used, as for the spread a² ÷ 12',2*k],['the width is halved, as if the log halved it',n/2],['one bit is added for the box the error falls in',k+1]]); },
+  ln:(x,p,r)=>'ln '+qs(x)+' ÷ ln 2 = log₂ '+qs(x)+' = '+r});
+/* bowl-gap: for the bowl F = x², F(p) − F(q) − 2q(p − q) = (p − q)² */
+nl('30·stat28.bowl',{cite:'the bowl-gap technique',mk:()=>pick([{q:Q(1),t:'1'},{q:Q(2),t:'2'},{q:Q(1,2),t:'½'},{q:Q(3),t:'3'},{q:Q(1,4),t:'¼'}]),
+  say:(p,x,nm)=>'take the bowl F(x) = x²; give the bowl gap from the point '+nm+' to the point '+p.t+', how far F at the first rises above the tangent line of F at '+p.t,
+  f:(x,p)=>qpos(x)&&!qe(x,p.q)?qm(qsub(x,p.q),qsub(x,p.q)):null,
+  w:(x,p)=>{ const d=qsub(x,p.q), r=qm(d,d); return W_r30stat28(r,[['the tangent’s slope term is left out',qsub(qm(x,x),qm(p.q,p.q))],['the gap is not squared',d],['the tangent is drawn at the first point, not the second',qsub(qm(Q(2),qm(x,d)),qm(d,d))],['the slope term is added, not taken away',qa(qsub(qm(x,x),qm(p.q,p.q)),qm(Q(2),qm(p.q,d)))]]); },
+  ln:(x,p,r)=>qs(x)+'² − '+p.t+'² − 2 × '+p.t+' × ('+qs(x)+' − '+p.t+') = ('+qs(x)+' − '+p.t+')² = '+r});
+/* sorting-distance: d = 2H(X, Y) − H(X) − H(Y) */
+nl('30·stat28.sort',{cite:'the sorting-distance technique',mk:()=>pick([{a:Q(1),b:Q(1)},{a:Q(1),b:Q(3,2)},{a:Q(3,2),b:Q(3,2)},{a:Q(1),b:Q(2)},{a:Q(2),b:Q(2)}]),
+  say:(p,x,nm)=>'two sortings of the same items leave a surprise of '+(qe(p.a,p.b)?qs(p.a)+' bit'+(qe(p.a,Q(1))?'':'s')+' each':qs(p.a)+' and '+qs(p.b)+' bits')+' about a randomly chosen item’s pile, and '+nm+' bits for the pair of piles together; give the sorting distance, H(X | Y) + H(Y | X), in bits',
+  f:(x,p)=>{ if(!qpos(x)) return null; const big=qlt(p.a,p.b)?p.b:p.a; if(qlt(x,big)||qlt(qa(p.a,p.b),x)) return null; const d=qsub(qm(Q(2),x),qa(p.a,p.b)); return qpos(d)?d:null; },
+  w:(x,p)=>{ const d=qsub(qm(Q(2),x),qa(p.a,p.b)); return W_r30stat28(d,[['only H(X | Y) is counted',qsub(x,p.b)],['the joint surprise is taken once, not twice',qsub(x,qa(p.a,p.b))],['the shared surprise is given instead',qsub(qa(p.a,p.b),x)],['the two sortings’ surprises are added on',qa(qm(Q(2),x),qa(p.a,p.b))]]); },
+  ln:(x,p,r)=>'2 × '+qs(x)+' − '+qs(p.a)+' − '+qs(p.b)+' = '+r});
+/* zip-distance: (C(xy) − min) ÷ max */
+nl('30·stat28.zip',{cite:'the zip-distance technique',mk:()=>pick([{a:600,b:400},{a:600,b:500},{a:600,b:450},{a:600,b:300},{a:1200,b:800},{a:600,b:400}]),
+  say:(p,x,nm)=>'a zip program shrinks one file to '+p.a.toLocaleString('en-US')+' bytes and another to '+p.b+', and the two joined end to end to '+nm+' bytes; give the zip distance, the joined length less the smaller over the larger',
+  f:(x,p)=>{ const n=wh(x); return n&&n>p.a&&n<=p.a+p.b+p.a/2?Q(n-p.b,p.a):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r30stat28(Q(n-p.b,p.a),[['the larger is taken off and the smaller put below',Q(n-p.a,p.b)],['the smaller is put below',Q(n-p.b,p.b)],['the joined length is put over the larger without taking anything off',Q(n,p.a)],['the larger is taken off',Q(n-p.a,p.a)]]); },
+  ln:(x,p,r)=>'('+qs(x)+' − '+p.b+') ÷ '+p.a+' = '+r});
+sd('30·stat28.counts','30·stat28','widths, points, surprises and zipped lengths',()=>pick([pick([2,4,8,16,32,64,128]),pick([Q(1,2),Q(3,2),Q(2),Q(5,2),Q(3),Q(4),Q(5)]),pick([Q(3,2),Q(2),Q(5,2),Q(7,4),Q(3)]),pick([700,750,800,900,1000,1100,1300,1500]),pick([650,700,800,900,1000,1300,1400])]));
+/* -- r30stat3.js -- */
+const W_r30stat3=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const H_r30stat3=n=>{ let s=Q(0); for(let i=1;i<=n;i++) s=qa(s,Q(1,i)); return s; };
+/* ratio-split: the longest of n waits averages 1 + 1/2 + … + 1/n average waits */
+nl('30·stat3.longest',{cite:'the ratio-split technique',mk:()=>({}),
+  say:(p,x,nm)=>'buses come as a rare-arrival stream, and '+nm+' waits between them are timed; the first of them to end does so after one wait’s average over their count, and by forgetting the rest start afresh: give the average longest wait, in average waits',
+  f:x=>{ const n=wh(x); return n&&n>=2&&n<=4?H_r30stat3(n):null; },
+  w:x=>{ const n=wh(x), h=H_r30stat3(n); return W_r30stat3(h,[['the longest is taken as one average wait',1],['the longest is taken as the whole total',n],['the 1 for the last wait left is dropped',qsub(h,Q(1))],['the average share of the total, not the average longest, is given',qd(h,x)]]); },
+  ln:(x,p,r)=>{ const n=wh(x); return [1,2,3,4].slice(0,n).map(i=>i===1?'1':'1/'+i).join(' + ')+' = '+r; }});
+sd('30·stat3.waits','30·stat3','counts of waits',()=>pick([2,3,4]));
+/* -- r30stat4.js -- */
+const W_r30stat4=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* meeting: arrivals dropped evenly in a window, each waiting a share w of it: they meet with chance 1 − (1 − w)² */
+nl('30·stat4.meet',{cite:'the meeting technique',mk:()=>({}),
+  say:(p,x,nm)=>'two friends each arrive at a moment dropped evenly in the same window, without regard to the other, and each waits a share '+nm+' of the window before leaving; give the chance that they meet',
+  f:x=>qpos(x)&&qlt(x,Q(1))?qsub(Q(1),qm(qsub(Q(1),x),qsub(Q(1),x))):null,
+  w:x=>{ const u=qsub(Q(1),x); return W_r30stat4(qsub(Q(1),qm(u,u)),[['the chance that they miss is given',qm(u,u)],['the band is taken as twice the wait, the corner triangles’ overlap forgotten',qlt(x,Q(1,2))?qm(Q(2),x):null],['the wait’s share is taken as the chance',x],['only one corner triangle is taken off',qsub(Q(1),qd(qm(u,u),Q(2)))]]); },
+  ln:(x,p,r)=>'1 − (1 − '+qs(x)+')² = '+r});
+/* clean-tile: a coin whose diameter is a share d of the tile's side is clean with chance (1 − d)² */
+nl('30·stat4.clean',{cite:'the clean-tile technique',mk:()=>({}),
+  say:(p,x,nm)=>'a coin whose diameter is '+nm+' of a square tile’s side is tossed onto the tiles, its centre dropped evenly; give the chance it lands touching no seam',
+  f:x=>qpos(x)&&qlt(x,Q(1))?qm(qsub(Q(1),x),qsub(Q(1),x)):null,
+  w:x=>{ const u=qsub(Q(1),x); return W_r30stat4(qm(u,u),[['the share is not squared, as if only one side mattered',u],['the whole diameter is taken off each side',qlt(x,Q(1,2))?qm(qsub(Q(1),qm(Q(2),x)),qsub(Q(1),qm(Q(2),x))):null],['the coin’s own share is squared',qm(x,x)],['half the diameter is taken off in all',qm(qsub(Q(1),qd(x,Q(2))),qsub(Q(1),qd(x,Q(2))))]]); },
+  ln:(x,p,r)=>'(1 − '+qs(x)+')² = '+r});
+/* half-ring: n points on a ring lie in some half with chance n over 2 to the n − 1 */
+nl('30·stat4.half',{cite:'the half-ring technique',mk:()=>({}),
+  say:(p,x,nm)=>'points are dropped evenly and independently on a round running track, '+nm+' of them; give the chance that all of them lie in some half of the track',
+  f:x=>{ const n=wh(x); return n&&n>=2&&n<=12?Q(n,Math.pow(2,n-1)):null; },
+  w:x=>{ const n=wh(x); return W_r30stat4(Q(n,Math.pow(2,n-1)),[['each case is given a chance of ½ once, not once for each other point',Q(n,2)],['only one point is let lead',Q(1,Math.pow(2,n-1))],['the leader itself is made to land in the half too',Q(n,Math.pow(2,n))]]); },
+  ln:(x,p,r)=>qs(x)+' × (½) to the '+qs(x)+' − 1 = '+r});
+sd('30·stat4.shares','30·stat4','waiting shares, coin shares and points',()=>pick([pick([Q(1,2),Q(1,3),Q(2,3)]),pick([Q(1,2),Q(1,3),Q(2,3)]),pick([Q(1,2),Q(1,3),Q(2,3),Q(1,4)]),pick([2,3,4])]));
+/* -- r30stat5.js -- */
+const W_r30stat5=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* free-quantity: the largest M of n readings even on 0 to θ: M/θ at most u with chance u to the n; cut where that chance is c, θ up to M/u */
+nl('30·stat5.top',{cite:'the free-quantity technique',mk:()=>pick([{n:2,c:'1/4',u:Q(1,2)},{n:2,c:'1/9',u:Q(1,3)},{n:3,c:'1/8',u:Q(1,2)},{n:2,c:'1/16',u:Q(1,4)}]),
+  say:(p,x,nm)=>'numbers run from 1 up to an unknown top, and the largest of '+(p.n===2?'two':'three')+' seen, taken as dropped evenly up to the top, is '+nm+'; the share largest ÷ top is at most u with chance u to the power '+p.n+', whatever the top, and the range drops the shares whose chance is below '+p.c+': give the top end of the range, the largest over that u',
+  f:(x,p)=>{ const m=wh(x); return m&&m>=2?qd(x,p.u):null; },
+  w:(x,p)=>W_r30stat5(qd(x,p.u),[['the cut chance is used with no root taken',qd(x,p.n===2?qm(p.u,p.u):qm(p.u,qm(p.u,p.u)))],['the largest is multiplied by u, not divided',qm(x,p.u)],['the largest seen is taken as the top',x],['the largest is multiplied by the count seen',qm(x,Q(p.n))]]),
+  ln:(x,p,r)=>'u = '+qs(p.u)+' since '+qs(p.u)+' to the '+p.n+' is '+p.c+': '+qs(x)+' ÷ '+qs(p.u)+' = '+r});
+sd('30·stat5.largest','30·stat5','largest numbers seen',()=>pick([12,20,36,45,60,100,120,150,200]));
+/* -- r30stat6.js -- */
+const W_r30stat6=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||!(v.q>=1)||v.q>12||v.p>999||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* one-tail: at k widths above the average the chance is at most 1/(1 + k²) */
+nl('30·stat6.onetail',{cite:'the one-tail technique',mk:()=>({}),
+  say:(p,x,nm)=>'a reading has a known average and spread, and only running above the average matters; a line sits k spread widths above the average, with k = '+nm+'; give the one-tail bound on the chance of reaching the line',
+  f:x=>{ if(!qpos(x)||!qlt(x,Q(13))) return null; const v=qd(Q(1),qa(Q(1),qm(x,x))); return v.q<=12?v:null; },
+  w:x=>{ const k2=qm(x,x); return W_r30stat6(qd(Q(1),qa(Q(1),k2)),[['the two-tail spread-bound 1/k² is used for one tail',qd(Q(1),k2)],['the two-tail bound is halved for one tail',qd(Q(1),qm(Q(2),k2))],['k is not squared',qd(Q(1),qa(Q(1),x))],['the chance of staying below the line is given',qd(k2,qa(Q(1),k2))]]); },
+  ln:(x,p,r)=>'1 ÷ (1 + '+qs(x)+'²) = '+r});
+/* one-hump: past √(8/3) widths a single hump cuts the spread-bound to four ninths of itself */
+nl('30·stat6.hump',{cite:'the one-hump technique',mk:()=>({}),
+  say:(p,x,nm)=>'for a reading whose pattern has one hump, the spread-bound allows at most '+nm+' percent at some number of widths from the average, more than √(8/3) widths out; give the one-hump bound there, in percent',
+  f:x=>qpos(x)&&qlt(x,Q(75,2))?qm(x,Q(4,9)):null,
+  w:x=>W_r30stat6(qm(x,Q(4,9)),[['the hump is taken to add nothing',x],['the four ninths are turned over',qm(x,Q(9,4))],['the bound is cut by four ninths, not to four ninths',qm(x,Q(5,9))]]),
+  ln:(x,p,r)=>'4/9 × '+qs(x)+' = '+r});
+/* floor: for Z ≥ 0 the chance Z is above 0 is at least μ²/E Z², with E Z² the spread plus μ² */
+nl('30·stat6.floor',{cite:'the floor technique',mk:()=>({m:pick([1,2,3])}),
+  say:(p,x,nm)=>'a reading that is never below 0 has average '+p.m+' and spread '+nm+', its width squared; give the floor technique’s least chance that it is above 0',
+  f:(x,p)=>{ if(!qpos(x)) return null; const v=qd(Q(p.m*p.m),qa(x,Q(p.m*p.m))); return v.q<=12?v:null; },
+  w:(x,p)=>{ const m2=Q(p.m*p.m), v=qd(m2,qa(x,m2)); return W_r30stat6(v,[['the spread is used for the average square, μ² left out of it',qd(m2,x)],['the average is not squared on top',qd(Q(p.m),qa(x,m2))],['the chance of being 0 is given',qsub(Q(1),v)],['the average is put over the spread',qd(Q(p.m),x)]]); },
+  ln:(x,p,r)=>'μ² ÷ E Z² = '+(p.m*p.m)+' ÷ ('+qs(x)+' + '+(p.m*p.m)+') = '+r});
+/* settling-sum: the run-long bound, the spread of the total at the last day over a² */
+nl('30·stat6.runlong',{cite:'the settling-sum technique',mk:()=>({a:pick([2,3,4])}),
+  say:(p,x,nm)=>'a sum of separate random terms, each of average 0, has spread '+nm+' by a certain day; give the run-long bound on the chance that some running total up to that day strays '+p.a+' or more from 0',
+  f:(x,p)=>{ if(!qpos(x)) return null; const v=qd(x,Q(p.a*p.a)); return qlt(v,Q(1))?v:null; },
+  w:(x,p)=>{ const v=qd(x,Q(p.a*p.a)); return W_r30stat6(v,[['the spread is divided by a, not a²',qd(x,Q(p.a))],['the chance of staying within is given',qsub(Q(1),v)],['the spread is squared again, as if it were a width',qd(qm(x,x),Q(p.a*p.a))]]); },
+  ln:(x,p,r)=>qs(x)+' ÷ '+p.a+'² = '+r});
+sd('30·stat6.counts','30·stat6','widths, spreads and percents',()=>pick([pick([1,2,3,Q(1,2),Q(1,3)]),pick([1,2,3,9,18,27,36]),pick([9,18,20,25,27,36])]));
+/* -- r30stat7.js -- */
+const W_r30stat7=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||!(v.q>=1)||v.q>12||v.p>999||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* flat-sum: n separate flat draws on [0, 1] have spread n/12 */
+nl('30·stat7.flat',{cite:'the flat-sum technique',mk:()=>({}),
+  say:(p,x,nm)=>'a spreadsheet adds '+nm+' separate flat draws between 0 and 1; give the spread of the sum, its width squared',
+  f:x=>{ const n=wh(x); return n&&n>=2&&n<=120?Q(n,12):null; },
+  w:x=>W_r30stat7(qd(x,Q(12)),[['the average of the sum is given',qd(x,Q(2))],['E U², a third, is used for each spread',qd(x,Q(3))],['(E U)², a quarter, is used for each spread',qd(x,Q(4))]]),
+  ln:(x,p,r)=>qs(x)+' × 1/12 = '+r});
+/* flat-sum: two flat draws add to at most s with chance s²/2 up to 1 and 1 − (2 − s)²/2 from 1 to 2 */
+nl('30·stat7.tent',{cite:'the flat-sum technique',mk:()=>({}),
+  say:(p,x,nm)=>'two separate flat draws between 0 and 1 are added; give the chance that the sum is at most '+nm+', the area of the unit square below the line x + y = '+nm,
+  f:x=>{ if(!qpos(x)||!qlt(x,Q(2))) return null; const v=qlt(x,Q(1))||qe(x,Q(1))?qm(qm(x,x),Q(1,2)):qsub(Q(1),qm(qm(qsub(Q(2),x),qsub(Q(2),x)),Q(1,2))); return v.q<=12?v:null; },
+  w:x=>{ const lo=qlt(x,Q(1))||qe(x,Q(1)), v=lo?qm(qm(x,x),Q(1,2)):qsub(Q(1),qm(qm(qsub(Q(2),x),qsub(Q(2),x)),Q(1,2))); return W_r30stat7(v,[['the sum is taken to be flat on 0 to 2',qd(x,Q(2))],['the half is left off the corner triangle',lo?qm(x,x):qsub(Q(1),qm(qsub(Q(2),x),qsub(Q(2),x)))],[lo?'the far corner is used':'the corner rule s²/2 is used past 1',lo?qsub(Q(1),qm(qm(qsub(Q(2),x),qsub(Q(2),x)),Q(1,2))):qm(qm(x,x),Q(1,2))],['the chance of being above it is given',qsub(Q(1),v)]]); },
+  ln:(x,p,r)=>(qlt(x,Q(1))||qe(x,Q(1))?qs(x)+'² ÷ 2 = ':'1 − (2 − '+qs(x)+')² ÷ 2 = ')+r});
+/* goal-difference: the spread of a difference of separate rare counts is λ + μ */
+nl('30·stat7.goals',{cite:'the goal-difference technique',mk:()=>({m:pick([Q(1,2),Q(1),Q(11,10),Q(6,5)])}),
+  say:(p,x,nm)=>'one team’s goals are a rare count averaging '+nm+' a match and the other’s, separately, a rare count averaging '+qs(p.m)+'; give the spread of the goal difference',
+  f:(x,p)=>qpos(x)?qa(x,p.m):null,
+  w:(x,p)=>W_r30stat7(qa(x,p.m),[['the spreads are taken away, as the counts are',qlt(p.m,x)?qsub(x,p.m):null],['the rates are multiplied',qm(x,p.m)],['the second count’s spread is left out',x],['the two spreads are averaged',qd(qa(x,p.m),Q(2))]]),
+  ln:(x,p,r)=>'λ + μ = '+qs(x)+' + '+qs(p.m)+' = '+r});
+/* product: two equally common trips burning a and x litres per 100 km average 50/a + 50/x km a litre */
+nl('30·stat7.econ',{cite:'the product technique',mk:()=>({a:pick([4,5,8,10])}),
+  say:(p,x,nm)=>'a car makes two kinds of trip, equally common, burning '+p.a+' and '+nm+' litres per 100 km; give the average of its economy in km a litre over the two',
+  f:(x,p)=>qpos(x)&&!qe(x,Q(p.a))?qa(qd(Q(50),x),Q(50,p.a)):null,
+  w:(x,p)=>W_r30stat7(qa(qd(Q(50),x),Q(50,p.a)),[['one over the average is taken for the average of one over',qd(Q(200),qa(x,Q(p.a)))],['the litres per 100 km are averaged instead',qd(qa(x,Q(p.a)),Q(2))],['only the second trip is turned round',qd(Q(100),x)]]),
+  ln:(x,p,r)=>'(100/'+p.a+' + 100/'+qs(x)+') ÷ 2 = '+r});
+/* heavy-step: with tail r^(−α) the longest of n flights grows like n^(1/α); α = 3/2 (the page's) or 4/3 */
+nl('30·stat7.longest',{cite:'the heavy-step technique',mk:()=>({a:pick([3,4])}),
+  say:(p,x,nm)=>'a seabird makes '+nm+' flights whose chance of passing r is r to the power −α for r at least 1, with α = '+(p.a===3?'3/2':'4/3')+'; give the scale n^(1/α) = n^('+(p.a===3?'2/3':'3/4')+') at which the longest flight grows',
+  f:(x,p)=>{ const n=wh(x); if(!n||n<8||n>999) return null; const c=Math.round(Math.pow(n,1/p.a)); return Math.pow(c,p.a)===n?Q(Math.pow(c,p.a-1)):null; },
+  w:(x,p)=>{ const n=wh(x), c=Math.round(Math.pow(n,1/p.a)), s=Math.round(Math.sqrt(n)); return W_r30stat7(Q(Math.pow(c,p.a-1)),[['the root-n rule is used',s*s===n?Q(s):null],['only the '+(p.a===3?'cube':'fourth')+' root is taken',Q(c)],['the count is divided by α instead',Q(n*(p.a-1),p.a)],['the longest flight is taken to grow like n itself',Q(n)]]); },
+  ln:(x,p,r)=>qs(x)+'^('+(p.a===3?'2/3':'3/4')+') = '+r});
+/* stages: k equal forgetting stages in a row, whole average a, give width a/√k */
+nl('30·stat7.steady',{cite:'the stages technique',mk:()=>({k:pick([4,9])}),
+  say:(p,x,nm)=>'a wait is made of '+p.k+' forgetting stages in a row, all of the same rate, with whole average '+nm+' minutes; give the width of the whole wait in minutes',
+  f:(x,p)=>qpos(x)?qd(x,Q(Math.sqrt(p.k))):null,
+  w:(x,p)=>W_r30stat7(qd(x,Q(Math.sqrt(p.k))),[['the width is taken equal to the average, as for one forgetting wait',x],['the average is divided by the number of stages, not its root',qd(x,Q(p.k))],['the width is multiplied by the root',qm(x,Q(Math.sqrt(p.k)))]]),
+  ln:(x,p,r)=>qs(x)+' ÷ √'+p.k+' = '+r});
+/* mixed-stage: four calls in five a forgetting wait of average 2, one in five of average x: spread E T² − (E T)² */
+nl('30·stat7.mixspread',{cite:'the mixed-stage technique',mk:()=>({}),
+  say:(p,x,nm)=>'four calls in five are a forgetting wait of average 2 minutes and one in five a forgetting wait of average '+nm+' minutes, each picked at random; give the spread of a call’s time',
+  f:x=>{ if(!qpos(x)) return null; const e=qa(Q(8,5),qd(x,Q(5))), v=qsub(qa(Q(32,5),qm(Q(2,5),qm(x,x))),qm(e,e)); return qpos(v)&&v.q<=12&&v.p<=999?v:null; },
+  w:x=>{ const e=qa(Q(8,5),qd(x,Q(5))), e2=qa(Q(32,5),qm(Q(2,5),qm(x,x))); return W_r30stat7(qsub(e2,qm(e,e)),[['the average square is given, the squared average not taken off',e2],['a forgetting wait’s average square is taken as a², not 2a²',qsub(qa(Q(16,5),qm(Q(1,5),qm(x,x))),qm(e,e))],['the stages are added as if in a row',qa(Q(4),qm(x,x))],['the width is taken equal to the average',qm(e,e)]]); },
+  ln:(x,p,r)=>'0.8(2 · 4) + 0.2(2 · '+qs(x)+'²) − (0.8 · 2 + 0.2 · '+qs(x)+')² = '+r});
+sd('30·stat7.counts','30·stat7','draws, rates, flights and averages',()=>pick([pick([2,3,6,12,24]),pick([Q(1,2),Q(3,2),Q(1),Q(2,3),Q(4,3)]),pick([Q(8,5),Q(3,2),Q(2)]),pick([5,10,20,25]),pick([8,27,64,125,216]),pick([16,81,256,625]),pick([7,12,17,22])]));
+/* -- r30stat8.js -- */
+const W_r30stat8=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||!(v.q>=1)||v.q>12||v.p>999||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* pair-average: n readings make n(n − 1)/2 pairs of different readings */
+nl('30·stat8.pairs',{cite:'the pair-average technique',mk:()=>({}),
+  say:(p,x,nm)=>'a pair average is taken over a list of '+nm+' readings; give how many pairs of different readings it averages over',
+  f:x=>{ const n=wh(x); return n&&n>=3&&n<=45?Q(n*(n-1)/2):null; },
+  w:x=>{ const n=wh(x); return W_r30stat8(Q(n*(n-1)/2),[['every reading is paired with every one, itself too, both ways round',Q(n*n)],['each pair is counted twice, once each way',Q(n*(n-1))],['each reading is also paired with itself',Q(n*(n+1)/2)]]); },
+  ln:(x,p,r)=>qs(x)+' × '+(wh(x)-1)+' ÷ 2 = '+r});
+/* pair-average: S² over n readings to v̂, which also pairs each reading with itself: S²(n − 1)/n */
+nl('30·stat8.vhat',{cite:'the pair-average technique',mk:()=>({n:pick([3,4,5,6])}),
+  say:(p,x,nm)=>'a list of '+p.n+' readings has sample spread S² = '+nm+', the pair average of half the square gap; give the spread found when each reading is also paired with itself, which divides by '+p.n+' instead of '+(p.n-1),
+  f:(x,p)=>qpos(x)?qm(x,Q(p.n-1,p.n)):null,
+  w:(x,p)=>W_r30stat8(qm(x,Q(p.n-1,p.n)),[['the factor is turned over',qm(x,Q(p.n,p.n-1))],['the zero gaps are taken to change nothing',x],['the spread is divided by the count again',qd(x,Q(p.n))]]),
+  ln:(x,p,r)=>qs(x)+' × '+(p.n-1)+'/'+p.n+' = '+r});
+/* beating: rank sum R of the first group less n₁(n₁ + 1)/2, over n₁n₂, the share of cross pairs where its member is larger */
+nl('30·stat8.beat',{cite:'the beating technique',mk:()=>{ const g=pick([[2,4],[2,5],[2,6],[3,3],[3,4]]); return {a:g[0],b:g[1]}; },
+  say:(p,x,nm)=>'all '+(p.a+p.b)+' readings of two groups, '+p.a+' and '+p.b+' strong, are ranked from smallest together, and the first group’s ranks add to '+nm+'; give the share of cross-group pairs in which the first group’s member is the larger',
+  f:(x,p)=>{ const R=wh(x), m=p.a*(p.a+1)/2; if(!R) return null; const u=R-m; return u>=1&&u<=p.a*p.b?Q(u,p.a*p.b):null; },
+  w:(x,p)=>{ const u=wh(x)-p.a*(p.a+1)/2, v=Q(u,p.a*p.b); return W_r30stat8(v,[['the least rank sum is not taken away',Q(wh(x),p.a*p.b)],['the share is read the wrong way round',qsub(Q(1),v)],['the count is put over the readings, not the pairs',Q(u,p.a+p.b)]]); },
+  ln:(x,p,r)=>'('+qs(x)+' − '+(p.a*(p.a+1)/2)+') ÷ ('+p.a+' × '+p.b+') = '+r});
+/* reference-score: a grade's score is the reference's share below it plus half its own share */
+nl('30·stat8.ref',{cite:'the reference-score technique',mk:()=>({b:pick([Q(1,10),Q(1,5),Q(3,10),Q(2,5),Q(1,2),Q(3,5)])}),
+  say:(p,x,nm)=>'in a reference group a share '+qs(p.b)+' have grades below a given grade, and a share '+nm+' have that grade; give the grade’s reference score',
+  f:(x,p)=>qpos(x)&&qlt(qa(x,p.b),Q(1))||qpos(x)&&qe(qa(x,p.b),Q(1))?qa(p.b,qd(x,Q(2))):null,
+  w:(x,p)=>W_r30stat8(qa(p.b,qd(x,Q(2))),[['the whole own share is added',qa(p.b,x)],['only the share below is taken',p.b],['the share below is left out',qd(x,Q(2))]]),
+  ln:(x,p,r)=>qs(p.b)+' + '+qs(x)+' ÷ 2 = '+r});
+/* pooled-rise: an out-of-order pair is pooled to its average */
+nl('30·stat8.pool',{cite:'the pooled-rise technique',mk:()=>({d:pick([Q(1,10),Q(1,5),Q(1,4),Q(1,2)])}),
+  say:(p,x,nm)=>'in a list that should never fall, a reading of '+nm+' is followed by one '+qs(p.d)+' smaller; give the level both take when pooled',
+  f:(x,p)=>qpos(x)&&qlt(p.d,x)?qsub(x,qd(p.d,Q(2))):null,
+  w:(x,p)=>W_r30stat8(qsub(x,qd(p.d,Q(2))),[['the first reading is left as it is',x],['the lower reading is taken for both',qsub(x,p.d)],['the two are added, not averaged',qsub(qm(x,Q(2)),p.d)]]),
+  ln:(x,p,r)=>'('+qs(x)+' + ('+qs(x)+' − '+qs(p.d)+')) ÷ 2 = '+r});
+sd('30·stat8.counts','30·stat8','list sizes, rank sums, shares and spreads',()=>pick([pick([3,4,5,6,10]),pick([5,6,7,8,9]),pick([Q(1,10),Q(1,5),Q(2,5),Q(1,2),Q(3,10)]),pick([Q(7,10),Q(3,5),Q(4,5)]),pick([30,36,60])]));
+/* -- r30stat9.js -- */
+const W_r30stat9=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||!(v.q>=1)||v.q>12||v.p>999||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* bunching: the orders of n rows to try, n! */
+nl('30·stat9.orders',{cite:'the bunching technique',mk:()=>({}),
+  say:(p,x,nm)=>'a table of marks has '+nm+' rows to put in time order by trying every order; give how many orders there are, an order and its reverse counted apart',
+  f:x=>{ const n=wh(x); if(!n||n<3||n>6) return null; let f=1; for(let i=2;i<=n;i++) f*=i; return Q(f); },
+  w:x=>{ const n=wh(x); let f=1; for(let i=2;i<=n;i++) f*=i; return W_r30stat9(Q(f),[['the rows are squared',Q(n*n)],['each row is taken as in or out, two ways',Q(Math.pow(2,n))],['an order and its reverse are counted once',Q(f/2)]]); },
+  ln:(x,p,r)=>qs(x)+'! = '+r});
+/* bunching: a column's marks spread over a span of rows, first mark to last; the gaps are the empty cells between */
+nl('30·stat9.gaps',{cite:'the bunching technique',mk:()=>({m:pick([2,3,4])}),
+  say:(p,x,nm)=>'in a table of marks, one column’s '+p.m+' marks lie in a span of '+nm+' rows, counting the rows of its first and last mark; give the gaps in that column',
+  f:(x,p)=>{ const s=wh(x); return s&&s>p.m&&s<=60?Q(s-p.m):null; },
+  w:(x,p)=>{ const s=wh(x); return W_r30stat9(Q(s-p.m),[['the span is given',Q(s)],['only the two end marks are taken off',Q(s-2)],['the marks are counted, not the gaps',Q(p.m)],['the end rows are taken off as well as the marks',Q(s-p.m-1)]]); },
+  ln:(x,p,r)=>qs(x)+' − '+p.m+' = '+r});
+/* bracket: the share decided is the sure set over the possible set */
+nl('30·stat9.decided',{cite:'the bracket technique',mk:()=>({s:pick([2,3,4])}),
+  say:(p,x,nm)=>'the classes of alike rows put '+p.s+' rows surely in a set and '+nm+' possibly in it; give the share decided',
+  f:(x,p)=>{ const n=wh(x); return n&&n>p.s&&n<=12?Q(p.s,n):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r30stat9(Q(p.s,n),[['the share is turned over',Q(n,p.s)],['the undecided share is given',Q(n-p.s,n)],['the undecided rows are put over the sure ones',Q(n-p.s,p.s)]]); },
+  ln:(x,p,r)=>p.s+' ÷ '+qs(x)+' = '+r});
+/* keeping-set: c columns give 2ᶜ sets of columns to check */
+nl('30·stat9.sets',{cite:'the keeping-set technique',mk:()=>({}),
+  say:(p,x,nm)=>'a table has '+nm+' columns, and every set of them is to be checked for keeping the brackets; give how many sets there are, the empty and the full set included',
+  f:x=>{ const n=wh(x); return n&&n>=2&&n<=9?Q(Math.pow(2,n)):null; },
+  w:x=>{ const n=wh(x); let f=1; for(let i=2;i<=n;i++) f*=i; return W_r30stat9(Q(Math.pow(2,n)),[['the columns are squared',Q(n*n)],['the orders of the columns are counted',f<=999?Q(f):null],['each column is taken as in or out, and the two choices added',Q(2*n)]]); },
+  ln:(x,p,r)=>'2^'+qs(x)+' = '+r});
+/* record-curve: a reading rescaled into spread widths from its column's average */
+nl('30·stat9.rescale',{cite:'the record-curve technique',mk:()=>({a:pick([5,10,20]),w:pick([2,4,5])}),
+  say:(p,x,nm)=>'a column of a table has average '+p.a+' and spread width '+p.w+'; give a reading of '+nm+' rescaled into widths from the average',
+  f:(x,p)=>qpos(x)&&qlt(Q(p.a),x)?qd(qsub(x,Q(p.a)),Q(p.w)):null,
+  w:(x,p)=>W_r30stat9(qd(qsub(x,Q(p.a)),Q(p.w)),[['the average is not taken off',qd(x,Q(p.w))],['the gap is not divided by the width',qsub(x,Q(p.a))],['the gap is multiplied by the width',qm(qsub(x,Q(p.a)),Q(p.w))]]),
+  ln:(x,p,r)=>'('+qs(x)+' − '+p.a+') ÷ '+p.w+' = '+r});
+/* near-curve: the squared gap between two curves totals π times the squared distance between the records */
+nl('30·stat9.near',{cite:'the near-curve technique',mk:()=>({b:pick([1,2]),c:pick([1,2,3])}),
+  say:(p,x,nm)=>'two rescaled records of three columns differ by '+nm+' in the first column, '+p.b+' in the second and '+p.c+' in the third; give the total of the squared gap between their curves over −π to π, as a multiple of π',
+  f:(x,p)=>qpos(x)?qa(qm(x,x),Q(p.b*p.b+p.c*p.c)):null,
+  w:(x,p)=>W_r30stat9(qa(qm(x,x),Q(p.b*p.b+p.c*p.c)),[['the gaps are added, not squared',qa(x,Q(p.b+p.c))],['the first column’s √2 is divided out twice',qa(qm(qm(x,x),Q(1,2)),Q(p.b*p.b+p.c*p.c))],['sine and cosine squared are taken to total 2π each',qm(Q(2),qa(qm(x,x),Q(p.b*p.b+p.c*p.c)))]]),
+  ln:(x,p,r)=>qs(x)+'² + '+p.b+'² + '+p.c+'² = '+r});
+sd('30·stat9.counts','30·stat9','rows, spans, columns and gaps',()=>pick([pick([3,4,5,6]),pick([6,7,8,9,10,12]),pick([Q(1,2),1,2,3]),pick([12,15,25,30])]));
 
 /* -- r33chem3.js -- */
 /* wear-ratio: the half-thickness in reaches √(D/k) to the wear ratio kL²/D, its square */
