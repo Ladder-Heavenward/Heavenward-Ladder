@@ -32,7 +32,7 @@ nl('29·nav5.cells',{cite:'the equal-cube technique',mk:()=>({}),
   ln:(x,p,r)=>'6 × '+qs(x)+'² = '+r});
 sd('29·nav5.vals','29·nav5','grid entries, half axes, sines and cells on a side',()=>pick([Q(1,2),Q(3,4),Q(1),Q(2),Q(3),Q(3,2),Q(4,5),Q(3,5),4,6,8,10,12]));
 //@st
-const D1_r29nav5=v=>{ if(!v||!(v.p>0)||v.q<1) return false; let f=v.p/v.q; while(f>=1000) f/=1000; while(f<1) f*=1000; return f>=1&&f<=999.9&&Math.abs(Math.round(f*10)-f*10)<1e-6; };
+const D1_r29nav5=v=>{ if(!v||!(v.p>0)||v.q<1) return false; let f=v.p/v.q; if(!isFinite(f)) return false; while(f>=1000) f/=1000; while(f<1) f*=1000; return f>=1&&f<=999.9&&Math.abs(Math.round(f*10)-f*10)<1e-6; };
 const V_r29nav5=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!D1_r29nav5(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
 /* tilted-photo: the aircraft's height to how far out a point is laid flat, h / tan α; tan α is a dealt case */
 T('29·nav5.flat','29·nav5','metres','metres','the tilted-photo technique',

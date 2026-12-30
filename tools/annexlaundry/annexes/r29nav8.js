@@ -20,7 +20,7 @@ nl('29·nav8.drift',{cite:'the height-curve technique',mk:()=>pick([{a:[2,8,14]}
   ln:(x,p,r)=>'('+p.a.join(' + ')+' + '+qs(x)+') ÷ 4 = '+r});
 sd('29·nav8.winds','29·nav8','wind changes and east parts in m/s',()=>pick([5,10,14,15,20,25,28,30,35,40]));
 //@st
-const D1_r29nav8=v=>{ if(!v||!(v.p>0)||v.q<1) return false; let f=v.p/v.q; while(f>=1000) f/=1000; while(f<1) f*=1000; return f>=1&&f<=999.9&&Math.abs(Math.round(f*10)-f*10)<1e-6; };
+const D1_r29nav8=v=>{ if(!v||!(v.p>0)||v.q<1) return false; let f=v.p/v.q; if(!isFinite(f)) return false; while(f>=1000) f/=1000; while(f<1) f*=1000; return f>=1&&f<=999.9&&Math.abs(Math.round(f*10)-f*10)<1e-6; };
 const V_r29nav8=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!D1_r29nav8(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
 /* kept-spin wind: the ground's speed at the equator, ΩR, to the kept-spin speed of air moved between the equator and a latitude */
 T('29·nav8.kept','29·nav8','metres a second','metres a second','the kept-spin wind technique',

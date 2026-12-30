@@ -23,7 +23,7 @@ nl('29·phys4.rattle',{cite:'the settling-disc technique',mk:()=>({}),
   ln:(x,p,r)=>'Ω goes as α to the −½: √'+qs(x)+' = '+r});
 sd('29·phys4.ratios','29·phys4','inertia ratios and lean shrinkings',()=>pick([Q(6,5),Q(5,4),Q(4,3),Q(11,10),Q(3,2),4,9,16,25,36,64,100,Q(9,4)]));
 //@st
-const D1_r29phys4=v=>{ let f=qf(v); if(!(f>0)) return false; while(f>=1000) f/=1000; while(f<1) f*=1000; return Math.abs(Math.round(f*10)-f*10)<1e-6; };
+const D1_r29phys4=v=>{ let f=qf(v); if(!(f>0)) return false; if(!isFinite(f)) return false; while(f>=1000) f/=1000; while(f<1) f*=1000; return Math.abs(Math.round(f*10)-f*10)<1e-6; };
 const OK_r29phys4=v=>!!v&&v.p>0&&nice(v)&&D1_r29phys4(v);
 const V_r29phys4=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!OK_r29phys4(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
 /* free-wobble: radians a second of a body's spin to the rate its spin axis circles the figure axis, (C − A)Ω ÷ A */

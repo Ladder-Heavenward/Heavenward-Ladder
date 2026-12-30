@@ -22,7 +22,7 @@ nl('29·phys5.cap',{cite:'the solid-angle technique',mk:()=>({}),
   ln:(x,p,r)=>'1 − cos θ = 1 − '+qs(x)+' = '+r});
 sd('29·phys5.vals','29·phys5','energies and cosines',()=>pick([Q(1,2),Q(3,5),Q(4,5),Q(3,4),Q(5,6),pick([6,12,20,30,40,60])]));
 //@st
-const D1_r29phys5=v=>{ let f=qf(v); if(!(f>0)) return false; while(f>=1000) f/=1000; while(f<1) f*=1000; return Math.abs(Math.round(f*10)-f*10)<1e-6; };
+const D1_r29phys5=v=>{ let f=qf(v); if(!(f>0)) return false; if(!isFinite(f)) return false; while(f>=1000) f/=1000; while(f<1) f*=1000; return Math.abs(Math.round(f*10)-f*10)<1e-6; };
 const OK_r29phys5=v=>!!v&&v.p>0&&nice(v)&&D1_r29phys5(v);
 const V_r29phys5=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!OK_r29phys5(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
 /* slow-keeper: joules of a swing to joules after its pace is turned slowly by a factor k, E ÷ ω kept */

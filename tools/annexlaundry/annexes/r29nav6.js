@@ -19,7 +19,7 @@ nl('29·nav6.edges',{cite:'the reversible-pendulum technique',mk:()=>({h:pick([4
   ln:(x,p,r)=>'k² = h₁h₂ = '+qs(x)+' × '+p.h+' = '+r});
 sd('29·nav6.vals','29·nav6','spin shares in thousandths and edge distances in cm',()=>pick([3,4,6,7,8,10,12,14,16]));
 //@st
-const D1_r29nav6=v=>{ if(!v||!(v.p>0)||v.q<1) return false; let f=v.p/v.q; while(f>=1000) f/=1000; while(f<1) f*=1000; return f>=1&&f<=999.9&&Math.abs(Math.round(f*10)-f*10)<1e-6; };
+const D1_r29nav6=v=>{ if(!v||!(v.p>0)||v.q<1) return false; let f=v.p/v.q; if(!isFinite(f)) return false; while(f>=1000) f/=1000; while(f<1) f*=1000; return f>=1&&f<=999.9&&Math.abs(Math.round(f*10)-f*10)<1e-6; };
 const V_r29nav6=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!D1_r29nav6(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
 /* shell-potential: the leftover potential T to the shell height N = T/g, g taken as 9.8 */
 T('29·nav6.shell','29·nav6','joules a kilogram','metres','the shell-potential technique',

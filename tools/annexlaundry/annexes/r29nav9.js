@@ -8,7 +8,7 @@
    the 500 nm light are made-up cases.
    No link: the boomerang's circle R = I ÷ (kρ) has no numbers on the page; the 84 minute swing of the gyrocompass needs π and a root. */
 //@st
-const D1_r29nav9=v=>{ let f=qf(v); if(!(f>0)) return false; while(f>=1000) f/=1000; while(f<1) f*=1000; return Math.abs(Math.round(f*10)-f*10)<1e-6; };
+const D1_r29nav9=v=>{ let f=qf(v); if(!(f>0)) return false; if(!isFinite(f)) return false; while(f>=1000) f/=1000; while(f<1) f*=1000; return Math.abs(Math.round(f*10)-f*10)<1e-6; };
 const OK_r29nav9=v=>!!v&&v.p>0&&nice(v)&&D1_r29nav9(v);
 const V_r29nav9=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!OK_r29nav9(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
 /* wander: hours to the degrees a free gyro's axle turns against local north from the earth part alone, 15.04 sin 30° = 7.52 an hour */

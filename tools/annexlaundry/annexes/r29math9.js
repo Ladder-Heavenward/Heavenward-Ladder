@@ -37,7 +37,7 @@ sd('29·math9.sizes','29·math9','half-axes, necks and points',()=>pick([1,2,3,4
 //@st
 const S4_r29math9=v=>{ const f=qf(v); return f>0&&f<100000&&Math.abs(Number(f.toPrecision(4))-f)<=1e-9*f; };
 /* the walk shows amounts as 1.0 to 999.9 with an SI prefix, so a value and its slips must fit one decimal there */
-const D1_r29math9=v=>{ let f=qf(v); if(!(f>0)) return false; while(f>=1000) f/=1000; while(f<1) f*=1000; return Math.abs(Math.round(f*10)-f*10)<1e-6; };
+const D1_r29math9=v=>{ let f=qf(v); if(!(f>0)) return false; if(!isFinite(f)) return false; while(f>=1000) f/=1000; while(f<1) f*=1000; return Math.abs(Math.round(f*10)-f*10)<1e-6; };
 const V_r29math9=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
 /* pinched-tube: centimetres of a square bag's side to millilitres held, about 0.19 w³ */
 T('29·math9.bag','29·math9','centimetres','millilitres','the pinched-tube technique',

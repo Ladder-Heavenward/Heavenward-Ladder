@@ -22,7 +22,7 @@ nl('29·phys3.slide',{cite:'the corner technique',mk:()=>({}),
   ln:(x,p,r)=>'pL_p − L = '+qs(x)+' · '+qs(LP_r29phys3(x))+' − '+qs(L_r29phys3(x))+' = '+r});
 sd('29·phys3.grades','29·phys3','grades of a trail',()=>pick([2,3,4,Q(3,2),Q(5,2),Q(4,3),Q(5,3)]));
 //@st
-const D1_r29phys3=v=>{ let f=qf(v); if(!(f>0)) return false; while(f>=1000) f/=1000; while(f<1) f*=1000; return Math.abs(Math.round(f*10)-f*10)<1e-6; };
+const D1_r29phys3=v=>{ let f=qf(v); if(!(f>0)) return false; if(!isFinite(f)) return false; while(f>=1000) f/=1000; while(f<1) f*=1000; return Math.abs(Math.round(f*10)-f*10)<1e-6; };
 const OK_r29phys3=v=>!!v&&v.p>0&&nice(v)&&D1_r29phys3(v);
 const V_r29phys3=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!OK_r29phys3(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
 const B_r29phys3=[1500,1200,2000,800,2500];

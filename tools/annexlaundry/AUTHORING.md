@@ -89,3 +89,4 @@ on the spliced randomizer.js gives the line).
 - A test stage holds only the batch's own drafts, so a unit can look like a dead end there that has ways in and out in the merged web.
 - A number link's say() must not compute from x: in work mode x is undefined and the sentence shows NaN. Use a station with a two-argument mk if the sentence needs x-scaled numbers.
 - Grep the live randomizer.js for the annex's label prefix before writing: some annexes (21·mech) already hold stations.
+- A display check that scales by while(f>=1000) f/=1000 loops forever on Infinity (a huge rational): guard with if(!isFinite(f)) return false first. This hung a floor-5 test (r29nav9 and nine siblings).
