@@ -70863,6 +70863,102 @@ T('42·logi9.served','42·logi9','kilometres','kilometres','the served-streets t
   p=>'that is the length of the streets a sweeper must serve from its depot and back; the pieces of needed streets are joined by a cheapest tree of drives of '+p.t+' km, and the odd dots of the result are paired by a cheapest pairing of drives of '+p.m+' km: find the length of the even tour, in kilometres',
   (p,x)=>qa(x,Q(p.t+p.m)),
   (p,x)=>V_r42logi9(qa(x,Q(p.t+p.m)),[[qa(x,Q(p.m)),'the tree joining the pieces is forgotten'],[qa(x,Q(2*p.t+p.m)),'the tree drives are made both ways, as for one-way jobs'],[qm(x,Q(2)),'every street is driven twice']]),{par:1});
+/* -- r42math12.js -- */
+const V_r42math12=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||!(v.q>=1)||(r&&qe(v,r))||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const M_r42math12=(a,b)=>a.p*b.q>=b.p*a.q?a:b;
+/* earliest-delivery: minutes after the bundle was ready that it reaches an orbiter, to minutes when it reaches the Earth: max(t, opening) + travel */
+T('42·math12.relay','42·math12','minutes','minutes','the earliest-delivery technique',
+  (q,c)=>{ const t=qf(q.v); if(!(t>0)||![1,2,5,10].includes(q.v.q)) return null; const s=pk([[10,180],[30,90],[55,70],[60,90],[60,120],[120,240],[200,400]].filter(([a,b])=>t<=b)); if(!s) return null; return {a:s[0],b:s[1],d:pk([3,5,12,20,22])}; },
+  p=>'that is how many minutes after a picture bundle was ready it reaches an orbiter, which stores and carries it; the orbiter’s contact with a dish on the Earth opens at minute '+p.a+' and closes at minute '+p.b+', and light takes '+p.d+' minutes to cross: find the minute the bundle reaches the Earth',
+  (p,x)=>qa(M_r42math12(x,Q(p.a)),Q(p.d)),
+  (p,x)=>V_r42math12(qa(M_r42math12(x,Q(p.a)),Q(p.d)),[[qa(x,Q(p.d)),'the bundle is sent on at once, without waiting for the contact to open'],[qa(Q(p.a),Q(p.d)),'the bundle is taken to leave when the contact opens, even though it came later'],[M_r42math12(x,Q(p.a)),'the light’s travel time is left out'],[qa(qa(x,Q(p.a)),Q(p.d)),'the wait is added on top of the arrival time instead of taking the later of the two'],[qa(Q(p.b),Q(p.d)),'the bundle is taken to leave when the contact closes']]),{par:1});
+/* -- r42math15.js -- */
+const V_r42math15=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!v||!(v.p>0)||!(v.q>=1)||(r&&qe(v,r))||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* likeness: millimetres of rim difference to millimetres of gap, adding the wall difference */
+T('42·math15.gap','42·math15','millimetres','millimetres','the likeness technique',
+  (q,c)=>{ const t=qf(q.v); if(!(t>=1)||t>40||![1,2,5,10].includes(q.v.q)) return null; return {d:pk([1,2,3,4,5,6])}; },
+  p=>'that is how much the rims of two sherds from one dig differ in width; their walls differ in thickness by '+p.d+' mm, and the gap between two finds is the sum of the differences of their measurements: find the gap in millimetres',
+  (p,x)=>qa(x,Q(p.d)),
+  (p,x)=>V_r42math15(qa(x,Q(p.d)),[[x,'the walls are left out and only the rims compared'],[qa(x,Q(-p.d)),'the wall difference is taken off instead of added'],[qa(x,Q(2*p.d)),'the wall difference is counted twice'],[qm(x,Q(p.d)),'the two differences are multiplied']]),{par:1});
+/* -- r42nav2.js -- */
+const D_r42nav2=v=>{ if(!v||!(v.p>0)||!(v.q>0)) return false; let f=qf(v); if(!isFinite(f)) return false; while(f>=1000) f/=1000; return f>=1&&Math.abs(f*10-Math.round(f*10))<1e-6; };
+const N_r42nav2=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!D_r42nav2(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* front-stepping: a speed off the table, sailed for one 6-hour step of the forecast, gives one leg of the next front */
+T('42·nav2.leg','42·nav2','kilometres an hour','kilometres','the front-stepping technique',
+  q=>{ const r=qm(q.v,Q(6)); if(!nice(r)||!D_r42nav2(r)||qf(r)>600) return null; const s=[[qd(q.v,Q(6))],[qm(q.v,Q(12))],[qa(q.v,Q(6))],[qm(q.v,Q(360))]].filter(a=>D_r42nav2(a[0])&&!qe(a[0],r)); return s.length>=3?{}:null; },
+  p=>'that is a boat’s speed from its speed table at one heading to the wind; the forecast comes every 6 hours, and from each point of the front every heading is sailed for one 6-hour step: find the length of that leg in kilometres',
+  (p,x)=>qm(x,Q(6)),
+  (p,x)=>N_r42nav2(qm(x,Q(6)),[[qd(x,Q(6)),'the speed is divided by the 6 hours'],[qm(x,Q(12)),'two steps of the forecast are sailed, to the 12-hour front'],[qa(x,Q(6)),'the 6 hours are added to the speed'],[qm(x,Q(360)),'the step is taken in minutes']]));
+/* watchman: the door to the nearest point of the one sight cut, and back: the tour is twice the distance */
+T('42·nav2.tour','42·nav2','metres','metres','the watchman technique',
+  q=>{ const r=qm(q.v,Q(2)); return nice(r)&&D_r42nav2(r)&&qf(r)<=900&&D_r42nav2(qd(q.v,Q(2)))?{}:null; },
+  p=>'that is the distance from the door of a room without pillars to the nearest point of the one sight cut a seeing tour must reach; from there the hidden wall is seen whole, and the tour comes back to the door: find the length of the shortest seeing tour in metres',
+  (p,x)=>qm(x,Q(2)),
+  (p,x)=>N_r42nav2(qm(x,Q(2)),[[x,'the way back to the door is left out'],[qd(x,Q(2)),'the tour is taken to turn halfway to the cut'],[qm(x,Q(4)),'the way to the cut is counted twice each way'],[qa(x,Q(2)),'2 metres are added, not the distance doubled']]));
+/* -- r43comp3.js -- */
+const D_r43comp3=v=>{ if(!v||!(v.p>0)||!(v.q>0)) return false; let f=qf(v); if(!isFinite(f)) return false; while(f>=1000) f/=1000; return f>=1&&Math.abs(f*10-Math.round(f*10))<1e-6; };
+const N_r43comp3=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!D_r43comp3(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const L_r43comp3=x=>N_r43comp3(qm(x,Q(8)),[[x,'the bits in a frame are taken as kilobits a second'],[qm(x,Q(64)),'the frame’s bits are taken as bytes'],[qd(x,Q(8)),'the 8000 frames a second are taken as a division by 8'],[qm(x,Q(8000)),'the bits a second are not put into kilobits']]);
+/* fixed-slot: bits in a frame, 8000 frames a second, to the line's rate in kilobits a second */
+T('43·comp3.line','43·comp3','bits','kilobits a second','the fixed-slot technique',
+  q=>{ if(q.v.q!==1) return null; const r=qm(q.v,Q(8)); return nice(r)&&D_r43comp3(r)&&qf(r)<=9000&&L_r43comp3(q.v).length===3?{}:null; },
+  p=>'those bits make one frame of a line shared by fixed slots, the frame sent 8000 times a second, the sampling rate of a voice: find the line’s rate in kilobits a second',
+  (p,x)=>qm(x,Q(8)),
+  (p,x)=>L_r43comp3(x));
+const B_r43comp3=x=>N_r43comp3(qm(x,Q(64)),[[qm(x,Q(8)),'the bytes are taken as bits'],[qm(x,Q(64,9)),'the box is taken to be shared out over the 9 rows of the frame'],[qm(x,Q(56)),'a byte is taken as 7 bits, as in the seven-bit table'],[qm(x,Q(125,2)),'a kilobit is taken as 1024 bits'],[qm(x,Q(128)),'the box is counted twice, once for each way along the link'],[qm(x,Q(576)),'the box is taken as that many bytes in each of the 9 rows']]);
+/* nested-frame: a box of bytes in a frame sent 8000 times a second carries 64 kilobits a second a byte */
+T('43·comp3.box','43·comp3','bytes','kilobits a second','the nested-frame technique',
+  q=>{ if(q.v.q!==1||q.v.p>140) return null; const r=qm(q.v,Q(64)); return nice(r)&&D_r43comp3(r)&&B_r43comp3(q.v).length===3?{}:null; },
+  p=>'those bytes are one box in every frame of a big link that sends its frame 8000 times a second, 8 bits to a byte: find the rate the box carries, in kilobits a second',
+  (p,x)=>qm(x,Q(64)),
+  (p,x)=>B_r43comp3(x));
+/* shared-link: a held slot for each worker at its peak rate: the link's rate over the peak rate */
+T('43·comp3.held','43·comp3','kilobits a second','people','the shared-link technique',
+  (q,c)=>{ const r=pk([50,64,100,128].filter(r=>{ const v=qd(q.v,Q(r)); return v.q===1&&v.p>=2&&v.p<=999; })); return r?{r}:null; },
+  p=>'that is the rate of a link, and a fixed slot is held for each worker at its peak rate of '+p.r+' kilobits a second, whether the worker is busy or not: find how many workers the link carries',
+  (p,x)=>qd(x,Q(p.r)),
+  (p,x)=>{ const n=qd(x,Q(p.r)); return N_r43comp3(n,[[qm(n,Q(10)),'the link is sized by the average, as if each worker sent only a tenth of the time'],[qa(n,Q(-1)),'one slot is kept back for marking the frame'],[qm(x,Q(p.r)),'the peak rate is multiplied in, not divided'],[qd(n,Q(8)),'the kilobits are taken as kilobytes']]); });
+/* -- r43crypt6.js -- */
+/* erase-choice: megabytes of an old magnetic drive to seconds of one pass writing over every place, at R megabytes a second */
+const D_r43crypt6=v=>{ const f=v.p/v.q; return isFinite(f)&&v.q<=12&&v.p<=60000&&f>=1; };
+T('43·crypt6.pass','43·crypt6','megabytes','seconds','the erase-choice technique',
+  (q,c)=>{ const R=pk([20,40,50,80,100].filter(R=>{ const v=qd(q.v,Q(R)); return nice(v)&&isInt(v)&&D_r43crypt6(v)&&D_r43crypt6(qm(v,Q(8)))&&D_r43crypt6(qm(v,Q(3))); })); return R?{R}:null; },
+  p=>'that is the size of an old magnetic drive to be given away, written over at '+p.R+' megabytes a second, and one pass over every place is enough for such a drive: find the time to write over it all, in seconds',
+  (p,x)=>qd(x,Q(p.R)),
+  (p,x)=>[[qm(qd(x,Q(p.R)),Q(8)),'the drive is counted in bits against a rate in bytes'],[qm(qd(x,Q(p.R)),Q(2)),'two passes are written, zeros and then ones, though one is enough'],[qm(qd(x,Q(p.R)),Q(3)),'three passes are written, though one is enough for a magnetic drive']]);
+/* -- r43inde.js -- */
+const ok_r43inde=v=>{ if(!v||!(v.p>0)||!(v.q>=1)) return false; let f=v.p/v.q; if(!isFinite(f)) return false; while(f>=999.95) f/=1000; while(f<1) f*=1000; return Math.abs(Math.round(f*10)-f*10)<1e-6; };
+const V_r43inde=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!ok_r43inde(v)||!nice(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* zone: metres of zoned conveyor to minutes of stop it can hold: (length ÷ zone) zones, one carton each, at a feed of r a minute */
+T('43·inde.store','43·inde','metres','minutes','the zone technique',
+  (q,c)=>{ if(!(q.v.p>0)||qf(q.v)<5||qf(q.v)>300) return null; const cs=[[Q(3,4),15],[Q(3,4),10],[Q(3,4),20],[Q(1,2),10],[Q(1),12],[Q(1),20]].filter(([z,r])=>{ const n=qd(q.v,z); if(n.q!==1) return false; const m=qd(n,Q(r)); return nice(m)&&ok_r43inde(m); }); const k=pk(cs); return k?{z:k[0],r:k[1]}:null; },
+  p=>'that is the length of a roller conveyor cut into zones '+qs(p.z)+' m long, each with its own drive and its own eye and holding one carton at most, fed at '+p.r+' cartons a minute; while the machine it feeds stops, the zones fill: find in minutes the stop it can hold',
+  (p,x)=>qd(qd(x,p.z),Q(p.r)),
+  (p,x)=>V_r43inde(qd(qd(x,p.z),Q(p.r)),[[qd(x,Q(p.r)),'each metre is taken to hold one carton'],[qm(qd(x,p.z),Q(p.r)),'the zones are multiplied by the feed'],[qd(qd(x,p.z),Q(2*p.r)),'the cartons are taken to need a zone’s gap, as on release'],[qm(qd(qd(x,p.z),Q(p.r)),Q(60)),'the minutes are turned into seconds']]));
+/* free-track: metres a minute of chain to seconds between pushers s metres apart */
+T('43·inde.gap','43·inde','metres a minute','seconds','the free-track technique',
+  (q,c)=>{ if(!(q.v.p>0)) return null; const s=pk([8,8,4,6,10].filter(s=>{ const r=qd(Q(60*s),q.v); return nice(r)&&ok_r43inde(r)&&qf(r)>=2&&qf(r)<=600; })); return s?{s}:null; },
+  p=>'that is the speed of an endless chain with a pusher every '+p.s+' m, running above a free track of carriers; a carrier released from a stop sets off only on a pusher: find in seconds the time between pushers, the longest it can wait',
+  (p,x)=>qd(Q(60*p.s),x),
+  (p,x)=>V_r43inde(qd(Q(60*p.s),x),[[qd(x,Q(p.s)),'the speed is divided by the spacing'],[qd(Q(30*p.s),x),'the average wait, half the gap, is given as the longest'],[qd(Q(p.s),x),'the minutes are not turned into seconds'],[qm(x,Q(p.s)),'the spacing is multiplied by the speed']]));
+/* loop-sorter: metres round a sorter loop to seconds a lap, after which a parcel whose chute was full is offered again */
+T('43·inde.lap','43·inde','metres','seconds','the loop-sorter technique',
+  q=>{ if(!(q.v.p>0)||qf(q.v)<10||qf(q.v)>2000) return null; const v=pk([Q(2),Q(2),Q(3,2),Q(5,2)].filter(v=>{ const r=qd(q.v,v); return nice(r)&&ok_r43inde(r); })); return v?{v}:null; },
+  p=>'that is the length round a closed sorter loop of tilting trays running at '+qs(p.v)+' m a second; a parcel whose chute is full rides round and is offered again one lap later: find in seconds how long until it comes back',
+  (p,x)=>qd(x,p.v),
+  (p,x)=>V_r43inde(qd(x,p.v),[[qm(x,p.v),'the length is multiplied by the speed'],[qd(x,qm(p.v,Q(2))),'half a lap is taken'],[qd(qd(x,p.v),Q(60)),'the seconds are turned into minutes'],[qm(qd(x,p.v),Q(2)),'two laps are counted']]));
+/* rolling-lane: kilograms of pallet to newtons of push along a lane falling 4 cm a metre, less a drag of 0.015 of its weight */
+T('43·inde.push','43·inde','kilograms','newtons','the rolling-lane technique',
+  q=>{ if(!(q.v.p>0)||qf(q.v)<50||qf(q.v)>2000) return null; const r=qm(q.v,Q(49,200)); return nice(r)&&ok_r43inde(r)?{}:null; },
+  ()=>'that is the mass of a heavy pallet on a rolling lane that falls 4 cm in each metre, whose rollers drag 0.015 of its weight; taking g as 9.8 newtons a kilogram, the down-slope pull less the drag is its push along the lane: find that push in newtons',
+  (p,x)=>qm(x,Q(49,200)),
+  (p,x)=>V_r43inde(qm(x,Q(49,200)),[[qm(x,Q(49,125)),'the drag is left out'],[qm(x,Q(539,1000)),'the drag is added to the slope'],[qm(x,Q(1,40)),'the mass is taken as a weight, g left out'],[qm(x,Q(49,20)),'4 cm a metre is read as 0.4']]));
+/* rolling-lane: newtons of one pallet's push to newtons on the front pallet of a lane n deep, with no separator */
+T('43·inde.front','43·inde','newtons','newtons','the rolling-lane technique',
+  q=>{ if(!(q.v.p>0)) return null; const n=pk([10,10,6,8].filter(n=>{ const r=qm(q.v,Q(n-1)); return nice(r)&&ok_r43inde(r); })); return n?{n}:null; },
+  p=>'that is the push along a rolling lane of each pallet in it; the lane is '+p.n+' deep and full, and with no separator the front pallet carries the push of all those behind it: find that push in newtons',
+  (p,x)=>qm(x,Q(p.n-1)),
+  (p,x)=>V_r43inde(qm(x,Q(p.n-1)),[[qm(x,Q(p.n)),'the front pallet’s own push is counted too'],[x,'the front pallet is taken to feel one push'],[qm(x,Q(p.n-2)),'the pallet just behind is left out as well']]));
 /* ===== end annex laundry stations ===== */
 /* --- BACK: each link that multiplies by a stated factor, walked from what it gives to what it took --- */
 const PROBE=[1,2,3,4,5,6,8,10,12,15,20,24,30,44,45,50,60,90,100,120,180,200,240,300,400,500,600,1000,1200,2000].map(n=>Q(n));
@@ -76637,6 +76733,28 @@ S('42·logi8.s_courier','42·logi8','hours','a courier’s link time',()=>{ cons
 S('42·logi9.s_tree','42·logi9','kilometres','a cheapest tree for a round',()=>{ const n=pk([8,10,12,14,16,20,25,30]), w=pk(WHO); return {v:Q(n),story:w+' works out the cheapest tree through a depot and its stops at '+AT()+': '+n+' kilometres.'}; });
 S('42·logi9.s_joint','42·logi9','metres','a joint picking walk',()=>{ const n=pk([150,160,170,180,190,200,220]), w=pk(WHO); return {v:Q(n),story:w+' walks two small orders together in one round of the store at '+AT()+': '+n+' metres.'}; });
 S('42·logi9.s_streets','42·logi9','kilometres','streets to sweep',()=>{ const n=pk([5,7,9,12,15,18]), w=pk(WHO); return {v:Q(n),story:w+' lists the streets a sweeper must serve at '+AT()+': '+n+' kilometres of them.'}; });
+
+/* -- r42math12.js -- */
+S('42·math12.s_rover','42·math12','minutes','a rover’s picture bundle',()=>{ const n=pk([10,20,40,45,50,65,80,100]), w=pk(WHO); return {v:Q(n),story:w+' reads a rover’s log at '+AT()+': a bundle of pictures reached an orbiter '+n+' minutes after it was ready.'}; });
+
+/* -- r42math15.js -- */
+S('42·math15.s_sherd','42·math15','millimetres','two sherds from a dig',()=>{ const n=pk([1,2,3,4,5,6,8,9,12]), w=pk(WHO); return {v:Q(n),story:w+' measures two sherds from a dig at '+AT()+': their rims differ in width by '+n+' mm.'}; });
+
+/* -- r42nav2.js -- */
+S('42·nav2.s_boat','42·nav2','kilometres an hour','a boat’s speed table',()=>{ const n=pk([5,6,7,8,9,10]), w=pk(WHO); return {v:Q(n),story:w+' reads a sailing boat’s speed table at '+AT()+': in the forecast wind, at its best heading, it makes '+n+' kilometres an hour.'}; });
+S('42·nav2.s_door','42·nav2','metres','a gallery’s sight cut',()=>{ const n=pk([3,4,5,6,8,9]), w=pk(WHO); return {v:Q(n),story:w+' paces out a gallery at '+AT()+': the nearest point of a sight cut is '+n+' metres from the door.'}; });
+
+/* -- r43comp3.js -- */
+S('43·comp3.s_frame','43·comp3','bits','a frame of a shared line',()=>{ const n=pk([17,25,33,41,65,97,121]), w=pk(WHO); return {v:Q(n),story:w+' counts the bits in one frame of an office line at '+AT()+': '+n+' bits.'}; });
+S('43·comp3.s_box','43·comp3','bytes','a box in a big frame',()=>{ const n=pk([9,12,15,25,50]), w=pk(WHO); return {v:Q(n),story:w+' reads a link’s layout at '+AT()+': one line rides in a box of '+n+' bytes in every frame.'}; });
+
+/* -- r43crypt6.js -- */
+S('43·crypt6.s_drive','43·crypt6','megabytes','an old drive to erase',()=>{ const n=pk([4000,8000,10000,20000,30000,40000]), w=pk(WHO); return {v:Q(n),story:w+' clears an old magnetic drive at '+AT()+' before it is given away: it holds '+n.toLocaleString('en-US')+' megabytes.'}; });
+
+/* -- r43inde.js -- */
+S('43·inde.s_conv','43·inde','metres','a run of zoned conveyor',()=>{ const n=pk([15,24,30,30,45,60]), w=pk(WHO); return {v:Q(n),story:w+' paces out a run of roller conveyor at '+AT()+': '+n+' metres.'}; });
+S('43·inde.s_chain','43·inde','metres a minute','an overhead chain’s speed',()=>{ const n=pk([6,8,12,12,15,16]), w=pk(WHO); return {v:Q(n),story:w+' times the chain of an overhead conveyor at '+AT()+': it runs '+n+' metres a minute.'}; });
+S('43·inde.s_pallet','43·inde','kilograms','a pallet for a flow lane',()=>{ const n=pk([400,600,800,800,1000,1200]), w=pk(WHO); return {v:Q(n),story:w+' weighs a loaded pallet for a rolling lane at '+AT()+': '+n.toLocaleString('en-US')+' kilograms.'}; });
 /* ===== end annex laundry sources ===== */
 /* ===== end engweb sources ===== */
 /* ===== engweb scenes (Andrew 2026-11-24 23:14Z one system, step 1: long walks stop drifting off the story). A source sets the story's scene; a station that takes a shared unit
@@ -123792,6 +123910,1555 @@ nl('42·math11.stacks',{cite:'the corner-stack technique',mk:()=>({b:pick([2,3])
   w:(x,p)=>W_r42math11(Q(B_r42math11(p.b+wh(x),p.b)),C_r42math11cs(wh(x),p.b)),
   ln:(x,p,r)=>{ const c=wh(x); return 'C('+(c+p.b)+', '+p.b+') = '+r; }});
 sd('42·math11.counts','42·math11','counts of guests, cards, cars and corners',()=>pick([pick([2,3,4]),pick([4,5,6,7]),pick([5,6,7,8,9])]));
+
+/* -- r42math12.js -- */
+const W_r42math12=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const Z_r42math12=(r,c)=>r&&r.p>0&&r.q>=1&&r.q<=12&&r.p<=999&&W_r42math12(r,c).length===3?r:null;
+/* steps-from-the-centre: a paper with k writers joins every pair of them in the shared-paper graph */
+const C_r42math12pp=k=>[['each pair is counted from both ends',k*(k-1)],['each writer is joined to every writer, itself included',k*k],['the writers are joined in a line, one link fewer than writers',k-1],['each writer is given one link',k]];
+nl('42·math12.pairs',{cite:'the steps-from-the-centre technique',mk:()=>({}),
+  say:(p,x,nm)=>'a paper written by '+nm+' people joins every pair of them in the shared-paper graph; give how many links it adds',
+  f:x=>{ const k=wh(x); return k!==null&&k>=3&&k<=40?Z_r42math12(Q(k*(k-1)/2),C_r42math12pp(k)):null; },
+  w:x=>W_r42math12(Q(wh(x)*(wh(x)-1)/2),C_r42math12pp(wh(x))),
+  ln:(x,p,r)=>'k(k − 1)/2 = '+qs(x)+' · '+(wh(x)-1)+' ÷ 2 = '+r});
+/* h-count: h papers each cited at least h times hold at least h² citations, so h ≤ the whole part of √(all citations) */
+const H_r42math12=n=>{ let h=0; while((h+1)*(h+1)<=n) h++; return h; };
+const C_r42math12h=n=>{ const h=H_r42math12(n); return [['the citations are halved, as if h were half of them',Math.floor(n/2)],['the root is rounded up, so h² passes the citations',h+1],['h is taken as the citations of the top paper, all of them on one',n],['h is taken as the citations divided by ten',Math.floor(n/10)]]; };
+nl('42·math12.hcap',{cite:'the h-count technique',mk:()=>({}),
+  say:(p,x,nm)=>'a writer’s papers hold '+nm+' citations in all; h papers each cited at least h times need at least h² citations, so give the largest h count those citations allow',
+  f:x=>{ const n=wh(x); return n!==null&&n>=4&&n<=999?Z_r42math12(Q(H_r42math12(n)),C_r42math12h(n)):null; },
+  w:x=>W_r42math12(Q(H_r42math12(wh(x))),C_r42math12h(wh(x))),
+  ln:(x,p,r)=>{ const h=H_r42math12(wh(x)); return 'h² ≤ '+qs(x)+': '+h+'² = '+(h*h)+' ≤ '+qs(x)+' < '+((h+1)*(h+1))+' = '+(h+1)+'², so h = '+r; }});
+/* fading-likeness: a ring of n households, a block of k neighbours share a trait; next-door share (k − 1)/n against the shuffle's k(k − 1)/(n(n − 1)) */
+const C_r42math12fl=(n,k)=>[['the shuffle share is taken upside down',Q(k,n-1)],['the block is taken to hold k next-door pairs, not k − 1',Q(n-1,k-1)],['the shuffle share is taken as (k/n)², as if a household could pair with itself',Q(n*(k-1),k*k)],['the households are counted round the ring, not one fewer',Q(n,k)],['only the holders’ pairs are halved in the shuffle share',Q(2*(n-1),k)]];
+nl('42·math12.ratio',{cite:'the fading-likeness technique',mk:()=>({k:pick([2,3,4,5,6])}),
+  say:(p,x,nm)=>'in a ring of '+nm+' households each is a friend of the two beside it, and a block of '+p.k+' neighbouring households keeps bees; give the ratio of the share of next-door pairs who both keep bees to the share a random shuffle of beekeeping would give',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=p.k+3&&n<=120?Z_r42math12(Q(n-1,p.k),C_r42math12fl(n,p.k)):null; },
+  w:(x,p)=>W_r42math12(Q(wh(x)-1,p.k),C_r42math12fl(wh(x),p.k)),
+  ln:(x,p,r)=>'next door: '+(p.k-1)+'/'+qs(x)+'; shuffled: '+p.k+' · '+(p.k-1)+'/('+qs(x)+' · '+(wh(x)-1)+'); ratio = ('+qs(x)+' − 1)/'+p.k+' = '+r});
+/* just-braced: n joints in the plane have 2n freedoms, three of them moving the whole frame, so 2n − 3 strips */
+const C_r42math12jb=n=>[['the whole frame’s two slides and turn are not taken off',2*n],['only the two slides are taken off, not the turn',2*n-2],['one strip is given to each joint',n],['every pair of joints is joined',n*(n-1)/2]];
+nl('42·math12.strips',{cite:'the just-braced technique',mk:()=>({}),
+  say:(p,x,nm)=>'a flat frame has '+nm+' joints, each free to move two ways, and is to be just braced, rigid with every strip needed; give how many strips it takes',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=400?Z_r42math12(Q(2*n-3),C_r42math12jb(n)):null; },
+  w:x=>W_r42math12(Q(2*wh(x)-3),C_r42math12jb(wh(x))),
+  ln:(x,p,r)=>'2n − 3 = 2 · '+qs(x)+' − 3 = '+r});
+/* grid-bracing: r rows by c columns of bays need a spanning tree of the row-and-column graph, r + c − 1 braces */
+const C_r42math12gb=(r,c)=>[['every bay is braced',r*c],['the rows and columns are counted, not the links of a tree on them',r+c],['one brace in every row is taken as enough',r],['one brace in every column is taken as enough',c]];
+nl('42·math12.braces',{cite:'the grid-bracing technique',mk:()=>({c:pick([2,3,4,5,6,8])}),
+  say:(p,x,nm)=>'a scaffold face of square bays stands '+nm+' rows high and '+p.c+' columns wide, each brace one diagonal pole across one bay; give the fewest braces that stop every lean',
+  f:(x,p)=>{ const r=wh(x); return r!==null&&r>=2&&r<=200?Z_r42math12(Q(r+p.c-1),C_r42math12gb(r,p.c)):null; },
+  w:(x,p)=>W_r42math12(Q(wh(x)+p.c-1),C_r42math12gb(wh(x),p.c)),
+  ln:(x,p,r)=>'r + c − 1 = '+qs(x)+' + '+p.c+' − 1 = '+r});
+sd('42·math12.counts','42·math12','counts of writers, joints, rows and citations',()=>pick([3,4,5,6,8,9,10,12,15,20,24,30,40,50]));
+/* -- r42math13.js -- */
+const W_r42math13=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const Z_r42math13=(r,c)=>r&&r.p>0&&r.q>=1&&r.q<=12&&r.p<=999&&W_r42math13(r,c).length===3?r:null;
+/* exchange: a loop-free set of k links on n dots splits the dots into n − k pieces */
+const C_r42math13ex=(n,k)=>[['the links are counted, not the pieces',k],['one piece too few is counted, as if the links closed a loop',n-k-1],['the links are added to the dots',n+k],['each link is taken to make a piece of its own',k+1]];
+nl('42·math13.pieces',{cite:'the exchange technique',mk:()=>({k:pick([1,2,3,4,5])}),
+  say:(p,x,nm)=>'water pipes may be laid between '+nm+' farms, and a set of '+p.k+' '+(p.k===1?'pipe':'pipes')+' closes no loop; give how many pieces the farms fall into',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>p.k+1&&n<=300?Z_r42math13(Q(n-p.k),C_r42math13ex(n,p.k)):null; },
+  w:(x,p)=>W_r42math13(Q(wh(x)-p.k),C_r42math13ex(wh(x),p.k)),
+  ln:(x,p,r)=>'n − k = '+qs(x)+' − '+p.k+' = '+r});
+/* two-books: a shortest swap path from a start to an end alternates outside and inside links, so it swaps in one more than it swaps out */
+const C_r42math13tb=j=>[['the links already in the set are counted, not those swapped in',j],['every link along the path is counted',2*j+1],['the path is taken to add only its start',1],['the set is taken to grow by two links for each it passes',2*j]];
+nl('42·math13.swap',{cite:'the two-books technique',mk:()=>({}),
+  say:(p,x,nm)=>'a shortest path of swaps runs from a start to an end through '+nm+' links already in the set; give how many links along it are swapped in',
+  f:x=>{ const j=wh(x); return j!==null&&j>=2&&j<=200?Z_r42math13(Q(j+1),C_r42math13tb(j)):null; },
+  w:x=>W_r42math13(Q(wh(x)+1),C_r42math13tb(wh(x))),
+  ln:(x,p,r)=>'outside links = inside links + 1 = '+qs(x)+' + 1 = '+r});
+/* tree-split: k spanning trees on n towns, no road shared, need k(n − 1) roads */
+const C_r42math13ts=(n,k)=>[['each tree is taken to have as many roads as towns',k*n],['one tree is counted',n-1],['every pair of towns is counted',n*(n-1)/2],['the trees are taken to have one road fewer each than towns less one',k*(n-2)]];
+nl('42·math13.roads',{cite:'the tree-split technique',mk:()=>({k:pick([2,3,4])}),
+  say:(p,x,nm)=>'the roads among '+nm+' towns are to hold '+p.k+' networks, each reaching every town with no loop and no road shared; give the fewest roads that takes',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=3&&n<=200?Z_r42math13(Q(p.k*(n-1)),C_r42math13ts(n,p.k)):null; },
+  w:(x,p)=>W_r42math13(Q(p.k*(wh(x)-1)),C_r42math13ts(wh(x),p.k)),
+  ln:(x,p,r)=>'k(n − 1) = '+p.k+' · ('+qs(x)+' − 1) = '+r});
+/* tree-split: a road between every pair of n towns, n(n − 1)/2 roads, holds at most the whole part of n/2 separate trees */
+const C_r42math13mo=n=>[['the roads are divided by the towns, not by one fewer than the towns',Math.floor((n-1)/2)],['the roads are counted, not the trees',n*(n-1)/2],['one tree a town is taken',n],['the roads of one tree are counted',n-1]];
+nl('42·math13.most',{cite:'the tree-split technique',mk:()=>({}),
+  say:(p,x,nm)=>'a road joins every pair of '+nm+' towns; each network reaching every town with no loop needs one road fewer than towns, so give the most such networks, sharing no road, that the count of roads allows',
+  f:x=>{ const n=wh(x); return n!==null&&n>=4&&n<=44?Z_r42math13(Q(Math.floor(n/2)),C_r42math13mo(n)):null; },
+  w:x=>W_r42math13(Q(Math.floor(wh(x)/2)),C_r42math13mo(wh(x))),
+  ln:(x,p,r)=>{ const n=wh(x); return n+' · '+(n-1)+' ÷ 2 roads ÷ '+(n-1)+' a tree = '+n+'/2, whole part '+r; }});
+/* diminishing-returns: one greedy pick of k leaves at most (1 − 1/k) of the gap to the best */
+const C_r42math13dr=(x,k)=>[['the share gained is taken as the gap left',qm(x,Q(1,k))],['one field is taken off per pick',x.q===1&&x.p>1?Q(x.p-1):null],['the share left after all '+k+' picks is used after one',k===2?qm(x,Q(1,4)):k===3?qm(x,Q(8,27)):null],['the gap is taken to close by half each pick',qm(x,Q(1,2))]];
+nl('42·math13.gap',{cite:'the diminishing-returns technique',mk:()=>({k:pick([2,3,4,5,6])}),
+  say:(p,x,nm)=>'a score that never falls and gives diminishing returns stands '+nm+' below the best score with '+p.k+' members; give the most the gap can be after one more greedy pick',
+  f:(x,p)=>x&&x.p>0&&x.p<=600?Z_r42math13(qm(x,Q(p.k-1,p.k)),C_r42math13dr(x,p.k)):null,
+  w:(x,p)=>W_r42math13(qm(x,Q(p.k-1,p.k)),C_r42math13dr(x,p.k)),
+  ln:(x,p,r)=>'(1 − 1/'+p.k+') · '+qs(x)+' = '+r});
+sd('42·math13.counts','42·math13','counts of farms, towns, links and gaps',()=>pick([2,3,4,5,6,7,8,9,10,12,16,20,30]));
+
+/* -- r42math14.js -- */
+const W_r42math14=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const Z_r42math14=(r,c)=>r&&r.p>0&&r.q>=1&&r.q<=12&&r.p<=999&&W_r42math14(r,c).length===3?r:null;
+const G_r42math14=(a,b)=>b?G_r42math14(b,a%b):a;
+/* caterpillar: an evenly numbered tree of m links has the differences 1 to m once each, adding to m(m + 1)/2 */
+const C_r42math14cp=m=>[['the differences are taken as 1 to m − 1',m*(m-1)/2],['each difference is taken as m',m*m],['the numbers on the dots, 0 to m, are counted',m+1],['the largest difference is given, not the sum',m]];
+nl('42·math14.diffs',{cite:'the caterpillar technique',mk:()=>({}),
+  say:(p,x,nm)=>'a caterpillar tree with '+nm+' links is evenly numbered, its dots carrying different numbers from 0 to the number of links; give what the differences along all its links add to',
+  f:x=>{ const m=wh(x); return m!==null&&m>=3&&m<=44?Z_r42math14(Q(m*(m+1)/2),C_r42math14cp(m)):null; },
+  w:x=>W_r42math14(Q(wh(x)*(wh(x)+1)/2),C_r42math14cp(wh(x))),
+  ln:(x,p,r)=>'1 + 2 + … + '+qs(x)+' = '+qs(x)+' · '+(wh(x)+1)+' ÷ 2 = '+r});
+/* round: the k players with fewest wins played k(k − 1)/2 games among themselves, so their wins add to at least that */
+const C_r42math14rd=k=>[['each game is counted for both its players',k*(k-1)],['the games are taken as k(k + 1)/2',k*(k+1)/2],['each player is taken to play every other and itself',k*k],['each player is taken to win once',k]];
+nl('42·math14.fewest',{cite:'the round technique',mk:()=>({}),
+  say:(p,x,nm)=>'in a round where every two players met once with no draws, take the players with the fewest wins, '+nm+' of them; give the least their wins can add to',
+  f:x=>{ const k=wh(x); return k!==null&&k>=3&&k<=44?Z_r42math14(Q(k*(k-1)/2),C_r42math14rd(k)):null; },
+  w:x=>W_r42math14(Q(wh(x)*(wh(x)-1)/2),C_r42math14rd(wh(x))),
+  ln:(x,p,r)=>'k(k − 1)/2 = '+qs(x)+' · '+(wh(x)-1)+' ÷ 2 = '+r});
+/* phone-tree: 2n − 4 calls spread every piece of news among n ≥ 4 friends; 3 for three, 1 for two */
+const P_r42math14=n=>n===2?1:n===3?3:2*n-4;
+const C_r42math14pt=n=>[['one call a friend, less one, is taken as enough',n-1],['one call too many: the extra friends call in and out, plus five among the four',2*n-3],['every pair of friends is taken to call',n*(n-1)/2],['each friend is taken to call in and out',2*n]];
+nl('42·math14.calls',{cite:'the phone-tree technique',mk:()=>({}),
+  say:(p,x,nm)=>'among '+nm+' friends each knows one piece of news, and on a call two friends tell each other all they know; give the fewest calls that let everyone know everything',
+  f:x=>{ const n=wh(x); return n!==null&&n>=2&&n<=400?Z_r42math14(Q(P_r42math14(n)),C_r42math14pt(n)):null; },
+  w:x=>W_r42math14(Q(P_r42math14(wh(x))),C_r42math14pt(wh(x))),
+  ln:(x,p,r)=>{ const n=wh(x); return n>=4?'2n − 4 = 2 · '+n+' − 4 = '+r:n===3?'for three friends, three calls: '+r:'for two friends, one call: '+r; }});
+/* mirror-line: a slanted line round an m by n grid closes after 4 lcm(m, n) of the 4mn strokes, so gcd(m, n) lines */
+const C_r42math14ml=(m,n)=>{ const g=G_r42math14(m,n), l=m*n/g; return [['the least common multiple is given, not the greatest common factor',l],['the strokes of one line are given',4*l],['every drawing is taken to be one line',1],['the dots are counted',m*n]]; };
+nl('42·math14.lines',{cite:'the mirror-line technique',mk:()=>({n:pick([2,3,4,6,8,9,10,12])}),
+  say:(p,x,nm)=>'a line is drawn at a slant round a grid of dots '+nm+' across and '+p.n+' down, bouncing off the border; give how many separate lines the drawing needs',
+  f:(x,p)=>{ const m=wh(x); return m!==null&&m>=2&&m<=200?Z_r42math14(Q(G_r42math14(m,p.n)),C_r42math14ml(m,p.n)):null; },
+  w:(x,p)=>W_r42math14(Q(G_r42math14(wh(x),p.n)),C_r42math14ml(wh(x),p.n)),
+  ln:(x,p,r)=>'gcd('+qs(x)+', '+p.n+') = '+r});
+/* shortest-loop: walks of n blocks on the square grid that avoid three equal turns in a row number at most 4 × T(n − 1) */
+const T_r42math14=[1,3,9,25,71,201,569];
+const C_r42math14sl=n=>[['no turns are forbidden, three ways at every crossing',4*Math.pow(3,n-1)],['the first block’s four ways are left out',T_r42math14[n-1]],['the count of turn strings for n turns is used, one too many',4*T_r42math14[n]],['every block is given four ways',Math.pow(4,n)]];
+nl('42·math14.walks',{cite:'the shortest-loop technique',mk:()=>({}),
+  say:(p,x,nm)=>'walks of '+nm+' blocks on a square grid of streets turn left, go straight or turn right at each crossing after the first block, and three equal turns in a row are forbidden; give the ceiling this count puts on walks that never come back to a crossing',
+  f:x=>{ const n=wh(x); return n!==null&&n>=2&&n<=6?Z_r42math14(Q(4*T_r42math14[n-1]),C_r42math14sl(n)):null; },
+  w:x=>W_r42math14(Q(4*T_r42math14[wh(x)-1]),C_r42math14sl(wh(x))),
+  ln:(x,p,r)=>'4 × (turn strings of '+(wh(x)-1)+') = 4 × '+T_r42math14[wh(x)-1]+' = '+r});
+/* shortest-loop: on a grid of hexagons each crossing has three streets, so at most 3 · 2ⁿ⁻¹ walks of n blocks */
+const C_r42math14hx=n=>[['the square grid’s three ways are kept',3*Math.pow(3,n-1)],['the first block is given two ways like the rest',Math.pow(2,n)],['each later block is given three ways',Math.pow(3,n)],['the first block’s three ways are left out',Math.pow(2,n-1)]];
+nl('42·math14.hex',{cite:'the shortest-loop technique',mk:()=>({}),
+  say:(p,x,nm)=>'on a grid of hexagons each crossing has three streets; give the most walks of '+nm+' blocks that never turn straight back',
+  f:x=>{ const n=wh(x); return n!==null&&n>=2&&n<=8?Z_r42math14(Q(3*Math.pow(2,n-1)),C_r42math14hx(n)):null; },
+  w:x=>W_r42math14(Q(3*Math.pow(2,wh(x)-1)),C_r42math14hx(wh(x))),
+  ln:(x,p,r)=>'3 · 2^('+qs(x)+' − 1) = '+r});
+/* face-to-face: a story's cost at costs 0 a joint split, c a copy, s a switch, l a loss */
+const C_r42math14ff=(L,p)=>[['the losses are left out',p.c*p.cc+p.s*p.sc],['the events are counted without their costs',p.j+p.c+p.s+L],['the joint splits are charged as copies',(p.j+p.c)*p.cc+p.s*p.sc+L*p.lc],['each loss is charged as a copy and a loss',p.c*p.cc+p.s*p.sc+L*(p.lc+p.cc)]];
+nl('42·math14.cost',{cite:'the face-to-face technique',mk:()=>({j:pick([1,2,3]),c:pick([0,1,2]),s:pick([0,1]),cc:pick([1,2]),sc:pick([1,2,3]),lc:pick([1,2])}),
+  say:(p,x,nm)=>'a story fitting a guest tree into its hosts’ tree has '+p.j+' joint '+(p.j===1?'split':'splits')+', '+p.c+' '+(p.c===1?'copy':'copies')+', '+p.s+' '+(p.s===1?'switch':'switches')+', and its losses number '+nm+'; at costs of 0 a joint split, '+p.cc+' a copy, '+p.sc+' a switch and '+p.lc+' a loss, give the story’s cost',
+  f:(x,p)=>{ const L=wh(x); return L!==null&&L>=1&&L<=60?Z_r42math14(Q(p.c*p.cc+p.s*p.sc+L*p.lc),C_r42math14ff(L,p)):null; },
+  w:(x,p)=>W_r42math14(Q(p.c*p.cc+p.s*p.sc+wh(x)*p.lc),C_r42math14ff(wh(x),p)),
+  ln:(x,p,r)=>p.j+' · 0 + '+p.c+' · '+p.cc+' + '+p.s+' · '+p.sc+' + '+qs(x)+' · '+p.lc+' = '+r});
+sd('42·math14.counts','42·math14','counts of links, players, friends and blocks',()=>pick([2,3,4,5,6,7,8,9,10,12,15,20]));
+
+/* -- r42math15.js -- */
+const W_r42math15=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const Z_r42math15=(r,c)=>r&&r.p>0&&r.q>=1&&r.q<=12&&r.p<=999&&W_r42math15(r,c).length===3?r:null;
+const G_r42math15=(a,b)=>b?G_r42math15(b,a%b):a;
+const L_r42math15=n=>{ let k=0; while(Math.pow(2,k)<n) k++; return k; };
+/* split-pairs: k yes-or-no tests give at most 2ᵏ patterns, so n samples need at least the k with 2ᵏ ≥ n */
+const C_r42math15sp=n=>{ const k=L_r42math15(n); return [['one test is taken for each sample',n],['one test is taken for each sample but the last',n-1],['the log is rounded down',Math.pow(2,k)===n?null:k-1],['half the samples are taken as the tests',n%2===0?n/2:null],['the number of pairs is taken',n*(n-1)/2]]; };
+nl('42·math15.tests',{cite:'the split-pairs technique',mk:()=>({}),
+  say:(p,x,nm)=>'yes-or-no tests are to tell '+nm+' samples apart, each sample answering with a pattern of yeses and noes; give the fewest tests the count of patterns allows',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=999?Z_r42math15(Q(L_r42math15(n)),C_r42math15sp(n)):null; },
+  w:x=>W_r42math15(Q(L_r42math15(wh(x))),C_r42math15sp(wh(x))),
+  ln:(x,p,r)=>{ const k=L_r42math15(wh(x)); return '2^'+k+' = '+Math.pow(2,k)+' ≥ '+qs(x)+(k>0?' > 2^'+(k-1)+' = '+Math.pow(2,k-1):'')+', so at least '+r; }});
+/* greedy-test: n samples make n(n − 1)/2 pairs, the P that greed works down */
+const C_r42math15gt=n=>[['each pair is counted from both ends',n*(n-1)],['every sample is paired with every sample, itself included',n*n],['the samples are paired off in a line',n-1],['the samples are split into pairs, each once',n%2===0?n/2:null]];
+nl('42·math15.pairs',{cite:'the greedy-test technique',mk:()=>({}),
+  say:(p,x,nm)=>'greed chooses tests to split the pairs of '+nm+' samples still together; give how many pairs there are before the first test',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=44?Z_r42math15(Q(n*(n-1)/2),C_r42math15gt(n)):null; },
+  w:x=>W_r42math15(Q(wh(x)*(wh(x)-1)/2),C_r42math15gt(wh(x))),
+  ln:(x,p,r)=>'P = n(n − 1)/2 = '+qs(x)+' · '+(wh(x)-1)+' ÷ 2 = '+r});
+/* strand: a plan in one piece with 2k holes of odd count is laid with k strands and no fewer */
+const C_r42math15st=h=>[['a strand is taken for each odd hole',h],['one strand is taken for each odd hole but the last',h-1],['an extra strand is added for the start',h/2+1],['the odd holes are taken to need a pretend link each, counted as strands',h*2]];
+nl('42·math15.strands',{cite:'the strand technique',mk:()=>({}),
+  say:(p,x,nm)=>'a plan of cane runs in one piece has '+nm+' holes with an odd number of runs; give the fewest strands that lay it',
+  f:x=>{ const h=wh(x); return h!==null&&h>=2&&h%2===0&&h<=400?Z_r42math15(Q(h/2),C_r42math15st(h)):null; },
+  w:x=>W_r42math15(Q(wh(x)/2),C_r42math15st(wh(x))),
+  ln:(x,p,r)=>'each strand ends at two odd holes: '+qs(x)+' ÷ 2 = '+r});
+/* count-round: marks every k steps along a pattern that repeats every p steps fall at p / gcd(p, k) places */
+const C_r42math15cr=(p,k)=>{ const g=G_r42math15(p,k); return [['the greatest common factor is given, not the pattern over it',g],['every place of the pattern is taken to be met',p],['the step over the common factor is taken',k/g],['the pattern is divided by the step',p%k===0?p/k:null]]; };
+nl('42·math15.faces',{cite:'the count-round technique',mk:()=>({p:pick([4,6,8,12])}),
+  say:(p,x,nm)=>'two canes twisted round each other make one full turn every '+p.p+' holes, and they are tied down every '+nm+' holes; give how many different places of the twist the ties meet',
+  f:(x,p)=>{ const k=wh(x); return k!==null&&k>=2&&k<=120?Z_r42math15(Q(p.p/G_r42math15(p.p,k)),C_r42math15cr(p.p,k)):null; },
+  w:(x,p)=>W_r42math15(Q(p.p/G_r42math15(p.p,wh(x))),C_r42math15cr(p.p,wh(x))),
+  ln:(x,p,r)=>p.p+' ÷ gcd('+p.p+', '+qs(x)+') = '+p.p+' ÷ '+G_r42math15(p.p,wh(x))+' = '+r});
+/* join-graph: every chapter end lies in one join or loose end of each edition, so N chapters give 2N links */
+const C_r42math15jg=N=>[['one link is taken for each chapter, not each end',N],['the loose ends are left out',2*N-2],['each end is counted once for each edition twice over',4*N],['the joins of both editions are counted, not the links',2*(N-1)]];
+nl('42·math15.ends',{cite:'the join-graph technique',mk:()=>({}),
+  say:(p,x,nm)=>'two editions bind one set of '+nm+' chapters in different orders, each chapter with a start end and a finish end; give how many links the join graph has',
+  f:x=>{ const N=wh(x); return N!==null&&N>=3&&N<=400?Z_r42math15(Q(2*N),C_r42math15jg(N)):null; },
+  w:x=>W_r42math15(Q(2*wh(x)),C_r42math15jg(wh(x))),
+  ln:(x,p,r)=>'two ends a chapter: 2 · '+qs(x)+' = '+r});
+/* cut-and-rejoin: fewest moves N − (C + I/2), C cycles and I odd paths of the join graph */
+const C_r42math15cj=(N,p)=>[['the odd paths are left out',N-p.c],['each odd path is counted whole, not as a half',N-p.c-p.i],['the count of cycles and half odd paths is given itself',p.c+p.i/2],['the pieces are counted one fewer, as if N − 1 joins were the start',N-1-p.c-p.i/2]];
+nl('42·math15.moves',{cite:'the cut-and-rejoin technique',mk:()=>({c:pick([1,2,3,4]),i:pick([0,2,2])}),
+  say:(p,x,nm)=>'two orders of one set of '+nm+' chapters, each with a start and a finish, have a join graph of '+p.c+' '+(p.c===1?'cycle':'cycles')+' and '+p.i+' odd paths; give the fewest cut-and-rejoin moves between them',
+  f:(x,p)=>{ const N=wh(x); return N!==null&&N>=p.c+p.i/2+2&&N<=400?Z_r42math15(Q(N-p.c-p.i/2),C_r42math15cj(N,p)):null; },
+  w:(x,p)=>W_r42math15(Q(wh(x)-p.c-p.i/2),C_r42math15cj(wh(x),p)),
+  ln:(x,p,r)=>'N − (C + I/2) = '+qs(x)+' − ('+p.c+' + '+p.i+'/2) = '+r});
+sd('42·math15.counts','42·math15','counts of samples, holes, chapters and steps',()=>pick([3,4,5,6,8,10,12,16,20,24,30]));
+/* -- r42math2.js -- */
+const W_r42math2=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const Z_r42math2=(r,c)=>r&&r.p>0&&r.q>=1&&r.q<=12&&r.p<=999&&W_r42math2(r,c).length===3?r:null;
+/* link-graph: a road with junctions of d(u) and d(w) roads meets d(u) − 1 + d(w) − 1 other roads */
+const C_r42math2lg=(a,b)=>[['the road itself is counted at both ends',a+b],['the road itself is counted at one end',a+b-1],['the roads at the two ends are multiplied',a*b],['only the roads at one end are counted',a-1]];
+nl('42·math2.meets',{cite:'the link-graph technique',mk:()=>({b:pick([2,3,4,5,6])}),
+  say:(p,x,nm)=>'a road runs between a junction of '+nm+' roads and a junction of '+p.b+' roads, counting itself at each; give how many other roads it meets, the links at its dot in the link graph',
+  f:(x,p)=>{ const a=wh(x); return a!==null&&a>=2&&a<=300?Z_r42math2(Q(a+p.b-2),C_r42math2lg(a,p.b)):null; },
+  w:(x,p)=>W_r42math2(Q(wh(x)+p.b-2),C_r42math2lg(wh(x),p.b)),
+  ln:(x,p,r)=>'('+qs(x)+' − 1) + ('+p.b+' − 1) = '+r});
+/* product: links at a pair (u, u′) from the factors, by the rule for joining pairs */
+const R_r42math2={side:(a,b)=>a+b,both:(a,b)=>a*b,king:(a,b)=>(a+1)*(b+1)-1};
+const N_r42math2={side:'side-step',both:'both-step',king:'king-step'};
+nl('42·math2.links',{cite:'the product technique',mk:()=>({r:pick(['side','both','king']),b:pick([2,3,4,7])}),
+  say:(p,x,nm)=>'in a '+N_r42math2[p.r]+' product of two graphs, a dot u has '+nm+' links in the first and u′ has '+p.b+' in the second; give how many links the pair (u, u′) has',
+  f:(x,p)=>{ const a=wh(x); return a!==null&&a>=1&&a<=200?Z_r42math2(Q(R_r42math2[p.r](a,p.b)),Object.keys(R_r42math2).filter(k=>k!==p.r).map(k=>['the '+N_r42math2[k]+' rule is used',R_r42math2[k](a,p.b)]).concat([['the links are taken as the larger of the two',Math.max(a,p.b)]])):null; },
+  w:(x,p)=>{ const a=wh(x); return W_r42math2(Q(R_r42math2[p.r](a,p.b)),Object.keys(R_r42math2).filter(k=>k!==p.r).map(k=>['the '+N_r42math2[k]+' rule is used',R_r42math2[k](a,p.b)]).concat([['the links are taken as the larger of the two',Math.max(a,p.b)]])); },
+  ln:(x,p,r)=>p.r==='side'?'d + d′ = '+qs(x)+' + '+p.b+' = '+r:p.r==='both'?'d · d′ = '+qs(x)+' · '+p.b+' = '+r:'(d + 1)(d′ + 1) − 1 = ('+qs(x)+' + 1)('+p.b+' + 1) − 1 = '+r});
+/* product: distances add under the side-step, take the larger under the king-step */
+nl('42·math2.dist',{cite:'the product technique',mk:()=>({r:pick(['side','king']),b:pick([1,2,3,4,5,6,7])}),
+  say:(p,x,nm)=>'in a '+N_r42math2[p.r]+' product two pairs lie '+nm+' links apart in the first places and '+p.b+' in the second; give their distance in the product',
+  f:(x,p)=>{ const a=wh(x); if(a===null||a<1||a>300||a===p.b) return null; const r=p.r==='side'?a+p.b:Math.max(a,p.b); return Z_r42math2(Q(r),[['the '+(p.r==='side'?'king-step':'side-step')+' rule is used',p.r==='side'?Math.max(a,p.b):a+p.b],['the smaller distance is taken',Math.min(a,p.b)],['the distances are multiplied',a*p.b],['the difference of the distances is taken',Math.abs(a-p.b)]]); },
+  w:(x,p)=>{ const a=wh(x); return W_r42math2(Q(p.r==='side'?a+p.b:Math.max(a,p.b)),[['the '+(p.r==='side'?'king-step':'side-step')+' rule is used',p.r==='side'?Math.max(a,p.b):a+p.b],['the smaller distance is taken',Math.min(a,p.b)],['the distances are multiplied',a*p.b],['the difference of the distances is taken',Math.abs(a-p.b)]]); },
+  ln:(x,p,r)=>p.r==='side'?'side-steps add: '+qs(x)+' + '+p.b+' = '+r:'king-steps take the larger of '+qs(x)+' and '+p.b+': '+r});
+/* symmetry: place one dot anywhere, then its d neighbours in any order, the rest forced: n · d! */
+const F_r42math2=[1,1,2,6,24];
+const C_r42math2sy=(n,d)=>[['the neighbours are taken to have one way each',n],['the neighbours are counted, not their orders',n*d],['the first dot is taken to stay put',F_r42math2[d]],['every shuffle of the dots is counted',n<=6?[1,1,2,6,24,120,720][n]:null]];
+nl('42·math2.place',{cite:'the symmetry technique',mk:()=>({d:pick([2,3])}),
+  say:(p,x,nm)=>'a graph of '+nm+' dots sends any dot to any dot, each dot has '+p.d+' links, and once one dot and its neighbours are placed every other dot is forced; give how many symmetries it has',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=p.d+2&&n<=150?Z_r42math2(Q(n*F_r42math2[p.d]),C_r42math2sy(n,p.d)):null; },
+  w:(x,p)=>W_r42math2(Q(wh(x)*F_r42math2[p.d]),C_r42math2sy(wh(x),p.d)),
+  ln:(x,p,r)=>qs(x)+' × '+p.d+'! = '+qs(x)+' × '+F_r42math2[p.d]+' = '+r});
+/* outward-tree: at most 1 + d + d(d − 1) + … + d(d − 1)^(k − 1) dots within k links, d links at each */
+const O_r42math2=(d,k)=>{ let s=1,t=d; for(let i=0;i<k;i++){ s+=t; t*=(d-1); } return s; };
+const C_r42math2ot=(d,k)=>{ let s=1,t=d; for(let i=0;i<k;i++){ s+=t; t*=d; } return [['each dot is taken to branch d ways at every level, the link back counted',s],['the starting dot is left out',O_r42math2(d,k)-1],['only the last level is counted',d*Math.pow(d-1,k-1)],['the bound for one hop fewer is used',k>1?O_r42math2(d,k-1):null],['each level is taken to add d dots',1+d*k]]; };
+nl('42·math2.reach',{cite:'the outward-tree technique',mk:()=>({k:pick([2,2,3])}),
+  say:(p,x,nm)=>'computers each have '+nm+' sockets, so at most that many cables, and any message must reach any computer in at most '+p.k+' hops; give the most computers the network can hold',
+  f:(x,p)=>{ const d=wh(x); return d!==null&&d>=3&&d<=31?Z_r42math2(Q(O_r42math2(d,p.k)),C_r42math2ot(d,p.k)):null; },
+  w:(x,p)=>W_r42math2(Q(O_r42math2(wh(x),p.k)),C_r42math2ot(wh(x),p.k)),
+  ln:(x,p,r)=>{ const d=wh(x); return p.k===2?'1 + '+d+' + '+d+' · '+(d-1)+' = '+r:'1 + '+d+' + '+d+' · '+(d-1)+' + '+d+' · '+(d-1)+'² = '+r; }});
+/* shared-friend: every two dots share exactly one friend only in triangles sharing one dot: t triangles have 2t + 1 dots */
+const C_r42math2sf=t=>[['the corners of the triangles are counted without sharing the leader',3*t],['the leader is left out',2*t],['the links are counted, not the dots',3*t+1],['each triangle is taken to add one dot',t+1]];
+nl('42·math2.camp',{cite:'the shared-friend technique',mk:()=>({}),
+  say:(p,x,nm)=>'at a camp every two campers have exactly one friend in common, so the friendship graph is triangles all sharing one leader; it has '+nm+' triangles: give how many people are at the camp',
+  f:x=>{ const t=wh(x); return t!==null&&t>=2&&t<=400?Z_r42math2(Q(2*t+1),C_r42math2sf(t)):null; },
+  w:x=>W_r42math2(Q(2*wh(x)+1),C_r42math2sf(wh(x))),
+  ln:(x,p,r)=>'the leader and two campers a triangle: 1 + 2 · '+qs(x)+' = '+r});
+/* stretch-count: m rows of m lockers joined along rows and columns, counts (m², 2(m − 1), m − 2, 2); the stretch −2 appears (m − 1)² times */
+const C_r42math2st=m=>[['how often the other stretch appears is given',2*(m-1)],['every dot is counted',m*m],['the dots less one are given, both stretches together',m*m-1],['the rows less one are given, not squared',m-1]];
+nl('42·math2.lockers',{cite:'the stretch-count technique',mk:()=>({}),
+  say:(p,x,nm)=>'lockers stand in '+nm+' rows of as many, two joined when they share a row or a column; besides the stretch for the links at each dot, its links grid has two other stretches, two fewer than the rows and −2; give how often −2 appears',
+  f:x=>{ const m=wh(x); return m!==null&&m>=3&&m<=31?Z_r42math2(Q((m-1)*(m-1)),C_r42math2st(m)):null; },
+  w:x=>W_r42math2(Q((wh(x)-1)*(wh(x)-1)),C_r42math2st(wh(x))),
+  ln:(x,p,r)=>{ const m=wh(x); return 'f + g = '+(m*m-1)+', '+(2*(m-1))+' + '+(m-2)+'f − 2g = 0: g = ('+m+' − 1)² = '+r; }});
+/* umbrella: on the pentagon two signals carry five safe pairs, so n signals taken two at a time, an odd last one alone with its two safe symbols, carry 5^⌊n/2⌋, times 2 when n is odd */
+const U_r42math2=n=>Math.pow(5,Math.floor(n/2))*(n%2?2:1);
+const C_r42math2um=n=>[['two safe symbols a signal are taken',Math.pow(2,n)],['five safe symbols a signal are taken',Math.pow(5,n)],['five safe messages are added for each pair, not multiplied',5*Math.floor(n/2)+(n%2?2:0)],['the last signal is taken to carry five on its own',n%2?Math.pow(5,Math.floor(n/2)+1):null],['the signals are paired one time too many',Math.pow(5,Math.floor(n/2)+1)*(n%2?2:1)]];
+nl('42·math2.safe',{cite:'the umbrella technique',mk:()=>({}),
+  say:(p,x,nm)=>'five lamp colours in a ring can each be mistaken only for a neighbour, and two signals in a row carry five pairs no two of which can be mistaken; give how many safe messages of '+nm+' signals this builds, taking the signals two at a time and any last one alone with its two safe colours',
+  f:x=>{ const n=wh(x); return n!==null&&n>=1&&n<=8?Z_r42math2(Q(U_r42math2(n)),C_r42math2um(n)):null; },
+  w:x=>W_r42math2(Q(U_r42math2(wh(x))),C_r42math2um(wh(x))),
+  ln:(x,p,r)=>{ const n=wh(x); return '5^'+Math.floor(n/2)+(n%2?' × 2':'')+' = '+r; }});
+sd('42·math2.counts','42·math2','counts of roads, sockets, rows and signals',()=>pick([1,2,3,4,5,6,7,8,10,12]));
+
+/* -- r42math3.js -- */
+const W_r42math3=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const Z_r42math3=(r,c)=>r&&r.p>0&&r.q>=1&&r.q<=12&&r.p<=999&&W_r42math3(r,c).length===3?r:null;
+const B_r42math3=(n,k)=>{ if(k<0||k>n) return 0; let v=1; for(let i=1;i<=k;i++) v=v*(n-k+i)/i; return Math.round(v); };
+/* helper: a matching M in the two-sided graph of jobs joins the n jobs into n − |M| runs */
+const C_r42math3hp=(n,m)=>[['the links of the matching are counted, not the runs',m],['one run too many is counted',n-m+1],['each link is taken to join three jobs',n-2*m],['the links are added, not taken off',n+m]];
+nl('42·math3.runs',{cite:'the helper technique',mk:()=>({m:pick([1,2,3,4,5,6])}),
+  say:(p,x,nm)=>'an order on '+nm+' jobs gives a two-sided graph of starts and finishes, and a matching in it has '+p.m+' '+(p.m===1?'link':'links')+', each joining two jobs into one run; give how many runs the jobs fall into',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>p.m&&n<=400?Z_r42math3(Q(n-p.m),C_r42math3hp(n,p.m)):null; },
+  w:(x,p)=>W_r42math3(Q(wh(x)-p.m),C_r42math3hp(wh(x),p.m)),
+  ln:(x,p,r)=>'n − |M| = '+qs(x)+' − '+p.m+' = '+r});
+/* full-run: a family with no member inside another has at most C(n, ⌊n/2⌋) members */
+const C_r42math3fr=n=>{ const h=Math.floor(n/2); return [['half of all subsets are taken',Math.pow(2,n-1)],['all subsets are taken',Math.pow(2,n)],['the choosing number next to the middle is used',B_r42math3(n,h-1)],['one subset of each size is taken',n+1]]; };
+nl('42·math3.committees',{cite:'the full-run technique',mk:()=>({}),
+  say:(p,x,nm)=>'a club of '+nm+' members sets up committees, no committee holding all the members of another; give the most committees there can be',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=12?Z_r42math3(Q(B_r42math3(n,Math.floor(n/2))),C_r42math3fr(n)):null; },
+  w:x=>W_r42math3(Q(B_r42math3(wh(x),Math.floor(wh(x)/2))),C_r42math3fr(wh(x))),
+  ln:(x,p,r)=>'C('+qs(x)+', '+Math.floor(wh(x)/2)+') = '+r});
+/* shadow: m triples cast at least the cascade's shadow of pairs */
+const K_r42math3=m=>{ let rem=m, out=[]; for(let k=3;k>=1&&rem>0;k--){ let a=k; while(B_r42math3(a+1,k)<=rem) a++; out.push([a,k]); rem-=B_r42math3(a,k); } return out; };
+const S_r42math3=m=>K_r42math3(m).reduce((s,[a,k])=>s+B_r42math3(a,k-1),0);
+const C_r42math3sh=m=>{ const c=K_r42math3(m); return [['each triple is taken to cast one pair',m],['each triple’s three pairs are counted as if none were shared',3*m],['only the first step of the cascade is kept',B_r42math3(c[0][0],2)],['the bottom of each step is not dropped',c.reduce((s,[a,k])=>s+B_r42math3(a,k),0)+1]]; };
+nl('42·math3.shadow',{cite:'the shadow technique',mk:()=>({}),
+  say:(p,x,nm)=>'a tea shop sells '+nm+' different gift boxes of three teas each, and every pair of teas in a box is tasted together; give the fewest pairs that can have been tasted',
+  f:x=>{ const m=wh(x); return m!==null&&m>=2&&m<=120?Z_r42math3(Q(S_r42math3(m)),C_r42math3sh(m)):null; },
+  w:x=>W_r42math3(Q(S_r42math3(wh(x))),C_r42math3sh(wh(x))),
+  ln:(x,p,r)=>{ const c=K_r42math3(wh(x)); return qs(x)+' = '+c.map(([a,k])=>'C('+a+', '+k+')').join(' + ')+', shadow ≥ '+c.map(([a,k])=>'C('+a+', '+(k-1)+')').join(' + ')+' = '+r; }});
+/* pairwise-meeting: n ≥ 2k, at most C(n − 1, k − 1) k-member sets every two of which meet */
+const C_r42math3pm=(n,k)=>[['all the k-member sets are counted',B_r42math3(n,k)],['the sets missing one member are counted',B_r42math3(n-1,k)],['half of all the k-member sets are taken',B_r42math3(n,k)%2===0?B_r42math3(n,k)/2:null],['only the sets of the arcs round a circle are counted',n]];
+nl('42·math3.meet',{cite:'the pairwise-meeting technique',mk:()=>({k:pick([2,3])}),
+  say:(p,x,nm)=>'a class of '+nm+' students works in groups of '+p.k+', and every two groups chosen must share a student; give the most groups that can be chosen',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=2*p.k+1&&n<=30?Z_r42math3(Q(B_r42math3(n-1,p.k-1)),C_r42math3pm(n,p.k)):null; },
+  w:(x,p)=>W_r42math3(Q(B_r42math3(wh(x)-1,p.k-1)),C_r42math3pm(wh(x),p.k)),
+  ln:(x,p,r)=>'C('+qs(x)+' − 1, '+p.k+' − 1) = C('+(wh(x)-1)+', '+(p.k-1)+') = '+r});
+/* pairwise-meeting: the apart graph K(n, k) is coloured with n − 2k + 2 colours by least members */
+const C_r42math3ap=(n,k)=>[['one colour too few: the last 2k − 1 members are not given a colour',n-2*k+1],['one colour for each least member up to n − k + 1',n-k+1],['each member is given a colour',n],['the members are counted less k',n-k]];
+nl('42·math3.colours',{cite:'the pairwise-meeting technique',mk:()=>({k:pick([2,3,4])}),
+  say:(p,x,nm)=>'the '+p.k+'-member subsets of '+nm+' members are dots, joined when they share no member; colouring each by its least member while it is small enough, give how many colours this uses',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=2*p.k+1&&n<=300?Z_r42math3(Q(n-2*p.k+2),C_r42math3ap(n,p.k)):null; },
+  w:(x,p)=>W_r42math3(Q(wh(x)-2*p.k+2),C_r42math3ap(wh(x),p.k)),
+  ln:(x,p,r)=>'n − 2k + 2 = '+qs(x)+' − '+(2*p.k)+' + 2 = '+r});
+/* square-free: a two-sided graph with n dots a side and no four-cycle has at most (n/2)(1 + √(4n − 3)) links, exact when 4n − 3 is a square */
+const R_r42math3=n=>{ const s=Math.round(Math.sqrt(4*n-3)); return s*s===4*n-3?s:null; };
+const C_r42math3sq=n=>[['the no-triangle bound n²/4 is used',(n*n)%4===0?n*n/4:Q(n*n,4)],['the 1 inside the bracket is left out',Q(n*R_r42math3(n),2)],['the halving is left out',n*(1+R_r42math3(n))],['every taster is taken to taste every tea',n*n]];
+nl('42·math3.square',{cite:'the square-free technique',mk:()=>({}),
+  say:(p,x,nm)=>'a tasting has '+nm+' tasters and as many teas, and no two tasters may taste the same two teas; give the most tastings there can be',
+  f:x=>{ const n=wh(x); if(n===null||n<3||n>200||!R_r42math3(n)) return null; return Z_r42math3(qm(Q(n,2),Q(1+R_r42math3(n))),C_r42math3sq(n)); },
+  w:x=>W_r42math3(qm(Q(wh(x),2),Q(1+R_r42math3(wh(x)))),C_r42math3sq(wh(x))),
+  ln:(x,p,r)=>'('+qs(x)+'/2)(1 + √'+(4*wh(x)-3)+') = ('+qs(x)+'/2)(1 + '+R_r42math3(wh(x))+') = '+r});
+/* colour-count: n dots in r − 1 equal parts, every two in different parts joined: (1 − 1/(r − 1)) n²/2 links */
+const C_r42math3cc=(n,r)=>[['every pair of dots is joined',n*(n-1)/2],['the n²/2 is not cut by the parts',n*n/2],['the share for one part more is used',Q((r-1)*n*n,2*r)],['the parts are taken as r, not r − 1',Q(r*n*n,2*(r+1))]];
+nl('42·math3.parts',{cite:'the colour-count technique',mk:()=>({r:pick([3,4,5])}),
+  say:(p,x,nm)=>'a graph of '+nm+' dots is split into '+(p.r-1)+' equal parts, and every two dots in different parts are joined; give how many links the graph has',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=4&&n<=40&&n%(p.r-1)===0?Z_r42math3(qm(Q((p.r-2)*n*n,p.r-1),Q(1,2)),C_r42math3cc(n,p.r)):null; },
+  w:(x,p)=>W_r42math3(qm(Q((p.r-2)*wh(x)*wh(x),p.r-1),Q(1,2)),C_r42math3cc(wh(x),p.r)),
+  ln:(x,p,r)=>'(1 − 1/'+(p.r-1)+') · '+qs(x)+'² ÷ 2 = '+r});
+/* sumset: the fewest totals of A + B is |A| + |B| − 1 */
+const C_r42math3ss=(a,b)=>[['every pair is taken to give its own total',a*b],['the rising list is taken to have one total too many',a+b],['one total fewer than pairs is taken',a*b-1],['only the larger set is counted',Math.max(a,b)]];
+nl('42·math3.totals',{cite:'the sumset technique',mk:()=>({b:pick([2,3,4,5])}),
+  say:(p,x,nm)=>'a menu has '+nm+' main dishes and '+p.b+' side dishes, all with different prices; give the fewest different totals a meal of one of each can have',
+  f:(x,p)=>{ const a=wh(x); return a!==null&&a>=2&&a<=300?Z_r42math3(Q(a+p.b-1),C_r42math3ss(a,p.b)):null; },
+  w:(x,p)=>W_r42math3(Q(wh(x)+p.b-1),C_r42math3ss(wh(x),p.b)),
+  ln:(x,p,r)=>'|A| + |B| − 1 = '+qs(x)+' + '+p.b+' − 1 = '+r});
+sd('42·math3.counts','42·math3','counts of jobs, members, boxes and tasters',()=>pick([3,4,5,6,7,7,8,10,12,13,21,31]));
+
+/* -- r42math4.js -- */
+const W_r42math4=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const F_r42math4=n=>{ let f=1; for(let i=2;i<=n;i++) f*=i; return f; };
+const P_r42math4=(a,b)=>Math.pow(a,b);
+const SUP_r42math4=n=>String(n).split('').map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]).join('');
+const FIB_r42math4=n=>{ let a=1,b=1; for(let i=2;i<=n;i++){ const c=a+b; a=b; b=c; } return b; }; /* FIB(n) = tilings of a 2 by n hallway: 1, 2, 3, 5, 8 ... */
+const DER_r42math4=n=>{ let s=0; for(let k=0;k<=n;k++){ let c=1; for(let i=0;i<k;i++) c=c*(n-i)/(i+1); s+=(k%2?-1:1)*c*F_r42math4(n-k); } return s; };
+const ASM_r42math4=[0,1,2,7,42,429];
+/* struck-grid: n named dots with every link, struck grid nI − J with n − 1 rows, n to the power n − 2 trees */
+nl('42·math4.trees',{cite:'the struck-grid technique',mk:()=>({}),
+  say:(p,x,nm)=>'a graph has '+nm+' named dots with a link between every two; strike one row and the same column of its count-less-links grid and take the determinant of what is left: give the number of spanning trees',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=5?Q(P_r42math4(n,n-2)):null; },
+  w:x=>{ const n=wh(x); return W_r42math4(Q(P_r42math4(n,n-2)),[['the power is taken as n − 1, as if no row and column were struck',P_r42math4(n,n-1)],['the trees are counted as the orders of the other dots',F_r42math4(n-1)],['the links are counted, not the trees',n*(n-1)/2],['the grid is taken to stretch by n every time, n − 1 times',P_r42math4(n,n-1)+1]]); },
+  ln:(x,p,r)=>'n'+'ⁿ⁻²'+' = '+qs(x)+SUP_r42math4(wh(x)-2)+' = '+r});
+/* struck-grid: two dots joined by three paths of a, b, c links share no other dot; a tree breaks two of the paths, one link each */
+nl('42·math4.theta',{cite:'the struck-grid technique',mk:()=>({a:pick([1,2,3]),b:pick([2,3,4])}),
+  say:(p,x,nm)=>'two dots are joined by three paths that share no other dot, of '+nm+', '+p.a+' and '+p.b+' links; a spanning tree keeps one path whole and breaks each of the other two at one link, as the struck grid confirms: give the number of spanning trees',
+  f:(x,p)=>{ const n=wh(x); if(n===null||n<1||(n===1&&p.a===1)||n>99) return null; return Q(n*p.a+p.a*p.b+p.b*n); },
+  w:(x,p)=>{ const n=wh(x), r=n*p.a+p.a*p.b+p.b*n; return W_r42math4(Q(r),[['one link is taken from each of the three paths, which splits the graph',n*p.a*p.b],['one link is taken away anywhere, as for a single ring',n+p.a+p.b],['the graph itself, which holds two loops, is counted as a tree too',r+1],['only the path of '+p.b+' links is taken to stay whole',n*p.a]]); },
+  ln:(x,p,r)=>qs(x)+' · '+p.a+' + '+p.a+' · '+p.b+' + '+p.b+' · '+qs(x)+' = '+r});
+/* tour-count: closed tours = t · Π (d(v) − 1)!, with m dots of d arrows out each */
+nl('42·math4.tours',{cite:'the tour-count technique',mk:()=>{ const d=pick([3,3,4]); return {d,m:d===3?pick([2,3,4]):pick([2,3])}; },
+  say:(p,x,nm)=>'a one-way graph in one piece has '+p.m+' dots, each with '+p.d+' arrows out and '+p.d+' in, and '+nm+' trees into one chosen dot; give the closed tours of its arrows, not counting where they start',
+  f:(x,p)=>{ const t=wh(x); if(t===null||t<1) return null; const r=t*P_r42math4(F_r42math4(p.d-1),p.m); return r<=999?Q(r):null; },
+  w:(x,p)=>{ const t=wh(x), r=t*P_r42math4(F_r42math4(p.d-1),p.m); return W_r42math4(Q(r),[['the factorials are forgotten, as if each tree were one tour',t],['d(v)! is used in place of (d(v) − 1)!',t*P_r42math4(F_r42math4(p.d),p.m)],['the factorial is taken at one dot only',t*F_r42math4(p.d-1)],['the arrows out are multiplied, not their orders',t*P_r42math4(p.d-1,p.m)],['the chosen dot is left out of the product',t*P_r42math4(F_r42math4(p.d-1),p.m-1)],['the factorials are added over the dots, not multiplied',t*p.m*F_r42math4(p.d-1)],['the orders are added to the trees, not multiplied',t+P_r42math4(F_r42math4(p.d-1),p.m)]]); },
+  ln:(x,p,r)=>qs(x)+' · ('+(p.d-1)+'!)'+SUP_r42math4(p.m)+' = '+r});
+/* path-grid: the 2 by 2 grid of path counts, e11 e22 − e12 e21, counts the pairs that never touch */
+nl('42·math4.pairs',{cite:'the path-grid technique',mk:()=>({b:pick([2,3,4,5,6]),c:pick([1,2,3]),d:pick([1,2])}),
+  say:(p,x,nm)=>'two walks go only east or north on a flat grid of streets, with the starts and the ends in order along its edge; there are '+nm+' walks from the first start to the first end, '+p.b+' from the second start to the second end, and '+p.c+' and '+p.d+' crossing over from each start to the other end: give the pairs of walks that never touch',
+  f:(x,p)=>{ const n=wh(x); if(n===null||n<1) return null; const r=n*p.b-p.c*p.d; return r>0&&r<=999?Q(r):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r42math4(Q(n*p.b-p.c*p.d),[['the touching pairs are kept: the crossed term is left off',n*p.b],['the signs are forgotten, so the crossed term is added',n*p.b+p.c*p.d],['only the crossed pairs are counted',p.c*p.d],['the counts are added, not multiplied',n+p.b-p.c-p.d]]); },
+  ln:(x,p,r)=>'det = '+qs(x)+' · '+p.b+' − '+p.c+' · '+p.d+' = '+r});
+/* domino-grid: a hallway two wide and n long */
+nl('42·math4.hall',{cite:'the domino-grid technique',mk:()=>({}),
+  say:(p,x,nm)=>'a hallway two squares wide and '+nm+' squares long is tiled with dominoes; the size of the determinant of its domino grid, 1 for neighbours side by side and i for one above the other, counts the tilings: give the number',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=14?Q(FIB_r42math4(n)):null; },
+  w:x=>{ const n=wh(x); return W_r42math4(Q(FIB_r42math4(n)),[['one tiling is counted for each square of the length',n],['the hallway is taken one square shorter',FIB_r42math4(n-1)],['each pair of squares is taken to be covered across or along freely',P_r42math4(2,n-1)],['the hallway is taken one square longer',FIB_r42math4(n+1)]]); },
+  ln:(x,p,r)=>'2 × '+qs(x)+' hallway: |det| = '+r});
+/* sign-free: middle line forbidden, r_k = C(n, k), placings Σ (−1)^k C(n, k)(n − k)! */
+nl('42·math4.coats',{cite:'the sign-free technique',mk:()=>({}),
+  say:(p,x,nm)=>'a grid of '+nm+' rows and as many columns has 1 everywhere but on its middle line, so the rook counts of the forbidden places are the choosing counts; the sign-free sum, Σ (−1)ᵏ r_k (n − k)!, counts the full placings: give it',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=6?Q(DER_r42math4(n)):null; },
+  w:x=>{ const n=wh(x), r=DER_r42math4(n); return W_r42math4(Q(r),[['the forbidden places are ignored',F_r42math4(n)],['each row is taken to pick any allowed column, repeats allowed',P_r42math4(n-1,n)],['the sign of the last term is turned',r-2*(n%2?-1:1)],['the sum is stopped after its third term',F_r42math4(n)/2]]); },
+  ln:(x,p,r)=>{ const n=wh(x); const t=[]; for(let k=0;k<=n;k++){ let c=1; for(let i=0;i<k;i++) c=c*(n-i)/(i+1); t.push((k?(k%2?' − ':' + '):'')+(c*F_r42math4(n-k))); } return t.join('')+' = '+r; }});
+/* alternating-grid: 1, 2, 7, 42, 429 */
+nl('42·math4.asm',{cite:'the alternating-grid technique',mk:()=>({}),
+  say:(p,x,nm)=>'the alternating grids of size '+nm+' are the grids of 0, 1 and −1 with every row and column adding to 1 and the entries that are not 0 alternating in sign along each; by the product of (3k + 1)!/(n + k)! for k from 0 to n − 1, give how many there are',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=5?Q(ASM_r42math4[n]):null; },
+  w:x=>{ const n=wh(x); return W_r42math4(Q(ASM_r42math4[n]),[['only the shuffle grids are counted',F_r42math4(n)],['the count for one size smaller is read',ASM_r42math4[n-1]],['each place of the grid is counted once',n*n],['each grid is taken to be any of two at each size',P_r42math4(2,n)]]); },
+  ln:(x,p,r)=>'A for size '+qs(x)+' = '+r});
+/* freezing: the stepped diamond of order n has 2(2 + 4 + ... + 2n) = 2n(n + 1) squares, so n(n + 1) dominoes */
+nl('42·math4.diamond',{cite:'the freezing technique',mk:()=>({}),
+  say:(p,x,nm)=>'a stepped diamond of order '+nm+' has rows of 2, 4, 6, … squares up to twice its order, then the same rows again in reverse; give how many dominoes every tiling of it uses',
+  f:x=>{ const n=wh(x); return n!==null&&n>=2&&n<=30?Q(n*(n+1)):null; },
+  w:x=>{ const n=wh(x); return W_r42math4(Q(n*(n+1)),[['the rows are counted once, not twice',n*(n+1)/2],['the squares are counted, not the dominoes',2*n*(n+1)],['the rows are taken as 1, 2, … , n squares long, twice',n*(n+1)/2+n],['the diamond is taken as a square of side n',n*n]]); },
+  ln:(x,p,r)=>'2 · (2 + 4 + … + 2 · '+qs(x)+') ÷ 2 = '+qs(x)+' · '+(wh(x)+1)+' = '+r});
+sd('42·math4.counts','42·math4','dots, lengths and sizes of grids',()=>pick([3,4,5,pick([6,7,8,10,12])]));
+
+/* -- r42math5.js -- */
+const W_r42math5=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const C_r42math5=(n,k)=>{ if(k<0||k>n) return 0; let c=1; for(let i=0;i<k;i++) c=c*(n-i)/(i+1); return Math.round(c); };
+const SUB_r42math5=n=>String(n).split('').map(d=>'₀₁₂₃₄₅₆₇₈₉'[+d]).join('');
+/* sign-swap: toggling one fixed member leaves unpaired the committees of size m without that member, C(n − 1, m) */
+nl('42·math5.unpaired',{cite:'the sign-swap technique',mk:()=>({m:pick([1,2,3])}),
+  say:(p,x,nm)=>'a club has '+nm+' members, and its committees of at most '+p.m+' '+(p.m===1?'member':'members')+' are signed plus for an even size and minus for an odd; toggling one fixed member in or out pairs them off: give how many committees are left unpaired',
+  f:(x,p)=>{ const n=wh(x); if(n===null||n<p.m+2) return null; const r=C_r42math5(n-1,p.m); return r<=999?Q(r):null; },
+  w:(x,p)=>{ const n=wh(x); let all=0; for(let k=0;k<=p.m;k++) all+=C_r42math5(n,k); return W_r42math5(Q(C_r42math5(n-1,p.m)),[['the fixed member is not kept out of the unpaired committees',C_r42math5(n,p.m)],['the unpaired are taken as the committees that hold the fixed member',C_r42math5(n-1,p.m-1)],['every committee is counted, none paired off',all],['the committees one size smaller are taken as the unpaired',C_r42math5(n-1,p.m-1)+1]]); },
+  ln:(x,p,r)=>'C('+qs(x)+' − 1, '+p.m+') = '+r});
+/* order-sign: on days in a row the order sign is 1 on the day and −1 on the day before, so a running total is undone by differences */
+nl('42·math5.undo',{cite:'the order-sign technique',mk:()=>({a:pick([3,5,7,12,20])}),
+  say:(p,x,nm)=>'a running total over days in a row stands at '+p.a+' one day and at '+nm+' the next; undo the sum by the order sign, 1 on a day and −1 on the day before: give the next day’s own amount',
+  f:(x,p)=>x&&x.p>0&&qlt(Q(p.a),x)?qsub(x,Q(p.a)):null,
+  w:(x,p)=>W_r42math5(qsub(x,Q(p.a)),[['the day before is added, not taken away',qa(x,Q(p.a))],['the running total is read as the day’s own amount',x],['the day before is read as the next day’s amount',Q(p.a)]]),
+  ln:(x,p,r)=>qs(x)+' − '+p.a+' = '+r});
+/* telescope: a ratio term of a row of choosing counts, t(k + 1) = t(k) · (n − k)/(k + 1) */
+nl('42·math5.ratio',{cite:'the telescope technique',mk:()=>{ const n=pick([5,6,7,8,9,10,12]); return {n,k:rint(1,n-2)}; },
+  say:(p,x,nm)=>'a ratio term t of a sum has tₖ₊₁ / tₖ = ('+p.n+' − k)/(k + 1), the ratio of a row of choosing counts, and t'+SUB_r42math5(p.k)+' is '+nm+': give t'+SUB_r42math5(p.k+1),
+  f:(x,p)=>x&&x.p>0?qm(x,Q(p.n-p.k,p.k+1)):null,
+  w:(x,p)=>W_r42math5(qm(x,Q(p.n-p.k,p.k+1)),[['k is used below in place of k + 1',qm(x,Q(p.n-p.k,p.k))],['the ratio is turned over',qm(x,Q(p.k+1,p.n-p.k))],['the k + 1 below is forgotten',qm(x,Q(p.n-p.k))],['n is used on top in place of n − k',qm(x,Q(p.n,p.k+1))]]),
+  ln:(x,p,r)=>qs(x)+' · ('+p.n+' − '+p.k+')/('+p.k+' + 1) = '+r});
+/* proof-pair: the sum over k of C(n, k) squared is C(2n, n) */
+nl('42·math5.central',{cite:'the proof-pair technique',mk:()=>({}),
+  say:(p,x,nm)=>'a proof pair fixes the sum over k of the squares of the choosing counts C(n, k), with n being '+nm+'; give the sum',
+  f:x=>{ const n=wh(x); return n!==null&&n>=2&&n<=6?Q(C_r42math5(2*n,n)):null; },
+  w:x=>{ const n=wh(x); return W_r42math5(Q(C_r42math5(2*n,n)),[['the squares are dropped, giving the plain row sum',Math.pow(2,n)],['every way to pick from 2n is counted',Math.pow(2,2*n)],['one is counted for each term',n+1],['the picks of n − 1 from 2n are counted',C_r42math5(2*n,n-1)]]); },
+  ln:(x,p,r)=>'C(2 · '+qs(x)+', '+qs(x)+') = '+r});
+/* master-coefficient: 1/(1 − x − y) is the sum of (x + y) to the j, and its coefficient of x to the a, y to the b is C(a + b, a) */
+nl('42·math5.coef',{cite:'the master-coefficient technique',mk:()=>({b:pick([2,3,4])}),
+  say:(p,x,nm)=>'one over 1 − x − y, the inverse of the determinant for the grid of all 1s, is the sum of the powers of x + y; give its coefficient on the term with x to the power '+nm+' and y to the power '+p.b,
+  f:(x,p)=>{ const a=wh(x); if(a===null||a<1) return null; const r=C_r42math5(a+p.b,a); return r<=999?Q(r):null; },
+  w:(x,p)=>{ const a=wh(x); return W_r42math5(Q(C_r42math5(a+p.b,a)),[['every term of (x + y) to that power is counted',Math.pow(2,a+p.b)],['the two powers are multiplied',a*p.b],['the coefficient is read off the determinant, not one over it',1],['the two powers are added',a+p.b]]); },
+  ln:(x,p,r)=>'C('+qs(x)+' + '+p.b+', '+qs(x)+') = '+r});
+sd('42·math5.counts','42·math5','club sizes, powers and running totals',()=>pick([3,4,5,6,8,10,pick([12,15,24,30])]));
+
+/* -- r42math6.js -- */
+const W_r42math6=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* link-cover: fewest links in a link cover = n − largest matching */
+nl('42·math6.cover',{cite:'the link-cover technique',mk:()=>({v:pick([2,3,4,5,6])}),
+  say:(p,x,nm)=>'a graph has '+nm+' dots, none without links, and its largest matching has '+p.v+' links; give the fewest links in a link cover, a set of links that together touch every dot',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>2*p.v&&n<=999?Q(n-p.v):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r42math6(Q(n-p.v),[['the link cover is taken to be as small as the matching',p.v],['only the unmatched dots are given a link',n-2*p.v],['one link is counted for every dot',n],['the matched dots are taken away, not the matching’s links',n-2*p.v+1]]); },
+  ln:(x,p,r)=>'ρ = n − ν = '+qs(x)+' − '+p.v+' = '+r});
+/* link-cover: a line of n dots matches half of them, rounded down, so the fewest link cover is n less that */
+nl('42·math6.line',{cite:'the link-cover technique',mk:()=>({}),
+  say:(p,x,nm)=>'a line of '+nm+' dots has a link between each dot and the next; its largest matching takes every other link: give the fewest links that together touch every dot',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=999?Q(Math.ceil(n/2)):null; },
+  w:x=>{ const n=wh(x); return W_r42math6(Q(Math.ceil(n/2)),[['the largest matching is taken as the cover',Math.floor(n/2)],['every link of the line is counted',n-1],['half the dots are taken, as if a link could be shared by halves',Q(n,2)],['one more link is added for the end dot, matched or not',Math.ceil(n/2)+1],['every dot is given a link of its own',n]]); },
+  ln:(x,p,r)=>'ν = '+Math.floor(wh(x)/2)+', ρ = '+qs(x)+' − '+Math.floor(wh(x)/2)+' = '+r});
+/* peeling: every round makes at least one more entry 0, so at most n squared rounds */
+nl('42·math6.peel',{cite:'the peeling technique',mk:()=>({}),
+  say:(p,x,nm)=>'a square share table with '+nm+' rows is peeled into rota tables, each round taking away the least entry on a pairing of positive entries and so making at least one more entry 0; give the bound on the rounds this gives',
+  f:x=>{ const n=wh(x); return n!==null&&n>=2&&n<=31?Q(n*n):null; },
+  w:x=>{ const n=wh(x); return W_r42math6(Q(n*n),[['one round is counted for each row',n],['one round is counted for each row and each column',2*n],['every rota table is counted',[1,1,2,6,24,120,720][n]],['the rows are taken as the entries',n*(n-1)],['one row and one column are taken as settled before peeling',(n-1)*(n-1)],['one round too few is counted, the last entry left over',n*n-1]]); },
+  ln:(x,p,r)=>qs(x)+'² = '+r});
+/* bidding: the price rises by the gap between the best and second best, plus the small step */
+nl('42·math6.bid',{cite:'the bidding technique',mk:()=>({b:pick([1,2,3,4,5]),e:pick([Q(1,4),Q(1,2),Q(1,3)])}),
+  say:(p,x,nm)=>'in a bidding round a free person finds the job worth most to them, score less price, at '+nm+', and the second best at '+p.b+'; with the small step ε = '+qs(p.e)+', give how much that job’s price rises',
+  f:(x,p)=>x&&x.p>0&&qlt(Q(p.b),x)?qa(qsub(x,Q(p.b)),p.e):null,
+  w:(x,p)=>W_r42math6(qa(qsub(x,Q(p.b)),p.e),[['the small step is forgotten',qsub(x,Q(p.b))],['the whole worth of the best job is taken as the gap',qa(x,p.e)],['the small step is taken off, not added',qsub(qsub(x,Q(p.b)),p.e)],['the second best’s worth is taken as the rise',qa(Q(p.b),p.e)]]),
+  ln:(x,p,r)=>'('+qs(x)+' − '+p.b+') + '+qs(p.e)+' = '+r});
+/* fraction: a ring of n dots, n odd, has largest apart set (n − 1)/2, so the least fraction colouring is n over that */
+nl('42·math6.fcol',{cite:'the fraction technique',mk:()=>({}),
+  say:(p,x,nm)=>'a ring of '+nm+' dots, an odd number, has a largest apart set of half of one less than that; give the least size of a fraction colouring, the dots over the largest apart set',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n%2===1&&n<=25?Q(2*n,n-1):null; },
+  w:x=>{ const n=wh(x); return W_r42math6(Q(2*n,n-1),[['the whole colours of an odd ring are given',3],['the ring is taken as two-sided',2],['the dots are divided by two',Q(n,2)],['the largest apart set is given, not the colouring',(n-1)/2]]); },
+  ln:(x,p,r)=>qs(x)+' ÷ '+((wh(x)-1)/2)+' = '+r});
+/* fraction: a half on every link of an odd ring is a fraction matching of n/2 */
+nl('42·math6.fmatch',{cite:'the fraction technique',mk:()=>({}),
+  say:(p,x,nm)=>'a ring of '+nm+' dots, an odd number, gets a weight of one half on every link, so the links at each dot weigh 1; give the size of this fraction matching',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n%2===1&&n<=999?Q(n,2):null; },
+  w:x=>{ const n=wh(x); return W_r42math6(Q(n,2),[['the largest whole matching is given',(n-1)/2],['each link is counted as weighing 1',n],['the half is taken at each end of every link and counted twice',Q(n,4)],['the matching is taken to grow to the next whole number',(n+1)/2]]); },
+  ln:(x,p,r)=>qs(x)+' × 1/2 = '+r});
+/* random-fill: chance of a false 0 at most n/S, so for at most 1 in k the set needs n times k numbers */
+nl('42·math6.fill',{cite:'the random-fill technique',mk:()=>({k:pick([10,20,50,100])}),
+  say:(p,x,nm)=>'a two-sided graph has '+nm+' dots on each side, and its letter grid is filled with numbers chosen at random from a set, so a false 0 has chance at most the degree over the set’s size; give the size the set needs for a chance of at most 1 in '+p.k,
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=2&&n*p.k<=999?Q(n*p.k):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r42math6(Q(n*p.k),[['the degree of the determinant is forgotten',p.k],['the letters of the grid are taken as the degree',n*n*p.k],['the degree is added, not multiplied',n+p.k],['both sides’ dots are counted in the degree',2*n*p.k],['the degree is taken as one less than the dots',(n-1)*p.k],['the chance is halved, not divided by the degree',Q(n*p.k,2)]]); },
+  ln:(x,p,r)=>'S = n · '+p.k+' = '+qs(x)+' · '+p.k+' = '+r});
+sd('42·math6.counts','42·math6','dots, rows and scores',()=>pick([3,5,7,9,pick([4,6,8,10,12,15])]));
+
+/* -- r42math7.js -- */
+const W_r42math7=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* value: n copies of {0 | 1} = 1/2 beside r lone red sticks, each −1 */
+nl('42·math7.sticks',{cite:'the value technique',mk:()=>({r:pick([1,2,3])}),
+  say:(p,x,nm)=>'a game of sticks is '+nm+' copies of a blue stick with a red one on top, each worth one half, played beside '+p.r+' lone red '+(p.r===1?'stick, worth −1':'sticks, each worth −1')+'; values add side by side: give the value of the whole',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>2*p.r&&n<=999?Q(n-2*p.r,2):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r42math7(Q(n-2*p.r,2),[['each copy is taken as a whole spare move for the blue player',n-p.r],['the red sticks are counted for the blue player',Q(n+2*p.r,2)],['the red sticks are left out',Q(n,2)],['each red stick is taken to cancel only half a move',Q(n-p.r,2)]]); },
+  ln:(x,p,r)=>qs(x)+' · 1/2 − '+p.r+' = '+r});
+/* simplest-number: {n | n + 1/k} for whole n and k a power of two is n + 1/(2k) */
+nl('42·math7.simplest',{cite:'the simplest-number technique',mk:()=>({k:pick([1,2,4])}),
+  say:(p,x,nm)=>'a built number has '+nm+', a whole number, as its only left option and that number plus '+qs(Q(1,p.k))+' as its only right option; give its value, the simplest number between them',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=1&&n<=999?qa(x,Q(1,2*p.k)):null; },
+  w:(x,p)=>W_r42math7(qa(x,Q(1,2*p.k)),[['the left option is taken as the value',x],['the right option is taken as the value',qa(x,Q(1,p.k))],['the next whole number is taken, as for a game with no right option',qa(x,Q(1))],['a quarter of the gap is added, not half',qa(x,Q(1,4*p.k))]]),
+  ln:(x,p,r)=>'{'+qs(x)+' | '+qs(qa(x,Q(1,p.k)))+'} = '+r});
+/* fixed-dot: the long-run average is the average gain round the cycle the counter settles into */
+nl('42·math7.cycle',{cite:'the fixed-dot technique',mk:()=>({k:pick([2,3,4]),s:rint(1,6)}),
+  say:(p,x,nm)=>'once both players keep fixed-dot plans, a counter settles into a cycle of '+p.k+' links; one link pays a gain of '+nm+' and the '+(p.k===2?'other pays ':'others pay ')+p.s+(p.k===2?'':' in all')+': give the long-run average gain',
+  f:(x,p)=>x&&x.p>0?qd(qa(x,Q(p.s)),Q(p.k)):null,
+  w:(x,p)=>W_r42math7(qd(qa(x,Q(p.s)),Q(p.k)),[['the gains are added and not divided by the links',qa(x,Q(p.s))],['the other links are left out',qd(x,Q(p.k))],['one link too many is counted round the cycle',qd(qa(x,Q(p.s)),Q(p.k+1))],['the first link is taken to decide the average',x]]),
+  ln:(x,p,r)=>'('+qs(x)+' + '+p.s+') ÷ '+p.k+' = '+r});
+/* mirror-grid: against one column, −c·p + b(1 − p) at least 0 gives p at most b/(b + c) */
+nl('42·math7.mirror',{cite:'the mirror-grid technique',mk:()=>({c:pick([2,3,4,5])}),
+  say:(p,x,nm)=>'in a game whose grid turns into its own negative, a mix puts chance p on one row and 1 − p on another, and against one column those rows pay −'+p.c+' and '+nm+'; give the largest p for which the mix earns at least 0 against that column',
+  f:(x,p)=>{ const b=wh(x); if(b===null||b<1) return null; const r=Q(b,b+p.c); return r.q<=12?r:null; },
+  w:(x,p)=>{ const b=wh(x); return W_r42math7(Q(b,b+p.c),[['the two rows are swapped',Q(p.c,b+p.c)],['the bound is read as the ratio of the two payments',Q(b,p.c)],['the value 0 is taken to mean an even mix',Q(1,2)],['the loss is left out of the bottom',Q(b,b+1)],['the bound is turned over',Q(b+p.c,b)]]); },
+  ln:(x,p,r)=>'−'+p.c+'p + '+qs(x)+'(1 − p) ≥ 0: p ≤ '+qs(x)+'/('+qs(x)+' + '+p.c+') = '+r});
+/* one-change: 3 a week kept, T for a lone cut then 1 a week: no gain when δ is at least (T − 3)/(T − 1) */
+nl('42·math7.forever',{cite:'the one-change technique',mk:()=>({}),
+  say:(p,x,nm)=>'two rivals each earn 3 a week while both stay high and 1 a week once either has cut, and a lone cut earns '+nm+' in its week; both follow the forever-rule, next week counting δ against this: give the least δ at which no single cut gains',
+  f:x=>{ const T=wh(x); return T!==null&&T>=4&&T<=13?Q(T-3,T-1):null; },
+  w:x=>{ const T=wh(x); return W_r42math7(Q(T-3,T-1),[['the weeks of 1 after the cut are left out',Q(T-3,T)],['the gain is divided by the 3 − 1 a week lost, not by T − 1',Q(T-3,2)],['the kept 3 is set over the cut’s earnings',Q(3,T)],['the lone cut is set against the 1 a week',Q(T-1,T)],['the 3 − 1 a week is put on top',Q(2,T-1)]]); },
+  ln:(x,p,r)=>'3/(1 − δ) ≥ '+qs(x)+' + δ/(1 − δ): δ ≥ ('+qs(x)+' − 3)/('+qs(x)+' − 1) = '+r});
+/* fork-chance: the chance of up at the second fork is the weight of in-and-up plans over the weight of in plans */
+nl('42·math7.fork',{cite:'the fork-chance technique',mk:()=>({b:pick([1,2,3,4]),c:pick([1,2,3])}),
+  say:(p,x,nm)=>'a player mixes whole plans by weights: (in, up) '+nm+', (in, down) '+p.b+' and (out, up) '+p.c+'; give the chance of up at the second fork, which only the plans going in reach',
+  f:(x,p)=>{ const a=wh(x); if(a===null||a<1) return null; const r=Q(a,a+p.b); return r.q<=12?r:null; },
+  w:(x,p)=>{ const a=wh(x); return W_r42math7(Q(a,a+p.b),[['the plans going out are counted below too',Q(a,a+p.b+p.c)],['all plans with up are counted, in or out',Q(a+p.c,a+p.b+p.c)],['the chance of down is given',Q(p.b,a+p.b)],['the chance of going in is given',Q(a+p.b,a+p.b+p.c)],['up is set over down, not over all the plans going in',Q(a,p.b)],['the chance of going out is given',Q(p.c,a+p.b+p.c)]]); },
+  ln:(x,p,r)=>qs(x)+'/('+qs(x)+' + '+p.b+') = '+r});
+sd('42·math7.counts','42·math7','copies, gains and weights',()=>pick([1,2,3,4,5,6,7,8,pick([9,10,12])]));
+
+/* -- r42math8.js -- */
+const W_r42math8=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const C3_r42math8=n=>n*(n-1)*(n-2)/6;
+/* crossing-count, the quick bound: every pair of n dots joined, m = n(n − 1)/2, crossings at least m − (3n − 6) */
+nl('42·math8.quick',{cite:'the crossing-count technique',mk:()=>({}),
+  say:(p,x,nm)=>'a graph has '+nm+' dots with a link between every two; take away one link at each crossing and what is left is flat, with at most 3n − 6 links: give the fewest crossings this quick bound allows',
+  f:x=>{ const n=wh(x); return n!==null&&n>=5&&n<=48?Q(n*(n-1)/2-3*n+6):null; },
+  w:x=>{ const n=wh(x), m=n*(n-1)/2; return W_r42math8(Q(m-3*n+6),[['every link is taken to cross',m],['the links are counted from both ends',2*m-3*n+6],['the flat ceiling itself is given',3*n-6],['the 6 is added to the ceiling, not taken off',m-3*n-6],['the 6 is dropped from the ceiling',m-3*n],['the links are counted twice and every one taken to cross',n*(n-1)]]); },
+  ln:(x,p,r)=>{ const n=wh(x); return 'm = '+n*(n-1)/2+': '+n*(n-1)/2+' − (3 · '+n+' − 6) = '+r; }});
+/* crossing-count: with m = 4kn links, m³/64n² = k³n */
+nl('42·math8.cross',{cite:'the crossing-count technique',mk:()=>({k:pick([2,3])}),
+  say:(p,x,nm)=>'a graph has '+nm+' dots and '+(4*p.k)+' times as many links as dots, so its links are at least four times its dots; deleting dots at random and averaging bounds its crossings below by m³/64n²: give the bound',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=8*p.k+1&&p.k*p.k*p.k*n<=999?Q(p.k*p.k*p.k*n):null; },
+  w:(x,p)=>{ const n=wh(x), k=p.k; return W_r42math8(Q(k*k*k*n),[['the quick bound m − 3n is used',(4*k-3)*n],['the links are squared, not cubed',k*k*n/4],['the links themselves are given',4*k*n],['the 64 is left as 16, as before the second term is taken off',4*k*k*k*n],['the cube is taken as a square',k*k*n],['the ratio of links to dots is not raised to any power',k*n]]); },
+  ln:(x,p,r)=>'m = '+(4*p.k)+' · '+qs(x)+': ('+(4*p.k)+'n)³/64n² = '+(p.k*p.k*p.k)+' · '+qs(x)+' = '+r});
+/* near-average: each pair friends with chance 1/2, so the average number of triangles is C(n, 3)/8 */
+nl('42·math8.avg',{cite:'the near-average technique',mk:()=>({}),
+  say:(p,x,nm)=>'a club of '+nm+' members has each pair friends with chance 1/2, every pair independent; with one indicator for each group of three, give the average number of triangles',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=18?Q(C3_r42math8(n),8):null; },
+  w:x=>{ const n=wh(x), c=C3_r42math8(n); return W_r42math8(Q(c,8),[['one friendship’s chance is used for the whole triangle',Q(c,2)],['two friendships are counted, not three',Q(c,4)],['ordered triples are counted',Q(n*(n-1)*(n-2),8)],['every group of three is taken to be a triangle',c]]); },
+  ln:(x,p,r)=>'C('+qs(x)+', 3) · (1/2)³ = '+C3_r42math8(wh(x))+' ÷ 8 = '+r});
+/* few-neighbours: committees of s with p = 2 · 2^(−s); 4pd at most 1 gives d at most 2^(s − 3) */
+nl('42·math8.nbrs',{cite:'the few-neighbours technique',mk:()=>({}),
+  say:(p,x,nm)=>'committees of '+nm+' pupils each get red or blue badges by fair coins, so a committee is all one colour with chance 2 over 2 to the power of its size; the few-neighbours technique needs 4pd at most 1: give the most other committees each may share pupils with',
+  f:x=>{ const s=wh(x); return s!==null&&s>=4&&s<=12?Q(Math.pow(2,s-3)):null; },
+  w:x=>{ const s=wh(x); return W_r42math8(Q(Math.pow(2,s-3)),[['only one colour is counted, so p is taken as 1 over 2 to the size',Math.pow(2,s-2)],['the 4 is forgotten',Math.pow(2,s-1)],['the 4 is applied twice',Math.pow(2,s-5)],['the committees are taken as the pupils',s],['the bound is taken strictly, one less',Math.pow(2,s-3)-1]]); },
+  ln:(x,p,r)=>'4 · (2 ÷ 2 to the '+qs(x)+') · d ≤ 1: d ≤ 2 to the '+(wh(x)-3)+' = '+r});
+/* split-surprise: a graph with m links has at most (2m) to the power 3/2, over 6, triangles; exact when 2m is a square */
+nl('42·math8.tri',{cite:'the split-surprise technique',mk:()=>({}),
+  say:(p,x,nm)=>'a network has '+nm+' friendships; the three pairs of a triangle cover each member twice, so the split-surprise technique bounds its triangles by (2m) to the power 3/2, over 6: give the bound',
+  f:x=>{ const m=wh(x); if(m===null||m<2) return null; const j=Math.round(Math.sqrt(2*m)); return j*j===2*m&&j*j*j<=999*6?Q(j*j*j,6):null; },
+  w:x=>{ const m=wh(x), j=Math.round(Math.sqrt(2*m)); return W_r42math8(Q(j*j*j,6),[['the 6 orders of a triangle’s members are forgotten',j*j*j],['the power 3/2 is taken as 1',Q(2*m,6)],['only 3 orders are divided out',Q(j*j*j,3)],['the 2 directions of a friendship are forgotten',Q(m*Math.sqrt(m),6)],['both the 6 and the 2 are divided out',Q(j*j*j,12)],['the power 3/2 is taken as 1 and the 6 forgotten',2*m]]); },
+  ln:(x,p,r)=>{ const j=Math.round(Math.sqrt(2*wh(x))); return '(2 · '+qs(x)+')^(3/2) ÷ 6 = '+j+'³ ÷ 6 = '+r; }});
+sd('42·math8.counts','42·math8','dots, members and friendships',()=>pick([5,6,8,10,12,pick([18,20,32,50,72])]));
+
+/* -- r42math9.js -- */
+const W_r42math9=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const RING_r42math9=(k,n)=>Math.pow(k-1,n)+(n%2?-1:1)*(k-1);
+/* link-colouring: every pair joined; n − 1 rounds for even n (Δ colours), n for odd n (one more) */
+nl('42·math9.rounds',{cite:'the link-colouring technique',mk:()=>({}),
+  say:(p,x,nm)=>'a round robin among '+nm+' players is a link colouring of the graph with every pair joined, each colour a round in which nobody plays twice; give the fewest rounds',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=999?Q(n%2?n:n-1):null; },
+  w:x=>{ const n=wh(x); return W_r42math9(Q(n%2?n:n-1),[[n%2?'the busiest dot’s links are taken as enough, as on a two-sided graph':'one round is counted for each player',n%2?n-1:n],['the games in one round are counted',Math.floor(n/2)],['every game is given a round of its own',n*(n-1)/2],['one round too many is counted for a spare',n%2?n+1:n+1]]); },
+  ln:(x,p,r)=>qs(x)+(wh(x)%2?' is odd: Δ + 1 = ':' is even: Δ = ')+r});
+/* first-fit: at most Δ earlier neighbours, so never more than Δ + 1 colours */
+nl('42·math9.ff',{cite:'the first-fit technique',mk:()=>({}),
+  say:(p,x,nm)=>'first fit colours a graph whose busiest dot has '+nm+' links, giving each dot in turn the least colour its earlier neighbours do not use; give the most colours it can need, whatever the order',
+  f:x=>{ const d=wh(x); return d!==null&&d>=1&&d<=998?Q(d+1):null; },
+  w:x=>{ const d=wh(x); return W_r42math9(Q(d+1),[['the dot itself is forgotten',d],['each neighbour is taken to rule out two colours',2*d+1],['every dot two links away is counted too',d*d+1],['the colours are taken as one for each link at the dot, twice over',2*d],['one spare colour too many is kept',d+2]]); },
+  ln:(x,p,r)=>'Δ + 1 = '+qs(x)+' + 1 = '+r});
+/* gap-labelling: each neighbour rules out three numbers and each dot two away one, span at most Δ² + 2Δ */
+nl('42·math9.gap',{cite:'the gap-labelling technique',mk:()=>({}),
+  say:(p,x,nm)=>'first fit gives a gap labelling of a graph whose busiest dot has '+nm+' links; each labelled neighbour rules out at most three numbers and each labelled dot two links away one: give the bound on the span',
+  f:x=>{ const d=wh(x); return d!==null&&d>=2&&d<=30?Q(d*d+2*d):null; },
+  w:x=>{ const d=wh(x); return W_r42math9(Q(d*d+2*d),[['the lower bound Δ + 1 is given',d+1],['only the neighbours are counted',3*d],['the dots two away are counted as Δ for each neighbour',d*d+3*d],['each neighbour is taken to rule out only two numbers',d*d+d]]); },
+  ln:(x,p,r)=>'Δ² + 2Δ = '+qs(x)+'² + 2 · '+qs(x)+' = '+r});
+/* shrink-and-remove: a ring of n dots has (k − 1)^n + (−1)^n (k − 1) colourings from k colours */
+nl('42·math9.ring',{cite:'the shrink-and-remove technique',mk:()=>({n:pick([3,4,5,6])}),
+  say:(p,x,nm)=>'a ring of '+p.n+' dots, each joined to the two beside it, is coloured from '+nm+' colours with joined dots different; by removing one link and shrinking it, give the number of colourings',
+  f:(x,p)=>{ const k=wh(x); if(k===null||k<2) return null; const r=RING_r42math9(k,p.n); return r>0&&r<=999?Q(r):null; },
+  w:(x,p)=>{ const k=wh(x); return W_r42math9(Q(RING_r42math9(k,p.n)),[['the row count is given, the ring not closed',k*Math.pow(k-1,p.n-1)],['the shrunk count is added, not taken away',k*Math.pow(k-1,p.n-1)+RING_r42math9(k,p.n-1)],['the sign of the correction is turned',Math.pow(k-1,p.n)-(p.n%2?-1:1)*(k-1)],['joined dots are allowed the same colour',Math.pow(k,p.n)],['the correction is forgotten',Math.pow(k-1,p.n)]]); },
+  ln:(x,p,r)=>'('+qs(x)+' − 1)'+'⁰¹²³⁴⁵⁶⁷⁸⁹'[p.n]+' '+(p.n%2?'−':'+')+' ('+qs(x)+' − 1) = '+r});
+/* shrink-and-remove: a tree of n dots, removing links down to none, has k(k − 1)^(n − 1) colourings */
+nl('42·math9.tree',{cite:'the shrink-and-remove technique',mk:()=>({n:pick([3,4,5])}),
+  say:(p,x,nm)=>'a tree of '+p.n+' dots is coloured from '+nm+' colours with joined dots different; any colour for one dot, then any but its neighbour’s for each next one: give the number of colourings',
+  f:(x,p)=>{ const k=wh(x); if(k===null||k<2) return null; const r=k*Math.pow(k-1,p.n-1); return r<=999?Q(r):null; },
+  w:(x,p)=>{ const k=wh(x); return W_r42math9(Q(k*Math.pow(k-1,p.n-1)),[['joined dots are allowed the same colour',Math.pow(k,p.n)],['the first dot is also barred a colour',Math.pow(k-1,p.n)],['each dot is taken to avoid all the earlier ones',k*(k-1)*(k-2)*(p.n>3?k-3:1)],['the links are counted in place of the dots',k*Math.pow(k-1,p.n-2)],['one dot too many is counted',k*Math.pow(k-1,p.n)],['the first dot’s free choice is forgotten',Math.pow(k,p.n-1)]]); },
+  ln:(x,p,r)=>qs(x)+' · ('+qs(x)+' − 1)'+'⁰¹²³⁴⁵⁶⁷⁸⁹'[p.n-1]+' = '+r});
+/* cut-evenness: with S all the dots, each colour covers every dot once by links inside, two dots each: n/2 links a colour */
+nl('42·math9.cubic',{cite:'the cut-evenness technique',mk:()=>({}),
+  say:(p,x,nm)=>'a graph with three links at every dot has '+nm+' dots, and its links are coloured in three colours, every dot having one of each; each colour covers every dot once, a link covering two: give how many links carry one colour',
+  f:x=>{ const n=wh(x); return n!==null&&n>=4&&n%2===0&&n<=999?Q(n/2):null; },
+  w:x=>{ const n=wh(x); return W_r42math9(Q(n/2),[['all the links are counted',3*n/2],['one link is counted for each dot',n],['the dots are shared out over the three colours',Q(n,3)],['the links are counted from both ends',3*n]]); },
+  ln:(x,p,r)=>qs(x)+' ÷ 2 = '+r});
+sd('42·math9.counts','42·math9','players, links at a dot and colours',()=>pick([3,4,5,6,8,10,pick([7,12,16,20])]));
+
+/* -- r42nav2.js -- */
+const W_r42nav2=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>0)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* any-angle: an eight-direction grid search to a goal n cells east and b north (b below n) makes b diagonal moves and n − b straight */
+nl('42·nav2.grid',{cite:'the any-angle technique',mk:()=>({b:pick([1,2,3,4])}),
+  say:(p,x,nm)=>'a grid search that moves only straight or diagonally between neighbouring cells heads for a goal '+nm+' cells east and '+p.b+' north across open floor; give how many of its moves are straight',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>p.b&&n<=999?Q(n-p.b):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r42nav2(Q(n-p.b),[['the diagonal moves are counted instead',p.b],['every move is counted as straight',n],['the path is taken to go east and then north without diagonals',n+p.b],['each diagonal is counted as two straight moves',n+p.b]]); },
+  ln:(x,p,r)=>p.b+' diagonal moves cover the north, so straight moves = '+qs(x)+' − '+p.b+' = '+r});
+/* rehanging: a near node C is rehung from the new node q if going through q is shorter: its distance becomes min(c, g(q) + d) */
+nl('42·nav2.rehang',{cite:'the rehanging technique',mk:()=>({d:pick([1,2,3,4]),c:pick([12,15,18,20,25,30])}),
+  say:(p,x,nm)=>'a new node of a random tree is '+nm+' from the start along the tree; a near node, a free move of '+p.d+' from it, is now '+p.c+' from the start; give that near node’s distance from the start after the rehanging step',
+  f:(x,p)=>{ if(!(x.p>0)) return null; const t=qa(x,Q(p.d)); return t.q<=12&&t.p<=999?(qlt(t,Q(p.c))?t:Q(p.c)):null; },
+  w:(x,p)=>{ const t=qa(x,Q(p.d)), r=qlt(t,Q(p.c))?t:Q(p.c); return W_r42nav2(r,[[qlt(t,Q(p.c))?'the node keeps the parent it was first hung from':'the node is rehung though the new way is longer',qlt(t,Q(p.c))?Q(p.c):t],['the move from the new node is left out',x],['the two distances are added',qa(Q(p.c),Q(p.d))],['the move is counted twice',qa(x,Q(2*p.d))]]); },
+  ln:(x,p,r)=>'through the new node: '+qs(x)+' + '+p.d+' = '+qs(qa(x,Q(p.d)))+', against '+p.c+'; keep the less: '+r});
+/* map-matching: a step between candidates costs |drive − straight| ÷ 10 */
+nl('42·nav2.step',{cite:'the map-matching technique',mk:()=>({s:pick([100,120,140,150,200])}),
+  say:(p,x,nm)=>'two fixes of a track are '+p.s+' metres apart in a straight line, and the drive along the roads between two of their road candidates is '+nm+' metres; a step costs how far the drive differs from the straight distance, over 10: give the step cost',
+  f:(x,p)=>{ if(!(x.p>0)) return null; const v=qa(x,Q(-p.s)), a=v.p<0?Q(-v.p,v.q):v, r=qd(a,Q(10)); return r.p>0&&r.q<=12&&r.p<=999?r:null; },
+  w:(x,p)=>{ const v=qa(x,Q(-p.s)), a=v.p<0?Q(-v.p,v.q):v; return W_r42nav2(qd(a,Q(10)),[['the straight distance is left out',qd(x,Q(10))],['the two are added, not compared',qd(qa(x,Q(p.s)),Q(10))],['the difference is not divided by 10',a],['the drive is divided by the straight distance',qd(x,Q(p.s))]]); },
+  ln:(x,p,r)=>'|'+qs(x)+' − '+p.s+'| ÷ 10 = '+r});
+/* step-cost: a cell's slope is its steepest rise over the 0.2 m cell, that is rise in centimetres over 20 */
+nl('42·nav2.slope',{cite:'the step-cost technique',mk:()=>({}),
+  say:(p,x,nm)=>'in a grid of heights with cells 0.2 m across, a cell’s steepest rise to a neighbour is '+nm+' centimetres; give its slope, the rise over the cell size',
+  f:x=>{ if(!(x.p>0)) return null; const r=qd(x,Q(20)); return r.q<=12&&qlt(r,Q(3))?r:null; },
+  w:x=>W_r42nav2(qd(x,Q(20)),[['the rise in centimetres is put over 2, as if the cell were 2 cm',qd(x,Q(2))],['the cell size is put over the rise',qd(Q(20),x)],['the rise is multiplied by the cell size, 0.2',qd(x,Q(5))],['the rise is put over 10 centimetres',qd(x,Q(10))]]),
+  ln:(x,p,r)=>qs(x)+' cm ÷ 20 cm = '+r});
+/* step-cost: an open cell costs 20 × (1 + 3 × slope) centimetres of flat walking, four times that if unseen */
+nl('42·nav2.cost',{cite:'the step-cost technique',mk:()=>({u:pick([0,0,1])}),
+  say:(p,x,nm)=>'a cell 0.2 m across has slope '+nm+', gentle enough to be open'+(p.u?', but no laser points fell on it':'')+'; an open cell costs 20 × (1 + 3 × slope) centimetres of flat walking'+(p.u?', and an unseen cell four times that':'')+': give its cost',
+  f:(x,p)=>{ if(!(x.p>0)||!(x.p/x.q<=0.57)) return null; const r=qm(qa(Q(1),qm(Q(3),x)),Q(p.u?80:20)); return r.q<=12&&r.p<=999?r:null; },
+  w:(x,p)=>{ const k=p.u?80:20, r=qm(qa(Q(1),qm(Q(3),x)),Q(k)); return W_r42nav2(r,[['the 3 on the slope is left out',qm(qa(Q(1),x),Q(k))],['the 1 for the distance is left out',qm(qm(Q(3),x),Q(k))],p.u?['the unseen cell is priced as a seen one',qd(r,Q(4))]:['the cell is priced as unseen',qm(r,Q(4))],['the slope is added after the multiplying',qa(Q(k),qm(Q(3),x))]]); },
+  ln:(x,p,r)=>'20 × (1 + 3 × '+qs(x)+')'+(p.u?' × 4':'')+' = '+r});
+/* shortcut: bypassing v adds a link u to w as long as u − v − w when no other route is as short */
+nl('42·nav2.bypass',{cite:'the shortcut technique',mk:()=>({b:pick([2,3,4,5,6])}),
+  say:(p,x,nm)=>'a junction v is bypassed; the link from u to v is '+nm+' long and from v to w '+p.b+', and no route from u to w that avoids v is as short as the way through it; give the length of the shortcut link added from u to w',
+  f:(x,p)=>{ if(!(x.p>0)) return null; const r=qa(x,Q(p.b)); return r.q<=12&&r.p<=999?r:null; },
+  w:(x,p)=>W_r42nav2(qa(x,Q(p.b)),[['only the first link is kept',x],['the longer of the two links is taken',qlt(x,Q(p.b))?Q(p.b):qa(x,Q(1))],['the two links are multiplied',qm(x,Q(p.b))],['the shortcut is taken as the gap between the links',qlt(Q(p.b),x)?qa(x,Q(-p.b)):qa(Q(p.b),qm(x,Q(-1)))],['one more is added for the junction bypassed',qa(x,Q(p.b+1))]]),
+  ln:(x,p,r)=>'u − v − w: '+qs(x)+' + '+p.b+' = '+r});
+sd('42·nav2.counts','42·nav2','cells, rises, drives and links',()=>pick([pick([3,4,5,6,8,10]),pick([8,10,12,15]),pick([145,400,180,250,90]),pick([Q(1,4),Q(2,5),Q(1,2),Q(1,5)])]));
+/* -- r42phys2.js -- */
+const W_r42phys2=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>0)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const ok_r42phys2=v=>v&&v.p>0&&v.q>0&&v.q<=12&&v.p<=999;
+/* shape-stretch: γ = β(δ − 1) */
+nl('42·phys2.gamma',{cite:'the shape-stretch technique',mk:()=>({d:pick([3,5,15])}),
+  say:(p,x,nm)=>'near its temperature of agreement a magnet’s point power β is '+nm+' and δ is '+p.d+'; if its free energy is one stretched shape, give γ',
+  f:(x,p)=>{ if(!(x.p>0)) return null; const r=qm(x,Q(p.d-1)); return ok_r42phys2(r)?r:null; },
+  w:(x,p)=>W_r42phys2(qm(x,Q(p.d-1)),[['β is multiplied by δ, not δ − 1',qm(x,Q(p.d))],['β is multiplied by δ + 1',qm(x,Q(p.d+1))],['δ − 1 is divided by β',qd(Q(p.d-1),x)],['γ is taken as β + δ − 1',qa(x,Q(p.d-1))]]),
+  ln:(x,p,r)=>'γ = β(δ − 1) = '+qs(x)+' × '+(p.d-1)+' = '+r});
+/* shape-stretch: δ = 1 + γ/β */
+nl('42·phys2.delta',{cite:'the shape-stretch technique',mk:()=>({g:pick([Q(1),Q(7,4),Q(5,4),Q(3,2)])}),
+  say:(p,x,nm)=>'near its temperature of agreement a magnet’s point power β is '+nm+' and γ is '+qs(p.g)+'; if its free energy is one stretched shape, give δ',
+  f:(x,p)=>{ if(!(x.p>0)) return null; const r=qa(Q(1),qd(p.g,x)); return ok_r42phys2(r)?r:null; },
+  w:(x,p)=>{ const r=qa(Q(1),qd(p.g,x)); return W_r42phys2(r,[['the 1 is left off',qd(p.g,x)],['β is put over γ',qa(Q(1),qd(x,p.g))],['1 is taken off, not added',qa(qd(p.g,x),Q(-1))],['γ is multiplied by β',qa(Q(1),qm(p.g,x))]]); },
+  ln:(x,p,r)=>'γ = β(δ − 1), so δ = 1 + γ ÷ β = 1 + '+qs(p.g)+' ÷ '+qs(x)+' = '+r});
+/* shape-stretch: α = 2 − 2β − γ, with β one over a whole number */
+nl('42·phys2.alpha',{cite:'the shape-stretch technique',mk:()=>({g:pick([Q(1),Q(5,4),Q(1,2),Q(3,4)])}),
+  say:(p,x,nm)=>'near its temperature of agreement a magnet’s point power β is measured as one over '+nm+', and γ as '+qs(p.g)+'; if its free energy is one stretched shape, give α',
+  f:(x,p)=>{ const n=wh(x); if(n===null||n<2) return null; const r=qa(Q(2),qa(Q(-2,n),qm(p.g,Q(-1)))); return ok_r42phys2(r)?r:null; },
+  w:(x,p)=>{ const n=wh(x), b=Q(1,n), r=qa(Q(2),qa(qm(b,Q(-2)),qm(p.g,Q(-1)))); return W_r42phys2(r,[['β is taken once, not twice',qa(Q(2),qa(qm(b,Q(-1)),qm(p.g,Q(-1))))],['γ is left out',qa(Q(2),qm(b,Q(-2)))],['γ is added, not taken away',qa(Q(2),qa(qm(b,Q(-2)),p.g))],['the 2 is taken as 1',qa(Q(1),qa(qm(b,Q(-2)),qm(p.g,Q(-1))))]]); },
+  ln:(x,p,r)=>'α = 2 − 2β − γ = 2 − 2 × 1/'+qs(x)+' − '+qs(p.g)+' = '+r});
+/* thinning: on a line, one thinning step squares t = tanh K */
+nl('42·phys2.thin',{cite:'the thinning technique',mk:()=>({}),
+  say:(p,x,nm)=>'a line of arrows has pull with t = tanh K = '+nm+'; every other arrow is summed out: give t for the thinned line',
+  f:x=>{ if(!(x.p>0)||!(x.p<x.q)) return null; const r=qm(x,x); return ok_r42phys2(r)?r:null; },
+  w:x=>W_r42phys2(qm(x,x),[['thinning is taken to keep the pull the same',x],['t is halved, as the distances are',qd(x,Q(2))],['t is doubled, not squared',qm(x,Q(2))],['t is cubed',qm(x,qm(x,x))]]),
+  ln:(x,p,r)=>'t′ = t² = ('+qs(x)+')² = '+r});
+/* thinning: each step halves the distances, so the agreement length in spacings halves */
+nl('42·phys2.xi',{cite:'the thinning technique',mk:()=>({k:pick([1,2,3])}),
+  say:(p,x,nm)=>'arrows on a line agree over a length of '+nm+' spacings; give that length, in the new spacings, after '+p.k+' thinning '+(p.k===1?'step':'steps')+', each summing out every other arrow',
+  f:(x,p)=>{ if(!(x.p>0)) return null; const r=qd(x,Q(Math.pow(2,p.k))); return ok_r42phys2(r)?r:null; },
+  w:(x,p)=>W_r42phys2(qd(x,Q(Math.pow(2,p.k))),[['the length is doubled each step',qm(x,Q(Math.pow(2,p.k)))],['the length is halved once only',p.k>1?qd(x,Q(2)):null],['the length is taken to stay the same',x],['2 is taken off each step',qa(x,Q(-2*p.k))],['the length is divided by 2k, not 2 to the k',qd(x,Q(2*p.k))]]),
+  ln:(x,p,r)=>qs(x)+' ÷ 2'+(p.k>1?'^'+p.k:'')+' = '+r});
+/* tilt-wave: ħω = 2JS(1 − cos ka) */
+nl('42·phys2.tilt',{cite:'the tilt-wave technique',mk:()=>pick([{a:60,c:Q(1,2)},{a:90,c:Q(0)},{a:120,c:Q(-1,2)},{a:180,c:Q(-1)}]),
+  say:(p,x,nm)=>'on a chain of magnets JS is '+nm+' millielectronvolts, and a tilt wave has ka = '+p.a+'°; give the energy ħω of one lump of the wave, in millielectronvolts',
+  f:(x,p)=>{ if(!(x.p>0)) return null; const r=qm(qm(x,Q(2)),qa(Q(1),qm(p.c,Q(-1)))); return ok_r42phys2(r)?r:null; },
+  w:(x,p)=>{ const r=qm(qm(x,Q(2)),qa(Q(1),qm(p.c,Q(-1)))); return W_r42phys2(r,[['the 2 in front is left off',qm(x,qa(Q(1),qm(p.c,Q(-1))))],['cos ka is added, not taken away',qm(qm(x,Q(2)),qa(Q(1),p.c))],['the cost of one arrow turned over is used for every link',qm(x,Q(4))],['the long-wave form is used with ka taken as 1',x]]); },
+  ln:(x,p,r)=>'2 × '+qs(x)+' × (1 − cos '+p.a+'°) = 2 × '+qs(x)+' × '+qs(qa(Q(1),qm(p.c,Q(-1))))+' = '+r});
+/* at-odds: a ring of an odd number n of arrows that pull to disagree has one agreeing link at best, in n places, each two ways */
+nl('42·phys2.ring',{cite:'the at-odds technique',mk:()=>({}),
+  say:(p,x,nm)=>'a ring of '+nm+' arrows, an odd number, has links that all pull to disagree, so the lowest arrangements leave just one link agreeing; give how many arrangements tie for lowest',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n%2===1&&2*n<=999?Q(2*n):null; },
+  w:x=>{ const n=wh(x); return W_r42phys2(Q(2*n),[['each place of the agreeing link is counted once, not flipped over too',n],['only the two all-alike arrangements are counted',2],['the agreeing link is taken to be fixed in one place',2],['the ring is taken as able to disagree all round, with two arrangements and one spare',n+1],['every arrangement but the two all-alike ones is counted',n<=9?Math.pow(2,n)-2:null]]); },
+  ln:(x,p,r)=>qs(x)+' places for the agreeing link, each in 2 ways: 2 × '+qs(x)+' = '+r});
+/* at-odds: N arrows on N/2 tetrahedra, each passing two in, two out with chance 6/16, keep entropy (N/2) k ln(3/2) at the coldest */
+nl('42·phys2.ice',{cite:'the at-odds technique',mk:()=>({}),
+  say:(p,x,nm)=>'a crystal of '+nm+' arrows sits on the corners of touching tetrahedra, each corner shared by two, and each tetrahedron obeys two in and two out in 6 of its 16 arrangements; taking the tetrahedra as passing independently, give its entropy at the coldest, in units of k ln(3/2)',
+  f:x=>{ const n=wh(x); return n!==null&&n>=4&&n%2===0&&n<=1998?Q(n/2):null; },
+  w:x=>{ const n=wh(x); return W_r42phys2(Q(n/2),[['the arrows are counted, not the tetrahedra',n],['the tetrahedra are taken as a quarter of the arrows, one for each four corners',Q(n,4)],['each arrow is taken to give two',2*n],['one tetrahedron is taken for each arrow, less one',n-1]]); },
+  ln:(x,p,r)=>'2^N × (6/16)^(N/2) = (3/2)^(N/2), so S = (N/2) k ln(3/2) with N/2 = '+qs(x)+' ÷ 2 = '+r});
+/* flip-time: to keep its bit for years a grain's hill KV must be about 40 times kT */
+nl('42·phys2.hill',{cite:'the flip-time technique',mk:()=>({}),
+  say:(p,x,nm)=>'at the working heat kT is '+nm+' zeptojoules, and a grain must keep its bit for years, which takes an energy hill KV of about forty times kT; give the smallest hill, in zeptojoules',
+  f:x=>{ if(!(x.p>0)) return null; const r=qm(x,Q(40)); return ok_r42phys2(r)?r:null; },
+  w:x=>W_r42phys2(qm(x,Q(40)),[['kT is divided by forty',qd(x,Q(40))],['forty is added to kT',qa(x,Q(40))],['the hill is taken as kT itself',x],['the hill is taken as twenty times kT, half of what is needed',qm(x,Q(20))]]),
+  ln:(x,p,r)=>'KV ≥ 40 kT = 40 × '+qs(x)+' = '+r});
+/* lean-loop: a known capacitor in series carries the sample's charge, Q = C₀V₀ */
+nl('42·phys2.charge',{cite:'the lean-loop technique',mk:()=>({c:pick([2,4,5,10,20])}),
+  say:(p,x,nm)=>'a known capacitor of '+p.c+' microfarads, far larger than a disc in series with it, reads '+nm+' volts; give the charge the disc carries, in microcoulombs',
+  f:(x,p)=>{ if(!(x.p>0)) return null; const r=qm(x,Q(p.c)); return ok_r42phys2(r)?r:null; },
+  w:(x,p)=>W_r42phys2(qm(x,Q(p.c)),[['the voltage is divided by the capacitance',qd(x,Q(p.c))],['the capacitance is divided by the voltage',qd(Q(p.c),x)],['the capacitance and the voltage are added',qa(x,Q(p.c))],['the charge is halved, as for stored energy',qd(qm(x,Q(p.c)),Q(2))]]),
+  ln:(x,p,r)=>'Q = C₀V₀ = '+p.c+' × '+qs(x)+' = '+r});
+sd('42·phys2.vals','42·phys2','point powers, pulls, lengths and counts',()=>pick([pick([Q(1,2),Q(1,8),Q(1,3),Q(1,4),Q(2,3),Q(3,4)]),pick([Q(1,2),Q(1,3),Q(2,3)]),pick([3,5,7,9,11]),pick([2,4,6]),pick([4,6,8,10,12,16,20])]));
+
+/* -- r42stat.js -- */
+const W_r42stat=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>0)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const ok_r42stat=v=>v&&v.p>0&&v.q>0&&v.q<=12&&v.p<=999;
+/* mixing: in a star of n spokes, listing each link both ways, the average count at an end is (n + 1)/2 */
+nl('42·stat.star',{cite:'the mixing technique',mk:()=>({}),
+  say:(p,x,nm)=>'a star network is one hub with '+nm+' spokes; listing each link both ways as the pair of link counts at its ends, give the average count at an end',
+  f:x=>{ const n=wh(x); return n!==null&&n>=2&&n<=900?Q(n+1,2):null; },
+  w:x=>{ const n=wh(x); return W_r42stat(Q(n+1,2),[['the hub’s count is taken for every end',n],['each link is listed one way only, hub first',n],['the counts are averaged over the dots, not the ends',Q(2*n,n+1)],['the spokes’ count of 1 is left out of the average',Q(n,2)],['the two ends are added, not averaged',n+1]]); },
+  ln:(x,p,r)=>'ends: '+qs(x)+' at the hub with count '+qs(x)+', '+qs(x)+' at spokes with count 1: ('+qs(x)+' × '+qs(x)+' + '+qs(x)+') ÷ (2 × '+qs(x)+') = '+r});
+/* count-keeping: about ten times the number of links in swaps makes a fair copy */
+nl('42·stat.swaps',{cite:'the count-keeping technique',mk:()=>({}),
+  say:(p,x,nm)=>'a network has '+nm+' links, and a copy that keeps every dot’s count is made by swapping the ends of two random links again and again; give about how many swaps make a fair copy',
+  f:x=>{ const n=wh(x); return n!==null&&n>=2&&10*n<=999?Q(10*n):null; },
+  w:x=>{ const n=wh(x); return W_r42stat(Q(10*n),[['one swap a link is taken as enough',n],['the ends are counted, not the links',20*n],['ten swaps in all are taken as enough',10],['the number of links is divided by ten',Q(n,10)]]); },
+  ln:(x,p,r)=>'about 10 × '+qs(x)+' = '+r});
+/* count-keeping: the pair-chance formula d₁d₂/2m breaks for a dot with more than √(2m) links */
+nl('42·stat.hub',{cite:'the count-keeping technique',mk:()=>({}),
+  say:(p,x,nm)=>'a network has '+nm+' links, and the formula that joins two dots of d₁ and d₂ links with chance d₁d₂/2m is to be used; give the count of links past which a dot breaks the formula',
+  f:x=>{ const n=wh(x); if(n===null||n<2) return null; const s=Math.round(Math.sqrt(2*n)); return s*s===2*n&&s<=999?Q(s):null; },
+  w:x=>{ const n=wh(x), s=Math.round(Math.sqrt(2*n)); return W_r42stat(Q(s),[['the root of the links is taken, not of twice the links',Number.isInteger(Math.sqrt(n))?Math.sqrt(n):null],['twice the links is taken without the root',2*n],['the links are taken as the limit',n],['half the links is taken',n%2===0?n/2:null],['the root is doubled',2*s]]); },
+  ln:(x,p,r)=>'√(2 × '+qs(x)+') = '+r});
+/* wiring-pattern: how many spreads a seen count lies above the copies' average */
+nl('42·stat.motif',{cite:'the wiring-pattern technique',mk:()=>pick([{a:12,s:4},{a:20,s:5},{a:10,s:2},{a:30,s:6},{a:8,s:3}]),
+  say:(p,x,nm)=>'a small wiring pattern is seen '+nm+' times in a network, and count-keeping copies hold it '+p.a+' times on average, with spread '+p.s+'; give how many spreads the seen count lies above the copies',
+  f:(x,p)=>{ if(!(x.p>0)||!(x.p/x.q>p.a)) return null; const r=qd(qa(x,Q(-p.a)),Q(p.s)); return ok_r42stat(r)?r:null; },
+  w:(x,p)=>W_r42stat(qd(qa(x,Q(-p.a)),Q(p.s)),[['the copies’ average is not taken away',qd(x,Q(p.s))],['the gap is not divided by the spread',qa(x,Q(-p.a))],['the seen count is divided by the average',qd(x,Q(p.a))],['the gap is divided by the average, not the spread',qd(qa(x,Q(-p.a)),Q(p.a))]]),
+  ln:(x,p,r)=>'('+qs(x)+' − '+p.a+') ÷ '+p.s+' = '+r});
+/* group-chance: a group of n dots has n(n − 1)/2 pairs inside */
+nl('42·stat.pairs',{cite:'the group-chance technique',mk:()=>({}),
+  say:(p,x,nm)=>'in a group-chance model a group holds '+nm+' dots, and its chance of a link inside is the links inside over the pairs inside; give how many pairs inside the chance is shared over',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n*(n-1)/2<=999?Q(n*(n-1)/2):null; },
+  w:x=>{ const n=wh(x); return W_r42stat(Q(n*(n-1)/2),[['each pair is counted twice, once each way',n*(n-1)],['a dot is paired with itself too',n*n],['each dot is taken as one pair',n],['the pairs are taken as n(n + 1)/2',n*(n+1)/2]]); },
+  ln:(x,p,r)=>qs(x)+' × '+(wh(x)-1)+' ÷ 2 = '+r});
+/* count-weight: with θ_T = 0 each pair links on its own, so the expected links are the chance times n(n − 1)/2 */
+nl('42·stat.links',{cite:'the count-weight technique',mk:()=>pick([{c:Q(1,5)},{c:Q(1,4)},{c:Q(1,10)},{c:Q(1,3)}]),
+  say:(p,x,nm)=>'a count-weight model on a class of '+nm+' pupils counts only links, so each pair is friends on its own with chance '+qs(p.c)+'; give the expected number of friend pairs',
+  f:(x,p)=>{ const n=wh(x); if(n===null||n<3) return null; const r=qm(Q(n*(n-1)/2),p.c); return ok_r42stat(r)?r:null; },
+  w:(x,p)=>{ const n=wh(x); return W_r42stat(qm(Q(n*(n-1)/2),p.c),[['each pair is counted both ways',qm(Q(n*(n-1)),p.c)],['the chance is taken for each pupil, not each pair',qm(Q(n),p.c)],['a pupil is paired with itself too',qm(Q(n*n),p.c)],['the pairs are divided by the chance',qd(Q(n*(n-1)/2),p.c)]]); },
+  ln:(x,p,r)=>qs(p.c)+' × '+qs(x)+' × '+(wh(x)-1)+' ÷ 2 = '+r});
+/* breaking-share: κ = ⟨d²⟩/⟨d⟩ */
+nl('42·stat.kappa',{cite:'the breaking-share technique',mk:()=>({d:pick([2,3,4,5])}),
+  say:(p,x,nm)=>'a network’s dots have on average '+p.d+' links, and the average of the squared counts is '+nm+'; give κ, the links at a dot reached by following a link',
+  f:(x,p)=>{ if(!(x.p>0)||!(x.p/x.q>=p.d*p.d)) return null; const r=qd(x,Q(p.d)); return ok_r42stat(r)?r:null; },
+  w:(x,p)=>W_r42stat(qd(x,Q(p.d)),[['the squared counts are divided by the average squared',qd(x,Q(p.d*p.d))],['the average count is taken as κ',p.d],['the average count is taken off, not divided out',qa(x,Q(-p.d))],['one is taken off for the link used to arrive',qa(qd(x,Q(p.d)),Q(-1))]]),
+  ln:(x,p,r)=>'κ = '+qs(x)+' ÷ '+p.d+' = '+r});
+/* breaking-share: f_c = 1 − 1/(κ − 1) */
+nl('42·stat.break',{cite:'the breaking-share technique',mk:()=>({}),
+  say:(p,x,nm)=>'a network whose links are otherwise random has κ = '+nm+' links at a dot reached by a link; give the share of dots that may close at random before the large joined piece breaks',
+  f:x=>{ if(!(x.p>0)||!(x.p/x.q>2)) return null; const r=qa(Q(1),qd(Q(-1),qa(x,Q(-1)))); return ok_r42stat(r)?r:null; },
+  w:x=>W_r42stat(qa(Q(1),qd(Q(-1),qa(x,Q(-1)))),[['the link used to arrive is not taken off',qa(Q(1),qd(Q(-1),x))],['the share left open is given, not the share closed',qd(Q(1),qa(x,Q(-1)))],['κ − 2 is taken instead of κ − 1',x.p/x.q>3?qa(Q(1),qd(Q(-1),qa(x,Q(-2)))):null],['the share is taken as 1 over κ',qd(Q(1),x)]]),
+  ln:(x,p,r)=>'f_c = 1 − 1 ÷ ('+qs(x)+' − 1) = '+r});
+/* shared-reference: two papers citing a and b works and sharing s score s/√(ab) */
+nl('42·stat.cos',{cite:'the shared-reference technique',mk:()=>pick([{b:2,s:2},{b:4,s:2},{b:4,s:1},{b:9,s:3},{b:9,s:2},{b:1,s:1},{b:8,s:2}]),
+  say:(p,x,nm)=>'one paper cites '+nm+' works and another cites '+p.b+(p.b===1?' work':' works')+', and they share '+p.s+(p.s===1?' reference':' references')+'; scaled as a cosine, give their closeness score',
+  f:(x,p)=>{ const n=wh(x); if(n===null||n<p.s) return null; const t=Math.round(Math.sqrt(n*p.b)); if(t*t!==n*p.b) return null; const r=Q(p.s,t); return ok_r42stat(r)&&(qlt(r,Q(1))||qe(r,Q(1)))?r:null; },
+  w:(x,p)=>{ const n=wh(x), t=Math.round(Math.sqrt(n*p.b)); return W_r42stat(Q(p.s,t),[['the shared count is put over the product, with no root',Q(p.s,n*p.b)],['the shared count is put over the sum',Q(p.s,n+p.b)],['the shared count is left unscaled',p.s],['the root of the product is put over the shared count',Q(t,p.s)]]); },
+  ln:(x,p,r)=>p.s+' ÷ √('+qs(x)+' × '+p.b+') = '+r});
+/* main-route: a link's route count is (routes from a start into u) × (routes from v out to an end) */
+nl('42·stat.route',{cite:'the main-route technique',mk:()=>({k:pick([1,2,3,4,5])}),
+  say:(p,x,nm)=>'in a one-way network of citations with no cycle, '+nm+' routes run from the starting papers into u, and '+p.k+(p.k===1?' route runs':' routes run')+' from v out to the latest; give the route count of the link u to v',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=1&&n*p.k<=999?Q(n*p.k):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r42stat(Q(n*p.k),[['the routes in and out are added',n+p.k],['only the routes in are counted',n],['the routes are counted in to v and out from u, one too many each',(n+1)*(p.k+1)],['the routes out are left as one',n+1]]); },
+  ln:(x,p,r)=>qs(x)+' × '+p.k+' = '+r});
+sd('42·stat.counts','42·stat','counts of spokes, links, dots and routes',()=>pick([pick([2,3,4,5,6,8,10]),pick([8,18,32,50,72]),pick([30,40,48,60]),pick([3,5,6,7,9,10,12,16,20])]));
+
+/* -- r43comp2.js -- */
+const W_r43comp2=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>0)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* look-test: each look is a halving search, j reads on a list of 2^j entries */
+nl('43·comp2.reads',{cite:'the look-test technique',mk:()=>({j:pick([10,12,16,20])}),
+  say:(p,x,nm)=>'a look test on a list of 2 to the power '+p.j+' different entries makes '+nm+' looks, each a halving search for the value at a random place; give how many reads the test makes',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=1&&n*p.j<=999?Q(n*p.j):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r43comp2(Q(n*p.j),[['each look is taken as one read',n],['the reads of one look are given',p.j],['the reads of the looks are added to the looks, not multiplied',n+p.j],['each look reads twice, for a neighbouring pair',2*n]]); },
+  ln:(x,p,r)=>qs(x)+' looks × '+p.j+' reads = '+r});
+/* look-test: k looks miss an ε-far list with chance at most e^(−εk), so a bound e^(−c) needs k = c/ε */
+nl('43·comp2.looks',{cite:'the look-test technique',mk:()=>({c:pick([2,3,4,5])}),
+  say:(p,x,nm)=>'a list is far from sorted by a share ε, one over '+nm+', of its entries, and k looks miss it with chance at most e to the power −εk; give the looks that bring that bound down to e to the power −'+p.c,
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=2&&n*p.c<=999?Q(n*p.c):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r43comp2(Q(n*p.c),[['the looks are taken as one over ε, whatever the bound',n],['c is divided by the size of ε’s bottom',Q(p.c,n)],['c and one over ε are added',n+p.c],['the looks are taken as c',p.c]]); },
+  ln:(x,p,r)=>'εk = '+p.c+', so k = '+p.c+' × '+qs(x)+' = '+r});
+/* letter-at-a-time: the sum runs over 2^v inputs of 0s and 1s */
+nl('43·comp2.terms',{cite:'the letter-at-a-time technique',mk:()=>({}),
+  say:(p,x,nm)=>'a polynomial in '+nm+' letters is summed over every input of 0s and 1s; give how many inputs the full sum adds, the work the checker is spared',
+  f:x=>{ const n=wh(x); return n!==null&&n>=2&&n<=9?Q(Math.pow(2,n)):null; },
+  w:x=>{ const n=wh(x); return W_r43comp2(Q(Math.pow(2,n)),[['the letters are doubled, not two raised to them',2*n],['the rounds are counted, one per letter',n],['the power is turned round',n*n],['one fewer power is taken',Math.pow(2,n-1)]]); },
+  ln:(x,p,r)=>'2^'+qs(x)+' = '+r});
+/* letter-at-a-time: a false sum survives only on at most v·d bad hours of the clock */
+nl('43·comp2.bad',{cite:'the letter-at-a-time technique',mk:()=>({d:pick([2,3,4,5])}),
+  say:(p,x,nm)=>'a claimed sum of a polynomial in '+nm+' letters, of degree at most '+p.d+' in each, is checked one letter a round at random hours of a large prime clock; give the most hours, over all the rounds, on which a false sum can slip through',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=1&&n*p.d<=999?Q(n*p.d):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r43comp2(Q(n*p.d),[['one round’s bad hours are given',p.d],['each round is taken to have one bad hour',n],['the letters and the degree are added',n+p.d],['the degree is taken as a power',p.d<=4&&Math.pow(p.d,n)<=999?Math.pow(p.d,n):null]]); },
+  ln:(x,p,r)=>qs(x)+' rounds × '+p.d+' hours at most = '+r});
+/* self-hiding: on the clock of 11 with base 2, the log of a is the program's answer less r, on the clock of 10 */
+nl('43·comp2.unhide',{cite:'the self-hiding technique',mk:()=>({r:rint(1,9)}),
+  say:(p,x,nm)=>'on the clock of 11 with base 2 a hidden question a is turned into a times 2 to the power '+p.r+', and the program answers that its log is '+nm+'; give the log of a, on the clock of 10',
+  f:(x,p)=>{ const n=wh(x); if(n===null||n<0||n>9) return null; const v=((n-p.r)%10+10)%10; return v>0?Q(v):null; },
+  w:(x,p)=>{ const n=wh(x), v=((n-p.r)%10+10)%10; return W_r43comp2(Q(v),[['r is added, not taken away',(n+p.r)%10],['the answer is taken as the log of a',n],['the clock of 11 is used for the logs',((n-p.r)%11+11)%11],['r is taken as the log',p.r]]); },
+  ln:(x,p,r)=>qs(x)+' − '+p.r+' on the clock of 10 = '+r});
+/* walk-down: the product r of the primes met is kept with chance r/N */
+nl('43·comp2.keep',{cite:'the walk-down technique',mk:()=>({N:pick([10,12,20,30,60])}),
+  say:(p,x,nm)=>'a walk down from '+p.N+' meets primes whose product is '+nm+'; give the chance the walk-down draw keeps it',
+  f:(x,p)=>{ const n=wh(x); if(n===null||n<1||n>p.N) return null; const r=Q(n,p.N); return r.q<=12?r:null; },
+  w:(x,p)=>{ const n=wh(x); return W_r43comp2(Q(n,p.N),[['the chance is turned over',Q(p.N,n)],['every product is kept with the same chance, one over N',Q(1,p.N)],['the chance is taken as one over the product',Q(1,n)],['every product at most N is kept',1]]); },
+  ln:(x,p,r)=>qs(x)+' ÷ '+p.N+' = '+r});
+/* parity-isolation: s answers, not a power of two, call for m clues with 2^(m−2) ≤ s ≤ 2^(m−1) */
+nl('43·comp2.clues',{cite:'the parity-isolation technique',mk:()=>({}),
+  say:(p,x,nm)=>'a yes-or-no question has '+nm+' answers; give the count m of random parity clues with 2 to the (m − 2) at most the answers and the answers at most 2 to the (m − 1)',
+  f:x=>{ const n=wh(x); if(n===null||n<3||n>999||(n&(n-1))===0) return null; return Q(Math.floor(Math.log2(n))+2); },
+  w:x=>{ const n=wh(x), m=Math.floor(Math.log2(n))+2; return W_r43comp2(Q(m),[['one clue fewer is taken',m-1],['one clue more is taken',m+1],['one clue per answer is taken',n],['the clues are halved from the answers',n%2===0?n/2:null]]); },
+  ln:(x,p,r)=>{ const m=Math.floor(Math.log2(wh(x)))+2; return '2^'+(m-2)+' = '+Math.pow(2,m-2)+' ≤ '+qs(x)+' ≤ '+Math.pow(2,m-1)+' = 2^'+(m-1)+', so m = '+r; }});
+/* parity-isolation: each answer passes m random clues with chance 2^(−m) */
+nl('43·comp2.pass',{cite:'the parity-isolation technique',mk:()=>({}),
+  say:(p,x,nm)=>'an answer of a yes-or-no question meets '+nm+' random parity clues; give the chance it passes them all',
+  f:x=>{ const n=wh(x); return n!==null&&n>=1&&n<=3?Q(1,Math.pow(2,n)):null; },
+  w:x=>{ const n=wh(x); return W_r43comp2(Q(1,Math.pow(2,n)),[['each clue is taken to cut a share one over the count, not a half',Q(1,n)],['the chance two answers both pass is given',Math.pow(4,n)<=12?Q(1,Math.pow(4,n)):null],['the halves are added, not multiplied',n===1?null:Q(n,2)],['the chance of failing is given',Q(Math.pow(2,n)-1,Math.pow(2,n))],['one half is taken whatever the clues',n>1?Q(1,2):null]]); },
+  ln:(x,p,r)=>'(1/2)^'+qs(x)+' = '+r});
+sd('43·comp2.counts','43·comp2','counts of looks, letters and answers',()=>pick([pick([2,3,4,5,6,7,8]),pick([10,20,30,50,100]),pick([3,5,6,7,9,10,12,13,20]),pick([1,2,3,4,5,6,7,8,9])]));
+
+/* -- r43comp3.js -- */
+const W_r43comp3=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>0)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* fixed-slot: a frame holds 8 bits for each talker and one bit that marks its start */
+nl('43·comp3.frame',{cite:'the fixed-slot technique',mk:()=>({}),
+  say:(p,x,nm)=>'a line shares a frame among '+nm+' talkers, each with a slot of one 8-bit sample, and one extra bit marks where the frame starts; give the bits in a frame',
+  f:x=>{ const n=wh(x); return n!==null&&n>=1&&8*n+1<=999?Q(8*n+1):null; },
+  w:x=>{ const n=wh(x); return W_r43comp3(Q(8*n+1),[['the bit that marks the frame is left out',8*n],['the mark is taken as a whole slot of 8 bits',8*n+8],['each talker is given one bit',n+1],['the mark is counted once for each talker',9*n]]); },
+  ln:(x,p,r)=>qs(x)+' × 8 + 1 = '+r});
+/* nested-frame: 2268 bytes of a big frame are cut into boxes */
+nl('43·comp3.boxes',{cite:'the nested-frame technique',mk:()=>({}),
+  say:(p,x,nm)=>'a big frame of 9 rows by 270 columns of bytes keeps its first 9 columns for its own marks, leaving 2268 bytes for boxes; give how many boxes of '+nm+' bytes it carries',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&2268%n===0&&2268/n<=999?Q(2268/n):null; },
+  w:x=>{ const n=wh(x); return W_r43comp3(Q(2268/n),[['the whole frame of 2430 bytes is cut into boxes',2430%n===0?2430/n:Math.floor(2430/n)],['the boxes are taken to fill one row of 270 bytes',270%n===0?270/n:null],['the 9 kept columns are taken off the 270, but the rows forgotten',261%n===0?261/n:null],['the box is taken as bits, not bytes',2268%(8*n)===0?2268/(8*n):null],['one box is taken for the marks',2268/n-1]]); },
+  ln:(x,p,r)=>'2268 ÷ '+qs(x)+' = '+r});
+/* shared-link: workers busy a tenth of the time each: the average number busy */
+nl('43·comp3.mean',{cite:'the shared-link technique',mk:()=>({}),
+  say:(p,x,nm)=>'a shared link serves '+nm+' workers, each busy a tenth of the time on its own; give the average number busy at once',
+  f:x=>{ const n=wh(x); return n!==null&&n>=2?Q(n,10):null; },
+  w:x=>{ const n=wh(x); return W_r43comp3(Q(n,10),[['every worker is taken as busy at once',n],['the idle share is used',Q(9*n,10)],['the link is taken to hold ten at once whatever the workers',10],['the workers are divided by nine, against the idle',Q(n,9)]]); },
+  ln:(x,p,r)=>qs(x)+' × 1/10 = '+r});
+/* shift-code: a register of n catches running through every pattern but zero repeats every 2ⁿ − 1 ticks */
+nl('43·comp3.period',{cite:'the shift-code technique',mk:()=>({}),
+  say:(p,x,nm)=>'a register of '+nm+' catches has a rule that runs through every pattern of its bits but all 0s; give how many chips its code has before it repeats, the peak of its sliding sum',
+  f:x=>{ const n=wh(x); return n!==null&&n>=2&&n<=9?Q(Math.pow(2,n)-1):null; },
+  w:x=>{ const n=wh(x); return W_r43comp3(Q(Math.pow(2,n)-1),[['the all-0 pattern is counted too',Math.pow(2,n)],['the catches are doubled, not two raised to them',2*n-1],['the code is taken to repeat after one chip a catch',n],['one catch fewer is used',Math.pow(2,n-1)-1]]); },
+  ln:(x,p,r)=>'2^'+qs(x)+' − 1 = '+r});
+/* code-family: two full-length registers of n catches added at every shift, with the two parents, give 2ⁿ + 1 codes */
+nl('43·comp3.family',{cite:'the code-family technique',mk:()=>({}),
+  say:(p,x,nm)=>'two full-length registers of '+nm+' catches each are added on the clock of 2, the second at every shift; with the two parents, give how many codes the family holds',
+  f:x=>{ const n=wh(x); return n!==null&&n>=2&&n<=9?Q(Math.pow(2,n)+1):null; },
+  w:x=>{ const n=wh(x); const L=Math.pow(2,n)-1; return W_r43comp3(Q(L+2),[['the parents are left out',L],['one parent only is counted',L+1],['each shift is counted for both registers',2*L+2],['the code length is taken as 2ⁿ',Math.pow(2,n)+2]]); },
+  ln:(x,p,r)=>'2^'+qs(x)+' − 1 shifts + 2 parents = '+r});
+/* hopping: a clash in one frame of N slots with K others, 1 − (1 − 1/N)^K */
+nl('43·comp3.clash',{cite:'the hopping technique',mk:()=>({K:pick([1,1,2])}),
+  say:(p,x,nm)=>'a radio puts one short pulse in each frame of '+nm+' slots, in the slot its own list names; '+(p.K===1?'one other sender does':p.K+' other senders do')+' the same with independent lists: give the chance of a clash in one frame',
+  f:(x,p)=>{ const n=wh(x); if(n===null||n<2) return null; const s=Q(n-1,n), r=qa(Q(1),qm(p.K===1?s:qm(s,s),Q(-1))); return r.q<=12?r:null; },
+  w:(x,p)=>{ const n=wh(x), s=Q(n-1,n), c=p.K===1?s:qm(s,s); return W_r43comp3(qa(Q(1),qm(c,Q(-1))),[['the clear chance is given, not the clash',c],['the clash chances are added, not combined',Q(p.K,n)],['a clash is taken to need every sender in the slot',p.K===1?null:Q(1,n*n)],['the slots are counted from one more',Q(p.K,n+1)],['every frame is taken to clash, as in fixed slots',1]]); },
+  ln:(x,p,r)=>'1 − (1 − 1/'+qs(x)+')'+(p.K===1?'':'²')+' = '+r});
+/* prefix: c clashes, each asking two more questions, after the first: 2c + 1 */
+nl('43·comp3.ask',{cite:'the prefix technique',mk:()=>({}),
+  say:(p,x,nm)=>'a reader asks tags by prefixes, and on its walk '+nm+' of its questions end in a clash; give how many questions it asks',
+  f:x=>{ const n=wh(x); return n!==null&&n>=1&&2*n+1<=999?Q(2*n+1):null; },
+  w:x=>{ const n=wh(x); return W_r43comp3(Q(2*n+1),[['the first question, to every tag, is left out',2*n],['each clash is taken to ask one more question',n+1],['the clashes are counted as well as the questions they ask',3*n+1],['the questions are taken as twice the clashes plus two',2*n+2]]); },
+  ln:(x,p,r)=>'2 × '+qs(x)+' + 1 = '+r});
+sd('43·comp3.counts','43·comp3','counts of talkers, box bytes, catches and clashes',()=>pick([pick([24,30,4,8,12,16]),pick([27,36,9,18,21,28]),pick([3,4,5,6,7,10]),pick([2,3,4,6,8])]));
+/* -- r43crypt2.js -- */
+const W_r43crypt2=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>0)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const md_r43crypt2=(a,n)=>((a%n)+n)%n;
+const inv_r43crypt2=(a,n)=>{ for(let x=1;x<n;x++) if((a*x)%n===1) return x; return null; };
+const g_r43crypt2=(a,b)=>b?g_r43crypt2(b,a%b):a;
+/* split-limb: schoolbook multiplying of two n-limb numbers costs n × n limb products */
+nl('43·crypt2.school',{cite:'the split-limb technique',mk:()=>({}),
+  say:(p,x,nm)=>'two long numbers are held as '+nm+' limbs each and multiplied schoolbook, every limb by every limb; give how many limb products that costs',
+  f:x=>{ const n=wh(x); return n!==null&&n>=2&&n*n<=999?Q(n*n):null; },
+  w:x=>{ const n=wh(x); return W_r43crypt2(Q(n*n),[['the limbs of the two numbers are added',2*n],['each pair of limbs is counted once only',n*(n+1)/2],['the limbs are taken once each',n],['the product is taken as three for every four',n%2===0&&(3*n*n)%4===0?3*n*n/4:null]]); },
+  ln:(x,p,r)=>qs(x)+' × '+qs(x)+' = '+r});
+/* split-limb: splitting all the way down, n = 2^k limbs need 3^k limb products */
+nl('43·crypt2.split',{cite:'the split-limb technique',mk:()=>({}),
+  say:(p,x,nm)=>'two long numbers of '+nm+' limbs each, a power of two, are multiplied by halving all the way down to single limbs, three half-size products in place of four at every cut; give how many limb products that costs',
+  f:x=>{ const n=wh(x); if(n===null||n<2||(n&(n-1))!==0) return null; const k=Math.round(Math.log2(n)), r=Math.pow(3,k); return r<=999?Q(r):null; },
+  w:x=>{ const n=wh(x), k=Math.round(Math.log2(n)); return W_r43crypt2(Q(Math.pow(3,k)),[['four products are kept at every cut, as schoolbook',n*n],['three products are taken at the top cut only',3*n*n/4],['the cuts are counted, not the products',k],['three products are taken for each limb',3*n]]); },
+  ln:(x,p,r)=>{ const k=Math.round(Math.log2(wh(x))); return qs(x)+' = 2^'+k+', so 3^'+k+' = '+r; }});
+/* round-number: the round form of a on the clock of 97 with R = 100 is 100a on the clock of 97 */
+nl('43·crypt2.form',{cite:'the round-number technique',mk:()=>({}),
+  say:(p,x,nm)=>'on the clock of 97, with the round number R = 100, numbers are kept in round form, a times R on the clock; give the round form of the hour '+nm,
+  f:x=>{ const n=wh(x); if(n===null||n<1||n>96) return null; const r=md_r43crypt2(100*n,97); return r>0?Q(r):null; },
+  w:x=>{ const n=wh(x); return W_r43crypt2(Q(md_r43crypt2(100*n,97)),[['the hour is divided by R, not multiplied',md_r43crypt2(n*inv_r43crypt2(3,97),97)],['R − n, the 3, is added, not multiplied',n+3<=96?n+3:null],['the hour is left as it is',n],['the clock of R is used, not of 97',md_r43crypt2(97*n,100)]]); },
+  ln:(x,p,r)=>'100 × '+qs(x)+' on the clock of 97 = 3 × '+qs(x)+' on the clock of 97 = '+r});
+/* round-number: n′ is minus the undo of n on the clock of R = 100 */
+nl('43·crypt2.nprime',{cite:'the round-number technique',mk:()=>({}),
+  say:(p,x,nm)=>'reducing on the clock of '+nm+' with the round number R = 100, the multiple added is the product times n′, minus the undo of the clock’s size on the clock of 100; give n′',
+  f:x=>{ const n=wh(x); if(n===null||n<3||n>99||g_r43crypt2(n,10)!==1) return null; const u=inv_r43crypt2(n,100); return u?Q(100-u):null; },
+  w:x=>{ const n=wh(x), u=inv_r43crypt2(n,100); return W_r43crypt2(Q(100-u),[['the minus is forgotten: the undo itself is given',u],['minus n is taken in place of minus its undo',100-n],['the undo is taken on the clock of 10, one digit only',md_r43crypt2(-inv_r43crypt2(n%10,10),10)]]); },
+  ln:(x,p,r)=>{ const n=wh(x), u=inv_r43crypt2(n,100); return n+' × '+u+' = '+(n*u)+' ≡ 1 on the clock of 100, so n′ = 100 − '+u+' = '+r; }});
+/* stored-reciprocal: μ = ⌊10⁴/n⌋ */
+nl('43·crypt2.mu',{cite:'the stored-reciprocal technique',mk:()=>({}),
+  say:(p,x,nm)=>'a program reduces many products on the clock of '+nm+' and once, at the start, keeps μ, the whole part of 10 000 over the clock’s size; give μ',
+  f:x=>{ const n=wh(x); return n!==null&&n>=11&&n<=99?Q(Math.floor(10000/n)):null; },
+  w:x=>{ const n=wh(x), m=Math.floor(10000/n); return W_r43crypt2(Q(m),[['the division is rounded up',10000%n?m+1:null],['1000 is used in place of 10 000',Math.floor(1000/n)],['the remainder is kept, not the whole part',10000%n||null],['one is taken off the whole part',m-1]]); },
+  ln:(x,p,r)=>'⌊10 000 ÷ '+qs(x)+'⌋ = '+r});
+/* stored-reciprocal: on the clock of 97, q = ⌊103x/10⁴⌋, then x − 97q, less 97 once more if still 97 or more */
+nl('43·crypt2.rem',{cite:'the stored-reciprocal technique',mk:()=>({}),
+  say:(p,x,nm)=>'on the clock of 97 a program keeps μ = 103; it guesses the quotient of '+nm+' as the whole part of '+nm+' × 103 over 10 000, subtracts that many 97s, and one more if the rest is still 97 or more: give the remainder',
+  f:x=>{ const n=wh(x); if(n===null||n<98) return null; const r=n%97; return r>0?Q(r):null; },
+  w:x=>{ const n=wh(x), q=Math.floor(n*103/10000), r1=n-97*q; return W_r43crypt2(Q(n%97),[['the extra subtraction is skipped',r1!==n%97?r1:null],['the guessed quotient is given, not the remainder',q],['one 97 too many is taken',n%97+97<=n?null:null],['μ is used as the clock',n%103],['the quotient is rounded up',n-97*(q+1)>0?n-97*(q+1):null],['the rest is taken off 97',97-n%97]]); },
+  ln:(x,p,r)=>{ const n=wh(x), q=Math.floor(n*103/10000); return '⌊'+n+' × 103 ÷ 10 000⌋ = '+q+'; '+n+' − '+q+' × 97 = '+(n-97*q)+(n-97*q>=97?', less 97':'')+' = '+r; }});
+/* halving-undo: half of an hour on an odd clock is x/2 if x is even and (x + n)/2 if odd */
+nl('43·crypt2.half',{cite:'the halving-undo technique',mk:()=>({n:pick([23,25,27,29,31])}),
+  say:(p,x,nm)=>'give half of the hour '+nm+' on the odd clock of '+p.n+', the hour that doubled gives it back',
+  f:(x,p)=>{ const h=wh(x); if(h===null||h<1||h>=p.n) return null; return Q(h%2===0?h/2:(h+p.n)/2); },
+  w:(x,p)=>{ const h=wh(x), r=h%2===0?h/2:(h+p.n)/2; return W_r43crypt2(Q(r),[['the hour is halved as an ordinary number',Q(h,2)],['the clock is taken away, not added, before halving',h%2&&h>p.n?(h-p.n)/2:null],['the hour is doubled, not halved',md_r43crypt2(2*h,p.n)||null],['the odd hour is rounded down before halving',h%2?(h-1)/2:null],['the clock is added though the hour is even',h%2===0?(h+p.n)/2:null]]); },
+  ln:(x,p,r)=>{ const h=wh(x); return h%2===0?qs(x)+' is even: '+qs(x)+' ÷ 2 = '+r:qs(x)+' is odd: ('+qs(x)+' + '+p.n+') ÷ 2 = '+r; }});
+/* halving-undo: the undo of a on an odd clock */
+nl('43·crypt2.undo',{cite:'the halving-undo technique',mk:()=>({n:pick([23,25,27,29,31])}),
+  say:(p,x,nm)=>'by halving and subtracting, keeping beside each number v an hour x with v ≡ '+nm+'x, a small chip finds the undo of '+nm+' on the clock of '+p.n+'; give the undo',
+  f:(x,p)=>{ const a=wh(x); if(a===null||a<2||a>=p.n||g_r43crypt2(a,p.n)!==1) return null; return Q(inv_r43crypt2(a,p.n)); },
+  w:(x,p)=>{ const a=wh(x), u=inv_r43crypt2(a,p.n); return W_r43crypt2(Q(u),[['the clock less the number is taken',p.n-a],['minus the undo is given',p.n-u],['the undo of the clock on the clock of the number is given',inv_r43crypt2(p.n%a,a)],['the number’s half on the clock is given',a%2===0?a/2:(a+p.n)/2]]); },
+  ln:(x,p,r)=>qs(x)+' × '+r+' = '+(wh(x)*inv_r43crypt2(wh(x),p.n))+' ≡ 1 on the clock of '+p.n+', so the undo is '+r});
+/* read-back: the gcd run on 101 and the hour u, stopping at the first remainder below √(101/2), gives remainder over multiple */
+const rb_r43crypt2=u=>{ let r0=101, r1=u, s0=0, s1=1, k=0; while(r1*r1*2>=101&&k<20){ const q=Math.floor(r0/r1); [r0,r1]=[r1,r0-q*r1]; [s0,s1]=[s1,s0-q*s1]; k++; } return {r:r1,s:s1,pr:r0,ps:s0}; };
+nl('43·crypt2.back',{cite:'the read-back technique',mk:()=>({}),
+  say:(p,x,nm)=>'a program’s answer is a fraction whose top and bottom are below the root of half of 101, and on the clock of 101 it got the hour '+nm+'; read the fraction back',
+  f:x=>{ const u=wh(x); if(u===null||u<2||u>100) return null; const b=rb_r43crypt2(u); return b.r>0&&b.s>1&&b.s*b.s*2<101?Q(b.r,b.s):null; },
+  w:x=>{ const b=rb_r43crypt2(wh(x)); return W_r43crypt2(Q(b.r,b.s),[['the fraction is turned over',Q(b.s,b.r)],['the multiple is forgotten, so the remainder is taken alone',b.r],['the run stops one step too early',b.ps>0?Q(b.pr,b.ps):null],['the multiple is given alone',b.s],['the hour is taken as the top over 101',Q(wh(x),101)]]); },
+  ln:(x,p,r)=>{ const b=rb_r43crypt2(wh(x)); return 'the gcd run on 101 and '+qs(x)+' stops at remainder '+b.r+' ≡ '+b.s+' × '+qs(x)+', so the fraction is '+r; }});
+sd('43·crypt2.hours','43·crypt2','limbs, clocks and hours',()=>pick([pick([4,8,16,32,64]),pick([97,101,87,3,5,7,9,11,13]),pick([2,3,5,7,10,12,15,18,20]),pick([87,58,34,76,15,26,51,61,68,81,85,73]),pick([87,34,26,51,68,76,21,53])]));
+
+/* -- r43crypt3.js -- */
+const W_r43crypt3=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const Z_r43crypt3=(r,c)=>r&&r.p>0&&r.q>=1&&r.q<=12&&r.p<=999&&W_r43crypt3(r,c).length===3?r:null;
+const G_r43crypt3=(a,b)=>b?G_r43crypt3(b,a%b):a;
+const I_r43crypt3=(a,m)=>{ a=((a%m)+m)%m; for(let i=1;i<m;i++) if(a*i%m===1) return i; return null; };
+const P_r43crypt3=n=>{ if(n<2) return false; for(let d=2;d*d<=n;d++) if(n%d===0) return false; return true; };
+/* shared-prime: a gcd for every pair of m clocks is m(m − 1)/2 gcds */
+const C_r43crypt3pr=m=>[['every pair is counted twice, once from each end',m*(m-1)],['each clock is paired with itself as well',m*m],['each clock is tested against its neighbour only',m-1],['each clock is paired with itself once as well',m*(m+1)/2]];
+nl('43·crypt3.pairs',{cite:'the shared-prime technique',mk:()=>({}),
+  say:(p,x,nm)=>'a gcd is taken of every pair among '+nm+' printed clocks, one pair at a time; give how many gcds that is',
+  f:x=>{ const m=wh(x); return m!==null&&m>=3&&m<=44?Z_r43crypt3(Q(m*(m-1)/2),C_r43crypt3pr(m)):null; },
+  w:x=>W_r43crypt3(Q(wh(x)*(wh(x)-1)/2),C_r43crypt3pr(wh(x))),
+  ln:(x,p,r)=>qs(x)+' · ('+qs(x)+' − 1) ÷ 2 = '+r});
+/* shared-prime: a tree of products over m clocks, m a power of two, makes m − 1 products */
+const C_r43crypt3tr=m=>[['only the pairs at the bottom are counted',m/2],['the levels are counted, not the products',Math.round(Math.log2(m))],['one product is counted for each clock',m],['the clocks at the leaves are counted as products too',2*m-1]];
+nl('43·crypt3.tree',{cite:'the shared-prime technique',mk:()=>({}),
+  say:(p,x,nm)=>'the clocks of a batch of '+nm+' printed locks are multiplied in a tree, in pairs, then pairs of pairs, up to the product of all; give how many products the tree makes',
+  f:x=>{ const m=wh(x); return m!==null&&m>=4&&m<=512&&(m&(m-1))===0?Z_r43crypt3(Q(m-1),C_r43crypt3tr(m)):null; },
+  w:x=>W_r43crypt3(Q(wh(x)-1),C_r43crypt3tr(wh(x))),
+  ln:(x,p,r)=>qs(x)+' ÷ 2 + '+qs(x)+' ÷ 4 + … + 1 = '+qs(x)+' − 1 = '+r});
+/* two-power: a with a·e₁ − b·e₂ = 1 is the undo of e₁ on the clock of e₂ */
+const C_r43crypt3tp=(e,f,a)=>[['the first power is cut on the clock of '+f+' but not undone',e%f],['the sum is made to come out at −1, not 1',f-a],['the two powers swap roles',e>1&&e<=999?I_r43crypt3(f%e,e):null]];
+nl('43·crypt3.twopow',{cite:'the two-power technique',mk:()=>({f:pick([3,5,7,11])}),
+  say:(p,x,nm)=>'one notice is locked on one shared clock under two powers that share nothing, '+p.f+' and a first power equal to '+nm+'; give the smallest whole a above 0 for which a times the first power is 1 more than a multiple of '+p.f+', the a of a·e₁ − b·e₂ = 1',
+  f:(x,p)=>{ const e=wh(x); if(e===null||e<2||e>999||G_r43crypt3(e,p.f)!==1) return null; const a=I_r43crypt3(e,p.f); return a?Z_r43crypt3(Q(a),C_r43crypt3tp(e,p.f,a)):null; },
+  w:(x,p)=>{ const e=wh(x), a=I_r43crypt3(e,p.f); return W_r43crypt3(Q(a),C_r43crypt3tp(e,p.f,a)); },
+  ln:(x,p,r)=>qs(x)+' · a ≡ 1 on the clock of '+p.f+': a = '+r});
+/* three-clock: a message cubed below the product of three clocks, or the cube root of the joined hour */
+const C_r43crypt3c0=m=>[['the power 3 is read as times 3',3*m],['the message is squared, not cubed',m*m],['one clock’s hour, on the clock of 55, is taken, as if the cube went round',m*m*m%55],['the cube is taken once for each of the three clocks',3*m*m*m]];
+const C_r43crypt3c1=(h,m)=>[['the joined hour is split in three, as if the root were a third',Q(h,3)],['the joined hour is taken as the message',h],['the root is multiplied by 3 for the three clocks',3*m]];
+nl('43·crypt3.cube',{cite:'the three-clock technique',mk:()=>({d:pick([0,0,1])}),
+  say:(p,x,nm)=>p.d?'three locked hours of one message under the power 3, on three clocks that share nothing, join by the remainder technique into the hour '+nm+' on the clock of their product, where the cube never went round; give the message':'a message equal to '+nm+', below each of three clocks that share nothing, is locked under the power 3 on all three; give the one hour the three locked hours join into on the clock of their product, which is far above the cube',
+  f:(x,p)=>{ const n=wh(x); if(n===null||n<2) return null; if(!p.d) return n<=9?Z_r43crypt3(Q(n*n*n),C_r43crypt3c0(n)):null; const m=Math.round(Math.cbrt(n)); return m>=2&&m*m*m===n?Z_r43crypt3(Q(m),C_r43crypt3c1(n,m)):null; },
+  w:(x,p)=>{ const n=wh(x); if(!p.d) return W_r43crypt3(Q(n*n*n),C_r43crypt3c0(n)); const m=Math.round(Math.cbrt(n)); return W_r43crypt3(Q(m),C_r43crypt3c1(n,m)); },
+  ln:(x,p,r)=>p.d?'the ordinary cube root of '+qs(x)+' = '+r:qs(x)+'³ = '+r});
+/* small-key: a trial convergent k/d gives the trial count c = (ed − 1)/k */
+const C_r43crypt3sk=(e,d,k)=>[['the 1 is left out',Q(e*d,k)],['the 1 is added, not taken away',Q(e*d+1,k)],['the count is not divided by the top of the convergent',k>1?e*d-1:null],['the power and the home key are added, not multiplied',Q(e+d-1,k)]];
+nl('43·crypt3.count',{cite:'the small-key technique',mk:()=>({e:pick([7,11,13,17,19,23,29]),k:pick([1,1,2])}),
+  say:(p,x,nm)=>'a convergent of a printed fraction e/n is tried as k/d, with top k = '+p.k+' and a bottom d equal to '+nm+', and the printed power e is '+p.e+'; give the trial count of units (e·d − 1) ÷ k',
+  f:(x,p)=>{ const d=wh(x); if(d===null||d<2||d>99||(p.e*d-1)%p.k) return null; return Z_r43crypt3(Q((p.e*d-1)/p.k),C_r43crypt3sk(p.e,d,p.k)); },
+  w:(x,p)=>W_r43crypt3(Q((p.e*wh(x)-1)/p.k),C_r43crypt3sk(p.e,wh(x),p.k)),
+  ln:(x,p,r)=>'('+p.e+' · '+qs(x)+' − 1) ÷ '+p.k+' = '+r});
+/* small-neighbour: the exponent for a bound B is the product of all prime powers up to B */
+const E_r43crypt3=B=>{ let L=1; for(let p=2;p<=B;p++) if(P_r43crypt3(p)){ let q=p; while(q*p<=B) q*=p; L*=q; } return L; };
+const C_r43crypt3ex=B=>{ let f=1, pr=1, sq=1; for(let i=2;i<=B;i++){ f*=i; if(P_r43crypt3(i)){ pr*=i; sq*=i*i; } } return [['every whole number up to the bound is multiplied in',f],['each prime is taken once, not as its highest power',pr],['the bound itself is left out',E_r43crypt3(B-1)],['the base is raised to the bound, not to the product',Math.pow(2,B)],['each prime is squared',sq]]; };
+nl('43·crypt3.exp',{cite:'the small-neighbour technique',mk:()=>({}),
+  say:(p,x,nm)=>'a base is raised, on a clock, to the product of all prime powers up to a bound equal to '+nm+', each prime taken to its highest power within the bound; give that exponent',
+  f:x=>{ const B=wh(x); return B!==null&&B>=3&&B<=8?Z_r43crypt3(Q(E_r43crypt3(B)),C_r43crypt3ex(B)):null; },
+  w:x=>W_r43crypt3(Q(E_r43crypt3(wh(x))),C_r43crypt3ex(wh(x))),
+  ln:(x,p,r)=>'the highest prime powers up to '+qs(x)+', multiplied: '+r});
+/* small-neighbour: the run finds a prime p once the bound reaches the largest prime power in p − 1 */
+const B_r43crypt3=n=>{ let best=1, lp=1; for(let p=2;p<=n;p++) if(n%p===0&&P_r43crypt3(p)){ let q=1; while(n%(q*p)===0) q*=p; if(q>best) best=q; lp=p; } return [best,lp]; };
+const C_r43crypt3sm=p=>[['the prime factor is given, not its whole power in p − 1',B_r43crypt3(p-1)[1]],['the other neighbour, p + 1, is split instead',B_r43crypt3(p+1)[0]],['the neighbour itself is taken as the bound',p-1],['only the factor 2 is taken out of the neighbour',(p-1)/2]];
+nl('43·crypt3.smooth',{cite:'the small-neighbour technique',mk:()=>({}),
+  say:(p,x,nm)=>'a prime equal to '+nm+' divides a clock; give the least bound that the prime powers multiplied into the exponent must reach for a base raised to their product to find this prime, the largest prime power in the prime less 1',
+  f:x=>{ const n=wh(x); return n!==null&&n>=7&&n<=999&&P_r43crypt3(n)?Z_r43crypt3(Q(B_r43crypt3(n-1)[0]),C_r43crypt3sm(n)):null; },
+  w:x=>W_r43crypt3(Q(B_r43crypt3(wh(x)-1)[0]),C_r43crypt3sm(wh(x))),
+  ln:(x,p,r)=>qs(x)+' − 1 = '+(wh(x)-1)+', largest prime power in it: '+r});
+/* small-primes: k · L ≡ t on the clock of 100 is undone by the undo of k on the clock of 100 */
+const C_r43crypt3lg=(t,k)=>[['the right side is multiplied by k, not by its undo',t*k%100],['k is undone on the clock of 101, not of 100',I_r43crypt3(k,101)*t%101],['the right side is divided by k as an ordinary fraction',Q(t,k)]];
+nl('43·crypt3.log',{cite:'the small-primes technique',mk:()=>({k:pick([3,7,9,11,13])}),
+  say:(p,x,nm)=>'on the clock of 101 with base 2, the log L of a small prime obeys '+p.k+' · L ≡ t on the clock of 100, where t is equal to '+nm+' cut to the clock of 100; give L between 1 and 99',
+  f:(x,p)=>{ const n=wh(x); if(n===null||n<1||n>999) return null; const t=n%100, L=I_r43crypt3(p.k,100)*t%100; return t&&L?Z_r43crypt3(Q(L),C_r43crypt3lg(t,p.k)):null; },
+  w:(x,p)=>{ const t=wh(x)%100; return W_r43crypt3(Q(I_r43crypt3(p.k,100)*t%100),C_r43crypt3lg(t,p.k)); },
+  ln:(x,p,r)=>'L ≡ '+(wh(x)%100)+' × '+I_r43crypt3(p.k,100)+' on the clock of 100 = '+r});
+sd('43·crypt3.counts','43·crypt3','clock counts, powers and primes',()=>pick([pick([4,8,16,32,64,128]),pick([5,6,10,12,20,30]),pick([7,17,23,61,97,37,73,101,181]),pick([8,27,64,125,216,343]),pick([3,4,5,6,7,8]),pick([4,5,6,7,8,9])]));
+
+/* -- r43crypt4.js -- */
+const W_r43crypt4=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const Z_r43crypt4=(r,c)=>r&&r.p>0&&r.q>=1&&r.q<=12&&r.p<=999&&W_r43crypt4(r,c).length===3?r:null;
+const G_r43crypt4=(a,b)=>b?G_r43crypt4(b,a%b):a;
+const I_r43crypt4=(a,m)=>{ a=((a%m)+m)%m; for(let i=1;i<m;i++) if(a*i%m===1) return i; return null; };
+const M_r43crypt4=(b,e,m)=>{ let r=1%m; b%=m; for(let i=0;i<e;i++) r=r*b%m; return r; };
+/* three-pass: the undo of a padlock power is taken on the clock of p − 1 */
+const C_r43crypt4un=(a,p,u)=>[['the undo is taken on the clock of '+p+', not of '+(p-1),I_r43crypt4(a,p)],['the undo is made to give −1, not 1',p-1-u],['the power is cut on the clock of '+(p-1)+' and taken as its own undo',a%(p-1)]];
+nl('43·crypt4.undo',{cite:'the three-pass technique',mk:()=>({p:pick([23,11,31,29])}),
+  say:(p,x,nm)=>'on the prime clock of '+p.p+', a padlock power equal to '+nm+' shares nothing with '+(p.p-1)+'; give its undo, the smallest whole number above 0 that takes the padlock off again',
+  f:(x,p)=>{ const a=wh(x); if(a===null||a<2||a>999||G_r43crypt4(a,p.p-1)!==1||a%(p.p-1)===1) return null; return Z_r43crypt4(Q(I_r43crypt4(a,p.p-1)),C_r43crypt4un(a,p.p,I_r43crypt4(a,p.p-1))); },
+  w:(x,p)=>{ const a=wh(x), u=I_r43crypt4(a,p.p-1); return W_r43crypt4(Q(u),C_r43crypt4un(a,p.p,u)); },
+  ln:(x,p,r)=>qs(x)+' · '+r+' ≡ 1 on the clock of '+(p.p-1)+', so the undo = '+r});
+/* sealed-squarings: the maker cuts 2ᵗ on the clock of the count of units c = (p − 1)(q − 1) */
+const C_r43crypt4ct=(t,c,n)=>[['2 is multiplied by t, not raised to it',2*t%c],['2ᵗ is cut on the clock of n, not of the count of units',M_r43crypt4(2,t,n)],['t is squared, not 2 raised to t',t*t%c]];
+nl('43·crypt4.cut',{cite:'the sealed-squarings technique',mk:()=>pick([{p:11,q:23},{p:7,q:11},{p:5,q:13},{p:13,q:17},{p:3,q:11}]),
+  say:(p,x,nm)=>'a key is sealed on the clock of '+(p.p*p.q)+' = '+p.p+' × '+p.q+' behind 2 raised to 2 to a power equal to '+nm+'; give the exponent its maker uses, 2 to that power cut on the clock of the count of units ('+(p.p-1)+') × ('+(p.q-1)+') = '+((p.p-1)*(p.q-1)),
+  f:(x,p)=>{ const t=wh(x), c=(p.p-1)*(p.q-1); if(t===null||t<3||t>99) return null; const r=M_r43crypt4(2,t,c); return r?Z_r43crypt4(Q(r),C_r43crypt4ct(t,c,p.p*p.q)):null; },
+  w:(x,p)=>{ const t=wh(x), c=(p.p-1)*(p.q-1); return W_r43crypt4(Q(M_r43crypt4(2,t,c)),C_r43crypt4ct(t,c,p.p*p.q)); },
+  ln:(x,p,r)=>'2 to the '+qs(x)+' on the clock of '+((p.p-1)*(p.q-1))+' = '+r});
+/* small-primes: a row of bits picks small primes 2, 3, 5, 7 for a product read back by trial division */
+const R_r43crypt4=(b,ps)=>ps.reduce((a,p,i)=>(b>>i)&1?a*p:a,1);
+const C_r43crypt4bt=b=>[['the picked primes are added, not multiplied',[2,3,5,7].reduce((a,p,i)=>(b>>i)&1?a+p:a,0)],['the bits are read the other way round, the lowest for 7',R_r43crypt4(b,[7,5,3,2])],['the bits picked are counted, not their primes',[0,1,2,3].reduce((a,i)=>a+((b>>i)&1),0)],['the row is read as a power of 2',Math.pow(2,b)]];
+nl('43·crypt4.bits',{cite:'the small-primes technique',mk:()=>({}),
+  say:(p,x,nm)=>'a row of four bits, read in twos as a number equal to '+nm+', picks the small primes of a product, the lowest bit for 2, then 3, 5 and 7; give the product the holder reads back by trial division',
+  f:x=>{ const b=wh(x); return b!==null&&b>=3&&b<=15&&(b&(b-1))!==0?Z_r43crypt4(Q(R_r43crypt4(b,[2,3,5,7])),C_r43crypt4bt(b)):null; },
+  w:x=>W_r43crypt4(Q(R_r43crypt4(wh(x),[2,3,5,7])),C_r43crypt4bt(wh(x))),
+  ln:(x,p,r)=>qs(x)+' in twos is '+wh(x).toString(2)+': the product of its primes = '+r});
+/* exponent-lock: the product of two locks opens to the sum of the counts on the clock of r */
+const C_r43crypt4sm=(a,b,r)=>[['the sum is not cut on the clock of '+r,a+b],['the counts are multiplied, as the locks are',a*b%r],['one count is taken from the other',(a-b+r)%r],['only one lock is opened',a]];
+nl('43·crypt4.sum',{cite:'the exponent-lock technique',mk:()=>{ const r=pick([5,7,11,13]); return {r,b:rint(1,r-1)}; },
+  say:(p,x,nm)=>'two counts, one equal to '+nm+' and the other '+p.b+', are locked in the exponent with the small prime r = '+p.r+', and the two locks are multiplied without being opened; give the count the product opens to',
+  f:(x,p)=>{ const a=wh(x); if(a===null||a<1||a>=p.r) return null; const s=(a+p.b)%p.r; return s?Z_r43crypt4(Q(s),C_r43crypt4sm(a,p.b,p.r)):null; },
+  w:(x,p)=>W_r43crypt4(Q((wh(x)+p.b)%p.r),C_r43crypt4sm(wh(x),p.b,p.r)),
+  ln:(x,p,r)=>qs(x)+' + '+p.b+' on the clock of '+p.r+' = '+r});
+/* check-value: without a check, a listener who multiplies the second number by t makes the holder read t times the note */
+const C_r43crypt4ch=(m,t)=>[['the change is taken to do nothing to the note',m],['the product is not cut on the clock of 23',m*t],['t is added to the note, not multiplied in',m+t],['the note is raised to t',M_r43crypt4(m,t,23)]];
+nl('43·crypt4.change',{cite:'the check-value technique',mk:()=>({t:pick([2,3,4,5])}),
+  say:(p,x,nm)=>'a note equal to '+nm+' is locked on the clock of 23 as (gᵏ, m · Aᵏ) with no check value, and a listener multiplies the second number by '+p.t+'; give the note the holder reads when she opens it',
+  f:(x,p)=>{ const m=wh(x); return m!==null&&m>=1&&m<=22?Z_r43crypt4(Q(m*p.t%23),C_r43crypt4ch(m,p.t)):null; },
+  w:(x,p)=>W_r43crypt4(Q(wh(x)*p.t%23),C_r43crypt4ch(wh(x),p.t)),
+  ln:(x,p,r)=>p.t+' · '+qs(x)+' on the clock of 23 = '+r});
+/* name-lock: a bit is sent as s = t + a/t on the clock of 77, with a = 23 */
+const C_r43crypt4nm=t=>{ const u=I_r43crypt4(t,77); return [['a is multiplied by t, not divided',(t+23*t)%77],['t itself is left out of the sum',23*u%77],['the centre’s root 10 is used in place of a',(t+10*u)%77],['the sum is not cut on the clock of 77',t+23*u]]; };
+nl('43·crypt4.name',{cite:'the name-lock technique',mk:()=>({}),
+  say:(p,x,nm)=>'a name’s hour on the clock of 77 is a = 23, and a sender picks t equal to '+nm+', with the pair sign of her bit; give the value s = t + a/t she sends, on the clock of 77',
+  f:x=>{ const t=wh(x); if(t===null||t<2||t>76||G_r43crypt4(t,77)!==1) return null; return Z_r43crypt4(Q((t+23*I_r43crypt4(t,77))%77),C_r43crypt4nm(t)); },
+  w:x=>{ const t=wh(x); return W_r43crypt4(Q((t+23*I_r43crypt4(t,77))%77),C_r43crypt4nm(t)); },
+  ln:(x,p,r)=>'1/'+qs(x)+' ≡ '+I_r43crypt4(wh(x),77)+': '+qs(x)+' + 23 · '+I_r43crypt4(wh(x),77)+' on the clock of 77 = '+r});
+sd('43·crypt4.hours','43·crypt4','padlock powers, counts and hours',()=>pick([pick([3,5,7,9,13,17,19]),pick([2,3,4,5,6]),pick([5,6,7,9,10,11,12,13,14]),pick([3,5,6,7,9,10,11,13,14,15]),pick([6,8,10,12,20])]));
+
+/* -- r43crypt5.js -- */
+const W_r43crypt5=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const Z_r43crypt5=(r,c)=>r&&r.p>0&&r.q>=1&&r.q<=12&&r.p<=999&&W_r43crypt5(r,c).length===3?r:null;
+const I_r43crypt5=(a,m)=>{ a=((a%m)+m)%m; for(let i=1;i<m;i++) if(a*i%m===1) return i; return null; };
+const M_r43crypt5=(b,e,m)=>{ let r=1%m; b%=m; for(let i=0;i<e;i++) r=r*b%m; return r; };
+/* seal: a bit b is sealed as 2ᵇ · 3ʳ on the clock of 23 */
+const C_r43crypt5se=(b,r)=>[[b?'the bit is forgotten':'the bit is taken as 1, not 0',b?M_r43crypt5(3,r,23):2*M_r43crypt5(3,r,23)%23],['the two powers are added, not multiplied',(Math.pow(2,b)+M_r43crypt5(3,r,23))%23],['3 is multiplied by r, not raised to it',Math.pow(2,b)*3*r%23],['the seal is not cut on the clock of 23',Math.pow(2,b)*Math.pow(3,r)]];
+nl('43·crypt5.seal',{cite:'the seal technique',mk:()=>({b:pick([0,1])}),
+  say:(p,x,nm)=>'a bit '+p.b+' is sealed on the clock of 23 as 2 to the bit times 3 to a fresh secret power equal to '+nm+'; give the seal',
+  f:(x,p)=>{ const r=wh(x); return r!==null&&r>=2&&r<=10?Z_r43crypt5(Q(Math.pow(2,p.b)*M_r43crypt5(3,r,23)%23),C_r43crypt5se(p.b,r)):null; },
+  w:(x,p)=>W_r43crypt5(Q(Math.pow(2,p.b)*M_r43crypt5(3,wh(x),23)%23),C_r43crypt5se(p.b,wh(x))),
+  ln:(x,p,r)=>'2'+(p.b?'':'⁰')+' · 3 to the '+qs(x)+' on the clock of 23 = '+r});
+/* seal: two openings (1, r) and (0, r′) of one seal give log₂ 3 = the undo of r′ − r on the clock of 11 */
+const C_r43crypt5op=d=>[['the difference itself is taken as the log, which is the log of 2 to the base 3',d],['the undo is made to give −1, not 1',11-I_r43crypt5(d,11)],['the undo is taken on the clock of 23, not of 11',I_r43crypt5(d,23)]];
+nl('43·crypt5.open',{cite:'the seal technique',mk:()=>({}),
+  say:(p,x,nm)=>'one seal 2ᵇ3ʳ on the clock of 23, where 2 and 3 each have 11 powers, is opened two ways, as (1, r) and as (0, r′), with r′ − r equal to '+nm+' on the clock of 11; give the log of 3 to the base 2 on the clock of 11 that the two openings betray',
+  f:x=>{ const d=wh(x); return d!==null&&d>=2&&d<=10?Z_r43crypt5(Q(I_r43crypt5(d,11)),C_r43crypt5op(d)):null; },
+  w:x=>W_r43crypt5(Q(I_r43crypt5(wh(x),11)),C_r43crypt5op(wh(x))),
+  ln:(x,p,r)=>'2 = 3 to the '+qs(x)+', so log₂ 3 is the undo of '+qs(x)+' on the clock of 11 = '+r});
+/* two-lock deal: a card's hour m is locked as mᵃ on the clock of 23 */
+const C_r43crypt5lk=(m,a)=>[['the card is multiplied by the power, not raised to it',m*a%23],['the power is worked on the clock of 22, the clock of exponents',M_r43crypt5(m,a,22)],['the power is added to the card',(m+a)%23]];
+nl('43·crypt5.lock',{cite:'the two-lock deal technique',mk:()=>({a:pick([3,5,7,9,15])}),
+  say:(p,x,nm)=>'a card written as an hour equal to '+nm+' on the clock of 23 is locked with the padlock power '+p.a+'; give the locked hour sent in the shuffled row',
+  f:(x,p)=>{ const m=wh(x); return m!==null&&m>=2&&m<=22?Z_r43crypt5(Q(M_r43crypt5(m,p.a,23)),C_r43crypt5lk(m,p.a)):null; },
+  w:(x,p)=>W_r43crypt5(Q(M_r43crypt5(wh(x),p.a,23)),C_r43crypt5lk(wh(x),p.a)),
+  ln:(x,p,r)=>qs(x)+' to the '+p.a+' on the clock of 23 = '+r});
+/* square-sign: an hour raised to 11 on the clock of 23 is 1 for a square and 22 (−1) for a non-square, locked or not */
+const C_r43crypt5sq=m=>{ const s=M_r43crypt5(m,11,23); return [['the sign is read the other way round',s===1?22:1],['the hour is squared, not raised to 11',m*m%23],['the hour is multiplied by 11, not raised to it',m*11%23]]; };
+nl('43·crypt5.square',{cite:'the square-sign technique',mk:()=>({}),
+  say:(p,x,nm)=>'a card is the hour equal to '+nm+' on the clock of 23, and an odd padlock power keeps its square sign; give that hour raised to 11 on the clock of 23, which is 1 for a square and 22, that is −1, for a non-square',
+  f:x=>{ const m=wh(x); return m!==null&&m>=2&&m<=22?Z_r43crypt5(Q(M_r43crypt5(m,11,23)),C_r43crypt5sq(m)):null; },
+  w:x=>W_r43crypt5(Q(M_r43crypt5(wh(x),11,23)),C_r43crypt5sq(wh(x))),
+  ln:(x,p,r)=>qs(x)+' to the 11 on the clock of 23 = '+r});
+/* matching: an item on both lists ends as x to the ab on both sides */
+const C_r43crypt5mt=(m,a,b)=>[['the two powers are added, not one raised on the other',M_r43crypt5(m,a+b,23)],['only the first club’s power is put on',M_r43crypt5(m,a,23)],['the hour is multiplied by both powers',m*a*b%23]];
+nl('43·crypt5.match',{cite:'the matching technique',mk:()=>pick([{a:3,b:5},{a:5,b:7},{a:3,b:7},{a:7,b:9}]),
+  say:(p,x,nm)=>'one side raises an item’s hour, equal to '+nm+' on the clock of 23, to its secret power '+p.a+', and the other side raises the result to its own power '+p.b+'; give the hour both sides end with for that item',
+  f:(x,p)=>{ const m=wh(x); return m!==null&&m>=2&&m<=22?Z_r43crypt5(Q(M_r43crypt5(m,p.a*p.b,23)),C_r43crypt5mt(m,p.a,p.b)):null; },
+  w:(x,p)=>W_r43crypt5(Q(M_r43crypt5(wh(x),p.a*p.b,23)),C_r43crypt5mt(wh(x),p.a,p.b)),
+  ln:(x,p,r)=>qs(x)+' to the '+p.a+' · '+p.b+' on the clock of 23 = '+r});
+/* bit-at-a-time: the side one bit further behind searches 2 to the (j + 1) */
+const C_r43crypt5bt=j=>[['the search of the side that stopped is given',Math.pow(2,j)],['the tries are taken to grow by one for each bit',j+1],['the tries are taken to double the bits, not double per bit',2*(j+1)]];
+nl('43·crypt5.tries',{cite:'the bit-at-a-time technique',mk:()=>({}),
+  say:(p,x,nm)=>'a swap of keys one bit at a time is stopped early, and the side that stopped lacks a number of bits of the other’s key equal to '+nm+'; the other side lacks one bit more: give the tries its full search takes',
+  f:x=>{ const j=wh(x); return j!==null&&j>=2&&j<=8?Z_r43crypt5(Q(Math.pow(2,j+1)),C_r43crypt5bt(j)):null; },
+  w:x=>W_r43crypt5(Q(Math.pow(2,wh(x)+1)),C_r43crypt5bt(wh(x))),
+  ln:(x,p,r)=>'2 to the ('+qs(x)+' + 1) = '+r});
+sd('43·crypt5.hours','43·crypt5','card hours, secret powers and missing bits',()=>pick([pick([2,3,4,5,6,9,13,16,18,20]),pick([2,3,4,5,6,7,8]),pick([3,4,7,8,10])]));
+
+/* -- r43crypt6.js -- */
+const W_r43crypt6=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const Z_r43crypt6=(r,c)=>r&&r.p>0&&r.q>=1&&r.q<=12&&r.p<=999&&W_r43crypt6(r,c).length===3?r:null;
+/* remapped-flash: an address written n times leaves n − 1 stale pages until their blocks are cleared */
+const C_r43crypt6st=n=>[['each write is taken to land on the old page, so nothing stale is left counted as the writes',n],['the page now read is counted as stale too',n+1],['only the last old page is taken to be kept',1],['the first write is taken to leave no page',n-2]];
+nl('43·crypt6.stale',{cite:'the remapped-flash technique',mk:()=>({}),
+  say:(p,x,nm)=>'one address on a flash drive is written a number of times equal to '+nm+', each write going to a fresh page while the map moves; give how many old pages still hold earlier contents until their blocks are cleared',
+  f:x=>{ const n=wh(x); return n!==null&&n>=4&&n<=500?Z_r43crypt6(Q(n-1),C_r43crypt6st(n)):null; },
+  w:x=>W_r43crypt6(Q(wh(x)-1),C_r43crypt6st(wh(x))),
+  ln:(x,p,r)=>qs(x)+' writes, all but the last now stale: '+qs(x)+' − 1 = '+r});
+/* table-as-gates: a table of k bits in has 2ᵏ rows to read the formulas from */
+const C_r43crypt6rw=k=>[['the bits are doubled, not two raised to them',2*k],['the bits are squared',k*k],['the row of all zeros is left out',Math.pow(2,k)-1]];
+nl('43·crypt6.rows',{cite:'the table-as-gates technique',mk:()=>({}),
+  say:(p,x,nm)=>'a fixed table of a cipher takes a group of bits in, as many as '+nm+', and gives a group out; give how many rows it has to read each output formula from',
+  f:x=>{ const k=wh(x); return k!==null&&k>=3&&k<=9?Z_r43crypt6(Q(Math.pow(2,k)),C_r43crypt6rw(k)):null; },
+  w:x=>W_r43crypt6(Q(Math.pow(2,wh(x))),C_r43crypt6rw(wh(x))),
+  ln:(x,p,r)=>'2 to the '+qs(x)+' = '+r});
+/* sideways: blocks turned sideways onto words of w bits take nine word steps for every word of blocks, a part-filled word costing the same */
+const C_r43crypt6sd=(n,w)=>{ const k=Math.ceil(n/w); return [['nine steps are counted for every block, as with no turning',9*n],['the words of blocks are counted, not the steps',k],['only one output formula is worked',3*k],['a part-filled word is not counted',9*Math.floor(n/w)],['the steps are shared out as a fraction of a word',Q(9*n,w)]]; };
+nl('43·crypt6.side',{cite:'the sideways technique',mk:()=>({w:pick([8,16,32])}),
+  say:(p,x,nm)=>'blocks of three bits, as many as '+nm+', go through a table written as three formulas of three word steps each, on words of '+p.w+' bits turned sideways, one block to each place, a part-filled word costing as much as a full one; give the word steps it takes',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=2&&n<=60*p.w?Z_r43crypt6(Q(9*Math.ceil(n/p.w)),C_r43crypt6sd(n,p.w)):null; },
+  w:(x,p)=>W_r43crypt6(Q(9*Math.ceil(wh(x)/p.w)),C_r43crypt6sd(wh(x),p.w)),
+  ln:(x,p,r)=>'9 · ('+qs(x)+' ÷ '+p.w+', rounded up to whole words) = '+r});
+/* measured-start: each stage is fingerprinted, then joined to the running value by one more fingerprint */
+const C_r43crypt6ms=n=>[['the join is taken to need no fingerprint of its own',n],['the zero start R₀ is counted as a fingerprint too',2*n+1],['the stages are counted once more for the first program',2*(n+1)]];
+nl('43·crypt6.chain',{cite:'the measured-start technique',mk:()=>({}),
+  say:(p,x,nm)=>'a measured start loads stages, as many as '+nm+', each fingerprinted before it runs and then joined to the running value as F(R ∥ that fingerprint); give how many fingerprints the chip works in all',
+  f:x=>{ const n=wh(x); return n!==null&&n>=2&&n<=400?Z_r43crypt6(Q(2*n),C_r43crypt6ms(n)):null; },
+  w:x=>W_r43crypt6(Q(2*wh(x)),C_r43crypt6ms(wh(x))),
+  ln:(x,p,r)=>'2 · '+qs(x)+' = '+r});
+sd('43·crypt6.counts','43·crypt6','writes, bits, blocks and stages',()=>pick([pick([3,4,5,6,7,8]),pick([16,24,32,48,64,96,128,256]),pick([5,8,10,12,20])]));
+/* -- r43crypt7.js -- */
+const W_r43crypt7=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const Z_r43crypt7=(r,c)=>r&&r.p>0&&r.q>=1&&r.q<=12&&r.p<=999&&W_r43crypt7(r,c).length===3?r:null;
+const G_r43crypt7=(a,b)=>b?G_r43crypt7(b,a%b):a;
+const I_r43crypt7=(a,m)=>{ a=((a%m)+m)%m; for(let i=1;i<m;i++) if(a*i%m===1) return i; return null; };
+const M_r43crypt7=(b,e,m)=>{ let r=1%m; b%=m; for(let i=0;i<e;i++) r=r*b%m; return r; };
+/* remainder-share: a holder's share is y on her own clock */
+const C_r43crypt7sh=(y,c)=>[['the number of times round is given, not the remainder',Math.floor(y/c)],['the remainder is counted back from the clock',c-y%c],['the clock is taken one short',y%(c-1)]];
+nl('43·crypt7.share',{cite:'the remainder-share technique',mk:()=>({c:pick([11,13,17])}),
+  say:(p,x,nm)=>'a number y equal to '+nm+' is shared among holders, each getting its remainder on her own clock; give the share of the holder on the clock of '+p.c,
+  f:(x,p)=>{ const y=wh(x); if(y===null||y<=2*p.c||y>999||y%p.c===0) return null; return Z_r43crypt7(Q(y%p.c),C_r43crypt7sh(y,p.c)); },
+  w:(x,p)=>W_r43crypt7(Q(wh(x)%p.c),C_r43crypt7sh(wh(x),p.c)),
+  ln:(x,p,r)=>qs(x)+' on the clock of '+p.c+' = '+r});
+/* remainder-share: two shares on the clocks of 11 and 13 join by the remainder technique on the clock of 143 */
+const J_r43crypt7=(a,b)=>{ for(let y=0;y<143;y++) if(y%11===a&&y%13===b) return y; return null; };
+const C_r43crypt7rb=(a,b)=>[['the two shares are added',a+b],['the shares are set side by side as places, 13 to a place',a*13+b],['the shares are set side by side the other way, 11 to a place',b*11+a],['the clocks are swapped',J_r43crypt7(b%11,a)]];
+nl('43·crypt7.join',{cite:'the remainder-share technique',mk:()=>({a:rint(1,10)}),
+  say:(p,x,nm)=>'two holders put their shares together: '+p.a+' on the clock of 11, and a share equal to '+nm+' on the clock of 13; give the number y below 11 · 13 = 143 that they put back',
+  f:(x,p)=>{ const b=wh(x); if(b===null||b<1||b>12) return null; const y=J_r43crypt7(p.a,b); return y?Z_r43crypt7(Q(y),C_r43crypt7rb(p.a,b)):null; },
+  w:(x,p)=>W_r43crypt7(Q(J_r43crypt7(p.a,wh(x))),C_r43crypt7rb(p.a,wh(x))),
+  ln:(x,p,r)=>'y ≡ '+p.a+' (11), y ≡ '+qs(x)+' (13): y = '+r});
+/* refresh-and-rule: each of n holders sends a share of 0 to every other holder */
+const C_r43crypt7rn=n=>[['each holder is counted as sending to herself too',n*n],['each pair is counted once, not one value each way',n*(n-1)/2],['one value is counted for each holder',n]];
+nl('43·crypt7.renew',{cite:'the refresh-and-rule technique',mk:()=>({}),
+  say:(p,x,nm)=>'shares held by managers, as many as '+nm+', are renewed: each deals a curve whose value at 0 is 0 and sends every other manager its value at her hour; give how many values are sent in all',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=31?Z_r43crypt7(Q(n*(n-1)),C_r43crypt7rn(n)):null; },
+  w:x=>W_r43crypt7(Q(wh(x)*(wh(x)-1)),C_r43crypt7rn(wh(x))),
+  ln:(x,p,r)=>qs(x)+' · ('+qs(x)+' − 1) = '+r});
+/* dispersal: n pieces, any k rebuild, take n/k files of space */
+const C_r43crypt7sp=(n,k)=>[['a whole copy is counted on every drive',n],['the pieces that may fail are put on top',Q(n-k,k)],['the fraction is turned over',Q(k,n)]];
+nl('43·crypt7.space',{cite:'the dispersal technique',mk:()=>({k:pick([2,3,4,5,6])}),
+  say:(p,x,nm)=>'a file is dispersed over drives, as many as '+nm+', so that any '+p.k+' of them rebuild it; give the space all the pieces take together, counted in files',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>p.k&&n<=60?Z_r43crypt7(Q(n,p.k),C_r43crypt7sp(n,p.k)):null; },
+  w:(x,p)=>W_r43crypt7(Q(wh(x),p.k),C_r43crypt7sp(wh(x),p.k)),
+  ln:(x,p,r)=>qs(x)+' × 1/'+p.k+' = '+r});
+/* grid-key: K = gᵢᵀ D gⱼ with D = (5 3; 3 11) on the clock of 17 and g = (1, i) */
+const C_r43crypt7gk=(i,j)=>[['the key is not cut on the clock of 17',5+3*(i+j)+11*i*j],['the off-diagonal 3s are left out',(5+11*i*j)%17],['the off-diagonal 3 is counted once, not for both hours',(5+3*i+11*i*j)%17]];
+nl('43·crypt7.grid',{cite:'the grid-key technique',mk:()=>({j:rint(1,9)}),
+  say:(p,x,nm)=>'stations are dealt rows from the secret grid (5 3; 3 11) on the clock of 17 with printed lists gᵢ = (1, i); give the key between station '+p.j+' and the station whose number is equal to '+nm,
+  f:(x,p)=>{ const i=wh(x); if(i===null||i<1||i>40||i===p.j) return null; const K=(5+3*(i+p.j)+11*i*p.j)%17; return K?Z_r43crypt7(Q(K),C_r43crypt7gk(i,p.j)):null; },
+  w:(x,p)=>W_r43crypt7(Q((5+3*(wh(x)+p.j)+11*wh(x)*p.j)%17),C_r43crypt7gk(wh(x),p.j)),
+  ln:(x,p,r)=>'5 + 3 · ('+qs(x)+' + '+p.j+') + 11 · '+qs(x)+' · '+p.j+' on the clock of 17 = '+r});
+/* re-lock: the re-key r ≡ b · a⁻¹ on the clock of 11 */
+const C_r43crypt7rk=(b,a)=>[['the old key is multiplied in, not undone',b*a%11],['the old key is taken away, not undone',(b-a+11)%11],['the re-key is turned round, a over b',a*I_r43crypt7(b,11)%11],['the undo is taken on the clock of 23, not of 11',b*I_r43crypt7(a,23)%23]];
+nl('43·crypt7.rekey',{cite:'the re-lock technique',mk:()=>({a:pick([2,3,4,5,6,7,8,9,10])}),
+  say:(p,x,nm)=>'on the clock of 23, where g = 2 has 11 powers, mail locked for the holder of the secret '+p.a+' is to be re-locked for the holder of a secret equal to '+nm+'; give the re-key r ≡ b · a⁻¹ on the clock of 11',
+  f:(x,p)=>{ const b=wh(x); if(b===null||b<1||b%11===0||b>999) return null; const r=(b%11)*I_r43crypt7(p.a,11)%11; return r&&b%11!==p.a?Z_r43crypt7(Q(r),C_r43crypt7rk(b%11,p.a)):null; },
+  w:(x,p)=>W_r43crypt7(Q((wh(x)%11)*I_r43crypt7(p.a,11)%11),C_r43crypt7rk(wh(x)%11,p.a)),
+  ln:(x,p,r)=>qs(x)+' · '+I_r43crypt7(p.a,11)+' on the clock of 11 = '+r});
+/* shared-unlock: the weight at 0 of hour i, with hour j, is j/(j − i) on the clock of 11 */
+const C_r43crypt7wt=(i,j)=>[['the other holder’s weight is given',(i*I_r43crypt7(i-j,11))%11],['the weight is turned upside down',((j-i+11)%11)*I_r43crypt7(j,11)%11],['the two hours are taken the wrong way round in the bottom',(j*I_r43crypt7(i-j,11))%11]];
+nl('43·crypt7.weight',{cite:'the shared-unlock technique',mk:()=>({j:rint(1,10)}),
+  say:(p,x,nm)=>'two holders join their partial powers, one at the hour '+p.j+' and one at an hour equal to '+nm+' on the clock of 11; give the weight at 0 of the second holder, j/(j − i) with i her hour and j = '+p.j+', on the clock of 11',
+  f:(x,p)=>{ const i=wh(x); if(i===null||i<1||i>10||i===p.j) return null; const w=p.j*I_r43crypt7(p.j-i,11)%11; return w?Z_r43crypt7(Q(w),C_r43crypt7wt(i,p.j)):null; },
+  w:(x,p)=>W_r43crypt7(Q(p.j*I_r43crypt7(p.j-wh(x),11)%11),C_r43crypt7wt(wh(x),p.j)),
+  ln:(x,p,r)=>p.j+' ÷ ('+p.j+' − '+qs(x)+') on the clock of 11 = '+r});
+/* shared-signature: weights are made whole by Δ = n! */
+const C_r43crypt7dl=n=>[['n is squared, not taken to its factorial',n*n],['2 is raised to n',Math.pow(2,n)],['the last factor, n itself, is left out',[1,1,2,6,24,120,720][n-1]],['the pairs among n are counted',n*(n-1)/2]];
+nl('43·crypt7.delta',{cite:'the shared-signature technique',mk:()=>({}),
+  say:(p,x,nm)=>'a home key is split on a curve of whole numbers among holders, as many as '+nm+', and every weight at 0 is multiplied by Δ = n! to make it whole; give Δ',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=6?Z_r43crypt7(Q([1,1,2,6,24,120,720][n]),C_r43crypt7dl(n)):null; },
+  w:x=>W_r43crypt7(Q([1,1,2,6,24,120,720][wh(x)]),C_r43crypt7dl(wh(x))),
+  ln:(x,p,r)=>qs(x)+'! = '+r});
+/* blind-signature: a coin m is blinded as m · rᵉ on the clock of n, here 77 with e = 7 */
+const C_r43crypt7bl=(m,r)=>[['the coin is multiplied by r, not by r to the e',m*r%77],['r to the e is added, not multiplied',(m+M_r43crypt7(r,7,77))%77],['the coin is raised to e as well',M_r43crypt7(m*r,7,77)],['the product is not cut on the clock of 77',m*M_r43crypt7(r,7,77)]];
+nl('43·crypt7.blind',{cite:'the blind-signature technique',mk:()=>({r:pick([2,3,4,5,6,8,10])}),
+  say:(p,x,nm)=>'a bank signs with a printed key e = 7 on a small clock of 77 = 7 × 11, and a coin equal to '+nm+' is to be signed blind with r = '+p.r+'; give the hour sent to the bank, m · rᵉ on the clock of 77',
+  f:(x,p)=>{ const m=wh(x); if(m===null||m<2||m>76||G_r43crypt7(m,77)!==1) return null; return Z_r43crypt7(Q(m*M_r43crypt7(p.r,7,77)%77),C_r43crypt7bl(m,p.r)); },
+  w:(x,p)=>W_r43crypt7(Q(wh(x)*M_r43crypt7(p.r,7,77)%77),C_r43crypt7bl(wh(x),p.r)),
+  ln:(x,p,r)=>p.r+' to the 7 ≡ '+M_r43crypt7(p.r,7,77)+': '+qs(x)+' · '+M_r43crypt7(p.r,7,77)+' on the clock of 77 = '+r});
+/* blind-and-checked: the client takes r away by raising to r⁻¹ on the clock of 11, the number of powers of 2 on the clock of 23 */
+const C_r43crypt7ub=r=>[['the undo is taken on the clock of 23, not of the 11 powers',I_r43crypt7(r,23)],['the undo is made to give −1, not 1',11-I_r43crypt7(r,11)],['r is taken as its own undo',r]];
+nl('43·crypt7.unblind',{cite:'the blind-and-checked technique',mk:()=>({}),
+  say:(p,x,nm)=>'on the clock of 23, where 2 has 11 powers, a device hides a fingerprint by raising it to r equal to '+nm+' and must take r away from the server’s answer; give the power it raises the answer to, r⁻¹ on the clock of 11',
+  f:x=>{ const r=wh(x); return r!==null&&r>=2&&r<=10?Z_r43crypt7(Q(I_r43crypt7(r,11)),C_r43crypt7ub(r)):null; },
+  w:x=>W_r43crypt7(Q(I_r43crypt7(wh(x),11)),C_r43crypt7ub(wh(x))),
+  ln:(x,p,r)=>qs(x)+' · '+r+' ≡ 1 on the clock of 11, so r⁻¹ = '+r});
+sd('43·crypt7.counts','43·crypt7','shares, hours and holders',()=>pick([pick([3,4,5,6,7,9,10]),pick([2,5,7,8,9,10,12]),pick([50,64,98,100,120,140])]));
+
+/* -- r43eng2.js -- */
+const W_r43eng2=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const Z_r43eng2=(r,c)=>r&&r.p>0&&r.q>=1&&r.q<=12&&r.p<=999&&W_r43eng2(r,c).length===3?r:null;
+/* cycle-number: block k carries k on the clock of n */
+const C_r43eng2lb=(k,n)=>[['the times round the clock are given, not the place on it',Math.floor(k/n)],['the labels are counted from 1, not 0',k%n+1],['the clock is taken one short, labels 0 to '+(n-2),k%(n-1)],['the label is counted back from the top',n-k%n]];
+nl('43·eng2.label',{cite:'the cycle-number technique',mk:()=>({n:pick([8,8,16,4])}),
+  say:(p,x,nm)=>'a link labels its blocks 0 to '+(p.n-1)+' and round again, block k carrying k on the clock of '+p.n+', blocks counted from 0; give the label of the block whose number is equal to '+nm,
+  f:(x,p)=>{ const k=wh(x); if(k===null||k<=p.n||k>999||k%p.n===0) return null; return Z_r43eng2(Q(k%p.n),C_r43eng2lb(k,p.n)); },
+  w:(x,p)=>W_r43eng2(Q(wh(x)%p.n),C_r43eng2lb(wh(x),p.n)),
+  ln:(x,p,r)=>qs(x)+' on the clock of '+p.n+' = '+r});
+/* cycle-number: with labels on a clock of n, at most n − 1 blocks may be unanswered at once */
+const C_r43eng2wn=n=>[['as many unanswered as labels are allowed, so an old copy and a new block can share a label',n],['half the labels are kept back',n/2],['one block more than the labels is allowed',n+1]];
+nl('43·eng2.window',{cite:'the cycle-number technique',mk:()=>({}),
+  say:(p,x,nm)=>'a link labels its blocks round a clock with labels as many as '+nm+'; give the most blocks it may leave unanswered at once without an old copy and a new block ever sharing a label',
+  f:x=>{ const n=wh(x); return n!==null&&n>=4&&n<=256&&n%2===0?Z_r43eng2(Q(n-1),C_r43eng2wn(n)):null; },
+  w:x=>W_r43eng2(Q(wh(x)-1),C_r43eng2wn(wh(x))),
+  ln:(x,p,r)=>qs(x)+' − 1 = '+r});
+/* offset: R rows of L samples sent down the columns; sent place j carries sample L (j mod R) + ⌊j/R⌋ */
+const C_r43eng2pl=(j,R,L)=>[['rows and columns are swapped',R*(j%L)+Math.floor(j/L)],['the samples are taken as sent in order',j],['the row and the place in it are swapped',(j%R)+L*Math.floor(j/R)]];
+nl('43·eng2.place',{cite:'the offset technique',mk:()=>pick([{R:4,L:5},{R:3,L:5},{R:4,L:6},{R:5,L:4},{R:3,L:8}]),
+  say:(p,x,nm)=>'a recorder writes samples numbered from 0 in '+p.R+' rows of '+p.L+' and sends them down the columns; give the number of the sample sent at the place, counted from 0, equal to '+nm,
+  f:(x,p)=>{ const j=wh(x); if(j===null||j<1||j>=p.R*p.L) return null; const s=p.L*(j%p.R)+Math.floor(j/p.R); return s?Z_r43eng2(Q(s),C_r43eng2pl(j,p.R,p.L)):null; },
+  w:(x,p)=>W_r43eng2(Q(p.L*(wh(x)%p.R)+Math.floor(wh(x)/p.R)),C_r43eng2pl(wh(x),p.R,p.L)),
+  ln:(x,p,r)=>p.L+' · ('+qs(x)+' on the clock of '+p.R+') + ⌊'+qs(x)+' ÷ '+p.R+'⌋ = '+r});
+/* offset: a run of b wiped samples, interleaved over R rows, puts at most ⌈b/R⌉ slips in any row */
+const C_r43eng2bu=(b,R)=>[['the run is taken as sent in order, all in one word',b],['the slips are rounded down, not up',Math.floor(b/R)],['the run is shared as a fraction',Q(b,R)],['each row is taken to get one slip whatever the run',1]];
+nl('43·eng2.burst',{cite:'the offset technique',mk:()=>({R:pick([3,4,5,6,8])}),
+  say:(p,x,nm)=>'a scratch wipes a run of samples, as many as '+nm+', in the order sent, and the samples were interleaved over '+p.R+' rows; give the most slips the run puts in any one row',
+  f:(x,p)=>{ const b=wh(x); return b!==null&&b>p.R&&b<=999&&b%p.R!==0?Z_r43eng2(Q(Math.ceil(b/p.R)),C_r43eng2bu(b,p.R)):null; },
+  w:(x,p)=>W_r43eng2(Q(Math.ceil(wh(x)/p.R)),C_r43eng2bu(wh(x),p.R)),
+  ln:(x,p,r)=>qs(x)+' ÷ '+p.R+', rounded up = '+r});
+/* offset: station s at tick t hops to channel t + s on the clock of C */
+const C_r43eng2hp=(t,s,C)=>[['the channel is not cut on the clock of '+C,t+s],['the start is taken away, not added',((t-s)%C+C)%C],['the tick and start are multiplied',t*s%C]];
+nl('43·eng2.hop',{cite:'the offset technique',mk:()=>{ const C=pick([5,7,11]); return {C,s:rint(1,C-1)}; },
+  say:(p,x,nm)=>'radio stations hop through '+p.C+' channels in one order, station s at tick t using channel t + s on the clock of '+p.C+'; give the channel station '+p.s+' uses at the tick equal to '+nm,
+  f:(x,p)=>{ const t=wh(x); if(t===null||t<1||t>999) return null; const c=(t+p.s)%p.C; return c&&t+p.s>=p.C?Z_r43eng2(Q(c),C_r43eng2hp(t,p.s,p.C)):null; },
+  w:(x,p)=>W_r43eng2(Q((wh(x)+p.s)%p.C),C_r43eng2hp(wh(x),p.s,p.C)),
+  ln:(x,p,r)=>qs(x)+' + '+p.s+' on the clock of '+p.C+' = '+r});
+/* wired-sequence: a row of n two-valued cells runs through at most 2ⁿ − 1 states before it repeats */
+const C_r43eng2ws=n=>[['the all-zero state, which only gives itself, is counted',Math.pow(2,n)],['the cells are doubled, not two raised to them',2*n-1],['the cells are squared',n*n]];
+nl('43·eng2.states',{cite:'the wired-sequence technique',mk:()=>({}),
+  say:(p,x,nm)=>'a key generator is a row of two-valued cells, as many as '+nm+', shifted each tick with the new cell the clock-2 sum of the cells its wiring picks; give the most states it can run through, from a start that is not all zeros, before it repeats',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=9?Z_r43eng2(Q(Math.pow(2,n)-1),C_r43eng2ws(n)):null; },
+  w:x=>W_r43eng2(Q(Math.pow(2,wh(x))-1),C_r43eng2ws(wh(x))),
+  ln:(x,p,r)=>'2 to the '+qs(x)+' − 1 = '+r});
+sd('43·eng2.counts','43·eng2','block numbers, labels, ticks and cells',()=>pick([pick([13,21,29,37,45,100]),pick([8,16,32,4]),pick([3,4,5,6,7,9,10,11,14]),pick([3,4,5,6,7,8])]));
+
+/* -- r43inde.js -- */
+const W_r43inde=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const g_r43inde=(a,b)=>b?g_r43inde(b,a%b):a;
+/* loop: a kit of p kinds hung hook after hook on 420 hooks shifts by 420 on the clock of p each lap */
+nl('43·inde.shift',{cite:'the loop technique',mk:()=>({}),
+  say:(p,x,nm)=>'a loop has 420 hooks, and a repeating kit of '+nm+' kinds of bracket is hung one per hook; give how many places the kit shifts each lap, read on the clock of the kit’s length',
+  f:x=>{ const n=wh(x); if(n===null||n<2||n>60) return null; const s=420%n; return s>0?Q(s):null; },
+  w:x=>{ const n=wh(x); return W_r43inde(Q(420%n),[['the kit’s length is taken off the remainder, giving the shift the other way',n-420%n],['the whole laps of the kit are counted instead of what is left',Math.floor(420/n)],['the kit is taken to shift by its own length each lap',n],['the shift is read as the common factor',g_r43inde(420,n)]]); },
+  ln:(x,p,r)=>'420 = '+Math.floor(420/wh(x))+' · '+qs(x)+' + '+r+', so the shift is '+r});
+/* loop: a hook meets only the kinds that differ from its own by multiples of gcd(420, p): p ÷ gcd(420, p) of them */
+nl('43·inde.kinds',{cite:'the loop technique',mk:()=>({}),
+  say:(p,x,nm)=>'a loop has 420 hooks and a repeating kit of '+nm+' kinds of bracket is hung one per hook, lap after lap; give how many of the kinds ever come round to one hook',
+  f:x=>{ const n=wh(x); return n!==null&&n>=2&&n<=99?Q(n/g_r43inde(420,n)):null; },
+  w:x=>{ const n=wh(x), d=g_r43inde(420,n); return W_r43inde(Q(n/d),[['the common factor itself is given, not the kit over it',d],['every kind is taken to come round',n],['the shift each lap is given',420%n||null],['only the hook’s own kind is taken to come',1]]); },
+  ln:(x,p,r)=>'gcd(420, '+qs(x)+') = '+g_r43inde(420,wh(x))+', so '+qs(x)+' ÷ '+g_r43inde(420,wh(x))+' = '+r});
+/* loop-sorter: from an induction at place i to a chute at place c is c − i trays on the clock of 400 */
+nl('43·inde.chute',{cite:'the loop-sorter technique',mk:()=>({i:pick([50,130,210,300,350])}),
+  say:(p,x,nm)=>'a sorter loop has 400 trays counted from a mark, always running forward; an induction stands at place '+p.i+' and a chute at place '+nm+'; give how many trays on from the induction the chute lies',
+  f:(x,p)=>{ const c=wh(x); if(c===null||c<1||c>=400||c===p.i) return null; return Q(((c-p.i)%400+400)%400); },
+  w:(x,p)=>{ const c=wh(x), r=((c-p.i)%400+400)%400; return W_r43inde(Q(r),[['the distance is taken the other way round the loop',400-r],['the plain difference is taken, sign dropped',Math.abs(c-p.i)],['the chute’s place is taken as the distance',c],['a whole lap is added on',r+400]]); },
+  ln:(x,p,r)=>qs(x)+' − '+p.i+' on the clock of 400 = '+r});
+/* rolling-lane: a lane of n slots is a ring; after k pallets in, the next goes to slot k on the clock of n */
+nl('43·inde.slot',{cite:'the rolling-lane technique',mk:()=>({n:pick([10,10,8,12])}),
+  say:(p,x,nm)=>'a rolling lane '+p.n+' deep is tracked as a ring of '+p.n+' slots numbered from 0, and '+nm+' pallets have gone in since the count began; give the slot the next pallet in goes to',
+  f:(x,p)=>{ const k=wh(x); if(k===null||k<1||k>999) return null; const s=k%p.n; return s>0?Q(s):null; },
+  w:(x,p)=>{ const k=wh(x), s=k%p.n; return W_r43inde(Q(s),[['the slots are counted from 1, so one is added',s+1],['the whole rounds of the ring are counted',Math.floor(k/p.n)],['the lane is taken to hold every pallet ever put in',k],['the slot is counted back from the front',p.n-s]]); },
+  ln:(x,p,r)=>qs(x)+' on the clock of '+p.n+' = '+r});
+/* free-track: d metres travelled since the last pusher leaves a wait of (spacing − d) ÷ speed */
+nl('43·inde.wait',{cite:'the free-track technique',mk:()=>({}),
+  say:(p,x,nm)=>'a chain runs at 12 m a minute with a pusher every 8 m, and when a carrier is released the chain has gone '+nm+' m since the last pusher passed; give in seconds how long the carrier waits for the next',
+  f:x=>!(x.p>0)||x.p>=8*x.q?null:qm(qa(Q(8),qn(x)),Q(5)),
+  w:x=>W_r43inde(qm(qa(Q(8),qn(x)),Q(5)),[['the distance gone is used, not the distance left',qm(x,Q(5))],['the minutes are not turned into seconds',qd(qa(Q(8),qn(x)),Q(12))],['the whole spacing is waited for',Q(40)],['the minutes are turned into seconds by 100',qd(qm(qa(Q(8),qn(x)),Q(100)),Q(12))]]),
+  ln:(x,p,r)=>'(8 − '+qs(x)+') ÷ 12 min × 60 = '+r+' s'});
+/* free-track: a loop of chain holds its length over the spacing in pushers, which must be whole */
+nl('43·inde.pushers',{cite:'the free-track technique',mk:()=>({s:pick([8,8,4,6,2,3,5])}),
+  say:(p,x,nm)=>'a closed chain '+nm+' m long carries pushers '+p.s+' m apart; give how many pushers it carries',
+  f:(x,p)=>{ const L=wh(x); return L!==null&&L>0&&L%p.s===0&&L/p.s>=2?Q(L/p.s):null; },
+  w:(x,p)=>{ const L=wh(x); return W_r43inde(Q(L/p.s),[['one more is counted for the far end, as on a straight run',L/p.s+1],['the spacing is multiplied in',L*p.s],['the loop is taken as half its length, there and back',L/p.s/2]]); },
+  ln:(x,p,r)=>qs(x)+' ÷ '+p.s+' = '+r});
+/* zone: released one by one, each carton leaves a zone's gap behind it, so the pitch is two zones */
+nl('43·inde.release',{cite:'the zone technique',mk:()=>({v:pick([Q(1,2),Q(1,2),Q(1)])}),
+  say:(p,x,nm)=>'a zoned conveyor runs at '+qs(p.v)+' m a second with zones '+nm+' m long, and its cartons are released one by one, each leaving a zone’s gap behind it; give how many cartons a minute leave',
+  f:(x,p)=>x.p>0&&x.p<=3*x.q?qm(qd(p.v,qm(x,Q(2))),Q(60)):null,
+  w:(x,p)=>W_r43inde(qm(qd(p.v,qm(x,Q(2))),Q(60)),[['they are taken as released all at once, one a zone',qm(qd(p.v,x),Q(60))],['the seconds are not turned into minutes',qd(p.v,qm(x,Q(2)))],['the gap is counted twice, three zones a carton',qm(qd(p.v,qm(x,Q(3))),Q(60))]]),
+  ln:(x,p,r)=>qs(p.v)+' ÷ (2 · '+qs(x)+') × 60 = '+r});
+sd('43·inde.counts','43·inde','kit sizes, places, pallets, lengths and zone lengths',()=>pick([pick([5,6,8,9,11,12,16,25]),pick([20,130,250,370,399]),pick([7,13,23,42,57]),pick([Q(3,4),Q(1,2),Q(3,2),Q(5,2),Q(6)]),pick([240,480,96,120])]));
+/* -- r43math.js -- */
+const W_r43math=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* lamp: Ax = b, when it has an answer, has 2ᵏ of them, k the dimension A loses */
+nl('43·math.ways',{cite:'the lamp technique',mk:()=>({}),
+  say:(p,x,nm)=>'a lamp board’s grid on the clock of 2 loses a space of dimension '+nm+', and a pattern can be switched off; give how many plans of presses switch it off',
+  f:x=>{ const k=wh(x); return k!==null&&k>=1&&k<=9?Q(Math.pow(2,k)):null; },
+  w:x=>{ const k=wh(x); return W_r43math(Q(Math.pow(2,k)),[['two plans are counted for each lost dimension, not doubled',2*k],['the lost dimension is squared',k*k],['the plan with no presses is left out',Math.pow(2,k)-1],['one plan is taken, as for an undo',1]]); },
+  ln:(x,p,r)=>'2^'+qs(x)+' = '+r});
+/* lamp: a row of N lamps whose grid loses dimension k reaches 2^(N − k) patterns that can be switched off */
+nl('43·math.clear',{cite:'the lamp technique',mk:()=>({k:pick([1,1,2])}),
+  say:(p,x,nm)=>'a board of '+nm+' lamps has a grid on the clock of 2 that loses a space of dimension '+p.k+'; give how many patterns of lamps can be switched off',
+  f:(x,p)=>{ const N=wh(x); return N!==null&&N>p.k&&N<=12&&N-p.k<=9?Q(Math.pow(2,N-p.k)):null; },
+  w:(x,p)=>{ const N=wh(x); return W_r43math(Q(Math.pow(2,N-p.k)),[['every pattern is taken to clear',Math.pow(2,N)],['the lost space is counted, not what is reached',Math.pow(2,p.k)],['the dimension reached is given, not the patterns in it',N-p.k],['the lost dimension is halved off, not taken away',Math.pow(2,N)/Math.pow(2,2*p.k)]]); },
+  ln:(x,p,r)=>'reached: dimension '+qs(x)+' − '+p.k+', so 2^'+(wh(x)-p.k)+' = '+r});
+/* switch-game: from a setting on an n by n board, the row and column switches reach 2^(2n − 1) patterns */
+nl('43·math.reach',{cite:'the switch-game technique',mk:()=>({}),
+  say:(p,x,nm)=>'a square board of lamps, '+nm+' on a side, has a switch for each row and each column, and flipping every row is the same as flipping every column; give how many patterns the switches reach from one setting',
+  f:x=>{ const n=wh(x); return n!==null&&n>=2&&n<=5?Q(Math.pow(2,2*n-1)):null; },
+  w:x=>{ const n=wh(x); return W_r43math(Q(Math.pow(2,2*n-1)),[['the two plans that agree are counted apart',Math.pow(2,2*n)],['the switches are counted, not the patterns',2*n],['the lamps are taken as the dimension',n*n<=9?Math.pow(2,n*n):null],['the dimension 2n − 1 is given',2*n-1]]); },
+  ln:(x,p,r)=>'2^(2 · '+qs(x)+' − 1) = '+r});
+/* switch-game: setting each row last to at most half lit leaves at most n⌊n/2⌋ lamps lit */
+nl('43·math.halving',{cite:'the switch-game technique',mk:()=>({}),
+  say:(p,x,nm)=>'a square board of lamps is '+nm+' on a side, with row and column switches; once the columns are set, each row more than half lit is flipped; give the most lamps that can be left lit',
+  f:x=>{ const n=wh(x); return n!==null&&n>=2&&n<=40?Q(n*Math.floor(n/2)):null; },
+  w:x=>{ const n=wh(x); return W_r43math(Q(n*Math.floor(n/2)),[['half the board is taken, rounded the other way',n*Math.ceil(n/2)],['one row’s half is given',Math.floor(n/2)],['half of every lamp, n² ÷ 2, is taken without rounding each row',n*n%2===0?null:Q(n*n,2)],['every lamp is counted',n*n]]); },
+  ln:(x,p,r)=>qs(x)+' · ⌊'+qs(x)+'/2⌋ = '+r});
+/* flip-flop: k flip-flops in a chain, all pointing left, read from the bottom up after n marbles, give n on the clock of 2ᵏ */
+nl('43·math.flip',{cite:'the flip-flop technique',mk:()=>({k:pick([3,3,4,5])}),
+  say:(p,x,nm)=>'a chain of '+p.k+' flip-flops all start pointing left, each passing its right-hand marbles to the next, and '+nm+' marbles are dropped in the top; read the states from the bottom up as a number in twos, 1 for pointing right, and give it',
+  f:(x,p)=>{ const n=wh(x); if(n===null||n<1||n>999) return null; const r=n%Math.pow(2,p.k); return r>0?Q(r):null; },
+  w:(x,p)=>{ const n=wh(x), r=n%Math.pow(2,p.k), rev=parseInt(r.toString(2).padStart(p.k,'0').split('').reverse().join(''),2); return W_r43math(Q(r),[['the states are read from the top down',rev],['every flip-flop is taken to show the drops on the clock of 2',n%2?Math.pow(2,p.k)-1:null],['the marbles are taken as read whole, with no clock',n],['the states are read with 1 for pointing left',Math.pow(2,p.k)-1-r]]); },
+  ln:(x,p,r)=>qs(x)+' on the clock of 2^'+p.k+' = '+r});
+/* flip-flop: each flip-flop passes on half its marbles, the odd one going to the side it starts on (left: off the board) */
+nl('43·math.down',{cite:'the flip-flop technique',mk:()=>({j:pick([2,3])}),
+  say:(p,x,nm)=>'a chain of flip-flops all start pointing left; each passes its right-hand marbles down and its left-hand ones off the board; '+nm+' marbles go in the top: give how many reach flip-flop '+p.j+' from the top',
+  f:(x,p)=>{ const n=wh(x); if(n===null||n<1) return null; const r=Math.floor(n/Math.pow(2,p.j-1)); return r>0?Q(r):null; },
+  w:(x,p)=>{ const n=wh(x), d=Math.pow(2,p.j-1), r=Math.floor(n/d); return W_r43math(Q(r),[['the odd marble is sent down, not off the board',Math.ceil(n/d)],['each flip-flop is taken to pass all its marbles on',n],['only the first flip-flop is taken to halve',Math.floor(n/2)],['the marbles are halved once too often',Math.floor(n/(2*d))]]); },
+  ln:(x,p,r)=>'⌊'+qs(x)+' ÷ '+Math.pow(2,p.j-1)+'⌋ = '+r});
+/* loop-space: the loop sets of a graph have dimension links − dots + pieces */
+nl('43·math.loops',{cite:'the loop-space technique',mk:()=>pick([{d:6,c:1},{d:5,c:1},{d:8,c:2},{d:10,c:1},{d:7,c:3},{d:12,c:2}]),
+  say:(p,x,nm)=>'a graph has '+p.d+' dots, '+nm+' links and '+p.c+' '+(p.c===1?'piece':'pieces')+'; give the dimension of its loop sets, the number of really different loops',
+  f:(x,p)=>{ const e=wh(x); if(e===null||e>99) return null; const r=e-p.d+p.c; return r>0?Q(r):null; },
+  w:(x,p)=>{ const e=wh(x); return W_r43math(Q(e-p.d+p.c),[['the pieces are left out',e-p.d],['the pieces are taken away, not added',e-p.d-p.c],['the dots reached are taken as the loops',p.d-p.c],['every link is taken as a loop',e]]); },
+  ln:(x,p,r)=>qs(x)+' − '+p.d+' + '+p.c+' = '+r});
+/* free-sets: with even clubs and even overlaps the residents pair off, and any choice of pairs is a club: 2^(n/2) */
+nl('43·math.eventown',{cite:'the free-sets technique',mk:()=>({}),
+  say:(p,x,nm)=>'a town has '+nm+' residents, and the law asks only that every club and every overlap of two clubs be even; pairing the residents off, give how many clubs there can be',
+  f:x=>{ const n=wh(x); return n!==null&&n>=2&&n%2===0&&n<=18?Q(Math.pow(2,n/2)):null; },
+  w:x=>{ const n=wh(x); return W_r43math(Q(Math.pow(2,n/2)),[['the odd-club bound, one club for each resident, is used',n],['every set of residents is counted',n<=9?Math.pow(2,n):null],['the pairs are counted, not the choices of them',n/2],['the empty club is left out',Math.pow(2,n/2)-1]]); },
+  ln:(x,p,r)=>'2^('+qs(x)+'/2) = '+r});
+/* two-team: the pairs of n players cannot be split into fewer than n − 1 sessions of two teams */
+nl('43·math.sessions',{cite:'the two-team technique',mk:()=>({}),
+  say:(p,x,nm)=>'a club of '+nm+' players holds sessions in which two named teams play each other and the rest sit out, and every pair must meet exactly once; give the fewest sessions',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=999?Q(n-1):null; },
+  w:x=>{ const n=wh(x); return W_r43math(Q(n-1),[['every pair is given its own session',n*(n-1)/2],['the players are halved, as for one round of pairs',n%2===0?n/2:null],['one session is counted for each player',n],['a session is saved by the last player',n-2]]); },
+  ln:(x,p,r)=>qs(x)+' − 1 = '+r});
+/* two-team: the pairs to be met, n(n − 1)/2, the sum the proof splits over the sessions */
+nl('43·math.pairs',{cite:'the two-team technique',mk:()=>({}),
+  say:(p,x,nm)=>'in a club of '+nm+' players every pair must meet exactly once over the sessions; give how many meetings there are in all',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=45?Q(n*(n-1)/2):null; },
+  w:x=>{ const n=wh(x); return W_r43math(Q(n*(n-1)/2),[['each pair is counted twice, once from each end',n*(n-1)],['each player is paired with all n',n*n],['the sessions are given, not the meetings',n-1]]); },
+  ln:(x,p,r)=>qs(x)+' · '+(wh(x)-1)+' ÷ 2 = '+r});
+/* backward-rule: a rule's name is its table read from 111 down to 000 in twos; every output turned over gives 255 less it */
+nl('43·math.turn',{cite:'the backward-rule technique',mk:()=>({}),
+  say:(p,x,nm)=>'a one-line cell rule is named '+nm+', its table of 8 outputs read from 111 down to 000 as a number in twos; give the name of the rule with every output turned over',
+  f:x=>{ const n=wh(x); return n!==null&&n>=1&&n<=254?Q(255-n):null; },
+  w:x=>{ const n=wh(x), rev=parseInt(n.toString(2).padStart(8,'0').split('').reverse().join(''),2); return W_r43math(Q(255-n),[['the table is read the other way, from 000 up',rev],['256, the count of rules, is taken from it',256-n],['the outputs are left as they were',n],['the outputs are turned over and also read from 000 up',255-rev]]); },
+  ln:(x,p,r)=>'11111111 − '+wh(x).toString(2).padStart(8,'0')+' = 255 − '+qs(x)+' = '+r});
+sd('43·math.counts','43·math','lost dimensions, board sides, marbles, links, residents and rule names',()=>pick([pick([1,2,3,4,5]),pick([3,4,5,6,10]),pick([5,7,9,11,13,20]),pick([8,10,12,15]),pick([6,8,10,12,16]),pick([90,150,170,204,30])]));
+
+/* -- r43math10.js -- */
+const W_r43math10=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const g_r43math10=(a,b)=>b?g_r43math10(b,a%b):a, l_r43math10=(a,b)=>a/g_r43math10(a,b)*b;
+const F_r43math10=(k,m)=>{ let a=0,b=1; for(let i=0;i<k;i++){ const c=(a+b)%m; a=b; b=c; } return a; };
+const P_r43math10=n=>{ if(n<2) return false; for(let d=2;d*d<=n;d++) if(n%d===0) return false; return true; };
+/* longest return by search over loop lengths: the largest lcm of numbers adding to n (pw: allow prime powers, else primes only) */
+const G_r43math10=(n,pw)=>{ let best=1; const ps=[2,3,5,7,11,13,17,19,23]; const go=(i,left,l)=>{ if(l>best) best=l; for(let j=i;j<ps.length;j++){ let q=ps[j]; while(q<=left){ go(j+1,left-q,l*q); if(!pw) break; q*=ps[j]; } } }; go(0,n,1); return best; };
+/* repeat-length: on clocks that share nothing the repeat lengths combine by their least common multiple */
+nl('43·math10.lcm',{cite:'the repeat-length technique',mk:()=>({r:pick([3,8,20,16,10,6])}),
+  say:(p,x,nm)=>'the list where each term is the two before added repeats after '+nm+' terms on one clock and after '+p.r+' on another clock sharing no factor with it; give its repeat length on the product of the two clocks',
+  f:(x,p)=>{ const a=wh(x); return a!==null&&a>=2&&a<=500?Q(l_r43math10(a,p.r)):null; },
+  w:(x,p)=>{ const a=wh(x); return W_r43math10(Q(l_r43math10(a,p.r)),[['the two repeat lengths are multiplied',a*p.r],['the common factor is taken',g_r43math10(a,p.r)],['the two repeat lengths are added',a+p.r],['the longer one alone is taken',Math.max(a,p.r)]]); },
+  ln:(x,p,r)=>'lcm('+qs(x)+', '+p.r+') = '+r});
+/* repeat-length: a term of the list read on a clock, counted from term 0 */
+nl('43·math10.term',{cite:'the repeat-length technique',mk:()=>pick([{m:10,r:60},{m:11,r:10},{m:7,r:16},{m:5,r:20},{m:3,r:8}]),
+  say:(p,x,nm)=>'the list 0, 1, 1, 2, 3, 5, … where each term is the two before added, counted from term 0, repeats after '+p.r+' terms on the clock of '+p.m+'; give term '+nm+' on that clock',
+  f:(x,p)=>{ const k=wh(x); if(k===null||k<1||k>99999) return null; const v=F_r43math10(k%p.r,p.m); return v>0?Q(v):null; },
+  w:(x,p)=>{ const k=wh(x); return W_r43math10(Q(F_r43math10(k%p.r,p.m)),[['the terms are counted from 1, so the one before is read',F_r43math10((k-1)%p.r,p.m)],['the term after is read',F_r43math10((k+1)%p.r,p.m)],['the place is read on the clock of '+p.m+' instead of the repeat length',F_r43math10(k%p.m,p.m)],['the place itself is read on the clock',k%p.m]]); },
+  ln:(x,p,r)=>qs(x)+' on the clock of '+p.r+' is '+(wh(x)%p.r)+', and term '+(wh(x)%p.r)+' on the clock of '+p.m+' is '+r});
+/* prime-repeat: the repeat length divides p − 1 when p is 1 or 4 on the clock of 5, and 2(p + 1) when it is 2 or 3 */
+nl('43·math10.bound',{cite:'the prime-repeat technique',mk:()=>({}),
+  say:(p,x,nm)=>'the list where each term is the two before added is read on the clock of the prime '+nm+'; give the number its repeat length must divide, by whether that prime is 1 or 4, or 2 or 3, on the clock of 5',
+  f:x=>{ const n=wh(x); if(n===null||n<7||n>499||!P_r43math10(n)) return null; const s=n%5; return Q(s===1||s===4?n-1:2*(n+1)); },
+  w:x=>{ const n=wh(x), s=n%5, r=s===1||s===4?n-1:2*(n+1); return W_r43math10(Q(r),[['p − 1 is used for every prime',n-1],['the two cases are swapped',s===1||s===4?2*(n+1):n-1],['p + 1 is used without the 2',n+1],['the prime itself is given',n]]); },
+  ln:(x,p,r)=>qs(x)+' is '+(wh(x)%5)+' on the clock of 5, so '+r});
+/* two-walker: with a tail μ and a loop λ the walkers first agree at the first multiple of λ at or past μ */
+nl('43·math10.meet',{cite:'the two-walker technique',mk:()=>({l:pick([3,4,5,6,7,8])}),
+  say:(p,x,nm)=>'a map repeated from a seed has a tail of '+nm+' steps and then a loop of '+p.l+'; one walker steps once and another twice; give the step at which they first agree',
+  f:(x,p)=>{ const m=wh(x); return m!==null&&m>=1&&m<=500?Q(p.l*Math.ceil(m/p.l)):null; },
+  w:(x,p)=>{ const m=wh(x), r=p.l*Math.ceil(m/p.l); return W_r43math10(Q(r),[['they are taken to meet where the loop begins',m],['the tail and the loop are added',m+p.l],['the loop’s length is taken',p.l],['the next multiple after is taken',r+p.l]]); },
+  ln:(x,p,r)=>'first multiple of '+p.l+' at or past '+qs(x)+' = '+r});
+/* longest-return: the largest lcm of loop lengths adding to n, using powers of different primes */
+nl('43·math10.longest',{cite:'the longest-return technique',mk:()=>({}),
+  say:(p,x,nm)=>'a fixed shuffle of '+nm+' cards is repeated until the row first comes home; give the most repeats any shuffle of them can take',
+  f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=22?Q(G_r43math10(n,true)):null; },
+  w:x=>{ const n=wh(x); return W_r43math10(Q(G_r43math10(n,true)),[['one loop of every card is taken as longest',n],['only plain primes are used, no powers',G_r43math10(n,false)],['one card too few is shuffled',G_r43math10(n-1,true)],['the loops are taken from one card more',G_r43math10(n+1,true)]]); },
+  ln:(x,p,r)=>'largest lcm of loops adding to '+qs(x)+' = '+r});
+/* juggling-list: a list that can be juggled takes as many balls as its average height */
+nl('43·math10.balls',{cite:'the juggling-list technique',mk:()=>({n:pick([3,3,4,5,2])}),
+  say:(p,x,nm)=>'a repeating list of '+p.n+' throw heights passes the test, its landings all different on the clock of '+p.n+', and the heights add to '+nm+'; give the number of balls',
+  f:(x,p)=>{ const s=wh(x); return s!==null&&s>=p.n&&s%p.n===0&&s<=99?Q(s/p.n):null; },
+  w:(x,p)=>{ const s=wh(x); return W_r43math10(Q(s/p.n),[['the heights’ sum is taken as the balls',s],['one throw is taken per ball',p.n],['the heights are averaged over one beat less',s%(p.n-1)===0?s/(p.n-1):null],['the largest height is taken as the balls',s-p.n+1]]); },
+  ln:(x,p,r)=>qs(x)+' ÷ '+p.n+' = '+r});
+/* clock-timetable: a bus riding r minutes to a train at minute t must leave at t − r − w on the clock of 60, w the change */
+nl('43·math10.depart',{cite:'the clock-timetable technique',mk:()=>pick([{t:5,w:3,e:'latest'},{t:5,w:8,e:'earliest'},{t:20,w:3,e:'latest'},{t:35,w:8,e:'earliest'},{t:50,w:3,e:'latest'}]),
+  say:(p,x,nm)=>'a train leaves every hour at '+p.t+' minutes past, a bus takes '+nm+' minutes to the station, and passengers need from 3 to 8 minutes to change; give the '+p.e+' minute past the hour the bus may leave',
+  f:(x,p)=>{ const r=wh(x); if(r===null||r<1||r>50) return null; const d=((p.t-r-p.w)%60+60)%60; return d>0?Q(d):null; },
+  w:(x,p)=>{ const r=wh(x), d=((p.t-r-p.w)%60+60)%60, o=((p.t-r-(11-p.w))%60+60)%60; return W_r43math10(Q(d),[['the change is left out',((p.t-r)%60+60)%60],['the other end of the change window is used',o],['the ride is added, not taken away',(p.t+r-p.w)%60],['the plain difference is taken, not on the clock',p.t-r-p.w]]); },
+  ln:(x,p,r)=>p.t+' − '+qs(x)+' − '+p.w+' on the clock of 60 = '+r});
+sd('43·math10.counts','43·math10','repeat lengths, terms, primes, tails, cards, height sums and ride times',()=>pick([pick([3,6,8,20,24]),pick([25,37,61,100]),pick([11,13,19,29,31,41]),pick([2,5,9,13]),pick([5,7,10,12,15]),pick([9,12,15]),pick([12,17,28,40])]));
+
+/* -- r43math11.js -- */
+const W_r43math11=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* split counts p(0..40) by the recurrence of the sea technique */
+const PT_r43math11=(()=>{ const p=[1]; for(let n=1;n<=40;n++){ let s=0; for(let k=1;;k++){ const a=k*(3*k-1)/2, b=k*(3*k+1)/2; if(a>n) break; const sg=k%2?1:-1; s+=sg*p[n-a]; if(b<=n) s+=sg*p[n-b]; } p.push(s); } return p; })();
+/* splittings of n with parts two apart (gap g = 2) or all different (g = 1), and two apart with no part 1 (min 2) */
+const A_r43math11=(n,g,mn)=>{ const go=(left,max)=>{ if(left===0) return 1; let c=0; for(let a=Math.min(left,max);a>=mn;a--) c+=go(left-a,a-g); return c; }; return go(n,n); };
+const QB_r43math11=(n,k,q)=>{ let a=1,b=1; for(let i=0;i<k;i++){ a*=Math.pow(q,n-i)-1; b*=Math.pow(q,k-i)-1; } return a/b; };
+const C_r43math11=(n,k)=>{ let r=1; for(let i=0;i<k;i++) r=r*(n-i)/(i+1); return r; };
+/* sea: the product of every 1 − qⁿ keeps only the powers k(3k − 1)/2, k any whole number */
+nl('43·math11.pent',{cite:'the sea technique',mk:()=>({s:pick([1,-1])}),
+  say:(p,x,nm)=>'the product of every 1 − qⁿ keeps only the powers k(3k − 1)/2, k running over every whole number, below zero too; give the power for k = '+(p.s>0?'':'minus ')+nm,
+  f:(x,p)=>{ const k=wh(x); if(k===null||k<1||k>25) return null; return Q(p.s>0?k*(3*k-1)/2:k*(3*k+1)/2); },
+  w:(x,p)=>{ const k=wh(x), r=p.s>0?k*(3*k-1)/2:k*(3*k+1)/2; return W_r43math11(Q(r),[['the powers are taken as the squares k²',k*k],['the sign of k is ignored',p.s>0?k*(3*k+1)/2:k*(3*k-1)/2],['the half is forgotten',2*r],['the triangle number k(k + 1)/2 is taken',k*(k+1)/2]]); },
+  ln:(x,p,r)=>(p.s>0?qs(x)+' · (3 · '+qs(x)+' − 1) ÷ 2':'(−'+qs(x)+') · (3 · (−'+qs(x)+') − 1) ÷ 2')+' = '+r});
+/* sea: the split counts by the recurrence p(n) = p(n − 1) + p(n − 2) − p(n − 5) − p(n − 7) + ⋯ */
+nl('43·math11.split',{cite:'the sea technique',mk:()=>({}),
+  say:(p,x,nm)=>'the split counts obey p(n) = p(n − 1) + p(n − 2) − p(n − 5) − p(n − 7) + ⋯, from the product of every 1 − qⁿ, with p(0) = 1; give the number of ways to split '+nm+' into parts',
+  f:x=>{ const n=wh(x); return n!==null&&n>=2&&n<=21?Q(PT_r43math11[n]):null; },
+  w:x=>{ const n=wh(x); return W_r43math11(Q(PT_r43math11[n]),[['only the first two terms of the recurrence are kept',PT_r43math11[n-1]+PT_r43math11[n-2]],['the split count of one less is given',PT_r43math11[n-1]],['orders of the parts are counted too',n<=10?Math.pow(2,n-1):null],['only splittings into different parts are counted',A_r43math11(n,1,1)]]); },
+  ln:(x,p,r)=>'p('+qs(x)+') from the recurrence = '+r});
+/* two-apart: splittings whose parts are each at least two more than the next */
+nl('43·math11.apart',{cite:'the two-apart technique',mk:()=>({m:pick([1,1,2])}),
+  say:(p,x,nm)=>'a splitting is two apart when each part is at least two more than the next; give how many splittings of '+nm+' are two apart'+(p.m===2?', with no part 1':''),
+  f:(x,p)=>{ const n=wh(x); if(n===null||n<3||n>40) return null; const r=A_r43math11(n,2,p.m); return r>0?Q(r):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r43math11(Q(A_r43math11(n,2,p.m)),[['the parts are only asked to differ',A_r43math11(n,1,p.m)],[p.m===2?'part 1 is let in':'part 1 is left out',A_r43math11(n,2,p.m===2?1:2)],['every splitting is counted',PT_r43math11[n]]]); },
+  ln:(x,p,r)=>'splittings of '+qs(x)+' two apart'+(p.m===2?', no part 1':'')+' = '+r});
+/* fifth-place: five divides p(5n + 4) and seven divides p(7n + 5); give the count over the prime */
+nl('43·math11.fifth',{cite:'the fifth-place technique',mk:()=>pick([{m:5,a:4},{m:7,a:5}]),
+  say:(p,x,nm)=>p.m+' divides the split count p('+p.m+'n + '+p.a+') for every n; for n = '+nm+', give that split count divided by '+p.m,
+  f:(x,p)=>{ const n=wh(x); if(n===null||n<1) return null; const i=p.m*n+p.a; return i<=40?Q(PT_r43math11[i]/p.m):null; },
+  w:(x,p)=>{ const n=wh(x), i=p.m*n+p.a; return W_r43math11(Q(PT_r43math11[i]/p.m),[['the count is not divided',PT_r43math11[i]],['the place is given, not the count',i],['the place is read as '+p.m+'n',PT_r43math11[p.m*n]%p.m===0?PT_r43math11[p.m*n]/p.m:null],['the count at the next place is divided',PT_r43math11[i+1]%p.m===0?PT_r43math11[i+1]/p.m:null]]); },
+  ln:(x,p,r)=>'p('+(p.m*wh(x)+p.a)+') = '+PT_r43math11[p.m*wh(x)+p.a]+', ÷ '+p.m+' = '+r});
+/* fifth-place: the cube of the product keeps only the triangle powers k(k + 1)/2, coefficient (−1)ᵏ(2k + 1) */
+nl('43·math11.cube',{cite:'the fifth-place technique',mk:()=>({}),
+  say:(p,x,nm)=>'the product of every 1 − qⁿ, cubed, is the sum of (−1)ᵏ(2k + 1) q^(k(k + 1)/2); give the power of q in the term for k = '+nm,
+  f:x=>{ const k=wh(x); return k!==null&&k>=1&&k<=43?Q(k*(k+1)/2):null; },
+  w:x=>{ const k=wh(x); return W_r43math11(Q(k*(k+1)/2),[['the coefficient’s size 2k + 1 is given',2*k+1],['the first power’s k(3k − 1)/2 is used',k*(3*k-1)/2],['the half is forgotten',k*(k+1)],['k(k − 1)/2 is taken',k*(k-1)/2]]); },
+  ln:(x,p,r)=>qs(x)+' · '+(wh(x)+1)+' ÷ 2 = '+r});
+/* q-count: orders of n things with exactly 1 or 2 pairs the wrong way round, coefficients of the q-count factorial */
+nl('43·math11.inv',{cite:'the q-count technique',mk:()=>({j:pick([1,2])}),
+  say:(p,x,nm)=>'of the orders of '+nm+' books, give how many have exactly '+(p.j===1?'one pair':'two pairs')+' standing the wrong way round, read off the product of the q-counts of 1 to '+nm,
+  f:(x,p)=>{ const n=wh(x); if(n===null||n<3||n>40) return null; return Q(p.j===1?n-1:(n-2)*(n+1)/2); },
+  w:(x,p)=>{ const n=wh(x), r=p.j===1?n-1:(n-2)*(n+1)/2; return W_r43math11(Q(r),[['the books are counted, not the gaps between neighbours',n],['the pairs of books are counted',n*(n-1)/2],[p.j===1?'two swaps are counted':'only neighbouring swaps are counted',p.j===1?(n-2)*(n+1)/2:n-1],['the pairs of neighbour swaps are counted without the overlaps',p.j===2?(n-1)*(n-2)/2:null]]); },
+  ln:(x,p,r)=>(p.j===1?qs(x)+' − 1':'('+qs(x)+' − 2)('+qs(x)+' + 1) ÷ 2')+' = '+r});
+/* q-count: the q-count of k, 1 + q + ⋯ + q^(k − 1), read at a whole q */
+nl('43·math11.qcount',{cite:'the q-count technique',mk:()=>({q:pick([2,3])}),
+  say:(p,x,nm)=>'the q-count of k is 1 + q + ⋯ + q^(k − 1); give the q-count of '+nm+' at q = '+p.q,
+  f:(x,p)=>{ const k=wh(x); if(k===null||k<2) return null; const r=(Math.pow(p.q,k)-1)/(p.q-1); return r<=999?Q(r):null; },
+  w:(x,p)=>{ const k=wh(x); return W_r43math11(Q((Math.pow(p.q,k)-1)/(p.q-1)),[['the q-count of k is taken as kq',k*p.q],['the top power q^k is given',Math.pow(p.q,k)],['the 1 is left out of the sum',(Math.pow(p.q,k)-1)/(p.q-1)-1],['the plain count k is given',k]]); },
+  ln:(x,p,r)=>'('+p.q+'^'+qs(x)+' − 1) ÷ ('+p.q+' − 1) = '+r});
+/* clock-pieces: flat pieces of dimension k in lists of n hours over the clock of q: the q-count shuffle number at q */
+nl('43·math11.pieces',{cite:'the clock-pieces technique',mk:()=>pick([{k:1,q:2},{k:2,q:2},{k:1,q:3},{k:2,q:3},{k:2,q:2}]),
+  say:(p,x,nm)=>'in the space of lists of '+nm+' hours over the clock of '+p.q+', give how many flat pieces of dimension '+p.k+' there are',
+  f:(x,p)=>{ const n=wh(x); if(n===null||n<=p.k||n>12) return null; const r=QB_r43math11(n,p.k,p.q); return r<=999?Q(r):null; },
+  w:(x,p)=>{ const n=wh(x), num=p.k===1?Math.pow(p.q,n)-1:(Math.pow(p.q,n)-1)*(Math.pow(p.q,n)-p.q); return W_r43math11(Q(QB_r43math11(n,p.k,p.q)),[['the plain count, at q = 1, is given',C_r43math11(n,p.k)],['the free '+(p.k===1?'vectors':'pairs')+' are not divided by those inside each piece',num],['every list is counted',Math.pow(p.q,n)],['the top power q^(k(n − k)) alone is given',Math.pow(p.q,p.k*(n-p.k))]]); },
+  ln:(x,p,r)=>(p.k===1?'('+p.q+'^'+qs(x)+' − 1) ÷ ('+p.q+' − 1)':'('+p.q+'^'+qs(x)+' − 1)('+p.q+'^'+qs(x)+' − '+p.q+') ÷ (('+p.q+'² − 1)('+p.q+'² − '+p.q+'))')+' = '+r});
+sd('43·math11.counts','43·math11','places, numbers to split, books and dimensions',()=>pick([pick([1,2,3,4,5,6]),pick([7,8,9,10,12,15]),pick([4,5,6,8])]));
+
+/* -- r43math12.js -- */
+const W_r43math12=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+/* the two-size of p/q: strip twos from top and bottom; 2ᵏ · odd/odd has two-size 1/2ᵏ */
+const T_r43math12=x=>{ let a=Math.abs(x.p), b=x.q, k=0; while(a%2===0){ a/=2; k++; } while(b%2===0){ b/=2; k--; } return {k,a,b}; };
+const C_r43math12=(n,k)=>{ let r=1; for(let i=0;i<k;i++) r=r*(n-i)/(i+1); return r; };
+/* edge-tally: the regular pyramid of edge s has six edges, each with f(θ) = 1, so tally 6s; a cube has 0 */
+nl('43·math12.tally',{cite:'the edge-tally technique',mk:()=>({}),
+  say:(p,x,nm)=>'a regular pyramid has edges '+nm+' long, and an angle reading gives its fold angle θ, with cos θ = 1/3, the value 1; give its edge tally for that reading',
+  f:x=>x.p>0?qm(x,Q(6)):null,
+  w:x=>W_r43math12(qm(x,Q(6)),[['the faces are counted, not the edges',qm(x,Q(4))],['the length is left out',Q(6)],['each edge is counted from both its faces',qm(x,Q(12))],['the tally is split between the two faces at each edge',qm(x,Q(3))]]),
+  ln:(x,p,r)=>'6 · '+qs(x)+' · 1 = '+r});
+/* three-colour: counted triangle by triangle, a door inside is met twice and a door on the rim once */
+nl('43·math12.doors',{cite:'the three-colour technique',mk:()=>({r:pick([1,1,3,5])}),
+  say:(p,x,nm)=>'a coloured triangle is cut into small triangles with '+nm+' doors inside the card and '+p.r+' on the rim; give the total of the doors counted triangle by triangle',
+  f:(x,p)=>{ const n=wh(x); return n!==null&&n>=1&&n<=400?Q(2*n+p.r):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r43math12(Q(2*n+p.r),[['each inside door is counted once',n+p.r],['the rim doors are counted twice too',2*(n+p.r)],['the rim doors are left out',2*n]]); },
+  ln:(x,p,r)=>'2 · '+qs(x)+' + '+p.r+' = '+r});
+/* odd-cut: the two-size of a fraction 2ᵏ · odd/odd is 1/2ᵏ: halves are big, even numbers small */
+nl('43·math12.twosize',{cite:'the odd-cut technique',mk:()=>({}),
+  say:(p,x,nm)=>'a fraction written as 2ᵏ times an odd number over an odd number has two-size 1/2ᵏ, so halves are big and even numbers small; give the two-size of '+nm,
+  f:x=>{ if(!(x.p>0)) return null; const t=T_r43math12(x); return Math.abs(t.k)<=9?(t.k>=0?Q(1,Math.pow(2,t.k)):Q(Math.pow(2,-t.k))):null; },
+  w:x=>{ const t=T_r43math12(x), r=t.k>=0?Q(1,Math.pow(2,t.k)):Q(Math.pow(2,-t.k)); return W_r43math12(r,[['the fraction itself is taken as its two-size',x],['halves are taken as small, the power turned round',t.k>=0?Q(Math.pow(2,t.k)):Q(1,Math.pow(2,-t.k))],['the odd part is kept, not the power of 2',Q(t.a,t.b)],['one factor of 2 too many is counted',t.k+1>=0?Q(1,Math.pow(2,t.k+1)):Q(Math.pow(2,-t.k-1))],['one factor of 2 too few is counted',t.k-1>=0?Q(1,Math.pow(2,t.k-1)):Q(Math.pow(2,1-t.k))]]); },
+  ln:(x,p,r)=>{ const t=T_r43math12(x); return qs(x)+' = 2^'+t.k+' · '+t.a+'/'+t.b+', so 1/2^'+t.k+' = '+r; }});
+/* corner-pyramid: the sets of four corners, each checked for a pair joined outside */
+nl('43·math12.fours',{cite:'the corner-pyramid technique',mk:()=>({}),
+  say:(p,x,nm)=>'a solid has '+nm+' corners, and each triangle pyramid at its corners takes four of them; give how many sets of four corners must be checked for a pair joined outside',
+  f:x=>{ const n=wh(x); return n!==null&&n>=5&&n<=13?Q(C_r43math12(n,4)):null; },
+  w:x=>{ const n=wh(x); return W_r43math12(Q(C_r43math12(n,4)),[['the pairs of corners are counted',C_r43math12(n,2)],['sets of three are counted',C_r43math12(n,3)],['the order of the four is counted',n*(n-1)*(n-2)*(n-3)],['the corners are shared four to a piece',n%4===0?n/4:null]]); },
+  ln:(x,p,r)=>qs(x)+' choose 4 = '+r});
+/* bulging-rigid: round a face of k sides the marks change sign at most 2k − 4 times */
+nl('43·math12.signs',{cite:'the bulging-rigid technique',mk:()=>({}),
+  say:(p,x,nm)=>'a face of a solid has '+nm+' sides, and each edge is marked plus, minus or left blank by how its fold angle changed; give the most sign changes round that face',
+  f:x=>{ const k=wh(x); return k!==null&&k>=3&&k<=99?Q(2*k-4):null; },
+  w:x=>{ const k=wh(x); return W_r43math12(Q(2*k-4),[['every side is taken to change sign',k],['the sign may change twice at each side',2*k],['the 4 round each corner is taken',4],['the count is taken as odd',2*k-3]]); },
+  ln:(x,p,r)=>'2 · '+qs(x)+' − 4 = '+r});
+/* flexing: a closed solid of triangles has 2E = 3F, and a flat drawing has V − E + F = 2, so V = 2 + E/3 */
+nl('43·math12.corners',{cite:'the flexing technique',mk:()=>({}),
+  say:(p,x,nm)=>'a closed paper model made only of triangles has '+nm+' edges, each edge on two triangles; its surface is a flat drawing with V − E + F = 2: give its corners',
+  f:x=>{ const e=wh(x); return e!==null&&e>=6&&e%3===0&&e<=999?Q(2+e/3):null; },
+  w:x=>{ const e=wh(x); return W_r43math12(Q(2+e/3),[['the 2 is left out',e/3],['the faces are given, not the corners',2*e/3],['the faces are taken as a third of the edges',2+2*e/3]]); },
+  ln:(x,p,r)=>'F = 2 · '+qs(x)+' ÷ 3, V = 2 + '+qs(x)+' − F = '+r});
+sd('43·math12.counts','43·math12','edge lengths, doors, fractions, corners, sides and edges',()=>pick([pick([Q(1,2),Q(1,4),Q(3,8),Q(5,2),Q(3),Q(12)]),pick([4,7,10,15]),pick([6,8,9,10]),pick([3,4,5,6]),pick([12,21,30,18])]));
+
+/* -- r43math13.js -- */
+const W_r43math13=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const E_r43math13=(a,e,m)=>{ let r=1; a%=m; while(e>0){ if(e&1) r=r*a%m; a=a*a%m; e>>=1; } return r; };
+const P_r43math13=n=>{ if(n<2) return false; for(let d=2;d*d<=n;d++) if(n%d===0) return false; return true; };
+const I10_r43math13=d=>[1,3,7,9].find(u=>d*u%10===1);
+/* digit-pass: T + mn with m = (T mod 10) · n′ on the clock of 10, then drop a digit; k passes */
+const DP_r43math13=(T,n,k)=>{ const np=(10-I10_r43math13(n%10))%10; for(let i=0;i<k;i++){ const m=(T%10)*np%10; T=(T+m*n)/10; } return T; };
+/* digit-pass: only the undo of the clock's last digit is kept, n′ ≡ −n⁻¹ on the clock of 10 */
+nl('43·math13.nprime',{cite:'the digit-pass technique',mk:()=>({}),
+  say:(p,x,nm)=>'a clock of '+nm+' is reduced in round form one decimal digit at a time; give n′, minus the undo of its last digit on the clock of 10',
+  f:x=>{ const n=wh(x); if(n===null||n<3||n>99999||n%2===0||n%5===0) return null; return Q((10-I10_r43math13(n%10))%10); },
+  w:x=>{ const n=wh(x), u=I10_r43math13(n%10); return W_r43math13(Q((10-u)%10),[['the minus is forgotten: the undo itself',u],['the last digit itself is taken',n%10],['the last digit is taken from 10',10-n%10]]); },
+  ln:(x,p,r)=>'last digit '+(wh(x)%10)+', undo '+I10_r43math13(wh(x)%10)+', so n′ = −'+I10_r43math13(wh(x)%10)+' ≡ '+r});
+/* digit-pass: two passes reduce T to T/100 on the clock of n */
+nl('43·math13.pass',{cite:'the digit-pass technique',mk:()=>{ const n=pick([97,89,83,91,77]); return {n,np:(10-I10_r43math13(n%10))%10}; },
+  say:(p,x,nm)=>'on the clock of '+p.n+', with n′ = '+p.np+', a reduction in round form takes '+nm+' through two passes, each adding the multiple of '+p.n+' that makes the last digit 0 and dropping that digit; give the result',
+  f:(x,p)=>{ const T=wh(x); if(T===null||T<1||T>99999) return null; const r=DP_r43math13(T,p.n,2); return r>0?Q(r):null; },
+  w:(x,p)=>{ const T=wh(x); return W_r43math13(Q(DP_r43math13(T,p.n,2)),[['one pass only is made',DP_r43math13(T,p.n,1)],['the digits are dropped without adding the multiple',Math.floor(T/100)],['a plain remainder is taken, not the round form',T%p.n],['a third pass is made',DP_r43math13(T,p.n,3)]]); },
+  ln:(x,p,r)=>qs(x)+' → '+DP_r43math13(wh(x),p.n,1)+' → '+r});
+/* error-halving: on a clock p three more than a multiple of 4 a root of a square a is a^((p + 1)/4) */
+nl('43·math13.root',{cite:'the error-halving technique',mk:()=>({p:pick([19,23,31,43,47])}),
+  say:(p,x,nm)=>'on the clock of '+p.p+', three more than a multiple of 4, the hour '+nm+' is a square; give its root a^(('+p.p+' + 1)/4)',
+  f:(x,p)=>{ const a=wh(x); if(a===null||a<1||a>=p.p) return null; const r=E_r43math13(a,(p.p+1)/4,p.p); return r*r%p.p===a?Q(r):null; },
+  w:(x,p)=>{ const a=wh(x), r=E_r43math13(a,(p.p+1)/4,p.p), o=[['the power (p + 1)/2 is taken, which gives back the hour itself',a],['the hour is multiplied by the power, not raised to it',a*(p.p+1)/4%p.p],['the power (p − 1)/4 is used, rounded down',E_r43math13(a,Math.floor((p.p-1)/4),p.p)],['the power (p + 3)/4 is used',E_r43math13(a,(p.p+3)/4,p.p)]].filter(z=>z[1]!==p.p-r); return W_r43math13(Q(r),o); },
+  ln:(x,p,r)=>qs(x)+'^'+((p.p+1)/4)+' on the clock of '+p.p+' = '+r});
+/* error-halving: write p − 1 = 2ˢd with d odd; at most s rounds are needed */
+nl('43·math13.rounds',{cite:'the error-halving technique',mk:()=>({}),
+  say:(p,x,nm)=>'the error-halving technique runs on the clock of the prime '+nm+', writing one less than it as 2ˢ times an odd number; give s, the most rounds it needs',
+  f:x=>{ const n=wh(x); if(n===null||n<3||n>99999||!P_r43math13(n)) return null; let m=n-1, s=0; while(m%2===0){ m/=2; s++; } return Q(s); },
+  w:x=>{ const n=wh(x); let m=n-1, s=0; while(m%2===0){ m/=2; s++; } return W_r43math13(Q(s),[['the odd part is given',m],['one is added for the last check',s+1],['p − 1 is halved once only',(n-1)/2]]); },
+  ln:(x,p,r)=>{ const n=wh(x); let m=n-1, s=0; while(m%2===0){ m/=2; s++; } return qs(x)+' − 1 = 2^'+s+' · '+m+', so s = '+r; }});
+/* two-squares: run the gcd steps on p and a root of −1 below p/2; the first remainder below √p is a, and p − a² is a square */
+const TS_r43math13=p=>{ let c=2; while(E_r43math13(c,(p-1)/2,p)!==p-1) c++; let r=E_r43math13(c,(p-1)/4,p); if(r>p/2) r=p-r; let a=p, b=r, prev=p; while(b*b>p){ const t=a%b; prev=b; a=b; b=t; } return {r,a:b,prev}; };
+nl('43·math13.twosq',{cite:'the two-squares technique',mk:()=>({}),
+  say:(p,x,nm)=>'the prime '+nm+' is one more than a multiple of 4; run the gcd steps on it and a root of −1 below half of it, and give the first remainder below its root, the a with that prime − a² a square',
+  f:x=>{ const n=wh(x); if(n===null||n<5||n>997||n%4!==1||!P_r43math13(n)) return null; return Q(TS_r43math13(n).a); },
+  w:x=>{ const n=wh(x), t=TS_r43math13(n), b=Math.round(Math.sqrt(n-t.a*t.a)); return W_r43math13(Q(t.a),[['the other square’s root is given',b],['the root of −1 is given',t.r],['the remainder before the stop is given',t.prev],['the whole part of the prime’s root is given',Math.floor(Math.sqrt(n))],['the square left over is given, not a',n-t.a*t.a],['a² is given, not a',t.a*t.a]]); },
+  ln:(x,p,r)=>{ const n=wh(x), t=TS_r43math13(n); return 'root of −1: '+t.r+'; first remainder below √'+n+' = '+r+', and '+n+' − '+r+'² = '+(n-t.a*t.a); }});
+/* full-order: the order of a on the clock of a prime p, a divisor of p − 1 */
+nl('43·math13.order',{cite:'the full-order technique',mk:()=>({a:pick([2,3,5])}),
+  say:(p,x,nm)=>'on the clock of the prime '+nm+', give the order of '+p.a+', the least power that gives 1',
+  f:(x,p)=>{ const n=wh(x); if(n===null||n<7||n>997||!P_r43math13(n)||n===p.a) return null; let k=1, v=p.a%n; while(v!==1){ v=v*p.a%n; k++; } return Q(k); },
+  w:(x,p)=>{ const n=wh(x); let k=1, v=p.a%n; while(v!==1){ v=v*p.a%n; k++; } return W_r43math13(Q(k),[['the order is taken to be full, p − 1',n-1],['half of p − 1 is taken',(n-1)/2],['the prime itself is given',n],['twice the order is given',2*k]]); },
+  ln:(x,p,r)=>'the least k with '+p.a+'^k ≡ 1 on the clock of '+qs(x)+' is '+r});
+/* squaring-list: s → s² − 2 on the clock of M = 2ᵖ − 1 */
+nl('43·math13.lucas',{cite:'the squaring-list technique',mk:()=>({M:pick([31,127,127])}),
+  say:(p,x,nm)=>'a squaring list for '+p.M+', one below a power of two, has reached '+nm+' on the clock of '+p.M+'; give its next value, the square less 2',
+  f:(x,p)=>{ const s=wh(x); if(s===null||s<1||s>=p.M) return null; const r=((s*s-2)%p.M+p.M)%p.M; return r>0?Q(r):null; },
+  w:(x,p)=>{ const s=wh(x), r=((s*s-2)%p.M+p.M)%p.M; return W_r43math13(Q(r),[['the 2 is not taken away',s*s%p.M],['the 2 is taken away before squaring',((s-2)*(s-2))%p.M],['the square less 2 is not read on the clock',s*s-2],['the hour is doubled, not squared',((2*s-2)%p.M+p.M)%p.M]]); },
+  ln:(x,p,r)=>qs(x)+'² − 2 on the clock of '+p.M+' = '+r});
+/* plane-count: the least t with (t + 1)³ above m; triples then lie on at most 3t planes */
+nl('43·math13.planes',{cite:'the plane-count technique',mk:()=>({}),
+  say:(p,x,nm)=>'a multiply-and-add generator works on the clock of '+nm+'; with t the least whole number whose (t + 1)³ is above that clock, give the most planes its triples need, 3t',
+  f:x=>{ const m=wh(x); if(m===null||m<2||m>99999) return null; let t=1; while(Math.pow(t+1,3)<=m) t++; return Q(3*t); },
+  w:x=>{ const m=wh(x); let t=1; while(Math.pow(t+1,3)<=m) t++; let u=1; while(Math.pow(u+1,3)<m) u++; return W_r43math13(Q(3*t),[['t itself is given',t],['t + 1 is used',3*(t+1)],['(t + 1)³ is taken at least the clock, not above it',3*u]]); },
+  ln:(x,p,r)=>{ const m=wh(x); let t=1; while(Math.pow(t+1,3)<=m) t++; return (t+1)+'³ = '+Math.pow(t+1,3)+' > '+m+', t = '+t+', 3t = '+r; }});
+sd('43·math13.counts','43·math13','clocks, primes, hours and numbers to reduce',()=>Math.random()<0.5?pick([13,17,29,37,41,53,61,73,89,97,101,109,113,137,149,157,173,181,193,197]):pick([pick([97,89,83,73,61]),pick([4,5,6,7,9,14]),pick([125,343,500,729,1000]),pick([150,292,580,800])]));
 
 
 })();
