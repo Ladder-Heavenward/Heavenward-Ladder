@@ -66949,6 +66949,286 @@ T('30·stat8.pull','30·stat8','cubic metres a second','cubic metres a second','
   p=>'that is how much the largest of '+p.n+' yearly peak flows is raised; the top reading sits in '+(p.n-1)+' of the sorted pairs, so ℓ₂ rises by the change over '+p.n+': find the rise in ℓ₂ in cubic metres a second',
   (p,x)=>qd(x,Q(p.n)),
   (p,x)=>V_r30stat8(qd(x,Q(p.n)),[[x,'ℓ₂ is taken to rise by the whole change'],[qd(x,Q(p.n-1)),'the change is shared over the pairs the top sits in'],[qd(x,Q(2*p.n)),'the half is taken twice']]));
+/* -- r31bio.js -- */
+SING['links of a protein chain']='link of a protein chain';
+SING['ångströms']='ångström';
+/* contact-table: links of a coil or of a stretched chain to the length it reaches, 1.5 Å a link coiled, 3.3 Å stretched */
+T('31·bio.rise','31·bio','links of a protein chain','ångströms','the contact-table technique',
+  q=>{ if(q.v.q!==1||q.v.p<1||q.v.p>300) return null; const c=pk([['coil',Q(3,2)],['stretched',Q(33,10)]]); return {sub:c[0],k:c[1]}; },
+  p=>'those links form one '+(p.sub==='coil'?'coil of the chain, which rises 1.5 ångströms a link along its axis':'stretched stretch of the chain, which gains 3.3 ångströms a link')+', while neighbours along the chain lie 3.8 ångströms apart: find how far '+(p.sub==='coil'?'the coil rises':'the stretch reaches')+' in ångströms',
+  (p,x)=>qm(x,p.k),
+  (p,x)=>[[qm(x,Q(19,5)),'the 3.8 ångströms between neighbours along the chain is taken as the gain a link'],[qm(x,p.sub==='coil'?Q(33,10):Q(3,2)),'the gain a link of the other form is used'],[qd(x,p.k),'the links are divided by the gain a link']]);
+/* contact-table: turns of a coil to its rise, 3.6 links a turn at 1.5 Å a link */
+T('31·bio.pitch','31·bio','turns','ångströms','the contact-table technique',
+  q=>q.v.p>0&&q.v.q<=4&&q.v.p<=200*q.v.q?{}:null,
+  ()=>'those are the turns of one coil of a protein chain, which winds about 3.6 links to a turn and rises 1.5 ångströms a link: find how far the coil rises in ångströms',
+  (p,x)=>qm(x,Q(27,5)),
+  (p,x)=>[[qm(x,Q(18,5)),'the links a turn are given, not the rise'],[qm(x,Q(3,2)),'one turn is taken as one link'],[qd(qm(x,Q(3,2)),Q(18,5)),'the rise a link is divided by the links a turn']]);
+/* best-turn: nanometres to ångströms, the unit of the root gap, ten ångströms a nanometre (walked one way only: the way back
+   from ångströms was never dealt in tests) */
+T('31·bio.nm','31·bio','nanometres','ångströms','the best-turn technique',
+  (q,c)=>q.v.p>0&&q.v.p<=60*q.v.q?{}:null,
+  ()=>'that length is to be set beside the gaps of a protein model, which are given in ångströms, and one nanometre is ten ångströms: find the length in ångströms',
+  (p,x)=>qm(x,Q(10)),
+  (p,x)=>[[qm(x,Q(1,10)),'the length is divided by ten, not multiplied'],[qm(x,Q(100)),'a nanometre is taken as a hundred ångströms'],[qm(x,Q(1000)),'an ångström is taken as a picometre']]);
+/* -- r31comp8.js -- */
+const ok_r31comp8=v=>{ if(!v||!(v.p>0)||!(v.q>=1)) return false; let f=v.p/v.q; if(!isFinite(f)) return false; while(f>=999.95) f/=1000; while(f<1) f*=1000; return Math.abs(Math.round(f*10)-f*10)<1e-6; };
+const V_r31comp8=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!ok_r31comp8(v)||!nice(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* three-light / stripe: metres of gap between projector and camera to metres of distance, z = bf/d */
+const ST_r31comp8=[{f:500,d:50},{f:500,d:100},{f:600,d:40},{f:800,d:100},{f:400,d:100},{f:600,d:200}];
+const WS_r31comp8=(x,c)=>V_r31comp8(qm(x,Q(c.f,c.d)),[[qm(x,Q(c.d,c.f)),'the stripe’s place and the lens distance are swapped'],[qm(x,Q(c.f)),'the stripe’s place across the photo is left out'],[qd(x,Q(c.d)),'the lens distance is left out'],[qm(x,Q(c.f,2*c.d)),'the gap is halved, as if the projector sat on the camera’s centre line']]);
+T('31·comp8.stripe','31·comp8','metres','metres','the stripe technique',
+  q=>{ const c=pk(ST_r31comp8.filter(c=>{ const v=qm(q.v,Q(c.f,c.d)); return ok_r31comp8(v)&&nice(v)&&qf(v)>=0.2&&qf(v)<=60&&WS_r31comp8(q.v,c).length===3; })); return c?{c:{f:c.f,d:c.d}}:null; },
+  p=>'that is the gap between a stripe projector and the camera beside it; the camera’s lens sits '+p.c.f+' dots from its image, and a point on the stripe shows '+p.c.d+' dots across from where a very far point would: by similar triangles, find the point’s distance in metres',
+  (p,x)=>qm(x,Q(p.c.f,p.c.d)),
+  (p,x)=>WS_r31comp8(x,p.c));
+/* -- r31econ3.js -- */
+const ok_r31econ3=v=>{ if(!v||!(v.p>0)||!(v.q>=1)) return false; let f=v.p/v.q; if(!isFinite(f)) return false; while(f>=999.95) f/=1000; while(f<1) f*=1000; return Math.abs(Math.round(f*10)-f*10)<1e-6; };
+const V_r31econ3=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!ok_r31econ3(v)||!nice(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const sub_r31econ3=(a,b)=>qa(a,qn(b));
+/* cut-off: percent of sales growth just below a cut to the jump at the cut, against firms just above */
+T('31·econ3.cut','31·econ3','percent','percent','the cut-off technique',
+  (q,c)=>{ const m=pk([[Q(1),'1'],[Q(3,2),'1.5'],[Q(2),'2'],[Q(5,2),'2.5'],[Q(3),'3'],[Q(4),'4'],[Q(5),'5']].filter(([k])=>{ const v=sub_r31econ3(q.v,k); return v.p>0&&ok_r31econ3(v)&&nice(v)&&qf(q.v)<=60&&V_r31econ3(v,[[q.v,''],[qa(q.v,k),''],[k,''],[qd(q.v,k),'']]).length===3; })); return m?{k:m[0],s:m[1]}:null; },
+  p=>'that is how much sales grew, in percent, at small firms just below the cut-off for a grant; firms just above it, alike but for the grant, grew '+p.s+' percent: find the jump at the cut in percent, the effect for firms at the cut',
+  (p,x)=>sub_r31econ3(x,p.k),
+  (p,x)=>V_r31econ3(sub_r31econ3(x,p.k),[[x,'the firms above the cut are left out, as if growth were all the grant'],[qa(x,p.k),'the two sides are added'],[p.k,'the firms above the cut are given'],[qd(x,p.k),'the two sides are divided, not taken one from the other']]),{par:1});
+/* -- r31econ4.js -- */
+const SI_r31econ4=v=>{ if(!v||!(v.p>0)||!(v.q>=1)) return false; for(const E of [9,6,3,0,-3,-6,-9]){ const k=1-E; let n=v.p, d=v.q; if(k>=0) n=n*Math.pow(10,k); else d=d*Math.pow(10,-k); if(n%d===0){ const t=n/d; if(t>=10&&t<10000) return true; } } return false; };
+const OKS_r31econ4=v=>!!v&&v.p>0&&v.q>=1&&nice(v)&&SI_r31econ4(v);
+const V_r31econ4=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!OKS_r31econ4(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const SUB_r31econ4=(a,b)=>qa(a,qm(b,Q(-1)));
+/* growth-line: export growth in percent to the income growth a country that cannot borrow can pay for */
+const WC_r31econ4=(x,pi)=>V_r31econ4(qd(x,pi),[[qm(x,pi),'the export growth is multiplied by π'],[SUB_r31econ4(x,pi),'π is taken off, not divided into'],[x,'income is taken to grow as fast as exports']]);
+T('31·econ4.capped','31·econ4','percent','percent','the growth-line technique',
+  q=>{ if(qf(q.v)>40) return null; const pi=pk([Q(2),Q(3,2),Q(3),Q(5,2)].filter(pi=>OKS_r31econ4(qd(q.v,pi))&&WC_r31econ4(q.v,pi).length===3)); return pi?{pi}:null; },
+  p=>'that is the yearly growth of the exports of a country that cannot borrow, so its imports must grow no faster; imports grow with income with a flinch of π = '+qs(p.pi)+', so growth rates follow x = πy: find the fastest income growth it can pay for, in percent a year',
+  (p,x)=>qd(x,p.pi),
+  (p,x)=>WC_r31econ4(x,p.pi));
+/* -- r31econ5.js -- */
+const SI_r31econ5=v=>{ if(!v||!(v.p>0)||!(v.q>=1)) return false; for(const E of [9,6,3,0,-3,-6,-9]){ const k=1-E; let n=v.p, d=v.q; if(k>=0) n=n*Math.pow(10,k); else d=d*Math.pow(10,-k); if(n%d===0){ const t=n/d; if(t>=10&&t<10000) return true; } } return false; };
+const OKS_r31econ5=v=>!!v&&v.p>0&&v.q>=1&&nice(v)&&SI_r31econ5(v);
+const V_r31econ5=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!OKS_r31econ5(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* keep-working: a month's effort cost to the least premium over the going rate, e(1 + (1 − δ)/(δq)), with (1 − δ)/δ = 1/100 */
+const KC_r31econ5=[[10,Q(11,10)],[20,Q(6,5)],[50,Q(3,2)],[100,Q(2)]];
+const KW_r31econ5=(x,n,k)=>V_r31econ5(qm(x,k),[[x,'the premium is taken as the effort alone, as if a slacker were always caught'],[qm(x,Q(n,100)),'the 1 is left off'],[qm(x,qa(Q(1),Q(100,n))),'the chance of being caught is put over the impatience'],[qm(x,qa(Q(1),Q(n,10))),'the impatience is taken as 1 in 10']]);
+T('31·econ5.premium','31·econ5','dollars','dollars','the keep-working technique',
+  q=>{ if(qf(q.v)>20000) return null; const c=pk(KC_r31econ5.filter(([n,k])=>OKS_r31econ5(qm(q.v,k))&&KW_r31econ5(q.v,n,k).length===3)); return c?{n:c[0],k:c[1]}:null; },
+  p=>'that is what a month of careful work costs a worker in effort, effort a slacker saves; slacking is caught with chance 1 in '+p.n+' each month and then the worker is sacked to the going rate, and months ahead count by δ with (1 − δ)/δ = 1/100, so pay must stand above the going rate by the effort times 1 + (1 − δ)/(δq): find that least premium in dollars',
+  (p,x)=>qm(x,p.k),
+  (p,x)=>KW_r31econ5(x,p.n,p.k));
+/* turned-away: dollars lent to dollars expected back; up to 20% both kinds borrow, above 120 for each 100 only the risky do */
+const RC_r31econ5=[['10%',Q(99,100),0],['20%',Q(27,25),0],['50%',Q(3,4),1]];
+const RW_r31econ5=(x,c)=>c[2]?V_r31econ5(qm(x,c[1]),[[qm(x,Q(3,2)),'every borrower is taken to repay'],[qm(x,Q(27,20)),'the safe are counted though they stay away at this rate'],[qd(x,Q(2)),'the interest is left out']])
+  :V_r31econ5(qm(x,c[1]),[[qm(x,qd(c[1],Q(9,10))),'every borrower is taken to repay'],[qm(x,qm(qd(c[1],Q(9,10)),Q(4,5))),'the risky are taken never to repay'],[qm(x,Q(9,10)),'the interest is left out']]);
+T('31·econ5.repay','31·econ5','dollars','dollars','the turned-away technique',
+  (q,c)=>{ if(qf(q.v)>50000) return null; const i=pk([0,1,2].filter(i=>OKS_r31econ5(qm(q.v,RC_r31econ5[i][1]))&&RW_r31econ5(q.v,RC_r31econ5[i]).length===3)); return i==null?null:{i}; },
+  p=>'that is the money a lender spreads over borrowers at '+RC_r31econ5[p.i][0]+' a year; eight in ten applicants are safe, with ventures that return 120 for each 100 for sure, and two in ten are risky, returning 200 with chance ½ and nothing otherwise, and each repays only if the venture pays'+(RC_r31econ5[p.i][2]?'; at this rate the safe ones do not borrow, so every borrower is risky':'; at this rate both kinds borrow')+': find the money the lender expects back',
+  (p,x)=>qm(x,RC_r31econ5[p.i][1]),
+  (p,x)=>RW_r31econ5(x,RC_r31econ5[p.i]));
+/* equal-margin: the dear repair's cost to the price that gives it the cheap repair's margin */
+const MC_r31econ5=[[10,30],[20,50],[15,40],[10,25]];
+T('31·econ5.margin','31·econ5','dollars','dollars','the equal-margin technique',
+  q=>{ if(qf(q.v)>5000) return null; const c=pk(MC_r31econ5.filter(([a,b])=>OKS_r31econ5(qa(q.v,Q(b-a)))&&V_r31econ5(qa(q.v,Q(b-a)),[[qm(q.v,Q(b,a)),''],[qa(q.v,Q(b)),''],[q.v,'']]).length===3)); return c?{c:c[0],pr:c[1]}:null; },
+  p=>'that is what the dear repair costs a shop that alone knows which repair a customer needs; the cheap repair costs '+p.c+' dollars and sells at '+p.pr+', and to leave the shop no gain in naming the wrong one the dear repair must carry the same margin over its cost: find its price in dollars',
+  (p,x)=>qa(x,Q(p.pr-p.c)),
+  (p,x)=>V_r31econ5(qa(x,Q(p.pr-p.c)),[[qm(x,Q(p.pr,p.c)),'the same markup ratio is used, not the same margin'],[qa(x,Q(p.pr)),'the cheap repair’s price is added, not its margin'],[x,'the dear repair is priced at its cost']]),{par:1});
+/* -- r31econ6.js -- */
+const SI_r31econ6=v=>{ if(!v||!(v.p>0)||!(v.q>=1)) return false; for(const E of [9,6,3,0,-3,-6,-9]){ const k=1-E; let n=v.p, d=v.q; if(k>=0) n=n*Math.pow(10,k); else d=d*Math.pow(10,-k); if(n%d===0){ const t=n/d; if(t>=10&&t<10000) return true; } } return false; };
+const OKS_r31econ6=v=>!!v&&v.p>0&&v.q>=1&&nice(v)&&SI_r31econ6(v);
+const V_r31econ6=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!OKS_r31econ6(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const SUB_r31econ6=(a,b)=>qa(a,qm(b,Q(-1)));
+/* pricing-line: the market's expected return to a share's fair return, safe rate + β × (market − safe) */
+const FR_r31econ6=(x,f,b)=>qa(Q(f),qm(b,SUB_r31econ6(x,Q(f))));
+const FW_r31econ6=(x,f,b)=>V_r31econ6(FR_r31econ6(x,f,b),[[qa(Q(f),qm(b,x)),'the market’s whole return is used, not its extra'],[qm(b,x),'the market’s return is scaled by β and the safe rate forgotten'],[x,'the share is taken to pay what the market pays']]);
+T('31·econ6.fairly','31·econ6','percent','percent','the pricing-line technique',
+  (q,c)=>{ if(qf(q.v)>30) return null; const k=pk([[3,Q(3,2)],[3,Q(1,2)],[2,Q(6,5)],[2,Q(2)],[3,Q(4,5)]].filter(([f,b])=>qf(q.v)>f&&OKS_r31econ6(FR_r31econ6(q.v,f,b))&&FW_r31econ6(q.v,f,b).length===3)); return k?{f:k[0],b:k[1]}:null; },
+  p=>'that is the return the whole market is expected to pay in a year; the safe rate is '+p.f+'%, and a share has market slope '+qs(p.b)+', so its fair return is the safe rate plus its slope times the market’s extra return: find that fair return in percent',
+  (p,x)=>FR_r31econ6(x,p.f,p.b),
+  (p,x)=>FW_r31econ6(x,p.f,p.b));
+/* -- r31elec.js -- */
+const SI_r31elec=v=>{ if(!v||!(v.p>0)||!(v.q>=1)) return false; for(const E of [9,6,3,0,-3,-6,-9]){ const k=1-E; let n=v.p, d=v.q; if(k>=0) n=n*Math.pow(10,k); else d=d*Math.pow(10,-k); if(n%d===0){ const t=n/d; if(t>=10&&t<10000) return true; } } return false; };
+const OKS_r31elec=v=>!!v&&v.p>0&&v.q>=1&&nice(v)&&SI_r31elec(v);
+const V_r31elec=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!OKS_r31elec(v)||qe(v,r)||o.some(z=>qe(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const SUB_r31elec=(a,b)=>qa(a,qm(b,Q(-1)));
+/* trigger-average: volts of noise width in one record to the width left after averaging N lined-up records, σ/√N */
+const TW_r31elec=(x,n)=>V_r31elec(qd(x,Q(n)),[[qd(x,Q(n*n)),'the width is divided by the number of records, not its root'],[qm(x,Q(n)),'the noise is taken to grow with the records'],[x,'the noise is taken to be locked to the trigger, so none of it thins']]);
+T('31·elec.thin','31·elec','volts','volts','the trigger-average technique',
+  q=>{ const n=pk([2,4,5,10,20].filter(n=>OKS_r31elec(qd(q.v,Q(n)))&&TW_r31elec(q.v,n).length===3)); return n?{n}:null; },
+  p=>'that is the width of a sensor’s noise in one record; '+(p.n*p.n)+' records, each lined up on the trigger that starts the repeat, are averaged place by place, and noise independent from record to record has its width divided by the root of the number of records: find the noise width of the average in volts',
+  (p,x)=>qd(x,Q(p.n)),
+  (p,x)=>TW_r31elec(x,p.n));
+/* reference: volts of the in-step average X to the swing's height A = 2√(X² + Y²), with Y a fixed share of X */
+const RF_r31elec=[[Q(3,4),Q(5,4)],[Q(4,3),Q(5,3)],[Q(5,12),Q(13,12)],[Q(12,5),Q(13,5)]];
+const RW_r31elec=(x,r,s)=>V_r31elec(qm(x,qm(s,Q(2))),[[qm(x,s),'the 2 is left off, so the average is taken as the height'],[qm(x,Q(2)),'only one reference is read, so the quarter-turn part is lost'],[qm(x,qm(qa(Q(1),r),Q(2))),'the two averages are added as plain numbers']]);
+T('31·elec.amp','31·elec','volts','volts','the reference technique',
+  q=>{ const c=pk(RF_r31elec.filter(([r,s])=>OKS_r31elec(qm(q.v,qm(s,Q(2))))&&RW_r31elec(q.v,r,s).length===3)); return c?{r:c[0],s:c[1]}:null; },
+  p=>'that is X, the average of a record multiplied by its reference swing over many whole periods; the average against the reference a quarter turn on is Y, of size '+qs(p.r)+' of X, and the swing’s height is A = 2√(X² + Y²): find that height in volts',
+  (p,x)=>qm(x,qm(p.s,Q(2))),
+  (p,x)=>RW_r31elec(x,p.r,p.s));
+/* sliding-sum: seconds of delay at the best match to metres from the nearer sensor, (L − vτ)/2 with v = 1,200 m/s */
+const LK_r31elec=(x,L)=>qd(SUB_r31elec(Q(L),qm(x,Q(1200))),Q(2));
+const LW_r31elec=(x,L)=>V_r31elec(LK_r31elec(x,L),[[SUB_r31elec(Q(L),qm(x,Q(1200))),'the difference is not halved'],[qm(x,Q(1200)),'the delay’s distance is read as the leak’s place'],[qd(qa(Q(L),qm(x,Q(1200))),Q(2)),'the place is measured from the far sensor']]);
+T('31·elec.leak','31·elec','seconds','metres','the sliding-sum technique',
+  (q,c)=>{ const L=pk([100,150,200,300].filter(L=>{ const d=LK_r31elec(q.v,L); return d.p>0&&qf(d)<L/2&&OKS_r31elec(d)&&LW_r31elec(q.v,L).length===3; })); return L?{L}:null; },
+  p=>'that is the delay at which two pipe sensors’ records, slid along each other, match best, the hiss of a leak reaching the far sensor that much later; the sensors are '+p.L+' m apart along the pipe and sound runs along it at 1,200 m/s, so the leak lies (L − vτ)/2 from the nearer sensor: find that distance in metres',
+  (p,x)=>LK_r31elec(x,p.L),
+  (p,x)=>LW_r31elec(x,p.L));
+/* -- r31mech.js -- */
+const OK_r31mech=v=>{ if(!v||!(v.p>0)||!(v.q>=1)) return false; let f=v.p/v.q; if(!isFinite(f)||f>99999) return false; while(f>=999.95) f/=1000; while(f<1) f*=1000; return Math.abs(f*10-Math.round(f*10))<1e-6; };
+const EQ_r31mech=(a,b)=>a.p*b.q===b.p*a.q;
+const V3_r31mech=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!OK_r31mech(v)||EQ_r31mech(v,r)||o.some(z=>EQ_r31mech(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+const qsub_r31mech=(a,b)=>qa(a,qn(b));
+const SQ_r31mech=n=>{ const r=Math.round(Math.sqrt(n)); return r*r===n?r:null; };
+const RT_r31mech=v=>{ if(!v||!(v.p>0)) return null; const a=SQ_r31mech(v.p), b=SQ_r31mech(v.q); return a!==null&&b!==null?Q(a,b):null; };
+/* floor-pace: millimetres of sag to the floor's lowest pace, about 18 over the root of the sag */
+const W_r31mech_floor=(p,x)=>{ const s=RT_r31mech(x); return s?V3_r31mech(qd(Q(18),s),[[qd(Q(18),x),'the square root of the sag is not taken'],[qd(Q(324),x),'no root is taken at all, so the pace squared is given'],[qm(Q(18),s),'the root of the sag is put on top']]):[]; };
+T('31·mech.floor','31·mech','millimetres','hertz','the floor-pace technique',
+  (q,c)=>{ const s=RT_r31mech(q.v); if(!s||qf(q.v)<1||qf(q.v)>64) return null; const r=qd(Q(18),s); return nice(r)&&OK_r31mech(r)&&W_r31mech_floor({},q.v).length===3?{}:null; },
+  ()=>'that is how far the middle of a floor of beams sags under its own weight and its usual contents, and the floor’s lowest pace is about 18 over the square root of that sag in millimetres: find the pace in hertz',
+  (p,x)=>qd(Q(18),RT_r31mech(x)),W_r31mech_floor);
+/* floor-pace: the sags of beams and of the girders they rest on add */
+T('31·mech.sags','31·mech','millimetres','millimetres','the floor-pace technique',
+  (q,c)=>{ if(qf(q.v)<1||qf(q.v)>40) return null; const all=[1,2,3,4,5].filter(g=>{ const t=qa(q.v,Q(g)); return nice(t)&&OK_r31mech(t); }), sq=all.filter(g=>RT_r31mech(qa(q.v,Q(g)))); const g=pk(sq.length?sq:all); return g?{g}:null; },
+  p=>'that is the sag of the beams of a floor at their middle, and they rest on girders that themselves sag '+p.g+' mm under the same load; the sags of beams and their supports add: find the total sag in millimetres',
+  (p,x)=>qa(x,Q(p.g)),
+  (p,x)=>V3_r31mech(qa(x,Q(p.g)),[[x,'the girders’ sag is left out'],[Q(p.g),'the beams’ own sag is left out'],[qd(qa(x,Q(p.g)),Q(2)),'the two sags are averaged, not added'],[qm(x,Q(p.g)),'the two sags are multiplied']]),{par:1});
+/* floor-pace: the walking load has parts at whole multiples of the step pace */
+T('31·mech.foot','31·mech','hertz','hertz','the floor-pace technique',
+  q=>{ if(qf(q.v)>12) return null; const k=pk([2,3,4].filter(k=>{ const r=qm(q.v,Q(k)); return nice(r)&&OK_r31mech(r); })); return k?{k}:null; },
+  p=>'that is the pace of a push made of sharp knocks, as footsteps are, so the load has parts at every whole multiple of it, each weaker than the one before: find the pace of the part at '+p.k+' times it, in hertz',
+  (p,x)=>qm(x,Q(p.k)),
+  (p,x)=>V3_r31mech(qm(x,Q(p.k)),[[x,'only the step pace itself is taken'],[qa(x,Q(p.k)),p.k+' is added, not multiplied'],[qd(x,Q(p.k)),'the step pace is divided by '+p.k],[qm(x,Q(p.k+1)),'the multiples are counted from the step pace as the first']]));
+/* speed-chart: turns a minute to the pace of a push that comes k times a turn */
+T('31·mech.order','31·mech','turns a minute','hertz','the speed-chart technique',
+  q=>{ const k=pk([1,3].filter(k=>{ const r=qm(q.v,Q(k,60)); return nice(r)&&OK_r31mech(r); })); return k?{k}:null; },
+  p=>'that is the running speed of a rotor with three blades, and a push that comes '+(p.k===1?'once a turn, from unevenness in one blade,':'three times a turn, from each blade passing the tower,')+' has a pace equal to '+(p.k===1?'the':'three times the')+' turns a second: find that pace in hertz',
+  (p,x)=>qm(x,Q(p.k,60)),
+  (p,x)=>V3_r31mech(qm(x,Q(p.k,60)),[[qm(x,Q(p.k)),'the minute is not turned into seconds'],[p.k===1?qm(x,Q(3,60)):qd(x,Q(60)),p.k===1?'the three blades are counted, though this push comes once a turn':'the push is taken once a turn, not three times'],[qd(x,Q(60*p.k)),'the turns a second are divided by '+p.k+', not multiplied'],[qd(x,Q(3600)),'the turns are divided by the seconds in an hour']]));
+/* twist-table: a guessed pace to the turning effect J ω² θ that the first disc, swung by 1 radian, needs */
+T('31·mech.swing','31·mech','radians a second','newton metres of turning push','the twist-table technique',
+  (q,c)=>{ if(qf(q.v)>100) return null; const J=pk([Q(2),Q(1,2),Q(1)].filter(J=>{ const r=qm(J,qm(q.v,q.v)); return nice(r)&&OK_r31mech(r)&&qf(r)<=60000; })); return J?{J}:null; },
+  p=>'take that as a guessed pace ω of a chain of discs on a twisting shaft; the first disc has a spin sum of '+qs(p.J)+(qs(p.J)==='1'?' kilogram square metre':' kilogram square metres')+' and is given a swing θ of 1 radian, and swinging it needs a turning effect J ω² θ: find that turning effect in newton metres',
+  (p,x)=>qm(p.J,qm(x,x)),
+  (p,x)=>V3_r31mech(qm(p.J,qm(x,x)),[[qm(p.J,x),'the pace is not squared'],[qm(x,x),'the spin sum is left out'],[qd(qm(p.J,qm(x,x)),Q(2)),'a half is put in, as for the energy of the swing'],[qm(qm(p.J,p.J),qm(x,x)),'the spin sum is squared too']]));
+/* twist-table: a turning effect passed along a length of shaft to the twist of that length, effect over stiffness */
+T('31·mech.give','31·mech','newton metres of turning push','radians','the twist-table technique',
+  q=>{ const k=pk([600,3000].filter(k=>{ const r=qd(q.v,Q(k)); return nice(r)&&OK_r31mech(r)&&qf(r)<=50; })); return k?{k}:null; },
+  p=>'that is the turning effect passed along a length of shaft of twist stiffness '+p.k.toLocaleString('en-US')+' newton metres a radian, and the length twists by the effect over its stiffness: find the twist in radians',
+  (p,x)=>qd(x,Q(p.k)),
+  (p,x)=>V3_r31mech(qd(x,Q(p.k)),[[qd(x,Q(p.k===600?3000:600)),'the other length’s stiffness is used'],[qd(x,Q(2*p.k)),'the twist is shared between the two discs it joins'],[qsub_r31mech(Q(1),qd(x,Q(p.k))),'the next disc’s swing, 1 less the twist, is given, not the twist'],[qd(x,Q(p.k/10)),'the stiffness is read a place short']]));
+/* -- r31nav2.js -- */
+const SUB_r31nav2=(a,b)=>Q(a.p*b.q-b.p*a.q,a.q*b.q);
+const EQ_r31nav2=(a,b)=>a.p*b.q===b.p*a.q;
+const OK_r31nav2=v=>{ if(!v||!(v.p>0)||!(v.q>=1)) return false; let f=v.p/v.q; if(!isFinite(f)||f>99999) return false; while(f>=999.95) f/=1000; while(f<1) f*=1000; return Math.abs(f*10-Math.round(f*10))<1e-6; };
+const V3_r31nav2=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!OK_r31nav2(v)||EQ_r31nav2(v,r)||o.some(z=>EQ_r31nav2(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* strip-fit: the length of a track to the depths recorded along it, one at each end too */
+const W_r31nav2_n=(p,x)=>V3_r31nav2(qa(qd(x,Q(p.s)),Q(1)),[[qd(x,Q(p.s)),'the gaps are counted, not the readings at their ends'],[SUB_r31nav2(qd(x,Q(p.s)),Q(1)),'the readings at both ends are left out'],[qa(qd(x,Q(2*p.s)),Q(1)),'the spacing is doubled']]);
+T('31·nav2.reads','31·nav2','metres','readings','the strip-fit technique',
+  (q,c)=>{ const s=pk([25,50,100].filter(s=>{ const g=qd(q.v,Q(s)); return g.q===1&&g.p>=2&&g.p<=60&&W_r31nav2_n({s},q.v).length===3; })); return s?{s}:null; },
+  p=>'that is the length of a straight track along which an underwater robot records the sea floor’s depth every '+p.s+' m, starting and ending with a reading, to make a strip to slide over the chart: find how many readings the strip holds',
+  (p,x)=>qa(qd(x,Q(p.s)),Q(1)),W_r31nav2_n);
+/* strip-fit: a strip of readings back to the length of track it covers */
+const W_r31nav2_m=(p,x)=>V3_r31nav2(qm(SUB_r31nav2(x,Q(1)),Q(p.s)),[[qm(x,Q(p.s)),'the readings are counted as gaps'],[qm(qa(x,Q(1)),Q(p.s)),'a gap is added at each end'],[qm(SUB_r31nav2(x,Q(2)),Q(p.s)),'the readings at both ends are left out as well as the gap count']]);
+T('31·nav2.track','31·nav2','readings','metres','the strip-fit technique',
+  (q,c)=>{ const n=q.v.q===1?q.v.p:0; if(n<3||n>40) return null; const s=pk([25,50,100].filter(s=>W_r31nav2_m({s},q.v).length===3)); return s?{s}:null; },
+  p=>'that is how many depths an underwater robot records in a strip, one every '+p.s+' m along a straight track, the first at its start and the last at its end: find the length of the track in metres',
+  (p,x)=>qm(SUB_r31nav2(x,Q(1)),Q(p.s)),W_r31nav2_m);
+/* -- r31nav3.js -- */
+const EQ_r31nav3=(a,b)=>a.p*b.q===b.p*a.q;
+const OK_r31nav3=v=>{ if(!v||!(v.p>0)||!(v.q>=1)) return false; let f=v.p/v.q; if(!isFinite(f)||f>99999) return false; while(f>=999.95) f/=1000; while(f<1) f*=1000; return Math.abs(f*10-Math.round(f*10))<1e-6; };
+const V3_r31nav3=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!OK_r31nav3(v)||EQ_r31nav3(v,r)||o.some(z=>EQ_r31nav3(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* lone-receiver: the wet air's upright delay to the delay along a slanted path, Z ÷ sin e */
+const W_r31nav3_slant=(p,x)=>V3_r31nav3(qd(x,p.s),[[qm(x,p.s),'the upright delay is multiplied by the sine, not divided'],[x,'the upright delay is taken for the slanted path'],[qd(x,qm(p.s,p.s)),'the slant is put in twice']]);
+T('31·nav3.slant','31·nav3','centimetres','centimetres','the lone-receiver technique',
+  q=>{ const s=pk([Q(1,2),Q(1,3),Q(1,4),Q(2,3),Q(3,4)].filter(s=>{ const r=qd(q.v,s); return nice(r)&&OK_r31nav3(r)&&qf(r)<=400&&W_r31nav3_slant({s},q.v).length===3; })); return s?{s}:null; },
+  p=>'that is the wet air’s upright delay over a receiver, and a satellite stands at a height angle whose sine is '+qs(p.s)+'; the path meets about the upright delay over the sine: find the wet delay along that path in centimetres',
+  (p,x)=>qd(x,p.s),W_r31nav3_slant);
+/* lone-receiver: independent errors add by their squares; another error of b cm joins this one */
+const W_r31nav3_rss=(p,x)=>V3_r31nav3(Q(p.c),[[qa(x,Q(p.b)),'the two errors are added straight, as if they always leaned together'],[Q(Math.abs(qf(x)-p.b)),'one error is taken off the other'],[qd(qa(x,Q(p.b)),Q(2)),'the two errors are averaged']]);
+T('31·nav3.rss','31·nav3','centimetres','centimetres','the lone-receiver technique',
+  (q,c)=>{ if(q.v.q!==1) return null; const a=q.v.p, T3=[[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29],[9,40,41]]; const m=[]; for(const [u,v,w] of T3) for(let k=1;k<=12;k++){ if(u*k===a) m.push({b:v*k,c:w*k}); if(v*k===a) m.push({b:u*k,c:w*k}); }
+    const o=pk(m.filter(o=>o.c<=400&&W_r31nav3_rss(o,q.v).length===3)); return o||null; },
+  p=>'that is one error in a fix, and another, independent of it, is '+p.b+' cm; independent errors add by their squares: find the whole error in centimetres',
+  (p,x)=>Q(p.c),W_r31nav3_rss);
+/* setting-signal: the pressure of dry air to its temperature from the bending number, T = 77.6 p ÷ N with p in hectopascals */
+const W_r31nav3_T=(p,x)=>V3_r31nav3(qd(qm(x,Q(776)),Q(p.N)),[[qd(qm(x,Q(388,5)),Q(p.N)),'the kilopascals are put in as hectopascals'],[qd(qm(x,Q(10*p.N)),Q(388,5)),'the rule is turned over, N times p over 77.6'],[qd(qm(x,Q(388,50)),Q(p.N)),'the kilopascals are turned into hectopascals the wrong way, divided by 10'],[qm(x,Q(776)),'the bending number is left out']]);
+T('31·nav3.temp','31·nav3','kilopascals','kelvin','the setting-signal technique',
+  (q,c)=>{ const N=pk([97,194].filter(N=>{ const r=qd(qm(q.v,Q(776)),Q(N)); return nice(r)&&OK_r31nav3(r)&&qf(r)>=180&&qf(r)<=320&&W_r31nav3_T({N},q.v).length===3; })); return N?{N}:null; },
+  p=>'that is the pressure of dry air at the height a setting signal skims, and its bending number there is '+p.N+'; in dry air the bending number is 77.6 times the pressure in hectopascals over the temperature: find the temperature in kelvin',
+  (p,x)=>qd(qm(x,Q(776)),Q(p.N)),W_r31nav3_T);
+/* -- r31nav4.js -- */
+const SUB_r31nav4=(a,b)=>Q(a.p*b.q-b.p*a.q,a.q*b.q);
+const EQ_r31nav4=(a,b)=>a.p*b.q===b.p*a.q;
+const OK_r31nav4=v=>{ if(!v||!(v.p>0)||!(v.q>=1)) return false; let f=v.p/v.q; if(!isFinite(f)||f>99999) return false; while(f>=999.95) f/=1000; while(f<1) f*=1000; return Math.abs(f*10-Math.round(f*10))<1e-6; };
+const V3_r31nav4=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!OK_r31nav4(v)||EQ_r31nav4(v,r)||o.some(z=>EQ_r31nav4(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* sound-channel: a range in kilometres, a power of ten, to the spreading loss: a sphere to 1 km (60 dB), then a band, 10 log₁₀ of the rest */
+const W_r31nav4_loss=(p,x)=>V3_r31nav4(Q(60+10*p.k),[[Q(60+20*p.k),'the sphere’s 20 log₁₀ r is kept all the way, as in open water'],[Q(10*(p.k+3)),'the band’s 10 log₁₀ r is used from the start'],[Q(20*p.k),'the range is put into 20 log₁₀ r in kilometres, not metres'],[Q(60),'the band is taken to lose nothing']]);
+T('31·nav4.loss','31·nav4','kilometres','decibels','the sound-channel technique',
+  (q,c)=>{ const k=[1,10,100,1000,10000].indexOf(q.v.q===1?q.v.p:0); return k>0&&W_r31nav4_loss({k},q.v).length===3?{k}:null; },
+  p=>'that is how far a low tone runs held in the sea’s sound channel, which is about a kilometre thick; it spreads over a sphere for the first kilometre, losing 20 log₁₀ 1000 = 60 decibels, and then over a band, losing 10 log₁₀ of the range over a kilometre: find the whole spreading loss in decibels',
+  (p,x)=>Q(60+10*p.k),W_r31nav4_loss);
+/* more-beacons: a level range to one beacon and the range to a second beacon L metres east give the craft's east place */
+const E_r31nav4=(L,r1,r2)=>qd(qa(SUB_r31nav4(Q(L*L),Q(r2*r2)),Q(r1*r1)),Q(2*L));
+const W_r31nav4_east=(p,x)=>{ const r=E_r31nav4(p.L,x.p,p.r2); return V3_r31nav4(r,[[SUB_r31nav4(Q(p.L),r),'the two ranges are swapped, which gives the distance from the second beacon'],[qm(r,Q(2)),'the 2 of 2Bᵢ·X is left out'],[qd(SUB_r31nav4(Q(x.p*x.p),Q(p.r2*p.r2)),Q(2*p.L)),'|Bᵢ|², the beacon’s own squared distance, is left out'],[qd(qa(SUB_r31nav4(Q(p.L*p.L),Q(p.r2*p.r2)),Q(x.p*x.p)),Q(p.L)),'the circles are divided by L, not 2L']]); };
+T('31·nav4.east','31·nav4','metres','metres','the more-beacons technique',
+  (q,c)=>{ if(q.v.q!==1) return null; const r1=q.v.p; if(r1<20||r1>900) return null; const m=[];
+    for(const L of [100,200,300,400,500,600,800,1000]) for(let e=1;e<r1&&e<L;e++){ const s=L*L+r1*r1-2*L*e; const r2=Math.round(Math.sqrt(s)); if(r2*r2===s&&r2>0&&r2!==r1) m.push({L,r2}); }
+    const o=pk(m.filter(o=>W_r31nav4_east(o,q.v).length===3)); return o||null; },
+  p=>'that is the level range from a robot to a seabed beacon taken as the origin, and a second beacon '+p.L+' metres east of it reads a level range of '+p.r2+' metres; one circle taken from the other leaves the straight line 2Lx = L² − r₂² + r₁²: find how far east of the first beacon the robot is, in metres',
+  (p,x)=>E_r31nav4(p.L,x.p,p.r2),W_r31nav4_east);
+/* delay-map: milliseconds early over a path of t seconds to the change in the speed of sound, a share of the time the same share of 1500 m/s */
+const W_r31nav4_dc=(p,x)=>V3_r31nav4(qm(x,Q(3,2*p.t)),[[qm(x,Q(1500,p.t)),'the milliseconds are not turned into seconds'],[qd(x,Q(p.t)),'the share of the time is given, not the share of the speed'],[qm(x,Q(2*p.t,3000)),'the share is turned over, the time over the speed'],[qd(x,Q(1000*p.t)),'the share is left as a share of the time in seconds']]);
+T('31·nav4.dc','31·nav4','milliseconds','metres a second','the delay-map technique',
+  q=>{ const t=pk([60,100,120,150,200,300].filter(t=>{ const r=qm(q.v,Q(3,2*t)); return nice(r)&&OK_r31nav4(r)&&qf(r)<=5&&W_r31nav4_dc({t},q.v).length===3; })); return t?{t}:null; },
+  p=>'that is how early a coded tone now arrives over a path across the sea that sound takes '+p.t+' seconds to run at about 1500 metres a second; a share of the time is the same share of the speed: find how much faster the water now carries sound, in metres a second',
+  (p,x)=>qm(x,Q(3,2*p.t)),W_r31nav4_dc);
+/* delay-map: a change in the speed of sound to a change in warmth, about 4 m/s a degree */
+const W_r31nav4_dT=(p,x)=>V3_r31nav4(qd(x,Q(4)),[[qm(x,Q(4)),'the speed change is multiplied by 4, not divided'],[x,'each metre a second is taken as a degree'],[qd(x,Q(2)),'the 4 is halved']]);
+T('31·nav4.warm','31·nav4','metres a second','degrees','the delay-map technique',
+  q=>{ const r=qd(q.v,Q(4)); return nice(r)&&OK_r31nav4(r)&&qf(q.v)<=40&&W_r31nav4_dT({},q.v).length===3?{}:null; },
+  ()=>'that is how much faster sound runs through a box of sea water than it did; warmer water carries sound faster, about 4 metres a second for each degree: find how much warmer the water is, in degrees',
+  (p,x)=>qd(x,Q(4)),W_r31nav4_dT);
+/* -- r31phys2.js -- */
+const EQ_r31phys2=(a,b)=>a.p*b.q===b.p*a.q;
+const OK_r31phys2=v=>{ if(!v||!(v.p>0)||!(v.q>=1)) return false; let f=v.p/v.q; if(!isFinite(f)||f>99999) return false; while(f>=999.95) f/=1000; while(f<1) f*=1000; return Math.abs(f*10-Math.round(f*10))<1e-6; };
+const V3_r31phys2=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!OK_r31phys2(v)||EQ_r31phys2(v,r)||o.some(z=>EQ_r31phys2(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* shake-pair: a plate's thickness to Γ, thickness times the difference of its bend numbers; the crystal rides as q.sub */
+const M_r31phys2=[['calcite',Q(17,100),'1.66 and 1.49','0.17'],['quartz',Q(9,1000),'about 1.553 and 1.544','0.009']];
+const W_r31phys2_g=(p,x)=>V3_r31phys2(qm(x,qm(p.k,Q(1000))),[[qm(x,p.k),'the micrometres are not turned into nanometres'],[qm(x,qm(p.k,Q(1000000))),'the thickness is read as millimetres'],[qm(x,qm(p.k,Q(500))),'the difference is halved, as if each line took half'],[qm(x,Q(1000)),'the difference of bend numbers is left out, so the thickness alone is turned into nanometres']]);
+T('31·phys2.gamma','31·phys2','micrometres','nanometres','the shake-pair technique',
+  (q,c)=>{ const m=q.sub?M_r31phys2.find(a=>a[0]===q.sub):pk(M_r31phys2.filter(a=>{ const r=qm(q.v,qm(a[1],Q(1000))); return nice(r)&&OK_r31phys2(r)&&qf(r)>=100&&qf(r)<=2000; })); if(!m) return null; const p={sub:m[0],k:m[1],n:m[2],kd:m[3],dealt:!q.sub}, r=qm(q.v,qm(m[1],Q(1000))); return nice(r)&&OK_r31phys2(r)&&W_r31phys2_g(p,q.v).length===3?p:null; },
+  p=>(p.dealt?'the plate is of '+p.sub+'; ':'')+'that is the thickness of a plate cut with its axis across the beam, and its two bend numbers are '+p.n+', '+p.kd+' apart; Γ is the thickness times the difference: find Γ in nanometres',
+  (p,x)=>qm(x,qm(p.k,Q(1000))),W_r31phys2_g);
+/* crossed-colour: Γ of a grain to the k-th wavelength missing between crossed filters, Γ ÷ k */
+const W_r31phys2_m=(p,x)=>V3_r31phys2(qd(x,Q(p.k)),[[qm(x,Q(p.k)),'Γ is multiplied by the count, not divided'],[qd(qm(x,Q(2)),Q(2*p.k+1)),'the brightest colour, where Γ holds a whole number and a half, is given'],[qd(x,Q(p.k+1)),'the count is started from 0, so one wavelength too many is fitted'],[qd(qm(x,Q(2)),Q(2*p.k-1)),'the brightest colour on the other side, where Γ holds a whole number less a half, is given'],[Q(550),'the green missing in the first order on the chart is given, whatever Γ is']]);
+T('31·phys2.missing','31·phys2','nanometres','nanometres','the crossed-colour technique',
+  q=>{ const k=pk([1,2,3,4].filter(k=>{ const r=qd(q.v,Q(k)); return nice(r)&&OK_r31phys2(r)&&qf(r)>=400&&qf(r)<=700&&W_r31phys2_m({k},q.v).length===3; })); return k?{k}:null; },
+  p=>'that is Γ, the thickness times the difference of bend numbers, of a grain between crossed filters in white light; a colour is missing where Γ holds a whole number of its wavelengths: find the wavelength that fits Γ '+(p.k===1?'once':p.k+' times')+', in nanometres',
+  (p,x)=>qd(x,Q(p.k)),W_r31phys2_m);
+/* field-valve: a rod's length to the turn of the line of shaking, at a set number of degrees a centimetre in this field */
+const W_r31phys2_r=(p,x)=>V3_r31phys2(qm(x,Q(p.k)),[[qm(x,Q(2*p.k)),'the turn coming back is counted too, though the light passes once'],[qd(x,Q(p.k)),'the length is divided by the turn a centimetre'],[qm(x,Q(p.k,2)),'the turn is halved, as if the field reached half the rod']]);
+T('31·phys2.rod','31·phys2','centimetres','degrees of angle','the field-valve technique',
+  q=>{ const k=pk([3,5,9,15].filter(k=>{ const r=qm(q.v,Q(k)); return nice(r)&&OK_r31phys2(r)&&qf(r)<=90&&W_r31phys2_r({k},q.v).length===3; })); return k?{k}:null; },
+  p=>'that is the length of a glass rod in a strong magnet whose field runs along it, and in this field the rod turns the line of shaking by '+p.k+' degrees a centimetre, as β = VBL goes with the length: find the turn in degrees of angle for one pass',
+  (p,x)=>qm(x,Q(p.k)),W_r31phys2_r);
+/* -- r31stat10.js -- */
+const EQ_r31stat10=(a,b)=>a.p*b.q===b.p*a.q;
+const OK_r31stat10=v=>{ if(!v||!(v.p>0)||!(v.q>=1)) return false; let f=v.p/v.q; if(!isFinite(f)||f>99999) return false; while(f>=999.95) f/=1000; while(f<1) f*=1000; return Math.abs(f*10-Math.round(f*10))<1e-6; };
+const V3_r31stat10=(r,c)=>{ const o=[]; for(const [v,why] of c){ if(!OK_r31stat10(v)||EQ_r31stat10(v,r)||o.some(z=>EQ_r31stat10(z[0],v))) continue; o.push([v,why]); } return o.slice(0,3); };
+/* random-shift: a cluster's own average above the overall, in grams, to its estimated shift, pulled by the weight mσ²_u ÷ (mσ²_u + σ²_e) */
+const C_r31stat10=[{m:6,u:4,e:12},{m:2,u:4,e:12},{m:3,u:4,e:12},{m:6,u:2,e:12},{m:4,u:3,e:12},{m:5,u:2,e:10}];
+const W_r31stat10_p=(p,x)=>{ const w=Q(p.m*p.u,p.m*p.u+p.e); return V3_r31stat10(qm(x,w),[[x,'the cluster’s own average is taken as its shift, not pulled'],[qm(x,Q(p.e,p.m*p.u+p.e)),'the weight of the overall average is used for the cluster’s'],[qm(x,Q(p.u,p.u+p.e)),'the between share for one reading is used, leaving out the '+p.m+' readings'],[qm(x,Q(p.m*p.u,p.e)),'the weight is taken as between over within, not over the whole']]); };
+T('31·stat10.pull','31·stat10','grams','grams','the random-shift technique',
+  q=>{ const c=pk(C_r31stat10.filter(c=>{ const r=qm(q.v,Q(c.m*c.u,c.m*c.u+c.e)); return nice(r)&&OK_r31stat10(r)&&qf(q.v)<=60&&W_r31stat10_p(c,q.v).length===3; })); return c?Object.assign({},c):null; },
+  p=>'that is how far one filling head’s '+p.m+' bottles average above the average of all heads; the heads’ random shifts have spread '+p.u+' and each bottle wobbles with spread '+p.e+', grams squared, so the head’s shift is that gap pulled toward zero by the weight '+p.m+' × '+p.u+' over '+p.m+' × '+p.u+' + '+p.e+': find the estimated shift in grams',
+  (p,x)=>qm(x,Q(p.m*p.u,p.m*p.u+p.e)),W_r31stat10_p);
+/* random-shift: readings in clusters of m to the separate readings they count as, n ÷ (1 + (m − 1) × share) */
+const R_r31stat10=[{m:6,s:Q(1,4)},{m:5,s:Q(1,4)},{m:3,s:Q(1,2)},{m:4,s:Q(1,3)},{m:6,s:Q(1,5)},{m:2,s:Q(1,2)},{m:9,s:Q(1,4)}];
+const W_r31stat10_c=(p,x)=>{ const k=qa(Q(1),qm(Q(p.m-1),p.s)); return V3_r31stat10(qd(x,k),[[qd(x,Q(p.m)),'each cluster is counted as one reading'],[qd(x,qa(Q(1),qm(Q(p.m),p.s))),'the cluster size is used, not one less'],[qm(x,k),'the readings are multiplied by the inflation, not divided'],[x,'the readings are counted as separate']]); };
+T('31·stat10.count','31·stat10','readings','readings','the random-shift technique',
+  (q,c)=>{ if(q.v.q!==1) return null; const o=pk(R_r31stat10.filter(o=>{ const r=qd(q.v,qa(Q(1),qm(Q(o.m-1),o.s))); return q.v.p%o.m===0&&r.q===1&&r.p>=2&&W_r31stat10_c(o,q.v).length===3; })); return o?Object.assign({},o):null; },
+  p=>'those readings come in clusters of '+p.m+', one cluster to each machine, and '+qs(p.s)+' of their whole spread lies between clusters, so for an average they count as the readings over 1 + ('+p.m+' − 1) × '+qs(p.s)+': find how many separate readings they count as',
+  (p,x)=>qd(x,qa(Q(1),qm(Q(p.m-1),p.s))),W_r31stat10_c);
 /* -- r33chem3.js -- */
 /* store-front: the cover over the steel to the years for the front to reach it, t = t₀ (x/x₀)²; not walked back (a square) */
 T('33·chem3.front','33·chem3','millimetres','years','the store-front technique',
@@ -72098,6 +72378,57 @@ S('30·stat7.s_flow','30·stat7','cubic metres a second','a fitted excess tail',
 /* -- r30stat8.js -- */
 S('30·stat8.s_gap','30·stat8','centimetres','the average gap of cucumber lengths',()=>{ const n=pk([4,6,8,10,12,20]), w=pk(WHO); return {v:Q(n),story:w+' measures cucumbers at '+AT()+': two of them differ in length by '+n+' centimetres on average, over every pair.'}; });
 S('30·stat8.s_flow','30·stat8','cubic metres a second','a corrected peak flow',()=>{ const n=pk([100,200,300,450,600]), w=pk(WHO); return {v:Q(n),story:w+' corrects a creek’s largest yearly flow at '+AT()+': it was '+n+' cubic metres a second too low.'}; });
+
+/* -- r31bio.js -- */
+S('31·bio.s_coil','31·bio','links of a protein chain','a stretch of a protein model',()=>{ const n=pk([8,10,12,14,16,18,20,24,30,36]), w=pk(WHO); return {v:Q(n),story:w+' counts the links of one stretch of a protein model at '+AT()+': '+n+' links.'}; });
+S('31·bio.s_gap','31·bio','ångströms','two protein models laid together',()=>{ const n=pk([3,4,6,8,10,15,20,25,30,40,50,60,80]), w=pk(WHO); return {v:Q(n),story:w+' lays a computed protein model on a measured one at '+AT()+' and reads how far apart two marked atoms lie: '+n+' ångströms.'}; });
+S('31·bio.s_turns','31·bio','turns','a coil in a protein model',()=>{ const n=pk([2,3,4,5,10,15,20]), w=pk(WHO); return {v:Q(n),story:w+' counts the turns of one coil in a protein model at '+AT()+': '+n+' turns.'}; });
+
+/* -- r31comp8.js -- */
+S('31·comp8.s_gap','31·comp8','metres','a stripe scanner',()=>{ const n=pk([[1,10,'0.1'],[1,5,'0.2'],[1,4,'0.25'],[3,10,'0.3'],[2,5,'0.4'],[1,2,'0.5']]), w=pk(WHO); return {v:Q(n[0],n[1]),story:w+' sets up a stripe scanner at '+AT()+': its projector sits '+n[2]+' m beside the camera.'}; });
+
+/* -- r31econ3.js -- */
+S('31·econ3.s_grow','31·econ3','percent','sales growth below a cut-off',()=>{ const n=pk([[4,'4'],[9,'4.5'],[5,'5'],[6,'6'],[7,'7'],[8,'8'],[10,'10']]), w=pk(WHO); const v=n[0]===9?Q(9,2):Q(n[0]); return {v,story:w+' reads a report at '+AT()+': small firms just below the cut-off for a training grant grew their sales '+n[1]+' percent.'}; });
+
+/* -- r31econ4.js -- */
+S('31·econ4.s_exp','31·econ4','percent','export growth',()=>{ const n=pk([3,4,5,6,8,9]), w=pk(WHO); return {v:Q(n),story:w+' reads the trade figures for a country at '+AT()+': its exports grow '+n+'% a year.'}; });
+
+/* -- r31econ5.js -- */
+S('31·econ5.s_effort','31·econ5','dollars','a month’s effort',()=>{ const n=pk([100,200,300,400,500,600]), w=pk(WHO); return {v:Q(n),story:w+' puts a price on the effort of a month of careful warehouse work at '+AT()+': '+n+' dollars.'}; });
+S('31·econ5.s_loan','31·econ5','dollars','money to lend',()=>{ const n=pk([1000,2000,2500,5000,10000]), w=pk(WHO); return {v:Q(n),story:w+' sets aside money to lend at '+AT()+': '+n.toLocaleString('en-US')+' dollars.'}; });
+S('31·econ5.s_repair','31·econ5','dollars','a dear repair’s cost',()=>{ const n=pk([40,50,60,80,100]), w=pk(WHO); return {v:Q(n),story:w+' works out at '+AT()+' what a dear repair costs the shop in parts and time: '+n+' dollars.'}; });
+
+/* -- r31econ6.js -- */
+S('31·econ6.s_market','31·econ6','percent','the market’s expected return',()=>{ const n=pk([6,7,8,9,10,11]), w=pk(WHO); return {v:Q(n),story:w+' reads a forecast at '+AT()+': the market as a whole is expected to return '+n+'% this year.'}; });
+
+/* -- r31elec.js -- */
+S('31·elec.s_noise','31·elec','volts','a sensor’s noise width',()=>{ const n=pk([10,20,40,50,80]), w=pk(WHO); return {v:Q(n,1000),story:w+' records the noise of a sensor at '+AT()+': its width is '+n+' millivolts.'}; });
+S('31·elec.s_delay','31·elec','seconds','a delay between two records',()=>{ const n=pk([5,10,20,25,40,50]), w=pk(WHO); return {v:Q(n,1000),story:w+' slides two pipe records along each other at '+AT()+': they match best at a delay of '+n+' milliseconds.'}; });
+
+/* -- r31mech.js -- */
+S('31·mech.s_floor','31·mech','millimetres','a floor’s sag',()=>{ const n=pk([4,9,36,3,5,6,1,2]), w=pk(WHO); return {v:Q(n),story:w+' measures how far the middle of an office floor sags under its usual load at '+AT()+': '+n+' mm.'}; });
+S('31·mech.s_rotor','31·mech','turns a minute','a turbine’s running speed',()=>{ const n=pk([6,10,12,30,60,90,120]), w=pk(WHO); return {v:Q(n),story:w+' times the rotor of a small wind turbine at '+AT()+': '+n+' turns a minute.'}; });
+S('31·mech.s_pace','31·mech','radians a second','a guessed twisting pace',()=>{ const n=pk([10,20,25,30,40]), w=pk(WHO); return {v:Q(n),story:w+' guesses a twisting pace for a boat’s engine and propeller shaft at '+AT()+': '+n+' radians a second.'}; });
+
+/* -- r31nav2.js -- */
+S('31·nav2.s_track','31·nav2','metres','a survey robot’s track',()=>{ const n=pk([150,200,300,400,500,600,800]), w=pk(WHO); return {v:Q(n),story:w+' plans a straight survey track for an underwater robot off '+AT()+': '+n+' metres long.'}; });
+
+/* -- r31nav3.js -- */
+S('31·nav3.s_wet','31·nav3','centimetres','the wet air’s delay',()=>{ const n=pk([6,8,10,12,15,20,24,30]), w=pk(WHO); return {v:Q(n),story:w+'’s receiver at '+AT()+' solves for the wet air’s upright delay: '+n+' centimetres.'}; });
+S('31·nav3.s_air','31·nav3','kilopascals','pressure high in the air',()=>{ const n=pk([25,30,35,40,50,60]), w=pk(WHO); return {v:Q(n),story:w+' reads off a weather balloon’s record at '+AT()+' the pressure where a setting signal skims: '+n+' kilopascals.'}; });
+
+/* -- r31nav4.js -- */
+S('31·nav4.s_tone','31·nav4','kilometres','a tone heard far off',()=>{ const n=pk([10,100,1000]), w=pk(WHO); return {v:Q(n),story:w+' hears a low tone at '+AT()+' from a loudspeaker moored '+n.toLocaleString('en-US')+' kilometres away.'}; });
+S('31·nav4.s_early','31·nav4','milliseconds','a tone arriving early',()=>{ const n=pk([20,30,40,50,60,80,100]), w=pk(WHO); return {v:Q(n),story:w+' times a coded tone across a patch of ocean at '+AT()+': it arrives '+n+' milliseconds earlier than a year before.'}; });
+S('31·nav4.s_range','31·nav4','metres','a range to a beacon',()=>{ const n=pk([300,400,500,600,700,800]), w=pk(WHO); return {v:Q(n),story:w+'’s survey robot near '+AT()+' times a call to a seabed beacon: the level range is '+n+' metres.'}; });
+
+/* -- r31phys2.js -- */
+S('31·phys2.s_plate','31·phys2','micrometres','a thin crystal plate',()=>{ const n=pk([2,3,4,5,50,60,80]), w=pk(WHO); return {v:Q(n),sub:n<10?'calcite':'quartz',story:w+' measures a thin '+(n<10?'calcite':'quartz')+' plate at '+AT()+': '+n+' micrometres thick.'}; });
+S('31·phys2.s_rod','31·phys2','centimetres','a glass rod for a one-way valve',()=>{ const n=pk([2,3,5,6,9,10,15]), w=pk(WHO); return {v:Q(n),story:w+' cuts a glass rod for a laser’s one-way valve at '+AT()+': '+n+' centimetres long.'}; });
+
+/* -- r31stat10.js -- */
+S('31·stat10.s_head','31·stat10','grams','a filling head running heavy',()=>{ const n=pk([3,6,9,12,15,18]), w=pk(WHO); return {v:Q(n),story:w+' weighs the bottles from one filling head at '+AT()+': they average '+n+' grams above the line’s average.'}; });
+S('31·stat10.s_bottles','31·stat10','readings','bottles weighed in clusters',()=>{ const n=pk([12,18,24,30,36,60,72]), w=pk(WHO); return {v:Q(n),story:w+' weighs bottles from several filling heads at '+AT()+': '+n+' readings in all.'}; });
 
 /* -- r33chem3.js -- */
 S('33·chem3.s_cover','33·chem3','millimetres','cover over steel bars',()=>{ const n=pk([15,20,25,30,40,50]), w=pk(WHO); return {v:Q(n),story:w+' measures the concrete cover over the steel bars of an old wall at '+AT()+': '+n+' mm.'}; });
@@ -108276,6 +108607,1367 @@ nl('30·stat9.near',{cite:'the near-curve technique',mk:()=>({b:pick([1,2]),c:pi
   ln:(x,p,r)=>qs(x)+'² + '+p.b+'² + '+p.c+'² = '+r});
 sd('30·stat9.counts','30·stat9','rows, spans, columns and gaps',()=>pick([pick([3,4,5,6]),pick([6,7,8,9,10,12]),pick([Q(1,2),1,2,3]),pick([12,15,25,30])]));
 
+/* -- r31bio.js -- */
+const W_r31bio=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||!(v.q>=1)||v.q>12||v.p>999||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+const G_r31bio=v=>v&&v.p>0&&v.q>=1&&v.q<=12&&v.p<=999?v:null;
+const RT_r31bio=v=>{ if(!v||!(v.p>0)) return null; const a=Math.round(Math.sqrt(v.p)), b=Math.round(Math.sqrt(v.q)); return a*a===v.p&&b*b===v.q?Q(a,b):null; };
+/* marker-fit: the spread at a target r from the markers' middle is 1 + r² times the spread at the middle */
+nl('31·bio.spread',{cite:'the marker-fit technique',mk:()=>({}),
+  say:(p,x,nm)=>'four markers stand at (±1, ±1) about their middle, and a picture is brought into line by a least-squares fit on them; a target lies '+nm+' units from the middle; its placing spread is 1 + x² + y² times the spread at the middle, x² + y² being its squared distance from the middle: give that many times',
+  f:x=>x.p>0?G_r31bio(qa(Q(1),qm(x,x))):null,
+  w:x=>W_r31bio(qa(Q(1),qm(x,x)),[['the 1 for the fitted shift is left out',qm(x,x)],['the distance is not squared',qa(Q(1),x)],['the 1 is added before squaring',qm(qa(Q(1),x),qa(Q(1),x))]]),
+  ln:(x,p,r)=>'spread ratio = 1 + r² = 1 + ('+qs(x)+')² = '+r});
+/* landmark-fit: the best scale s = L/P, from setting the slope in s of s²P − 2sL + Q to zero */
+nl('31·bio.scale',{cite:'the landmark-fit technique',mk:()=>({P:pick([2,3,4,5,6,8,10,12,14])}),
+  say:(p,x,nm)=>'two sets of centred landmarks are laid one on the other; the first set’s summed squared sizes make P = '+p.P+' and the best turn gives L = '+nm+'; give the best scale, where the slope of s²P − 2sL + Q in s is zero',
+  f:(x,p)=>x.p>0?G_r31bio(qd(x,Q(p.P))):null,
+  w:(x,p)=>W_r31bio(qd(x,Q(p.P)),[['the 2 from the slope of s² is dropped, so L is halved',qd(x,Q(2*p.P))],['the 2 of the middle term is kept on one side only',qd(qm(x,Q(2)),Q(p.P))],['the ratio is turned over',qd(Q(p.P),x)]]),
+  ln:(x,p,r)=>'s = L/P = '+qs(x)+' ÷ '+p.P+' = '+r});
+/* landmark-fit: what is left over after the best turn and scale, Q − L²/P */
+const LP_r31bio=[[800,14],[36,4],[50,5],[48,6],[100,8],[27,3],[64,12]];
+nl('31·bio.left',{cite:'the landmark-fit technique',mk:()=>{ const c=pick(LP_r31bio); return {L2:c[0],P:c[1]}; },
+  say:(p,x,nm)=>'two sets of centred landmarks have summed squared sizes P = '+p.P+' and Q = '+nm+', and the best turn gives L² = '+p.L2+'; give the summed squared gap left over after the best turn and scale',
+  f:(x,p)=>{ const r=qsub(x,Q(p.L2,p.P)); return x.p>0&&r.p>0?G_r31bio(r):null; },
+  w:(x,p)=>W_r31bio(qsub(x,Q(p.L2,p.P)),[['P is left out, so L² is taken off whole',qsub(x,Q(p.L2))],['the part the fit explains, L²/P, is given instead',Q(p.L2,p.P)],['the share left over is given, not the gap',qd(qsub(x,Q(p.L2,p.P)),x)]]),
+  ln:(x,p,r)=>'left over = Q − L²/P = '+qs(x)+' − '+p.L2+'/'+p.P+' = '+r});
+/* best-turn: the least summed squared gap P + Q − 2(σ₁ + σ₂ ± σ₃), minus when the best length-keeper is a mirror */
+const SG_r31bio=[[12,[4,4,4],1],[12,[4,4,4],0],[10,[3,2,1],0],[10,[3,2,1],1],[20,[5,4,2],1],[14,[4,3,1],1],[9,[3,2,2],0]];
+nl('31·bio.gap',{cite:'the best-turn technique',mk:()=>{ const c=pick(SG_r31bio); return {Q:c[0],s:c[1],m:c[2]}; },
+  say:(p,x,nm)=>'two centred chain models have summed squared sizes P = '+nm+' and Q = '+p.Q+', and their grid of products has stretches '+p.s.join(', ')+'; '+(p.m?'the best length-keeper VUᵀ has determinant −1, a mirror':'the best length-keeper VUᵀ has determinant 1, a true turn')+'; give the least summed squared gap',
+  f:(x,p)=>{ const t=p.s[0]+p.s[1]+(p.m?-p.s[2]:p.s[2]), r=qa(x,Q(p.Q-2*t)); return x.p>0&&r.p>0?G_r31bio(r):null; },
+  w:(x,p)=>{ const t=p.s[0]+p.s[1]+(p.m?-p.s[2]:p.s[2]), u=p.s[0]+p.s[1]+(p.m?p.s[2]:-p.s[2]); return W_r31bio(qa(x,Q(p.Q-2*t)),[[p.m?'the mirror is used as if it were a turn':'the smallest stretch is flipped though no mirror was found',qa(x,Q(p.Q-2*u))],['the 2 before the middle sum is dropped',qa(x,Q(p.Q-t))],['Q is left out',qsub(x,Q(2*t))]]); },
+  ln:(x,p,r)=>'P + Q − 2(σ₁ + σ₂ '+(p.m?'−':'+')+' σ₃) = '+qs(x)+' + '+p.Q+' − 2('+p.s[0]+' + '+p.s[1]+' '+(p.m?'−':'+')+' '+p.s[2]+') = '+r});
+/* best-turn: the root gap, √(least summed squared gap ÷ number of points) */
+nl('31·bio.root',{cite:'the best-turn technique',mk:()=>({N:pick([4,4,9,16,6,8])}),
+  say:(p,x,nm)=>'two chain models of '+p.N+' matching atoms each are laid one on the other by the best turn, leaving a least summed squared gap of '+nm+' square ångströms; give the root gap in ångströms',
+  f:(x,p)=>x.p>0?G_r31bio(RT_r31bio(qd(x,Q(p.N)))):null,
+  w:(x,p)=>{ const k=RT_r31bio(qd(x,Q(p.N))); if(!k) return []; return W_r31bio(k,[['the square root is left off',qd(x,Q(p.N))],['the gap is multiplied by the number of points, not divided',qm(k,Q(p.N))],['the root of the summed gap is taken and not shared out',RT_r31bio(x)],['the gaps of the two models are counted twice',qm(k,Q(2))]]); },
+  ln:(x,p,r)=>'root gap = √('+qs(x)+' ÷ '+p.N+') = '+r});
+/* contact-table: shaded boxes of a coil of n links, the band |i − j| ≤ 4 */
+nl('31·bio.band',{cite:'the contact-table technique',mk:()=>({}),
+  say:(p,x,nm)=>'a protein chain of '+nm+' links winds as one coil, so its contact table is shaded on the diagonal and on every box with |i − j| ≤ 4; give how many boxes are shaded',
+  f:x=>{ const n=wh(x); return n&&n>=5&&9*n-20<=999?Q(9*n-20):null; },
+  w:x=>{ const n=wh(x); return n?W_r31bio(Q(9*n-20),[['only one side of the diagonal is counted',Q(5*n-10)],['the diagonal is left out',Q(8*n-20)],['the band is taken as full length on every line, as if the table had no edge',Q(9*n)],['the band is taken as |i − j| ≤ 3',Q(7*n-12)]]):[]; },
+  ln:(x,p,r)=>qs(x)+' + 2('+[1,2,3,4].map(d=>'('+qs(x)+' − '+d+')').join(' + ')+') = 9 · '+qs(x)+' − 20 = '+r});
+/* contact-table: a hairpin of two stretches running opposite ways shades the line i + j = s */
+nl('31·bio.partner',{cite:'the contact-table technique',mk:()=>({s:pick([9,11,13,15,17,21,25])}),
+  say:(p,x,nm)=>'two stretches of a chain run opposite ways in a hairpin, and its contact table shades the line where i + j = '+p.s+'; give the link that lies beside link '+nm,
+  f:(x,p)=>{ const i=wh(x); return i&&i>=1&&i<p.s&&Math.abs(p.s-2*i)>1?Q(p.s-i):null; },
+  w:(x,p)=>{ const i=wh(x); return i?W_r31bio(Q(p.s-i),[['the line is read one box out, as i + j = '+(p.s+1),Q(p.s+1-i)],['the line is read one box in, as i + j = '+(p.s-1),Q(p.s-1-i)],['the diagonal is read, so the link is its own partner',Q(i)],['the stretches are taken to run the same way, j − i fixed',Q(i+p.s)]]):[]; },
+  ln:(x,p,r)=>'i + j = '+p.s+': j = '+p.s+' − '+qs(x)+' = '+r});
+/* distances-to-places: four points at the corners of a square, G_ii = −½(0 − row average − column average + overall average) = side²/2 */
+nl('31·bio.gram',{cite:'the distances-to-places technique',mk:()=>({}),
+  say:(p,x,nm)=>'four points stand at the corners of a square, each side’s squared distance '+nm+' and each diagonal’s twice that; give the diagonal entry G_ii of the grid of products got by double centring',
+  f:x=>x.p>0?G_r31bio(qm(x,Q(1,2))):null,
+  w:x=>W_r31bio(qm(x,Q(1,2)),[['the −½ is dropped, so the side squared is given',x],['the half is taken twice',qm(x,Q(1,4))],['the diagonal’s squared distance is used',qm(x,Q(2))]]),
+  ln:(x,p,r)=>'row averages ('+qs(x)+' + '+qs(x)+' + 2 · '+qs(x)+')/4 = '+qs(x)+': G_ii = −½(0 − '+qs(x)+' − '+qs(x)+' + '+qs(x)+') = '+r});
+sd('31·bio.vals','31·bio','link counts, sizes and gaps',()=>pick([pick([2,3,4,5,6,8,10]),pick([16,36,64,100,144,48]),pick([10,12,16,20,24,30,58]),pick([1,2,3,4,5,6,7,8])]));
+/* -- r31chem2.js -- */
+const W_r31chem2=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||!(v.q>=1)||v.q>12||v.p>999||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+const G_r31chem2=v=>v&&v.p>0&&v.q>=1&&v.q<=12&&v.p<=999?v:null;
+/* ring-pull: the log of the rate over the plain one is the feel times the pull, ρσ */
+nl('31·chem2.pull',{cite:'the ring-pull technique',mk:()=>({s:pick([Q(1,2),Q(1,4),Q(3,4),Q(1,3),Q(2,3),Q(1,5)])}),
+  say:(p,x,nm)=>'a reaction has feel ρ = '+nm+' for the pull of a group on a ring, and a group whose tabled pull is σ = '+qs(p.s)+' is put on the far corner; give the log of its rate over the plain one',
+  f:(x,p)=>x.p>0?G_r31chem2(qm(x,p.s)):null,
+  w:(x,p)=>W_r31chem2(qm(x,p.s),[['the feel is divided by the pull',qd(x,p.s)],['the feel and the pull are added',qa(x,p.s)],['the pull alone is taken as the log, the feel left out',p.s]]),
+  ln:(x,p,r)=>'log(k_X/k_H) = ρσ = '+qs(x)+' · '+qs(p.s)+' = '+r});
+/* helper-line: in energies, the barrier moves by a share α of each change in the heat of the step */
+nl('31·chem2.share',{cite:'the helper-line technique',mk:()=>({a:pick([Q(1,2),Q(1,3),Q(1,4),Q(2,3),Q(3,4)])}),
+  say:(p,x,nm)=>'across a family of like steps the barrier is E = E₀ + αΔH with share felt α = '+qs(p.a)+', and one step’s heat is raised by '+nm+' kJ; give how many kJ its barrier rises',
+  f:(x,p)=>x.p>0?G_r31chem2(qm(x,p.a)):null,
+  w:(x,p)=>W_r31chem2(qm(x,p.a),[['the whole change in heat is taken as felt at the top',x],['the share of the finish, 1 − α, is used',qm(x,qsub(Q(1),p.a))],['the change is divided by the share',qd(x,p.a)]]),
+  ln:(x,p,r)=>'ΔE = αΔH = '+qs(p.a)+' · '+qs(x)+' = '+r});
+/* helper-line: the share felt from two acids, α = Δlog k over ΔpKa */
+nl('31·chem2.alpha',{cite:'the helper-line technique',mk:()=>({d:pick([2,3,4,5,6])}),
+  say:(p,x,nm)=>'two acids that help a reaction differ by '+p.d+' in pKa, and the logs of the rate constants they give differ by '+nm+'; give the share felt α, the slope of log k on log K_a',
+  f:(x,p)=>x.p>0&&qlt(x,Q(p.d))?G_r31chem2(qd(x,Q(p.d))):null,
+  w:(x,p)=>W_r31chem2(qd(x,Q(p.d)),[['the slope is turned over, run over rise',qd(Q(p.d),x)],['the share of the whole step not yet gone, 1 − α, is given',qsub(Q(1),qd(x,Q(p.d)))],['the difference of logs is given as the share',x]]),
+  ln:(x,p,r)=>'α = Δlog k ÷ ΔpKa = '+qs(x)+' ÷ '+p.d+' = '+r});
+/* top-place: two bowls k x² and k(x − 1)² + ΔH cross at x = 1/2 + ΔH/(2k) */
+nl('31·chem2.top',{cite:'the top-place technique',mk:()=>({k:pick([100,100,10,20,30,50])}),
+  say:(p,x,nm)=>'a step is drawn as two bowls along the path, k x² about the start and k(x − 1)² + ΔH about the finish, with k = '+p.k+' kJ, and the step runs uphill by ΔH = '+nm+' kJ; give the place of the top along the path, from 0 at the start to 1 at the finish',
+  f:(x,p)=>x.p>0&&qlt(x,Q(p.k))?G_r31chem2(qa(Q(1,2),qd(x,Q(2*p.k)))):null,
+  w:(x,p)=>W_r31chem2(qa(Q(1,2),qd(x,Q(2*p.k))),[['the half is left off',qd(x,Q(2*p.k))],['the top is moved toward the lower end',qsub(Q(1,2),qd(x,Q(2*p.k)))],['the 2 below ΔH is dropped',qa(Q(1,2),qd(x,Q(p.k)))]]),
+  ln:(x,p,r)=>'x_top = 1/2 + ΔH/(2k) = 1/2 + '+qs(x)+'/'+(2*p.k)+' = '+r});
+/* top-place: the barrier E = k x_top², the start's bowl read at the place of the top */
+nl('31·chem2.barrier',{cite:'the top-place technique',mk:()=>({k:pick([100,100,36,72,144])}),
+  say:(p,x,nm)=>'in the two-bowl picture of a step, k x² about the start and k(x − 1)² + ΔH about the finish with k = '+p.k+' kJ, the top sits at place '+nm+' along the path, from 0 at the start to 1 at the finish; give the barrier, the start’s bowl read at the top, in kJ',
+  f:(x,p)=>x.p>0&&qlt(x,Q(1))?G_r31chem2(qm(Q(p.k),qm(x,x))):null,
+  w:(x,p)=>W_r31chem2(qm(Q(p.k),qm(x,x)),[['the place of the top is not squared',qm(Q(p.k),x)],['the finish’s bowl is read without its raise ΔH',qm(Q(p.k),qm(qsub(Q(1),x),qsub(Q(1),x)))],['k is left out',qm(x,x)]]),
+  ln:(x,p,r)=>'E = k x_top² = '+p.k+' · ('+qs(x)+')² = '+r});
+/* fast-shapes: the products come as share times speed, ([B]/[A])(k_B/k_A); the shares drop out only when the tops are compared */
+nl('31·chem2.tops',{cite:'the fast-shapes technique',mk:()=>({n:pick([9,4,3,2])}),
+  say:(p,x,nm)=>'a ring flips between two shapes far faster than either reacts, '+p.n+' molecules in the commoner shape for each one in the rarer, and the rarer shape reacts '+nm+' times as fast; give how many of its products come for each product of the commoner shape, share times speed',
+  f:(x,p)=>x.p>0?G_r31chem2(qd(x,Q(p.n))):null,
+  w:(x,p)=>W_r31chem2(qd(x,Q(p.n)),[['the shares are left out, as if the speeds alone decided',x],['the shares alone are taken to decide',Q(1,p.n)],['the share ratio is turned over',qm(x,Q(p.n))]]),
+  ln:(x,p,r)=>'P_B/P_A = (1/'+p.n+') · '+qs(x)+' = '+r});
+/* liquid-scale: the feel for the liquid m = log(k/k₀) ÷ Y, water's Y about 3.5 */
+nl('31·chem2.liquid',{cite:'the liquid-scale technique',mk:()=>({}),
+  say:(p,x,nm)=>'the log of the rate at which a carbon to chlorine bond breaks in water over its rate in the reference mix is '+nm+', and water’s tabled ion-steadying number is Y = 3.5; give the reaction’s feel m for the liquid',
+  f:x=>x.p>0?G_r31chem2(qd(x,Q(7,2))):null,
+  w:x=>W_r31chem2(qd(x,Q(7,2)),[['the log is multiplied by Y',qm(x,Q(7,2))],['Y is left out',x],['the ratio is turned over',qd(Q(7,2),x)]]),
+  ln:(x,p,r)=>'m = log(k/k₀) ÷ Y = '+qs(x)+' ÷ 3.5 = '+r});
+/* two-bond-square: a lowered finish, −gu, moves the top back along the path by g/(2a) */
+nl('31·chem2.square',{cite:'the two-bond-square technique',mk:()=>({a:pick([1,2,3,4,5,6]),side:pick([0,1])}),
+  say:(p,x,nm)=>'near the saddle of a square of two bond changes the energy is E‡ − au² + bv² with '+(p.side?'b':'a')+' = '+p.a+', and a change '+(p.side?'lowers a side corner, adding −hv with h':'lowers the finish, adding −gu with g')+' = '+nm+'; give how far the top moves '+(p.side?'across the path':'along the path'),
+  f:(x,p)=>x.p>0?G_r31chem2(qd(x,Q(2*p.a))):null,
+  w:(x,p)=>W_r31chem2(qd(x,Q(2*p.a)),[['the 2 from the slope of the square is dropped',qd(x,Q(p.a))],['the tilt is multiplied by the curvature',qm(x,Q(2*p.a))],['the ratio is turned over',qd(Q(2*p.a),x)]]),
+  ln:(x,p,r)=>(p.side?'v = h/(2b)':'|u| = g/(2a)')+' = '+qs(x)+' ÷ '+(2*p.a)+' = '+r});
+/* label: copies labelled +3 and +14; if the group comes off, the heaviest swapped product carries both, m + 17 */
+nl('31·chem2.label',{cite:'the label technique',mk:()=>({}),
+  say:(p,x,nm)=>'in a swap test the plain molecule weighs '+nm+' units, one copy’s moving group carries three heavy hydrogens, three units heavier, and the other copy’s staying part an extra carbon with its two hydrogens, fourteen units heavier; give the weight of the heaviest product a group that comes off can make',
+  f:x=>{ const m=wh(x); return m&&m>=16&&m<=982?Q(m+17):null; },
+  w:x=>{ const m=wh(x); return m?W_r31chem2(Q(m+17),[['only the heavier label is counted',Q(m+14)],['only the lighter label is counted',Q(m+3)],['the lightest swapped product is given',Q(m)]]):[]; },
+  ln:(x,p,r)=>qs(x)+' + 3 + 14 = '+r});
+/* clock: k_T = ratio × clock ÷ [T], the clock 2.3 × 10⁵ each second */
+nl('31·chem2.clock',{cite:'the clock technique',mk:()=>({c:pick([Q(1,10),Q(1,5),Q(1,2),Q(1)])}),
+  say:(p,x,nm)=>'a loose piece curls into a ring at 2.3 × 10⁵ each second, a clock, and a catch held at '+qs(p.c)+' mol/L seizes it; the products come '+nm+' open chains to each ring; give the catch’s rate constant k_T in units of 10⁵ L/(mol s)',
+  f:(x,p)=>x.p>0?G_r31chem2(qd(qm(x,Q(23,10)),p.c)):null,
+  w:(x,p)=>W_r31chem2(qd(qm(x,Q(23,10)),p.c),[['the ratio is multiplied by the concentration, not divided',qm(qm(x,Q(23,10)),p.c)],['the concentration is left out',qm(x,Q(23,10))],['the ratio is turned over',qd(Q(23,10),qm(x,p.c))]]),
+  ln:(x,p,r)=>'k_T = '+qs(x)+' × 2.3 ÷ '+qs(p.c)+' = '+r});
+sd('31·chem2.vals','31·chem2','feels, heats, logs and ratios',()=>pick([pick([1,2,3,Q(5,2),Q(3,2),Q(1,2)]),pick([10,20,40,60,30,80]),pick([10,90,100,2,4,6,18]),pick([3,5,10,12]),pick([72,88,100,120,150])]));
+
+/* -- r31chem3.js -- */
+const W_r31chem3=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||!(v.q>=1)||v.q>12||v.p>999||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+const G_r31chem3=v=>v&&v.p>0&&v.q>=1&&v.q<=12&&v.p<=999?v:null;
+/* many-pair: bond order = (bonding electrons − antibonding electrons) ÷ 2 */
+nl('31·chem3.order',{cite:'the many-pair technique',mk:()=>({a:pick([0,0,1,2])}),
+  say:(p,x,nm)=>'two metal atoms share orbitals end on, side on and face on; '+nm+' electrons sit in bonding mixes and '+(p.a?p.a:'none')+' in antibonding mixes; give the bond order',
+  f:(x,p)=>{ const n=wh(x); return n&&n>p.a&&n<=16?G_r31chem3(Q(n-p.a,2)):null; },
+  w:(x,p)=>{ const n=wh(x); return n?W_r31chem3(Q(n-p.a,2),[['the difference is not halved',Q(n-p.a)],['the antibonding electrons are added, not taken off',Q(n+p.a,2)],['the antibonding electrons are forgotten',Q(n,2)],['each electron is taken as a bond',Q(n)]]):[]; },
+  ln:(x,p,r)=>'(bonding − antibonding) ÷ 2 = ('+qs(x)+' − '+p.a+') ÷ 2 = '+r});
+/* three-atom-pair: a bond order held by one pair over a row of atoms is shared over the links, one fewer than the atoms */
+nl('31·chem3.perlink',{cite:'the three-atom-pair technique',mk:()=>({L:2}),
+  say:(p,x,nm)=>'electrons in the lowest mix over a row of three atoms, sharing only between neighbours, give a bond order of '+nm+' in all, shared alike over the two links; give the order on each link',
+  f:(x,p)=>x.p>0?G_r31chem3(qd(x,Q(p.L))):null,
+  w:(x,p)=>W_r31chem3(qd(x,Q(p.L)),[['the whole order is put on each link',x],['the atoms are counted, not the links between them',qd(x,Q(p.L+1))],['the order is multiplied by the links',qm(x,Q(p.L))]]),
+  ln:(x,p,r)=>qs(x)+' ÷ '+p.L+' links = '+r});
+/* round-share: a mix of p-weight n carries 1/(1 + n) of the round s */
+nl('31·chem3.round',{cite:'the round-share technique',mk:()=>({}),
+  say:(p,x,nm)=>'a mix of an atom’s round s orbital and a p orbital has p-weight '+nm+', the p it carries for each part of s; give its round share',
+  f:x=>x.p>0?G_r31chem3(qi(qa(Q(1),x))):null,
+  w:x=>W_r31chem3(qi(qa(Q(1),x)),[['the p share is given, not the round share',qd(x,qa(Q(1),x))],['the p-weight is taken over the s alone',qi(x)],['the s is counted twice below, as if the mix held two parts of s',qi(qa(Q(2),x))]]),
+  ln:(x,p,r)=>'1/(1 + n) = 1/(1 + '+qs(x)+') = '+r});
+/* round-share: two bonds of p-weight n each; the s left, 1 − 2/(1 + n), is shared by two lone pairs */
+nl('31·chem3.lone',{cite:'the round-share technique',mk:()=>({}),
+  say:(p,x,nm)=>'an atom has two bonds and two lone pairs, and each bond’s mix has p-weight '+nm+'; the atom shares out its one s among all four: give the round share of each lone pair',
+  f:x=>qlt(Q(1),x)?G_r31chem3(qd(qsub(x,Q(1)),qm(Q(2),qa(x,Q(1))))):null,
+  w:x=>{ const s=qi(qa(Q(1),x)); return W_r31chem3(qd(qsub(x,Q(1)),qm(Q(2),qa(x,Q(1)))),[['the s left is not shared between the two lone pairs',qsub(Q(1),qm(Q(2),s))],['only one bond’s share is taken off',qm(qsub(Q(1),s),Q(1,2))],['the lone pairs are given the bonds’ share',s]]); },
+  ln:(x,p,r)=>'(1 − 2/(1 + '+qs(x)+')) ÷ 2 = '+r});
+/* lean: a filled orbital beside an empty one gains about 2β²/Δ */
+nl('31·chem3.gain',{cite:'the lean technique',mk:()=>({b:pick([Q(1),Q(1),Q(1,2),Q(2),Q(3,2)])}),
+  say:(p,x,nm)=>'a filled orbital leans on an empty one that lies Δ = '+nm+' higher, sharing |β| = '+qs(p.b)+' with it, β small beside Δ; give the pair’s gain, about 2β²/Δ',
+  f:(x,p)=>x.p>0?G_r31chem3(qd(qm(Q(2),qm(p.b,p.b)),x)):null,
+  w:(x,p)=>W_r31chem3(qd(qm(Q(2),qm(p.b,p.b)),x),[['the 2 for the two electrons of the pair is left off',qd(qm(p.b,p.b),x)],['β is not squared',qd(qm(Q(2),p.b),x)],['the gap is multiplied, not divided',qm(qm(Q(2),qm(p.b,p.b)),x)]]),
+  ln:(x,p,r)=>'2β²/Δ = 2 · ('+qs(p.b)+')² ÷ '+qs(x)+' = '+r});
+/* lean: β goes as cos φ, so the gain as cos² φ of the misalignment */
+const PH_r31chem3=[{a:60,c2:Q(1,4),c:Q(1,2)},{a:45,c2:Q(1,2),c:null},{a:30,c2:Q(3,4),c:null}];
+nl('31·chem3.tilt',{cite:'the lean technique',mk:()=>pick(PH_r31chem3),
+  say:(p,x,nm)=>'a lone pair lined up with an empty mix beside it gains '+nm+'; the sharing β goes as the cosine of the misalignment, and the shape is turned so the two stand '+p.a+'° out of line; give the gain then',
+  f:(x,p)=>x.p>0?G_r31chem3(qm(x,p.c2)):null,
+  w:(x,p)=>W_r31chem3(qm(x,p.c2),[['the cosine is not squared',p.c?qm(x,p.c):null],['the sine squared is used',qm(x,qsub(Q(1),p.c2))],['the gain is divided by the cosine squared',qd(x,p.c2)],['the gain is taken as unchanged',x]]),
+  ln:(x,p,r)=>qs(x)+' · cos² '+p.a+'° = '+qs(x)+' · '+qs(p.c2)+' = '+r});
+sd('31·chem3.vals','31·chem3','electron counts, p-weights and gaps',()=>pick([pick([2,4,6,8,10]),pick([1,2,3,4,5]),pick([Q(1,2),Q(1,4),Q(4,5)]),pick([2,3,4,5,6,8])]));
+
+/* -- r31comp2.js -- */
+const W_r31comp2=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||!(v.q>=1)||v.q>12||v.p>999||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+const G_r31comp2=v=>v&&v.p>0&&v.q>=1&&v.q<=12&&v.p<=999?v:null;
+/* fewest-patterns: a table of m rows, n columns reaching r dimensions is set by r(m + n − r) free numbers */
+nl('31·comp2.free',{cite:'the fewest-patterns technique',mk:()=>({n:pick([4,5,6,8,10,12]),r:pick([1,2,3])}),
+  say:(p,x,nm)=>'a table of '+nm+' rows and '+p.n+' columns is believed to reach '+p.r+' dimension'+(p.r===1?'':'s')+'; give how many free numbers set it, which the seen cells must outnumber',
+  f:(x,p)=>{ const m=wh(x); return m&&m>=p.r&&m<=200?G_r31comp2(Q(p.r*(m+p.n-p.r))):null; },
+  w:(x,p)=>{ const m=wh(x); return m?W_r31comp2(Q(p.r*(m+p.n-p.r)),[['every cell is counted',Q(m*p.n)],['the r² numbers counted twice are not taken off',Q(p.r*(m+p.n))],['the count of patterns is left out',Q(m+p.n-p.r)]]):[]; },
+  ln:(x,p,r)=>'r(m + n − r) = '+p.r+'('+qs(x)+' + '+p.n+' − '+p.r+') = '+r});
+/* fewest-patterns: a lost reading in a table of one dimension keeps its row's ratio */
+nl('31·comp2.fill',{cite:'the fewest-patterns technique',mk:()=>pick([{a:2,b:4},{a:2,b:3},{a:3,b:4},{a:4,b:6},{a:2,b:5},{a:3,b:2}]),
+  say:(p,x,nm)=>'a table reaching one dimension has a first row '+p.a+', '+p.b+' and a second row starting '+nm+', its second reading lost; give the only fill that keeps one dimension',
+  f:(x,p)=>x.p>0?G_r31comp2(qd(qm(x,Q(p.b)),Q(p.a))):null,
+  w:(x,p)=>W_r31comp2(qd(qm(x,Q(p.b)),Q(p.a)),[['the ratio is turned over',qd(qm(x,Q(p.a)),Q(p.b))],['the difference along the row is kept, not the ratio',qa(x,Q(p.b-p.a))],['the reading above is copied',Q(p.b)]]),
+  ln:(x,p,r)=>'?/'+qs(x)+' = '+p.b+'/'+p.a+': ? = '+r});
+/* two-thin-tables: a member's taste by the best line through zero, p = Σ q r ÷ Σ q² */
+nl('31·comp2.taste',{cite:'the two-thin-tables technique',mk:()=>pick([{a:2,b:1,rb:2},{a:2,b:1,rb:3},{a:1,b:1,rb:2},{a:1,b:2,rb:4},{a:2,b:2,rb:2},{a:3,b:1,rb:1}]),
+  say:(p,x,nm)=>'film numbers are held still, film A’s at '+p.a+' and film B’s at '+p.b+', and a member rated film A '+nm+' and film B '+p.rb+'; give the member’s taste number, fitted by the best line through zero',
+  f:(x,p)=>x.p>0?G_r31comp2(qd(qa(qm(Q(p.a),x),Q(p.b*p.rb)),Q(p.a*p.a+p.b*p.b))):null,
+  w:(x,p)=>W_r31comp2(qd(qa(qm(Q(p.a),x),Q(p.b*p.rb)),Q(p.a*p.a+p.b*p.b)),[['the film numbers are not squared below',qd(qa(qm(Q(p.a),x),Q(p.b*p.rb)),Q(p.a+p.b))],['only film A is used',qd(x,Q(p.a))],['the ratings are averaged and the film numbers left out',qd(qa(x,Q(p.rb)),Q(2))]]),
+  ln:(x,p,r)=>'('+p.a+' · '+qs(x)+' + '+p.b+' · '+p.rb+') ÷ ('+p.a+'² + '+p.b+'²) = '+r});
+/* parts: one cell of the multiply step H ← H × (WV)/(W·W·H) */
+nl('31·comp2.update',{cite:'the parts technique',mk:()=>pick([{W:2,H:1},{W:2,H:2},{W:3,H:1},{W:4,H:1},{W:3,H:2},{W:2,H:3}]),
+  say:(p,x,nm)=>'a split V ≈ WH of one cell has W = '+p.W+' and H = '+p.H+', and the cell reads V = '+nm+'; give H after one multiply-and-divide step, H × (WᵀV)/(WᵀWH)',
+  f:(x,p)=>x.p>0?G_r31comp2(qd(qm(Q(p.H),qm(Q(p.W),x)),Q(p.W*p.W*p.H))):null,
+  w:(x,p)=>W_r31comp2(qd(qm(Q(p.H),qm(Q(p.W),x)),Q(p.W*p.W*p.H)),[['the ratio is turned over',qd(Q(p.W*p.W*p.H*p.H),qm(Q(p.W),x))],['the H below is left out',qd(qm(Q(p.H),x),Q(p.W))],['V is multiplied by W, not divided',qm(x,Q(p.W))],['a plain downhill step of size 1 is taken',qa(Q(p.H),qsub(qm(Q(p.W),x),Q(p.W*p.W*p.H)))]]),
+  ln:(x,p,r)=>p.H+' × ('+p.W+' · '+qs(x)+')/('+p.W+' · '+p.W+' · '+p.H+') = '+r});
+/* few-patterns: rebuilding two greys from their reading on (1, 1)/√2 gives each their average */
+nl('31·comp2.rebuild',{cite:'the few-patterns technique',mk:()=>({g:pick([1,2,3,4,5,6,8])}),
+  say:(p,x,nm)=>'two greys of a small square read '+nm+' and '+p.g+', and the only pattern kept for them is (1, 1)/√2; give each grey as rebuilt from its reading on that pattern',
+  f:(x,p)=>x.p>0&&!qe(x,Q(p.g))?G_r31comp2(qd(qa(x,Q(p.g)),Q(2))):null,
+  w:(x,p)=>W_r31comp2(qd(qa(x,Q(p.g)),Q(2)),[['the 1/√2 is used once, not twice',qa(x,Q(p.g))],['the grey is left as it was',x],['the other grey is copied',Q(p.g)]]),
+  ln:(x,p,r)=>'reading ('+qs(x)+' + '+p.g+')/√2, rebuilt × 1/√2: ('+qs(x)+' + '+p.g+') ÷ 2 = '+r});
+/* three-way: r patterns of three lists of n each store 3rn numbers */
+nl('31·comp2.store',{cite:'the three-way technique',mk:()=>({r:pick([1,2,3,4,5])}),
+  say:(p,x,nm)=>'a table with three directions, '+nm+' long on each side, is written as '+(p.r===1?'a single product':'a sum of '+p.r+' products')+' of three lists; give how many numbers must be stored',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=2&&n<=60?G_r31comp2(Q(3*p.r*n)):null; },
+  w:(x,p)=>{ const n=wh(x); return n?W_r31comp2(Q(3*p.r*n),[['the whole table is stored',Q(n*n*n)],['one list is stored for each pattern, not three',Q(p.r*n)],['the patterns are left out',Q(3*n)],['the three lists are multiplied, not added',Q(p.r*n*n*n)]]):[]; },
+  ln:(x,p,r)=>'3rn = 3 · '+p.r+' · '+qs(x)+' = '+r});
+sd('31·comp2.vals','31·comp2','table sizes, ratings and greys',()=>pick([pick([2,3,4,5,6]),pick([6,8,10,12,20]),pick([1,2,3,4])]));
+
+/* -- r31comp3.js -- */
+const W_r31comp3=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||!(v.q>=1)||v.q>12||v.p>999||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+const G_r31comp3=v=>v&&v.p>0&&v.q>=1&&v.q<=12&&v.p<=999?v:null;
+/* window: the output's width ⌊(n + 2p − k)/s⌋ + 1 */
+const WN_r31comp3=[{k:3,b:1,s:1},{k:3,b:1,s:2},{k:5,b:2,s:1},{k:5,b:2,s:2},{k:3,b:0,s:1},{k:7,b:3,s:2},{k:3,b:0,s:2}];
+nl('31·comp3.out',{cite:'the window technique',mk:()=>pick(WN_r31comp3),
+  say:(p,x,nm)=>'a window '+p.k+' by '+p.k+' slides over a grid '+nm+' dots wide, '+(p.b?'with a border of '+p.b+' row'+(p.b===1?'':'s')+' of 0':'with no border')+' and a step of '+p.s+'; give how wide the output is',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=p.k&&n<=999?Q(Math.floor((n+2*p.b-p.k)/p.s)+1):null; },
+  w:(x,p)=>{ const n=wh(x); if(!n) return []; const F=Math.floor; return W_r31comp3(Q(F((n+2*p.b-p.k)/p.s)+1),[['the border is left out',Q(F((n-p.k)/p.s)+1)],['the 1 for the first place is left off',Q(F((n+2*p.b-p.k)/p.s))],['the step is left out',Q(n+2*p.b-p.k+1)],['the border is put on one side only',Q(F((n+p.b-p.k)/p.s)+1)]]); },
+  ln:(x,p,r)=>'⌊('+qs(x)+' + 2 · '+p.b+' − '+p.k+')/'+p.s+'⌋ + 1 = '+r});
+/* window: k × k × colours in × outputs weights, plus one for each output */
+nl('31·comp3.knobs',{cite:'the window technique',mk:()=>pick([{k:3,c:3},{k:3,c:1},{k:5,c:1},{k:5,c:3},{k:3,c:2}]),
+  say:(p,x,nm)=>'a layer slides windows '+p.k+' by '+p.k+' over a picture with '+p.c+' colour'+(p.c===1?'':'s')+' and makes '+nm+' outputs; give how many knobs it holds, one more for each output',
+  f:(x,p)=>{ const o=wh(x); return o&&o>=1?G_r31comp3(Q((p.k*p.k*p.c+1)*o)):null; },
+  w:(x,p)=>{ const o=wh(x); return o?W_r31comp3(Q((p.k*p.k*p.c+1)*o),[['the one for each output is left out',Q(p.k*p.k*p.c*o)],['the colours are left out',Q((p.k*p.k+1)*o)],['the window’s side is not squared',Q((p.k*p.c+1)*o)],['one extra knob is added in all, not one for each output',Q(p.k*p.k*p.c*o+1)]]):[]; },
+  ln:(x,p,r)=>p.k+' · '+p.k+' · '+p.c+' · '+qs(x)+' + '+qs(x)+' = '+r});
+/* window: the view of layer L, each layer adding its window less one times the earlier steps; only the first layer may step 2 */
+nl('31·comp3.view',{cite:'the window technique',mk:()=>pick([{k:3,s:1},{k:3,s:2},{k:5,s:1},{k:5,s:2}]),
+  say:(p,x,nm)=>'a stack of '+nm+' layers slides windows '+p.k+' by '+p.k+', '+(p.s===1?'every layer with step 1':'the first layer with step 2 and the rest with step 1')+'; give how many dots wide the square is that one output of the last layer sees',
+  f:(x,p)=>{ const L=wh(x); return L&&L>=1&&L<=60?G_r31comp3(Q(1+(p.k-1)+(L-1)*(p.k-1)*p.s)):null; },
+  w:(x,p)=>{ const L=wh(x); return L?W_r31comp3(Q(1+(p.k-1)+(L-1)*(p.k-1)*p.s),[['the windows’ sides are added, not each less one',Q(L*p.k)],['the steps are left out',Q(1+L*(p.k-1))],['the first layer is widened by its own step too',Q(1+L*(p.k-1)*p.s)],['the 1 for the dot itself is left off',Q((p.k-1)+(L-1)*(p.k-1)*p.s)]]):[]; },
+  ln:(x,p,r)=>'1 + '+(p.k-1)+' + ('+qs(x)+' − 1) · '+(p.k-1)+' · '+p.s+' = '+r});
+/* twin: an unlike pair at distance d below the margin m costs (m − d)² */
+nl('31·comp3.margin',{cite:'the twin technique',mk:()=>({m:pick([1,2,3,4,6,8])}),
+  say:(p,x,nm)=>'twin machines place an unlike pair of photos '+nm+' apart, and the margin is '+p.m+'; give the cost of the pair, max(0, m − d)²',
+  f:(x,p)=>x.p>0&&qlt(x,Q(p.m))?G_r31comp3(qm(qsub(Q(p.m),x),qsub(Q(p.m),x))):null,
+  w:(x,p)=>W_r31comp3(qm(qsub(Q(p.m),x),qsub(Q(p.m),x)),[['the gap is not squared',qsub(Q(p.m),x)],['the like-pair cost d² is used',qm(x,x)],['the squares are taken apart, m² − d²',qsub(Q(p.m*p.m),qm(x,x))]]),
+  ln:(x,p,r)=>'('+p.m+' − '+qs(x)+')² = '+r});
+/* twin: the three-photo cost max(0, d(a,p) − d(a,u) + m) */
+nl('31·comp3.three',{cite:'the twin technique',mk:()=>pick([{u:2,m:1},{u:3,m:1},{u:3,m:2},{u:4,m:2},{u:5,m:1}]),
+  say:(p,x,nm)=>'twin machines place an anchor photo '+nm+' from a like photo and '+p.u+' from an unlike one, with margin '+p.m+'; give the three-photo cost, max(0, d(a,p) − d(a,u) + m)',
+  f:(x,p)=>{ if(!(x.p>0)) return null; const r=qa(x,Q(p.m-p.u)); return r.p>0?G_r31comp3(r):null; },
+  w:(x,p)=>W_r31comp3(qa(x,Q(p.m-p.u)),[['the margin is left out',qsub(x,Q(p.u))],['the two distances are swapped',qa(Q(p.u+p.m),qn(x))],['both distances are added',qa(x,Q(p.u+p.m))]]),
+  ln:(x,p,r)=>qs(x)+' − '+p.u+' + '+p.m+' = '+r});
+sd('31·comp3.vals','31·comp3','grid sizes, layer counts and distances',()=>pick([pick([8,16,28,32,64,100]),pick([2,3,4,5,6,10,16]),pick([Q(1,2),Q(1,4),Q(3,4),Q(2,5),Q(3,2)])]));
+
+/* -- r31comp4.js -- */
+const W_r31comp4=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||!(v.q>=1)||v.q>12||v.p>999||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+const G_r31comp4=v=>v&&v.p>0&&v.q>=1&&v.q<=12&&v.p<=999?v:null;
+/* powers: a spread κ of the stretches bounds the shrink a step by (√κ − 1)/(√κ + 1) */
+nl('31·comp4.shrink',{cite:'the powers technique',mk:()=>({}),
+  say:(p,x,nm)=>'a symmetric grid with xᵀAx above 0 has its largest stretch '+nm+' times its smallest; give the most the error can be left, as a share, after one step of directions that never spoil each other',
+  f:x=>{ const n=wh(x); if(!n||n<4) return null; const s=Math.round(Math.sqrt(n)); return s*s===n&&s<=11?Q(s-1,s+1):null; },
+  w:x=>{ const n=wh(x), s=Math.round(Math.sqrt(n)); return W_r31comp4(Q(s-1,s+1),[['the plain steepest-step bound is used',Q(n-1,n+1)],['the share is turned over',Q(s+1,s-1)],['the 1 below is left out',Q(s-1,s)],['one over the root is taken',Q(1,s)]]); },
+  ln:(x,p,r)=>{ const s=Math.round(Math.sqrt(wh(x))); return '(√'+qs(x)+' − 1)/(√'+qs(x)+' + 1) = ('+s+' − 1)/('+s+' + 1) = '+r; }});
+/* straightening: a symmetric grid's small grid has three diagonals, 3k − 2 entries not 0 */
+nl('31·comp4.diag',{cite:'the straightening technique',mk:()=>({}),
+  say:(p,x,nm)=>'a symmetric grid is straightened for '+nm+' steps, giving a small square grid of that many rows; give how many of its entries can be other than 0',
+  f:x=>{ const k=wh(x); return k&&k>=3&&k<=300?Q(3*k-2):null; },
+  w:x=>{ const k=wh(x); return k?W_r31comp4(Q(3*k-2),[['every entry is counted',Q(k*k)],['the grid is taken as a staircase plus one below, as for a grid that is not symmetric',Q(k*(k+1)/2+k-1)],['each diagonal is taken as a full row long',Q(3*k)]]):[]; },
+  ln:(x,p,r)=>'3 · '+qs(x)+' − 2 = '+r});
+/* mixing: two guesses of a straight repeat, leftovers x and xr, mix to the settled value x/(1 − r) */
+nl('31·comp4.mix',{cite:'the mixing technique',mk:()=>({r:pick([Q(1,2),Q(2,3),Q(3,4),Q(1,3),Q(9,10),Q(4,5)])}),
+  say:(p,x,nm)=>'a straight repeat started at 0 moves to '+nm+', and each move is '+qs(p.r)+' of the one before; the two leftovers are mixed with weights adding to 1 so that they cancel; give the settled value',
+  f:(x,p)=>x.p>0?G_r31comp4(qd(x,qsub(Q(1),p.r))):null,
+  w:(x,p)=>W_r31comp4(qd(x,qsub(Q(1),p.r)),[['the next guess is given, not the mix',qm(x,qa(Q(1),p.r))],['the weights are not made to add to 1, so the leftover is taken off',qm(x,qsub(Q(1),p.r))],['the ratio is used in place of one less it',qd(x,p.r)]]),
+  ln:(x,p,r)=>qs(x)+' ÷ (1 − '+qs(p.r)+') = '+r});
+/* pair-stretch: listing x beside λx turns a problem in λ² of n unknowns into a pair problem of 2n */
+nl('31·comp4.double',{cite:'the pair-stretch technique',mk:()=>({}),
+  say:(p,x,nm)=>'a frame of '+nm+' unknowns with a damper obeys (λ²M + λC + K)x = 0; listing x beside λx makes a pair problem: give how many pair stretches it has',
+  f:x=>{ const n=wh(x); return n&&n>=2&&n<=400?Q(2*n):null; },
+  w:x=>{ const n=wh(x); return n?W_r31comp4(Q(2*n),[['the doubling of the list is forgotten',Q(n)],['each unknown is taken to give a square of stretches',Q(n*n)],['both grids are doubled again',Q(4*n)]]):[]; },
+  ln:(x,p,r)=>'2 · '+qs(x)+' = '+r});
+/* nudge: the first-order move xᵀ(δA)x when one diagonal entry is raised, the axis's squared reading there */
+nl('31·comp4.first',{cite:'the nudge technique',mk:()=>pick([{s:Q(1,2),t:Q(1,2)},{s:Q(1,4),t:Q(3,4)},{s:Q(3,4),t:Q(1,4)},{s:Q(1,3),t:Q(2,3)},{s:Q(9,25),t:Q(16,25)}]),
+  say:(p,x,nm)=>'an axis of size 1 of a symmetric grid has squared readings '+qs(p.s)+' and '+qs(p.t)+' on two storeys, and the first storey’s diagonal entry is raised by '+nm+'; give the first-order move of its stretch',
+  f:(x,p)=>x.p>0?G_r31comp4(qm(x,p.s)):null,
+  w:(x,p)=>W_r31comp4(qm(x,p.s),[['the whole nudge is taken as the move',x],['the other storey’s reading is used',qm(x,p.t)],['the squared reading is squared again',qm(x,qm(p.s,p.s))]]),
+  ln:(x,p,r)=>'xᵀ(δA)x = '+qs(p.s)+' · '+qs(x)+' = '+r});
+/* nudge: the second-order term, the coupling squared over the gap between the stretches */
+nl('31·comp4.second',{cite:'the nudge technique',mk:()=>({g:pick([1,2,3,4,5,6])}),
+  say:(p,x,nm)=>'a nudge couples one axis of a symmetric grid to another by '+nm+', and its stretch lies '+p.g+' above the other’s; give the size of the second-order term, coupling squared over the gap',
+  f:(x,p)=>x.p>0?G_r31comp4(qd(qm(x,x),Q(p.g))):null,
+  w:(x,p)=>W_r31comp4(qd(qm(x,x),Q(p.g)),[['the coupling is not squared',qd(x,Q(p.g))],['the gap is multiplied, not divided',qm(qm(x,x),Q(p.g))],['the gap is squared too',qd(qm(x,x),Q(p.g*p.g))]]),
+  ln:(x,p,r)=>'('+qs(x)+')² ÷ '+p.g+' = '+r});
+/* part-undo: one row a, a scale reading b: the shortest answer is aᵀb/|a|², its first entry a₁b/|a|² */
+nl('31·comp4.undo',{cite:'the part-undo technique',mk:()=>pick([{a:[1,1]},{a:[1,2]},{a:[2,1]},{a:[1,1,1]},{a:[1,3]},{a:[2,1,1]}]),
+  say:(p,x,nm)=>'a scale weighs parcels together with counts ('+p.a.join(', ')+'), one equation for '+p.a.length+' unknowns, and reads '+nm+'; give the first parcel’s weight in the shortest answer, the part-undoer’s',
+  f:(x,p)=>{ if(!(x.p>0)) return null; const n2=p.a.reduce((s,a)=>s+a*a,0); return G_r31comp4(qd(qm(x,Q(p.a[0])),Q(n2))); },
+  w:(x,p)=>{ const n2=p.a.reduce((s,a)=>s+a*a,0), sa=p.a.reduce((s,a)=>s+a,0); return W_r31comp4(qd(qm(x,Q(p.a[0])),Q(n2)),[['the reading is put all on the first parcel',qd(x,Q(p.a[0]))],['the reading is shared alike, the counts left out',qd(x,Q(p.a.length))],['the counts are added, not squared',qd(qm(x,Q(p.a[0])),Q(sa))],['the reading is taken whole',x]]); },
+  ln:(x,p,r)=>{ const n2=p.a.reduce((s,a)=>s+a*a,0); return 'a₁b/|a|² = '+p.a[0]+' · '+qs(x)+' ÷ '+n2+' = '+r; }});
+sd('31·comp4.vals','31·comp4','spreads, counts and readings',()=>pick([pick([4,9,16,25,36,49,64,81,100,121]),pick([2,3,4,5,6,10,12]),pick([Q(1,2),Q(1,5),Q(2,5),1,2])]));
+
+/* -- r31comp5.js -- */
+const W_r31comp5=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const G_r31comp5=v=>v&&v.p>0&&v.q>=1&&v.q<=12&&v.p<=999?v:null;
+/* clue-product: score a folder by its share of the letters times the chance of each word given the folder */
+nl('31·comp5.clue',{cite:'the clue-product technique',mk:()=>pick([{f:4,a:4,b:2},{f:6,a:6,b:3},{f:8,a:4,b:4},{f:9,a:6,b:6},{f:12,a:9,b:8},{f:6,a:4,b:3}]),
+  say:(p,x,nm)=>'of '+nm+' labelled letters, '+p.f+' went to one folder; '+p.a+' of those held one word and '+p.b+' the other, and a new letter holds both: give the folder’s clue-product score, its share times each word’s chance in it',
+  f:(x,p)=>{ const n=wh(x); return n&&n>p.f&&n<=600?G_r31comp5(Q(p.a*p.b,n*p.f)):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r31comp5(Q(p.a*p.b,n*p.f),[['the folder’s share is left out',Q(p.a*p.b,p.f*p.f)],['the two chances are added, not multiplied',Q(p.a+p.b,n)],['only the folder’s share is kept',Q(p.f,n)],['the word counts are taken over all the letters',Q(p.f*p.a*p.b,n*n)]]); },
+  ln:(x,p,r)=>p.f+'/'+qs(x)+' × '+p.a+'/'+p.f+' × '+p.b+'/'+p.f+' = '+r});
+/* question-tree: the share-squared score of a node, one minus the sum of the squared shares */
+nl('31·comp5.gini',{cite:'the question-tree technique',mk:()=>({n:pick([4,6,8,10,12])}),
+  say:(p,x,nm)=>'a node of a question tree holds '+p.n+' examples, '+nm+' of them with one label and the rest with the other; give its share-squared score, one minus the sum of the squared shares',
+  f:(x,p)=>{ const k=wh(x); return k&&k>=1&&k<p.n?G_r31comp5(Q(2*k*(p.n-k),p.n*p.n)):null; },
+  w:(x,p)=>{ const k=wh(x), n=p.n; return W_r31comp5(Q(2*k*(n-k),n*n),[['only one label’s share is squared and taken from one',qa(Q(1),qn(Q(k*k,n*n)))],['the squared shares are added and not taken from one',Q(k*k+(n-k)*(n-k),n*n)],['the shares are not squared',Q(2*k*(n-k),n)],['the share of the one label is given',Q(k,n)]]); },
+  ln:(x,p,r)=>'1 − ('+qs(x)+'/'+p.n+')² − ('+(p.n-wh(x))+'/'+p.n+')² = '+r});
+/* pooling: the spread of an average of B learners, each of spread σ², any two correlated ρ: ρσ² + (1 − ρ)σ²/B */
+nl('31·comp5.pool',{cite:'the pooling technique',mk:()=>({r:pick([Q(1,2),Q(1,3),Q(1,4),Q(1,5),Q(2,3)])}),
+  say:(p,x,nm)=>'a forest averages '+nm+' trees, each guess of spread σ², any two with correlation '+qs(p.r)+'; give the spread of the average, as a share of σ²',
+  f:(x,p)=>{ const B=wh(x); return B&&B>=2&&B<=60?G_r31comp5(qa(p.r,qd(qa(Q(1),qn(p.r)),Q(B)))):null; },
+  w:(x,p)=>{ const B=wh(x), r=qa(p.r,qd(qa(Q(1),qn(p.r)),Q(B))); return W_r31comp5(r,[['the correlation is left out, as if the trees were independent',Q(1,B)],['the floor ρσ² is forgotten',qd(qa(Q(1),qn(p.r)),Q(B))],['the average is taken to keep the whole spread of one tree',Q(1)],['the spread is taken to fall to ρσ² at once',p.r]]); },
+  ln:(x,p,r)=>qs(p.r)+' + (1 − '+qs(p.r)+') ÷ '+qs(x)+' = '+r});
+/* relation-rule: bits gained = positives covered × (log₂ of the new positive share − log₂ of the old), shares powers of a half */
+nl('31·comp5.bits',{cite:'the relation-rule technique',mk:()=>pick([{a:3,b:0},{a:3,b:1},{a:2,b:0},{a:4,b:1},{a:4,b:2},{a:2,b:1}]),
+  say:(p,x,nm)=>'a rule for a relation covers rows of which 1 in '+Math.pow(2,p.a)+' are positive; adding a condition leaves '+nm+' positives covered and makes '+(p.b===0?'every row':'1 in '+Math.pow(2,p.b)+' of the rows')+' positive: give the bits gained',
+  f:(x,p)=>{ const t=wh(x); return t&&t>=1&&t<=200?Q(t*(p.a-p.b)):null; },
+  w:(x,p)=>{ const t=wh(x); return W_r31comp5(Q(t*(p.a-p.b)),[['the positives still covered are left out',p.a-p.b],['the logs are added, not taken one from the other',t*(p.a+p.b)],['only the old share’s log is used',t*p.a],['the shares themselves are subtracted, not their logs',qm(Q(t),qa(Q(1,Math.pow(2,p.b)),qn(Q(1,Math.pow(2,p.a)))))]]); },
+  ln:(x,p,r)=>qs(x)+' × (log₂ '+(p.b===0?'1':'1/'+Math.pow(2,p.b))+' − log₂ 1/'+Math.pow(2,p.a)+') = '+qs(x)+' × '+(p.a-p.b)+' = '+r});
+/* relation-rule: n people make n(n − 1) ordered pairs of different people, each a yes or a no for the relation */
+nl('31·comp5.pairs',{cite:'the relation-rule technique',mk:()=>({}),
+  say:(p,x,nm)=>'a family of '+nm+' people is written as facts, and a rule for “X is a grandparent of Y” starts by covering every ordered pair of different people; give how many pairs it covers',
+  f:x=>{ const n=wh(x); return n&&n>=3&&n<=31?Q(n*(n-1)):null; },
+  w:x=>{ const n=wh(x); return W_r31comp5(Q(n*(n-1)),[['each pair is counted once, not in both orders',n*(n-1)/2],['a person is paired with themselves too',n*n],['the people are counted, not the pairs',n]]); },
+  ln:(x,p,r)=>qs(x)+' × '+(wh(x)-1)+' = '+r});
+/* teaching-set: a box in d readings needs 2 + 2d labelled examples */
+nl('31·comp5.teach',{cite:'the teaching-set technique',mk:()=>({}),
+  say:(p,x,nm)=>'a rule says yes inside a box in '+nm+' readings; give the size of its teaching set, two far corners shown as yes and one point just past each side shown as no',
+  f:x=>{ const d=wh(x); return d&&d>=1&&d<=40?Q(2+2*d):null; },
+  w:x=>{ const d=wh(x); return W_r31comp5(Q(2+2*d),[['the two corners are left out',2*d],['one point past each reading is counted, not each side',2+d],['only the two corners are shown',2],['each side is counted for both corners',2+4*d]]); },
+  ln:(x,p,r)=>'2 + 2 × '+qs(x)+' = '+r});
+/* few-labels: on a row of n linked points with ends fixed at 1 and 0, each settles at the average of its neighbours */
+nl('31·comp5.spread',{cite:'the few-labels technique',mk:()=>({i:pick([2,3])}),
+  say:(p,x,nm)=>'a row of '+nm+' photos is linked in a chain, the first labelled 1 and the last 0, and labels spread until each photo between holds the average of its two neighbours; give the settled value of photo '+p.i+' from the first',
+  f:(x,p)=>{ const n=wh(x); return n&&n>p.i&&n<=13?Q(n-p.i,n-1):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r31comp5(Q(n-p.i,n-1),[['the place is counted from the end fixed at 0',Q(p.i-1,n-1)],['every photo between is taken to settle at a half',Q(1,2)],['the photos are counted, not the gaps between them',Q(n-p.i,n)]]); },
+  ln:(x,p,r)=>'1 − ('+p.i+' − 1)/('+qs(x)+' − 1) = '+r});
+sd('31·comp5.counts','31·comp5','counts of letters, trees, people and readings',()=>pick([pick([10,12,20,24,30,40,60]),pick([2,3,4,5,6,7,8,10]),pick([1,2,3,4,5,6]),pick([5,6,7,9])]));
+
+/* -- r31comp6.js -- */
+const W_r31comp6=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const G_r31comp6=v=>v&&v.p>0&&v.q>=1&&v.q<=12&&v.p<=999?v:null;
+/* spread-seeding: chance a point is the next centre = its squared distance over the total of all the squared distances */
+nl('31·comp6.seed',{cite:'the spread-seeding technique',mk:()=>({T:pick([3,4,5,8,9,12,15,16,18,20,27,32,36,45,48,64])}),
+  say:(p,x,nm)=>'spread seeding has chosen its first centre; one point stands '+nm+' from it, and the other points’ squared distances from it add to '+p.T+': give the chance that point is drawn as the next centre',
+  f:(x,p)=>{ if(!(x.p>0)) return null; const d=qm(x,x); return G_r31comp6(qd(d,qa(d,Q(p.T)))); },
+  w:(x,p)=>{ const d=qm(x,x); return W_r31comp6(qd(d,qa(d,Q(p.T))),[['the distances are used without squaring',qd(x,qa(x,Q(p.T)))],['the point’s own square is left out of the total',qd(d,Q(p.T))],['the chance of drawing some other point is given',qd(Q(p.T),qa(d,Q(p.T)))]]); },
+  ln:(x,p,r)=>qs(x)+'² ÷ ('+qs(x)+'² + '+p.T+') = '+r});
+/* link-axes: a linked pair adds w(xᵢ − xⱼ)² to the strain */
+nl('31·comp6.strain',{cite:'the link-axes technique',mk:()=>({w:pick([Q(1),Q(1,2),Q(2),Q(3),Q(1,4)])}),
+  say:(p,x,nm)=>'two linked points of weight '+qs(p.w)+' are given numbers that differ by '+nm+'; give what the pair adds to the link strain',
+  f:(x,p)=>x.p>0&&x.q<=4?G_r31comp6(qm(p.w,qm(x,x))):null,
+  w:(x,p)=>W_r31comp6(qm(p.w,qm(x,x)),[['the difference is not squared',qm(p.w,x)],['the weight is left out',qm(x,x)],['the weight is squared too',qm(qm(p.w,p.w),qm(x,x))]]),
+  ln:(x,p,r)=>qs(p.w)+' × '+qs(x)+'² = '+r});
+/* window-average: a point moves to the average of the readings in its window, itself included */
+nl('31·comp6.climb',{cite:'the window-average technique',mk:()=>pick([{a:1,b:2},{a:Q(1,2),b:1},{a:Q(1,2),b:2},{a:Q(3,2),b:2},{a:1,b:3}]),
+  say:(p,x,nm)=>'a reading at '+nm+' has a window holding itself and two more readings, one '+qs(Q(p.a))+' above it and one '+qs(Q(p.b))+' above it; give where one step of window averaging moves it',
+  f:(x,p)=>x.p>0?G_r31comp6(qa(x,qd(qa(Q(p.a),Q(p.b)),Q(3)))):null,
+  w:(x,p)=>{ const s=qa(Q(p.a),Q(p.b)); return W_r31comp6(qa(x,qd(s,Q(3))),[['the reading itself is left out of the average',qa(x,qd(s,Q(2)))],['the gaps are averaged with the reading',qd(qa(x,s),Q(3))],['the reading moves to the farthest one in its window',qa(x,Q(p.b))]]); },
+  ln:(x,p,r)=>qs(x)+' + ('+qs(Q(p.a))+' + '+qs(Q(p.b))+') ÷ 3 = '+r});
+/* round-making: along an axis of the spread grid with stretch s, a reading is divided by the root of s */
+nl('31·comp6.round',{cite:'the round-making technique',mk:()=>({s:pick([4,9,16,25])}),
+  say:(p,x,nm)=>'a reading stands '+nm+' from the average along an axis of the spread grid whose stretch is '+p.s+'; give how far out it stands once the cloud is made round',
+  f:(x,p)=>x.p>0?G_r31comp6(qd(x,Q(Math.sqrt(p.s)))):null,
+  w:(x,p)=>W_r31comp6(qd(x,Q(Math.sqrt(p.s))),[['the reading is divided by the stretch, not its root',qd(x,Q(p.s))],['the reading is multiplied by the root',qm(x,Q(Math.sqrt(p.s)))],['plain distance is kept',x]]),
+  ln:(x,p,r)=>qs(x)+' ÷ √'+p.s+' = '+r});
+/* hidden-kind: J yes-or-no ticks give 2ᴶ − 1 free shares in the table of answers */
+nl('31·comp6.free',{cite:'the hidden-kind technique',mk:()=>({}),
+  say:(p,x,nm)=>'each record ticks yes or no for '+nm+' things; give how many free shares the table of answers has',
+  f:x=>{ const J=wh(x); return J&&J>=1&&J<=9?Q(Math.pow(2,J)-1):null; },
+  w:x=>{ const J=wh(x); return W_r31comp6(Q(Math.pow(2,J)-1),[['the shares are not made to add to 1',Math.pow(2,J)],['each tick is taken as two shares',2*J-1],['the ticks are counted, not the answers',J]]); },
+  ln:(x,p,r)=>'2^'+qs(x)+' − 1 = '+r});
+/* hidden-kind: K kinds with J ticks use K − 1 shares and K·J chances */
+nl('31·comp6.kinds',{cite:'the hidden-kind technique',mk:()=>({J:pick([2,3,4,5])}),
+  say:(p,x,nm)=>'a model explains '+p.J+' yes-or-no ticks by '+nm+' hidden kinds, each with its own share and its own chance of each tick; give how many numbers it uses',
+  f:(x,p)=>{ const K=wh(x); return K&&K>=2&&K<=30?Q(K-1+K*p.J):null; },
+  w:(x,p)=>{ const K=wh(x); return W_r31comp6(Q(K-1+K*p.J),[['the shares of the kinds are forgotten',K*p.J],['the shares are not made to add to 1',K+K*p.J],['the kinds are taken to share their chances',K-1+p.J]]); },
+  ln:(x,p,r)=>qs(x)+' − 1 + '+qs(x)+' × '+p.J+' = '+r});
+/* few-cuts: the first random cut between least and greatest isolates the top reading with chance gap over range */
+nl('31·comp6.cut',{cite:'the few-cuts technique',mk:()=>({g:pick([1,2,3,4,5,6,8,10,12,16])}),
+  say:(p,x,nm)=>'readings span '+nm+' from the least to the greatest, and the greatest stands '+p.g+' above the next; give the chance the first random cut isolates it',
+  f:(x,p)=>x.p>0&&qlt(Q(p.g),x)?G_r31comp6(qd(Q(p.g),x)):null,
+  w:(x,p)=>W_r31comp6(qd(Q(p.g),x),[['the rest of the span is used, not the gap',qd(qa(x,qn(Q(p.g))),x)],['the gap is set against the rest, not the whole span',qd(Q(p.g),qa(x,qn(Q(p.g))))],['every cut is taken as even odds',Q(1,2)]]),
+  ln:(x,p,r)=>p.g+' ÷ '+qs(x)+' = '+r});
+/* thinness-ratio: a point's average distance to its nearest over its neighbours' own */
+nl('31·comp6.thin',{cite:'the thinness-ratio technique',mk:()=>({n:pick([1,2,3,4,5,10])}),
+  say:(p,x,nm)=>'a point’s average distance to its nearest neighbours is '+nm+' metres, and theirs to their own nearest is '+p.n+' metres on average; give its thinness ratio',
+  f:(x,p)=>x.p>0?G_r31comp6(qd(x,Q(p.n))):null,
+  w:(x,p)=>W_r31comp6(qd(x,Q(p.n)),[['the ratio is turned upside down',qd(Q(p.n),x)],['the distances are taken one from the other',qa(x,qn(Q(p.n)))],['the point’s own distance is taken as the score',x]]),
+  ln:(x,p,r)=>qs(x)+' ÷ '+p.n+' = '+r});
+sd('31·comp6.counts','31·comp6','distances, ticks and spans',()=>pick([pick([1,2,3,4,5,6]),pick([2,3,4,5]),pick([10,12,16,20,24,30])]));
+
+/* -- r31comp7.js -- */
+const W_r31comp7=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const G_r31comp7=v=>v&&v.p>0&&v.q>=1&&v.q<=12&&v.p<=999?v:null;
+/* cut-count: lines with an offset in the plane (d = 3) make N² − N + 2 labellings; lines through 0 in the plane (d = 2) make 2N */
+nl('31·comp7.cuts',{cite:'the cut-count technique',mk:()=>({d:pick([2,3,3])}),
+  say:(p,x,nm)=>'there are '+nm+' points in general position in the plane, cut by '+(p.d===3?'any straight line':'straight lines through 0')+'; give how many of their labellings such a cut can make',
+  f:(x,p)=>{ const N=wh(x); return N&&N>=2&&N<=31?Q(p.d===3?N*N-N+2:2*N):null; },
+  w:(x,p)=>{ const N=wh(x), r=p.d===3?N*N-N+2:2*N; return W_r31comp7(Q(r),[['every labelling is taken to be cut',N<=9?Math.pow(2,N):null],['the count for one reading fewer is used',p.d===3?2*N:2],['the 2 is left off the sum',r/2],['the square of the points is taken',N*N]]); },
+  ln:(x,p,r)=>p.d===3?qs(x)+'² − '+qs(x)+' + 2 = '+r:'2 × '+qs(x)+' = '+r});
+/* cut-count: at N = 2d exactly half of the 2ᴺ labellings can be cut */
+nl('31·comp7.half',{cite:'the cut-count technique',mk:()=>({}),
+  say:(p,x,nm)=>'there are twice '+nm+' points in general position in '+nm+' readings, cut by flat cuts through 0; give how many of their labellings a cut can make',
+  f:x=>{ const d=wh(x); return d&&d>=1&&d<=5?Q(Math.pow(2,2*d-1)):null; },
+  w:x=>{ const d=wh(x); return W_r31comp7(Q(Math.pow(2,2*d-1)),[['every labelling is taken to be cut',Math.pow(2,2*d)],['the labellings of half the points are counted',Math.pow(2,d)],['the points are counted, not the labellings',2*d]]); },
+  ln:(x,p,r)=>'2^(2 × '+qs(x)+') ÷ 2 = '+r});
+/* widest-gap: the strip between w · x + b = ±1 is 2/|w| wide */
+nl('31·comp7.strip',{cite:'the widest-gap technique',mk:()=>({}),
+  say:(p,x,nm)=>'the widest cut has weights of size '+nm+', scaled so the edge points satisfy y(w · x + b) = 1; give the width of its empty strip',
+  f:x=>x.p>0?G_r31comp7(qd(Q(2),x)):null,
+  w:x=>W_r31comp7(qd(Q(2),x),[['the strip is measured to one side only',qd(Q(1),x)],['the size of w is multiplied, not divided',qm(Q(2),x)],['the 2 is put below the size',qd(x,Q(2))]]),
+  ln:(x,p,r)=>'2 ÷ '+qs(x)+' = '+r});
+/* product-swap: the swap (1 + x · y)² from the plain product */
+nl('31·comp7.swap',{cite:'the product-swap technique',mk:()=>({}),
+  say:(p,x,nm)=>'two points have plain product '+nm+'; give their swapped product (1 + x · y)², the product of their lifts into six readings',
+  f:x=>x.p>0?G_r31comp7(qm(qa(Q(1),x),qa(Q(1),x))):null,
+  w:x=>W_r31comp7(qm(qa(Q(1),x),qa(Q(1),x)),[['only the product is squared',qa(Q(1),qm(x,x))],['the 1 is left out',qm(x,x)],['the square is left off',qa(Q(1),x)],['the square of the product is left out',qa(Q(1),qm(Q(2),x))]]),
+  ln:(x,p,r)=>'(1 + '+qs(x)+')² = '+r});
+/* stretched-ruler: with L = diag(a, b), the squared distance of a gap (g, h) is a²g² + b²h² */
+nl('31·comp7.ruler',{cite:'the stretched-ruler technique',mk:()=>pick([{a:Q(2),b:Q(1,3),h:3},{a:Q(2),b:Q(1,2),h:2},{a:Q(3),b:Q(1,2),h:4},{a:Q(1,2),b:Q(2),h:1},{a:Q(2),b:Q(1,3),h:6}]),
+  say:(p,x,nm)=>'a ruler is stretched by the grid L with '+qs(p.a)+' and '+qs(p.b)+' on its diagonal and 0 off it; two songs differ by '+nm+' in the first reading and '+p.h+' in the second: give their squared distance in the stretched ruler',
+  f:(x,p)=>x.p>0?G_r31comp7(qa(qm(qm(p.a,p.a),qm(x,x)),qm(qm(p.b,p.b),Q(p.h*p.h)))):null,
+  w:(x,p)=>{ const r=qa(qm(qm(p.a,p.a),qm(x,x)),qm(qm(p.b,p.b),Q(p.h*p.h))); return W_r31comp7(r,[['plain distance is used',qa(qm(x,x),Q(p.h*p.h))],['the stretches are not squared',qa(qm(p.a,qm(x,x)),qm(p.b,Q(p.h*p.h)))],['the second reading is forgotten',qm(qm(p.a,p.a),qm(x,x))]]); },
+  ln:(x,p,r)=>qs(p.a)+'² × '+qs(x)+'² + '+qs(p.b)+'² × '+p.h+'² = '+r});
+/* pair-rank: score w · x with w = (5/4, 3/4) fitted to the differences */
+nl('31·comp7.rank',{cite:'the pair-rank technique',mk:()=>({b:pick([1,2,3,4,5])}),
+  say:(p,x,nm)=>'the widest gap through 0 on the judged differences gives weights 5/4 and 3/4; a book has '+nm+' words of the search in its title and was borrowed '+p.b+(p.b===1?' time':' times')+': give its score',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=1&&n<=40?G_r31comp7(qa(qm(x,Q(5,4)),Q(3*p.b,4))):null; },
+  w:(x,p)=>W_r31comp7(qa(qm(x,Q(5,4)),Q(3*p.b,4)),[['the weights are swapped',qa(qm(x,Q(3,4)),Q(5*p.b,4))],['the readings are added without weights',qa(x,Q(p.b))],['the second reading is forgotten',qm(x,Q(5,4))]]),
+  ln:(x,p,r)=>'5/4 × '+qs(x)+' + 3/4 × '+p.b+' = '+r});
+/* share-curve: log odds ln k give the average share μ = k/(1 + k) */
+nl('31·comp7.odds',{cite:'the share-curve technique',mk:()=>({}),
+  say:(p,x,nm)=>'the fitted line gives the log odds of the average share as ln '+nm+'; give the average share',
+  f:x=>{ const k=wh(x); return k&&k>=1&&k<=11?Q(k,k+1):null; },
+  w:x=>{ const k=wh(x); return W_r31comp7(Q(k,k+1),[['the odds are read the wrong way up',Q(1,k+1)],['the odds are taken as the share',x],['the odds are turned over and taken as the share',Q(1,k)]]); },
+  ln:(x,p,r)=>qs(x)+' ÷ (1 + '+qs(x)+') = '+r});
+/* share-curve: the beta scatter of average μ and sureness φ has counts μφ and (1 − μ)φ */
+nl('31·comp7.beta',{cite:'the share-curve technique',mk:()=>({m:pick([Q(1,2),Q(1,4),Q(3,4),Q(1,5),Q(4,5),Q(2,5)])}),
+  say:(p,x,nm)=>'a beta scatter has average share '+qs(p.m)+' and sureness '+nm+'; give its first count, the one that goes with the share',
+  f:(x,p)=>{ const f=wh(x); return f&&f>=1&&f<=400?G_r31comp7(qm(p.m,x)):null; },
+  w:(x,p)=>W_r31comp7(qm(p.m,x),[['the count of the rest is given',qm(qa(Q(1),qn(p.m)),x)],['the sureness is divided by the share',qd(x,p.m)],['the spread is given instead',qd(qm(p.m,qa(Q(1),qn(p.m))),qa(Q(1),x))]]),
+  ln:(x,p,r)=>qs(p.m)+' × '+qs(x)+' = '+r});
+sd('31·comp7.counts','31·comp7','counts of points, readings and sizes',()=>pick([pick([3,4,5,6,7,8]),pick([1,2,3,4]),pick([10,20,40])]));
+
+/* -- r31comp8.js -- */
+const W_r31comp8=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const G_r31comp8=v=>v&&v.p>0&&v.q>=1&&v.q<=12&&v.p<=999?v:null;
+/* corner: with the same change g = (a, b) at n dots, the change grid's large stretch is its middle sum n(a² + b²) */
+nl('31·comp8.grid',{cite:'the corner technique',mk:()=>pick([{a:2,b:0},{a:1,b:1},{a:1,b:2},{a:2,b:2},{a:3,b:1}]),
+  say:(p,x,nm)=>'a window of '+nm+' dots has the change of grey ('+p.a+', '+p.b+') at every dot, a straight edge; give the large stretch of its change grid, the other being 0',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=1&&n<=100?G_r31comp8(Q(n*(p.a*p.a+p.b*p.b))):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r31comp8(Q(n*(p.a*p.a+p.b*p.b)),[['one diagonal entry is read as the stretch',n*Math.max(p.a*p.a,p.b*p.b)],['the changes are added before squaring',n*(p.a+p.b)*(p.a+p.b)],['the dots are not counted',p.a*p.a+p.b*p.b],['the changes are not squared',n*(p.a+p.b)]]); },
+  ln:(x,p,r)=>qs(x)+' × ('+p.a+'² + '+p.b+'²) = '+r});
+/* corner: score det − k(middle sum)² with k = 1/20, from the two stretches */
+nl('31·comp8.score',{cite:'the corner technique',mk:()=>({s:pick([4,6,8,10,12])}),
+  say:(p,x,nm)=>'a change grid has stretches '+nm+' and '+p.s+'; give its corner score, the determinant less 1/20 of the middle sum squared',
+  f:(x,p)=>{ const a=wh(x); if(!a||a<1||a>40) return null; const r=qa(Q(a*p.s),qn(Q((a+p.s)*(a+p.s),20))); return r.p>0?G_r31comp8(r):null; },
+  w:(x,p)=>{ const a=wh(x), t=a+p.s, r=qa(Q(a*p.s),qn(Q(t*t,20))); return W_r31comp8(r,[['the middle sum is not squared',qa(Q(a*p.s),qn(Q(t,20)))],['only the determinant is given',a*p.s],['the stretches are added for the determinant',qa(Q(t),qn(Q(t*t,20)))]]); },
+  ln:(x,p,r)=>qs(x)+' × '+p.s+' − (1/20)('+qs(x)+' + '+p.s+')² = '+r});
+/* direction-count: right and up counts in the ratio 3 to 4, scaled to size 1, give the right entry 3/5 */
+nl('31·comp8.unit',{cite:'the direction-count technique',mk:()=>pick([{r:3,u:4},{r:4,u:3}]),
+  say:(p,x,nm)=>'a patch’s edge directions count '+nm+' to the right and '+p.u+'/'+p.r+' of that upward, none left or down; give the right entry once the list is scaled to size 1',
+  f:(x,p)=>x.p>0&&x.p<=600?Q(p.r,5):null,
+  w:(x,p)=>W_r31comp8(Q(p.r,5),[['the counts are scaled to add to 1, not to size 1',Q(p.r,p.r+p.u)],['the right count is set against the up count',Q(p.r,p.u)],['the right count is divided by 5 without scaling',qd(x,Q(5))]]),
+  ln:(x,p,r)=>qs(x)+' ÷ √('+qs(x)+'² + ('+p.u+'/'+p.r+' × '+qs(x)+')²) = '+r});
+/* best-box: overlap of two boxes, shared area over joint area */
+nl('31·comp8.iou',{cite:'the best-box technique',mk:()=>({s:pick([2,3,4,6,8,12,24])}),
+  say:(p,x,nm)=>'two boxes of '+nm+' dots each share '+p.s+' dots; give their overlap, shared area over joint area',
+  f:(x,p)=>{ const n=wh(x); return n&&n>p.s&&n<=400?G_r31comp8(Q(p.s,2*n-p.s)):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r31comp8(Q(p.s,2*n-p.s),[['the shared area is set against one box',Q(p.s,n)],['the shared dots are counted twice in the joint area',Q(p.s,2*n)],['the joint area is set over the shared one',Q(2*n-p.s,p.s)]]); },
+  ln:(x,p,r)=>p.s+' ÷ (2 × '+qs(x)+' − '+p.s+') = '+r});
+/* word-count: a patch word in n of ten thousand photos is weighed by log of ten thousand over n, logs in tens */
+nl('31·comp8.idf',{cite:'the word-count technique',mk:()=>({}),
+  say:(p,x,nm)=>'a patch word turns up in '+nm+' of ten thousand stored photos; give its weight, the log in tens of all photos over the photos holding it',
+  f:x=>{ const n=wh(x); return n===1?Q(4):n===10?Q(3):n===100?Q(2):n===1000?Q(1):null; },
+  w:x=>{ const n=wh(x), k=Math.round(Math.log10(n)); return W_r31comp8(Q(4-k),[['the log of the photos holding it is taken',k],['every word is weighed the same, by the log of all photos',4],['the ratio is not logged',10000/n],['the log is taken of the photos without the word',null]]); },
+  ln:(x,p,r)=>'log (10000 ÷ '+qs(x)+') = '+r});
+/* window-motion: across an upright edge gx·u + gt = 0, so u = −gt/gx */
+nl('31·comp8.motion',{cite:'the window-motion technique',mk:()=>({g:pick([1,2,3,4])}),
+  say:(p,x,nm)=>'at an upright edge the grey rises '+p.g+' a dot to the right, and from one frame to the next the grey at a dot falls by '+nm+'; give how many dots the edge moved to the right',
+  f:(x,p)=>x.p>0&&x.p<=200?G_r31comp8(qd(x,Q(p.g))):null,
+  w:(x,p)=>W_r31comp8(qd(x,Q(p.g)),[['the change in time is multiplied by the slope of grey',qm(x,Q(p.g))],['the ratio is turned upside down',qd(Q(p.g),x)],['the change in time is taken as the motion',x]]),
+  ln:(x,p,r)=>'u = '+qs(x)+' ÷ '+p.g+' = '+r});
+/* nearest-pairs: for a slide only, the best move for the pairs is the average of their gaps */
+nl('31·comp8.slide',{cite:'the nearest-pairs technique',mk:()=>pick([{a:1,b:1},{a:3,b:2},{a:2,b:4},{a:1,b:4},{a:3,b:3}]),
+  say:(p,x,nm)=>'three points along a wall are paired with their nearest in the other scan, the gaps being '+nm+', '+p.a+' and '+p.b+'; give the best slide for those pairs',
+  f:(x,p)=>x.p>0&&x.p<=300?G_r31comp8(qd(qa(x,Q(p.a+p.b)),Q(3))):null,
+  w:(x,p)=>W_r31comp8(qd(qa(x,Q(p.a+p.b)),Q(3)),[['the gaps are added and not averaged',qa(x,Q(p.a+p.b))],['the sum is halved',qd(qa(x,Q(p.a+p.b)),Q(2))],['the largest gap is taken',qlt(x,Q(Math.max(p.a,p.b)))?Q(Math.max(p.a,p.b)):x]]),
+  ln:(x,p,r)=>'('+qs(x)+' + '+p.a+' + '+p.b+') ÷ 3 = '+r});
+/* most-agree: a sample of two is all good with chance g/n × (g − 1)/(n − 1) */
+nl('31·comp8.good',{cite:'the most-agree technique',mk:()=>({b:pick([1,2,3])}),
+  say:(p,x,nm)=>'of '+nm+' matches, '+p.b+(p.b===1?' is':' are')+' wild; give the chance that a random pair of them, two different matches, is all good',
+  f:(x,p)=>{ const n=wh(x); return n&&n>p.b+1&&n<=40?G_r31comp8(Q((n-p.b)*(n-p.b-1),n*(n-1))):null; },
+  w:(x,p)=>{ const n=wh(x), g=n-p.b; return W_r31comp8(Q(g*(g-1),n*(n-1)),[['the second draw is taken from all the matches again',Q(g*g,n*n)],['only one draw is counted',Q(g,n)],['the wild share is given',Q(p.b,n)]]); },
+  ln:(x,p,r)=>{ const n=wh(x); return (n-p.b)+'/'+n+' × '+(n-p.b-1)+'/'+(n-1)+' = '+r; }});
+sd('31·comp8.counts','31·comp8','counts of dots, matches and gaps',()=>pick([pick([4,5,6,8,10,12]),pick([10,16,20,32,40]),pick([1,10,100,1000]),pick([2,3,4,6])]));
+/* -- r31crypt.js -- */
+const W_r31crypt=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const G_r31crypt=v=>v&&v.p>0&&v.q>=1&&v.q<=12&&v.p<=999?v:null;
+/* evening: last-bit hiding in a share q of the dots shrinks a value pair's gap by the factor 1 − q */
+nl('31·crypt.gap',{cite:'the evening technique',mk:()=>({q:pick([Q(1,2),Q(1,4),Q(3,4),Q(1,5),Q(2,5),Q(3,5)])}),
+  say:(p,x,nm)=>'in an untouched photo the two counts of a value pair differ by '+nm+'; give the gap after last-bit hiding in a share '+qs(p.q)+' of the dots',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=1&&n<=999?G_r31crypt(qm(x,qa(Q(1),qn(p.q)))):null; },
+  w:(x,p)=>W_r31crypt(qm(x,qa(Q(1),qn(p.q))),[['the share used is taken as the factor',qm(x,p.q)],['the gap is taken to stay, since no grey moves more than 1',x],['the gap is taken to shrink by the share, not by the factor',qa(x,qn(p.q))]]),
+  ln:(x,p,r)=>'(1 − '+qs(p.q)+') × '+qs(x)+' = '+r});
+/* evening: a gap that should be g and reads x gives the share used, q = 1 − x/g */
+nl('31·crypt.share',{cite:'the evening technique',mk:()=>({g:pick([10,12,20,24,30,40])}),
+  say:(p,x,nm)=>'a value pair’s gap should be '+p.g+' in an untouched photo and reads '+nm+'; give the share of the dots carrying message bits',
+  f:(x,p)=>x.p>0&&qlt(x,Q(p.g))?G_r31crypt(qa(Q(1),qn(qd(x,Q(p.g))))):null,
+  w:(x,p)=>W_r31crypt(qa(Q(1),qn(qd(x,Q(p.g)))),[['the factor 1 − q is given, not the share',qd(x,Q(p.g))],['the gaps are taken one from the other',qa(Q(p.g),qn(x))],['the gap read is set against the gap lost',qd(x,qa(Q(p.g),qn(x)))]]),
+  ln:(x,p,r)=>'1 − '+qs(x)+' ÷ '+p.g+' = '+r});
+/* even-pairs: a value pair's χ² against an even split, (a − b)²/(a + b) */
+nl('31·crypt.chi',{cite:'the even-pairs technique',mk:()=>({b:pick([2,4,5,6,8,10,12,15,20])}),
+  say:(p,x,nm)=>'one grey of a value pair is counted '+nm+' times and the other '+p.b+' times; give the pair’s part of χ², each expected count half the pair’s total',
+  f:(x,p)=>{ const a=wh(x); return a&&a>=1&&a!==p.b&&a<=200?G_r31crypt(Q((a-p.b)*(a-p.b),a+p.b)):null; },
+  w:(x,p)=>{ const a=wh(x), d=(a-p.b)*(a-p.b); return W_r31crypt(Q(d,a+p.b),[['only one member’s miss is counted',Q(d,2*(a+p.b))],['the whole total is taken as each expected count',Q(a*a+p.b*p.b,a+p.b)],['the misses are over the total, not the half',Q(4*d,a+p.b)],['the gap is not squared',Q(Math.abs(a-p.b))]]); },
+  ln:(x,p,r)=>'('+qs(x)+' − '+p.b+')² ÷ ('+qs(x)+' + '+p.b+') = '+r});
+/* spread-mark: the picture's own part of the score has width spread/√n */
+nl('31·crypt.width',{cite:'the spread-mark technique',mk:()=>pick([{n:'a hundred',r:10},{n:'ten thousand',r:100},{n:'four hundred',r:20},{n:'nine hundred',r:30}]),
+  say:(p,x,nm)=>'a picture of '+p.n+' dots has greys of spread width '+nm+'; give the width of its own part of the spread-mark score, its product with the key pattern over the number of dots',
+  f:(x,p)=>x.p>0&&x.p<=600?G_r31crypt(qd(x,Q(p.r))):null,
+  w:(x,p)=>W_r31crypt(qd(x,Q(p.r)),[['the spread is divided by the dots, not their root',qd(x,Q(p.r*p.r))],['the spread is taken as the width',x],['the spread is multiplied by the root',qm(x,Q(p.r))],['the root is halved',qd(x,Q(p.r/2))]]),
+  ln:(x,p,r)=>qs(x)+' ÷ √('+(p.r*p.r)+') = '+r});
+/* spread-mark: a cut halfway to the strength stands a/(2w) widths clear of each score */
+nl('31·crypt.clear',{cite:'the spread-mark technique',mk:()=>({w:pick([Q(1,20),Q(1,10),Q(1,4),Q(1,2),Q(1,5)])}),
+  say:(p,x,nm)=>'a marked picture scores about its strength '+nm+', an unmarked one about 0, and each score has width '+qs(p.w)+'; give how many widths a cut halfway stands from each',
+  f:(x,p)=>x.p>0?G_r31crypt(qd(x,qm(Q(2),p.w))):null,
+  w:(x,p)=>W_r31crypt(qd(x,qm(Q(2),p.w)),[['the whole strength is counted, not half',qd(x,p.w)],['the width is left out',qd(x,Q(2))],['the strength is multiplied by the width',qm(x,p.w)]]),
+  ln:(x,p,r)=>qs(x)+' ÷ 2 ÷ '+qs(p.w)+' = '+r});
+/* copy: a dot less the average of its two neighbours estimates the mark there */
+nl('31·crypt.copy',{cite:'the copy technique',mk:()=>pick([{a:2,b:4},{a:1,b:1},{a:3,b:5},{a:4,b:4},{a:1,b:3},{a:6,b:8}]),
+  say:(p,x,nm)=>'a marked dot reads '+nm+' grey steps above black and its two neighbours '+p.a+' and '+p.b+'; give its estimate of the mark, the dot less its neighbours’ average',
+  f:(x,p)=>{ if(!(x.p>0)) return null; const r=qa(x,qn(Q(p.a+p.b,2))); return r.p>0?G_r31crypt(r):null; },
+  w:(x,p)=>W_r31crypt(qa(x,qn(Q(p.a+p.b,2))),[['both neighbours are taken off in full',qa(x,Q(-p.a-p.b))],['the dot is smoothed with its neighbours and not taken off',qd(qa(x,Q(p.a+p.b)),Q(3))],['only one neighbour is taken off',qa(x,Q(-p.a))]]),
+  ln:(x,p,r)=>qs(x)+' − ('+p.a+' + '+p.b+') ÷ 2 = '+r});
+/* mimic: fair bits decoded by a prefix code give a letter of code length L with chance 1/2ᴸ */
+nl('31·crypt.mimic',{cite:'the mimic technique',mk:()=>({}),
+  say:(p,x,nm)=>'fair enciphered bits are decoded by a prefix code, and a letter has a code '+nm+' bits long; give the chance it comes out next',
+  f:x=>{ const L=wh(x); return L&&L>=1&&L<=3?Q(1,Math.pow(2,L)):null; },
+  w:x=>{ const L=wh(x); return W_r31crypt(Q(1,Math.pow(2,L)),[['one over the length is taken',Q(1,L)],['the length is doubled, not taken as a power',Q(1,2*L)],['one bit too many is counted',Q(1,Math.pow(2,L+1))],['the chance of one bit is given',Q(1,2)]]); },
+  ln:(x,p,r)=>'1 ÷ 2^'+qs(x)+' = '+r});
+/* wheat-and-chaff: every bit goes out as two packets */
+nl('31·crypt.chaff',{cite:'the wheat-and-chaff technique',mk:()=>({}),
+  say:(p,x,nm)=>'a message of '+nm+' bits is sent as wheat and chaff; give how many packets go out',
+  f:x=>{ const n=wh(x); return n&&n>=1&&n<=400?Q(2*n):null; },
+  w:x=>{ const n=wh(x); return W_r31crypt(Q(2*n),[['only the wheat is counted',n],['one chaff packet is taken to cover the whole message',n+1],['each bit is taken to need a packet for each tag and each value',4*n]]); },
+  ln:(x,p,r)=>'2 × '+qs(x)+' = '+r});
+/* gap: n gaps split evenly short and long with m in the middle, against shares 1/4, 1/2, 1/4: χ² = (n − 2m)²/n */
+nl('31·crypt.gaps',{cite:'the gap technique',mk:()=>({m:pick([0,1,2,3,4,5])}),
+  say:(p,x,nm)=>'a timing signal leaves '+nm+' gaps between packets, '+(p.m===0?'none':p.m)+' of them middling and the rest split evenly between short and long; ordinary traffic falls short, middle and long in shares 1/4, 1/2 and 1/4: give χ²',
+  f:(x,p)=>{ const n=wh(x); if(!n||n<=2*p.m||(n-p.m)%2||n>400) return null; return G_r31crypt(Q((n-2*p.m)*(n-2*p.m),n)); },
+  w:(x,p)=>{ const n=wh(x), d=(n-2*p.m)*(n-2*p.m); return W_r31crypt(Q(d,n),[['the middle class is left out',Q(d,2*n)],['the misses are not squared',Q(n-2*p.m)],['the misses are over the seen counts, not the expected',null],['the misses are taken over the whole count once',Q(d,4*n)]]); },
+  ln:(x,p,r)=>'('+qs(x)+' − 2 × '+p.m+')² ÷ '+qs(x)+' = '+r});
+sd('31·crypt.counts','31·crypt','counts of greys, dots, bits and gaps',()=>pick([pick([1,2,3]),pick([4,6,8,10,12,16,20]),pick([20,24,40,50,60,100]),pick([5,10,25,50])]));
+
+/* -- r31econ3.js -- */
+const W_r31econ3=(r,c)=>{ const o=[]; for(const [why,v] of c){ const q=v==null?null:typeof v==='number'?(Number.isInteger(v)?Q(v):null):v; if(!q||!(q.p>0)||!(q.q>=1)||q.q>12||q.p>999||(r&&qe(q,r))||o.some(z=>qe(z[1],q))) continue; o.push([why,q]); } return o.slice(0,3); };
+const G_r31econ3=v=>v&&v.p>0&&v.q>=1&&v.q<=12&&v.p<=999?v:null;
+/* fitted-change: the number beside the product column is the reached unit's change less the unreached unit's change */
+nl('31·econ3.did',{cite:'the fitted-change technique',mk:()=>pick([{rb:200,ob:150,oa:180},{rb:100,ob:80,oa:90},{rb:50,ob:40,oa:45},{rb:120,ob:100,oa:110},{rb:60,ob:70,oa:75}]),
+  say:(p,x,nm)=>'riders a day, in hundreds: the reached town had '+p.rb+' before and '+nm+' after, the other town '+p.ob+' before and '+p.oa+' after; give the number beside the product column of the fitted line, the change of changes',
+  f:(x,p)=>{ if(!(x.p>0)) return null; const r=qa(x,Q(-p.rb-(p.oa-p.ob))); return r.p>0?G_r31econ3(r):null; },
+  w:(x,p)=>W_r31econ3(qa(x,Q(-p.rb-(p.oa-p.ob))),[['the reached town’s own change is given',qa(x,Q(-p.rb))],['the two towns are compared after the change only',qa(x,Q(-p.oa))],['the other town’s change is added',qa(x,Q(-p.rb+(p.oa-p.ob)))]]),
+  ln:(x,p,r)=>'('+qs(x)+' − '+p.rb+') − ('+p.oa+' − '+p.ob+') = '+r});
+/* cut-off: the jump between the two sides' lines at z = 0, the line below found from a firm at z = −h */
+nl('31·econ3.jump',{cite:'the cut-off technique',mk:()=>pick([{h:10,s:Q(1,10),c:2},{h:5,s:Q(1,10),c:2},{h:10,s:Q(1,5),c:3},{h:5,s:Q(1,5),c:1},{h:4,s:Q(1,4),c:2}]),
+  say:(p,x,nm)=>'sales growth rises by '+qs(p.s)+' percent for each worker on both sides of a grant’s cut-off; a firm '+p.h+' workers below the cut grew '+nm+' percent, and the line above the cut reads '+p.c+' percent at the cut: give the jump at the cut, in percent',
+  f:(x,p)=>{ if(!(x.p>0)) return null; const r=qa(qa(x,qm(p.s,Q(p.h))),Q(-p.c)); return r.p>0?G_r31econ3(r):null; },
+  w:(x,p)=>{ const b=qa(x,qm(p.s,Q(p.h))); return W_r31econ3(qa(b,Q(-p.c)),[['the slope is left out, as if the firm sat at the cut',qa(x,Q(-p.c))],['the slope is taken the wrong way',qa(qa(x,qn(qm(p.s,Q(p.h)))),Q(-p.c))],['the line below is read at the cut and not compared',b]]); },
+  ln:(x,p,r)=>qs(x)+' + '+qs(p.s)+' × '+p.h+' − '+p.c+' = '+r});
+/* own-average: two units, each rising by its own amount for d more of the input; the within slope is the sum over 2d */
+nl('31·econ3.within',{cite:'the own-average technique',mk:()=>pick([{d:1,e:2},{d:1,e:4},{d:2,e:4},{d:2,e:6},{d:1,e:3}]),
+  say:(p,x,nm)=>'two farms are measured over two years each; on each, the fertiliser rose by '+p.d+(p.d===1?' sack':' sacks')+', and the harvest rose by '+nm+' on one farm and '+p.e+' on the other: with each farm’s own averages taken off, give the fitted slope, harvest per sack',
+  f:(x,p)=>x.p>0&&x.p<=400?G_r31econ3(qd(qa(x,Q(p.e)),Q(2*p.d))):null,
+  w:(x,p)=>W_r31econ3(qd(qa(x,Q(p.e)),Q(2*p.d)),[['only the first farm is used',qd(x,Q(p.d))],['the rises are added but the sacks counted once',qd(qa(x,Q(p.e)),Q(p.d))],['the rises are averaged and the sacks left out',qd(qa(x,Q(p.e)),Q(2))]]),
+  ln:(x,p,r)=>'('+qs(x)+' + '+p.e+') ÷ (2 × '+p.d+') = '+r});
+/* joining-chance: band gaps averaged with the joiners in each band as weights */
+nl('31·econ3.band',{cite:'the joining-chance technique',mk:()=>pick([{d1:2,n2:6,d2:1,m1:8,m2:2},{d1:3,n2:2,d2:1,m1:6,m2:4},{d1:4,n2:3,d2:2,m1:5,m2:5},{d1:1,n2:4,d2:3,m1:9,m2:3}]),
+  say:(p,x,nm)=>'shops are banded by their chance of joining; in the low band '+nm+' joiners outgrew non-joiners by '+p.d1+', in the high band '+p.n2+' joiners outgrew them by '+p.d2+': give the effect, the band gaps weighted by joiners',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=1&&n<=40?G_r31econ3(Q(n*p.d1+p.n2*p.d2,n+p.n2)):null; },
+  w:(x,p)=>{ const n=wh(x); return W_r31econ3(Q(n*p.d1+p.n2*p.d2,n+p.n2),[['the two band gaps are averaged evenly',Q(p.d1+p.d2,2)],['the weighted gaps are not divided by the joiners',n*p.d1+p.n2*p.d2],['the joiners are swapped between the bands',Q(p.n2*p.d1+n*p.d2,n+p.n2)]]); },
+  ln:(x,p,r)=>'('+qs(x)+' × '+p.d1+' + '+p.n2+' × '+p.d2+') ÷ ('+qs(x)+' + '+p.n2+') = '+r});
+/* mixed-twin: the effect is the reached unit after the change less its weighted twin */
+nl('31·econ3.twin',{cite:'the mixed-twin technique',mk:()=>pick([{w:Q(1,2),A:11,B:21},{w:Q(1,4),A:8,B:12},{w:Q(3,4),A:10,B:6},{w:Q(1,2),A:9,B:15},{w:Q(1,3),A:6,B:12}]),
+  say:(p,x,nm)=>'a reached town’s twin is '+qs(p.w)+' of one unreached town and the rest of another; after the change the first reads '+p.A+', the second '+p.B+' and the reached town '+nm+': give the effect',
+  f:(x,p)=>{ if(!(x.p>0)) return null; const t=qa(qm(p.w,Q(p.A)),qm(qa(Q(1),qn(p.w)),Q(p.B))), r=qa(x,qn(t)); return r.p>0?G_r31econ3(r):null; },
+  w:(x,p)=>{ const t=qa(qm(p.w,Q(p.A)),qm(qa(Q(1),qn(p.w)),Q(p.B))); return W_r31econ3(qa(x,qn(t)),[['the weights are swapped',qa(x,qn(qa(qm(p.w,Q(p.B)),qm(qa(Q(1),qn(p.w)),Q(p.A)))))],['only the first town is used as the twin',qa(x,Q(-p.A))],['only the second town is used as the twin',qa(x,Q(-p.B))],['the towns are averaged evenly',qa(x,Q(-(p.A+p.B),2))]]); },
+  ln:(x,p,r)=>qs(x)+' − ('+qs(p.w)+' × '+p.A+' + '+qs(qa(Q(1),qn(p.w)))+' × '+p.B+') = '+r});
+/* gap-split: the traits part, the first group's rate times the difference in average traits */
+nl('31·econ3.traits',{cite:'the gap-split technique',mk:()=>pick([{r:Q(1,2),o:Q(2,5)},{r:Q(3,4),o:Q(1,2)},{r:Q(2,3),o:Q(1,3)},{r:Q(1,4),o:Q(1,5)}]),
+  say:(p,x,nm)=>'wages rise by '+qs(p.r)+' a year in the trade in the north and '+qs(p.o)+' in the south, and north workers have '+nm+' more years on average; with the north line as the yardstick, give the part of the wage gap that comes from different years',
+  f:(x,p)=>x.p>0&&x.p<=60?G_r31econ3(qm(p.r,x)):null,
+  w:(x,p)=>W_r31econ3(qm(p.r,x),[['the south rate is used with the north yardstick',qm(p.o,x)],['the difference in rates is used',qm(qa(p.r,qn(p.o)),x)],['the years are given without a rate',x]]),
+  ln:(x,p,r)=>qs(p.r)+' × '+qs(x)+' = '+r});
+/* gap-split: the returns part, the difference between the two lines at the second group's average traits */
+nl('31·econ3.returns',{cite:'the gap-split technique',mk:()=>pick([{a:2,r:Q(1,10),y:10},{a:1,r:Q(1,4),y:8},{a:3,r:Q(1,5),y:12},{a:2,r:Q(1,2),y:4}]),
+  say:(p,x,nm)=>'the north wage line starts '+p.a+' above the south one and rises '+qs(p.r)+' faster each year; south workers have '+nm+' years on average and north workers '+p.y+': give the part of the gap that comes from different pay for the same years, read at the south average',
+  f:(x,p)=>x.p>0&&x.p<=60?G_r31econ3(qa(Q(p.a),qm(p.r,x))):null,
+  w:(x,p)=>W_r31econ3(qa(Q(p.a),qm(p.r,x)),[['the lines are read at the north average',qa(Q(p.a),qm(p.r,Q(p.y)))],['the starting gap is left out',qm(p.r,x)],['only the starting gap is counted',p.a]]),
+  ln:(x,p,r)=>p.a+' + '+qs(p.r)+' × '+qs(x)+' = '+r});
+sd('31·econ3.counts','31·econ3','riders, firms, years and gaps',()=>pick([pick([230,260,140,160,95,135]),pick([2,3,4,5,6,8]),pick([4,5,6,8,10])]));
+/* -- r31econ4.js -- */
+const W_r31econ4=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||!(v.q>=1)||v.q>12||v.p>999||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+const OK_r31econ4=v=>!!v&&v.p>0&&v.q>=1&&v.q<=12&&v.p<=999;
+const PW_r31econ4=(k,b)=>Math.pow(k,b);
+/* pull-line: trade at k times the distance, sizes unchanged, falls by k to the distance slope */
+nl('31·econ4.dist',{cite:'the pull-line technique',mk:()=>pick([{k:2,b:1},{k:3,b:1},{k:2,b:2},{k:4,b:1},{k:3,b:2}]),
+  say:(p,x,nm)=>'a pull line fitted in logs gives trade between two towns a distance slope of −'+p.b+', and those towns trade '+nm+' loads a year; give the trade the line expects for towns of the same sizes '+p.k+' times as far apart',
+  f:(x,p)=>{ if(!(x.p>0)) return null; const r=qd(x,Q(PW_r31econ4(p.k,p.b))); return OK_r31econ4(r)?r:null; },
+  w:(x,p)=>W_r31econ4(qd(x,Q(PW_r31econ4(p.k,p.b))),[['a longer distance is taken to raise trade',qm(x,Q(PW_r31econ4(p.k,p.b)))],['trade is divided by the distance factor alone, the slope left out',qd(x,Q(p.k))],['the distance factor is taken to one power too many',qd(x,Q(PW_r31econ4(p.k,p.b+1)))],['the slope is taken off the trade as a plain amount',qsub(x,Q(p.b))]]),
+  ln:(x,p,r)=>'trade ∝ distance^(−'+p.b+'): '+qs(x)+' ÷ '+p.k+(p.b===1?'':'^'+p.b)+' = '+r});
+/* shifter: the slope traced is the shifter's effect on log amount over its effect on log price */
+nl('31·econ4.flinch',{cite:'the shifter technique',mk:()=>({d:pick([6,12,18,24,30])}),
+  say:(p,x,nm)=>'storms, which cut the catch and leave buyers’ wishes alone, raise the average log price by '+nm+' hundredths and lower the average log amount by '+p.d+' hundredths; give the size of the flinch of demand they trace',
+  f:(x,p)=>{ const n=wh(x); if(!(n>0)) return null; const r=Q(p.d,n); return OK_r31econ4(r)?r:null; },
+  w:(x,p)=>W_r31econ4(Q(p.d,x.p),[['the price change is put over the amount change',Q(x.p,p.d)],['the amount’s fall is read as the flinch itself',Q(p.d)],['the two changes are added, not divided',Q(p.d+x.p)],['the two changes are multiplied',Q(p.d*x.p,100)]]),
+  ln:(x,p,r)=>'flinch = Δln q ÷ Δln p = '+p.d+' ÷ '+qs(x)+' = '+r});
+/* worth-share: the part-worth of a feature is the average of its two steps on log share gaps */
+nl('31·econ4.part',{cite:'the worth-share technique',mk:()=>pick([{g:5,t:14},{g:3,t:10},{g:4,t:12},{g:6,t:15}]),
+  say:(p,x,nm)=>'four bicycles, plain, light, with gears and with both, have log share gaps over the plain one of 0, '+nm+', '+p.g+' and '+p.t+' tenths; give the part-worth of being light, in tenths, the average of its two steps: ½((light − plain) + (both − gears))',
+  f:(x,p)=>{ if(!(x.p>0)) return null; const r=qd(qa(x,Q(p.t-p.g)),Q(2)); return OK_r31econ4(r)?r:null; },
+  w:(x,p)=>W_r31econ4(qd(qa(x,Q(p.t-p.g)),Q(2)),[['only the step from plain to light is used',x],['only the step from gears to both is used',Q(p.t-p.g)],['the two steps are added but not halved',qa(x,Q(p.t-p.g))],['the gears’ gap is not taken off',qd(qa(x,Q(p.t)),Q(2))]]),
+  ln:(x,p,r)=>'½((' +qs(x)+' − 0) + ('+p.t+' − '+p.g+')) = '+r});
+/* growth-line: income growth is capped at export growth over the flinch of imports with income */
+nl('31·econ4.cap',{cite:'the growth-line technique',mk:()=>({pi:pick([Q(2),Q(3,2),Q(3),Q(5,2)])}),
+  say:(p,x,nm)=>'a country that cannot borrow sees its exports grow '+nm+' percent a year, and its imports’ flinch with income is π = '+qs(p.pi)+'; give the fastest income growth it can pay for, in percent a year',
+  f:(x,p)=>{ if(!(x.p>0)) return null; const r=qd(x,p.pi); return OK_r31econ4(r)?r:null; },
+  w:(x,p)=>W_r31econ4(qd(x,p.pi),[['the export growth is multiplied by π',qm(x,p.pi)],['the flinch is taken off, not divided into',qsub(x,p.pi)],['income is taken to grow as fast as exports',x]]),
+  ln:(x,p,r)=>'y = x ÷ π = '+qs(x)+' ÷ '+qs(p.pi)+' = '+r});
+/* catch-up: a group's line of growth on starting log income reaches zero at its resting level, start over fall */
+nl('31·econ4.rest',{cite:'the catch-up technique',mk:()=>({b:pick([1,2,3,4,5,6])}),
+  say:(p,x,nm)=>'a group of regions has a fitted line of growth on starting log income that starts at '+nm+' tenths and falls by '+p.b+' tenth'+(p.b===1?'':'s')+' for each unit of log income; give the log income at which its growth reaches zero, its resting level',
+  f:(x,p)=>{ if(!(x.p>0)) return null; const r=qd(x,Q(p.b)); return OK_r31econ4(r)?r:null; },
+  w:(x,p)=>W_r31econ4(qd(x,Q(p.b)),[['the fall is put over the start',qd(Q(p.b),x)],['the start of the line is taken as the resting level',x],['the fall is taken off the start once',qsub(x,Q(p.b))],['the start is taken in whole units, not tenths',qd(x,Q(10*p.b))]]),
+  ln:(x,p,r)=>'growth 0 where '+qs(x)+' − '+p.b+'x = 0: x = '+qs(x)+' ÷ '+p.b+' = '+r});
+/* catch-up: end log income is start plus growth, so the line from start to end has slope 1 + the growth slope */
+nl('31·econ4.end',{cite:'the catch-up technique',mk:()=>({}),
+  say:(p,x,nm)=>'growth over a span falls by '+nm+' for each unit of starting log income, a share below 1; each end log income is its start plus its growth: give the slope of the line from start to end',
+  f:x=>x.p>0&&x.p<x.q?qsub(Q(1),x):null,
+  w:x=>W_r31econ4(qsub(Q(1),x),[['the growth slope is taken as the end slope',x],['the fall is added to 1, not taken off',qa(Q(1),x)],['the end is taken to keep none of the start',qsub(Q(1),qm(x,Q(2)))]]),
+  ln:(x,p,r)=>'1 − '+qs(x)+' = '+r});
+/* kept-share: each generation keeps the slope's share of a gap, so grandchildren keep its square */
+nl('31·econ4.kept',{cite:'the kept-share technique',mk:()=>({b:pick([Q(1,2),Q(1,3),Q(2,3),Q(3,4)])}),
+  say:(p,x,nm)=>'the slope of children’s log income on parents’ is '+qs(p.b)+', and two families’ log incomes differ by '+nm+'; give the gap the line expects between their grandchildren',
+  f:(x,p)=>{ if(!(x.p>0)) return null; const r=qm(x,qm(p.b,p.b)); return OK_r31econ4(r)?r:null; },
+  w:(x,p)=>W_r31econ4(qm(x,qm(p.b,p.b)),[['only one generation is stepped',qm(x,p.b)],['the share lost is used, not the share kept',qm(x,qm(qsub(Q(1),p.b),qsub(Q(1),p.b)))],['the slope is doubled, not squared',qm(x,qm(p.b,Q(2)))]]),
+  ln:(x,p,r)=>qs(x)+' · ('+qs(p.b)+')² = '+r});
+/* size-blind: times 6/5 or 9/10 with chance ½ each, the average size grows by 21/20 a year */
+nl('31·econ4.size',{cite:'the size-blind technique',mk:()=>({}),
+  say:(p,x,nm)=>'a workshop has '+nm+' workers, and each year its size is multiplied by 6/5 or by 9/10, each with chance ½, whatever its size; give its expected size after one year',
+  f:x=>{ if(!(x.p>0)) return null; const r=qm(x,Q(21,20)); return OK_r31econ4(r)?r:null; },
+  w:x=>W_r31econ4(qm(x,Q(21,20)),[['the two factors are multiplied, as for one year up and one down',qm(x,Q(27,25))],['the two factors are added, not averaged',qm(x,Q(21,10))],['the size is taken to stay as it is, since one factor is up and one down',x],['only the factor up is used',qm(x,Q(6,5))]]),
+  ln:(x,p,r)=>qs(x)+' · ½(6/5 + 9/10) = '+qs(x)+' · 21/20 = '+r});
+sd('31·econ4.seed','31·econ4','gaps, loads, hundredths and tenths',()=>pick([pick([10,20,30,40,60,80,100]),pick([3,4,6,8,9,12,15]),pick([Q(3,20),Q(1,4),Q(1,5),Q(1,2),Q(3,10)]),pick([2,4,5,6,8])]));
+/* -- r31econ5.js -- */
+const W_r31econ5=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||!(v.q>=1)||v.q>12||v.p>999||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+const OK_r31econ5=v=>!!v&&v.p>0&&v.q>=1&&v.q<=12&&v.p<=999;
+/* hidden-effort: the best share of a noisy result is 1/(1 + rσ²) */
+nl('31·econ5.share',{cite:'the hidden-effort technique',mk:()=>({}),
+  say:(p,x,nm)=>'a worker paid a fixed sum and a share of a noisy harvest chooses effort equal to the share, effort costing e²/2; the worker’s dislike of risk times the noise’s spread, rσ², is '+nm+': give the share of the harvest that does best for both',
+  f:x=>{ if(!(x.p>0)) return null; const r=qi(qa(Q(1),x)); return OK_r31econ5(r)?r:null; },
+  w:x=>W_r31econ5(qi(qa(Q(1),x)),[['the 1 for the effort bought is left out, so the share is 1/(rσ²)',qi(x)],['the whole harvest is paid, as if the effort were seen',Q(1)],['the share is put as rσ² over 1 + rσ², the part lost to risk',qd(x,qa(Q(1),x))]]),
+  ln:(x,p,r)=>'b = 1 ÷ (1 + '+qs(x)+') = '+r});
+/* hidden-effort: the total falls from ½ (effort seen) to b/2, so the loss is rσ²/(2(1 + rσ²)) */
+nl('31·econ5.lost',{cite:'the hidden-effort technique',mk:()=>({}),
+  say:(p,x,nm)=>'a worker chooses effort equal to the share b of a noisy result, effort costing e²/2, and rσ² is '+nm+'; with effort seen the total for both is ½, and with the best share b = 1/(1 + rσ²) it is b/2: give the total lost to the hidden effort',
+  f:x=>{ if(!(x.p>0)) return null; const r=qd(x,qm(Q(2),qa(Q(1),x))); return OK_r31econ5(r)?r:null; },
+  w:x=>W_r31econ5(qd(x,qm(Q(2),qa(Q(1),x))),[['the total kept, b/2, is given instead of the loss',qd(Q(1),qm(Q(2),qa(Q(1),x)))],['the loss is not halved',qd(x,qa(Q(1),x))],['everything with effort seen is taken as lost',Q(1,2)]]),
+  ln:(x,p,r)=>'½ − ½ · 1/(1 + '+qs(x)+') = '+r});
+/* team: a team sharing exactly its output equally, output c × the sum of efforts, each puts in c/n */
+nl('31·econ5.team',{cite:'the team technique',mk:()=>({c:pick([2,3,4,6])}),
+  say:(p,x,nm)=>'a team of '+nm+' members makes '+p.c+' times the sum of their efforts, effort e costing each e²/2, and shares out exactly its output in equal parts; give the effort each member puts in',
+  f:(x,p)=>{ const n=wh(x); if(!(n>=2)||n>40) return null; const r=Q(p.c,n); return OK_r31econ5(r)?r:null; },
+  w:(x,p)=>{ const n=wh(x); return n?W_r31econ5(Q(p.c,n),[['each member is taken to keep all they add, the team’s best',Q(p.c)],['the share is squared',Q(p.c,n*n)],['the output’s multiple is left out',Q(1,n)],['the share is taken as one less than the members',Q(p.c*(n-1),n)]]):[]; },
+  ln:(x,p,r)=>'each keeps 1/'+qs(x)+' of what they add: e = '+p.c+' ÷ '+qs(x)+' = '+r});
+/* roof: with a gain of 1 above a chance of ½, the best test sells a share 2p of the machines, p below ½ */
+nl('31·econ5.roof',{cite:'the roof technique',mk:()=>({}),
+  say:(p,x,nm)=>'a share '+nm+' of the machines for sale are good, below the ½ a buyer needs; the seller designs the test in advance, and the roof of the gain runs straight from (0, 0) to (½, 1): give the share of machines that sell',
+  f:x=>x.p>0&&2*x.p<x.q?qm(x,Q(2)):null,
+  w:x=>W_r31econ5(qm(x,Q(2)),[['a test that shows the truth is taken as best, so only the good sell',x],['half of them are taken to sell, the buyer’s bar',Q(1,2)],['the bad machines’ pass chance is given',qd(x,qsub(Q(1),x))],['the bar is added to the share',qa(x,Q(1,2))]]),
+  ln:(x,p,r)=>'roof at '+qs(x)+': 2 · '+qs(x)+' = '+r});
+/* turned-away: at a rate up to 20% both kinds borrow, and each 100 lent brings back (0.8 + 0.2 · ½)(100 + i) */
+nl('31·econ5.back',{cite:'the turned-away technique',mk:()=>({}),
+  say:(p,x,nm)=>'a lender charges '+nm+' percent a year, at most 20%, so safe borrowers, eight in ten, repay for sure, and risky ones, two in ten, repay only with chance ½; give the amount the lender expects back for each 100 lent',
+  f:x=>{ const n=wh(x); if(!(n>0)||n>20) return null; const r=Q(9*(100+n),10); return OK_r31econ5(r)?r:null; },
+  w:x=>{ const n=wh(x); return n?W_r31econ5(Q(9*(100+n),10),[['every borrower is taken to repay',Q(100+n)],['the risky are taken never to repay',Q(4*(100+n),5)],['the interest is left out',Q(90)],['the safe are taken to stay away',Q(100+n,2)]]):[]; },
+  ln:(x,p,r)=>'(0.8 + 0.2 · ½) · (100 + '+qs(x)+') = '+r});
+sd('31·econ5.seed','31·econ5','spreads, team sizes, rates and shares',()=>pick([pick([1,2,3,4,5,7]),pick([2,3,4,6]),pick([5,10,15,20]),pick([Q(3,10),Q(1,4),Q(1,3),Q(1,5),Q(2,5)])]));
+/* -- r31econ6.js -- */
+const W_r31econ6=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||!(v.q>=1)||v.q>12||v.p>999||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+const OK_r31econ6=v=>!!v&&v.p>0&&v.q>=1&&v.q<=12&&v.p<=999;
+/* market-slope: β = S_xy / S_xx */
+nl('31·econ6.beta',{cite:'the market-slope technique',mk:()=>({s:pick([8,9,10,12,18])}),
+  say:(p,x,nm)=>'a share’s monthly returns set against the market’s give deviations multiplied S_xy = '+nm+' and the market’s S_xx = '+p.s+'; give the share’s market slope',
+  f:(x,p)=>{ if(!(x.p>0)) return null; const r=qd(x,Q(p.s)); return OK_r31econ6(r)?r:null; },
+  w:(x,p)=>W_r31econ6(qd(x,Q(p.s)),[['the slope is turned upside down',qd(Q(p.s),x)],['the co-spread is taken as the slope',x],['the market’s spread is halved',qd(x,Q(p.s,2))]]),
+  ln:(x,p,r)=>'β = S_xy ÷ S_xx = '+qs(x)+' ÷ '+p.s+' = '+r});
+/* market-slope: n shares need n slopes, n own spreads and the market's spread */
+nl('31·econ6.count',{cite:'the market-slope technique',mk:()=>({}),
+  say:(p,x,nm)=>'a fund follows '+nm+' shares, each own wobble taken as independent of every other, so every co-spread is two slopes times the market’s spread; give how many numbers it must estimate',
+  f:x=>{ const n=wh(x); return n&&n>=2&&n<=400?Q(2*n+1):null; },
+  w:x=>{ const n=wh(x); return n?W_r31econ6(Q(2*n+1),[['the whole table of co-spreads is counted',Q(n*(n+1)/2)],['the market’s spread is forgotten',Q(2*n)],['only the slopes are counted',Q(n)],['every pair is counted both ways',Q(n*n)]]):[]; },
+  ln:(x,p,r)=>qs(x)+' slopes + '+qs(x)+' own spreads + 1 = '+r});
+/* pricing-line: fair return = safe rate + β × (market − safe) */
+nl('31·econ6.fair',{cite:'the pricing-line technique',mk:()=>pick([{f:3,m:8},{f:2,m:6},{f:4,m:10},{f:3,m:7}]),
+  say:(p,x,nm)=>'a share has market slope '+nm+'; the safe rate is '+p.f+'% and the market is expected to pay '+p.m+'%: give the share’s fair return in percent',
+  f:(x,p)=>{ if(!(x.p>0)) return null; const r=qa(Q(p.f),qm(x,Q(p.m-p.f))); return OK_r31econ6(r)?r:null; },
+  w:(x,p)=>W_r31econ6(qa(Q(p.f),qm(x,Q(p.m-p.f))),[['the safe rate is left off',qm(x,Q(p.m-p.f))],['the market’s whole return is used, not its extra',qa(Q(p.f),qm(x,Q(p.m)))],['the slope is left out',Q(p.m)]]),
+  ln:(x,p,r)=>p.f+' + '+qs(x)+' × ('+p.m+' − '+p.f+') = '+r});
+/* scoring: α = extra return − β × the market's extra return */
+nl('31·econ6.alpha',{cite:'the scoring technique',mk:()=>({b:pick([Q(1,2),Q(6,5),Q(1),Q(3,2)]),m:pick([5,4,6])}),
+  say:(p,x,nm)=>'a fund’s return above the safe rate was '+nm+' percent, its market slope is '+qs(p.b)+' and the market’s return above the safe rate was '+p.m+'%; give its α, the gap above the pricing line, in percent',
+  f:(x,p)=>{ if(!(x.p>0)) return null; const r=qsub(x,qm(p.b,Q(p.m))); return OK_r31econ6(r)?r:null; },
+  w:(x,p)=>W_r31econ6(qsub(x,qm(p.b,Q(p.m))),[['the extra return per unit of β is given',qd(x,p.b)],['the slope is left out',qsub(x,Q(p.m))],['the pricing line’s own height is given',qm(p.b,Q(p.m))]]),
+  ln:(x,p,r)=>qs(x)+' − '+qs(p.b)+' × '+p.m+' = '+r});
+/* unborrowing: take a similar firm's borrowing out, β_U = β_L / (1 + (1 − t)B/E) */
+const UB_r31econ6=[{t:Q(1,4),d:Q(2,3)},{t:Q(1,4),d:Q(4,3)},{t:Q(1,2),d:Q(1)},{t:Q(1,4),d:Q(1)},{t:Q(1,2),d:Q(2)}];
+const UF_r31econ6=p=>qa(Q(1),qm(qsub(Q(1),p.t),p.d));
+nl('31·econ6.unlev',{cite:'the unborrowing technique',mk:()=>pick(UB_r31econ6),
+  say:(p,x,nm)=>'a similar firm’s shares have market slope '+nm+'; it borrows '+qs(p.d)+' of its owners’ value and pays tax at '+qs(p.t)+': give the market slope of its business without the borrowing',
+  f:(x,p)=>{ if(!(x.p>0)) return null; const r=qd(x,UF_r31econ6(p)); return OK_r31econ6(r)?r:null; },
+  w:(x,p)=>W_r31econ6(qd(x,UF_r31econ6(p)),[['the tax is left out',qd(x,qa(Q(1),p.d))],['the slope is multiplied, as if putting borrowing in',qm(x,UF_r31econ6(p))],['the tax rate is used, not one less it',qd(x,qa(Q(1),qm(p.t,p.d)))]]),
+  ln:(x,p,r)=>qs(x)+' ÷ (1 + (1 − '+qs(p.t)+') · '+qs(p.d)+') = '+r});
+nl('31·econ6.relev',{cite:'the unborrowing technique',mk:()=>pick(UB_r31econ6),
+  say:(p,x,nm)=>'a business has market slope '+nm+' without borrowing; your firm borrows '+qs(p.d)+' of its owners’ value and pays tax at '+qs(p.t)+': give the market slope of its owners’ shares',
+  f:(x,p)=>{ if(!(x.p>0)) return null; const r=qm(x,UF_r31econ6(p)); return OK_r31econ6(r)?r:null; },
+  w:(x,p)=>W_r31econ6(qm(x,UF_r31econ6(p)),[['the tax is left out',qm(x,qa(Q(1),p.d))],['the slope is divided, as if taking borrowing out',qd(x,UF_r31econ6(p))],['the tax rate is used, not one less it',qm(x,qa(Q(1),qm(p.t,p.d)))]]),
+  ln:(x,p,r)=>qs(x)+' · (1 + (1 − '+qs(p.t)+') · '+qs(p.d)+') = '+r});
+/* hedge-ratio: hedges per unit, ρσ_S/σ_F, and the width left, σ_S√(1 − ρ²) */
+nl('31·econ6.hedge',{cite:'the hedge-ratio technique',mk:()=>({r:pick([Q(9,10),Q(4,5),Q(3,5),Q(1,2)])}),
+  say:(p,x,nm)=>'the monthly changes of a price to be hedged have a width '+nm+' times that of the futures price used to hedge it, and the two have correlation '+qs(p.r)+'; give the best number of hedges for each unit',
+  f:(x,p)=>{ if(!(x.p>0)||x.p>4*x.q||4*x.p<x.q) return null; const r=qm(x,p.r); return OK_r31econ6(r)?r:null; },
+  w:(x,p)=>W_r31econ6(qm(x,p.r),[['the correlation is left out',x],['the widths are left out',p.r],['the width ratio is turned upside down',qd(p.r,x)],['one hedge for each unit is taken',Q(1)]]),
+  ln:(x,p,r)=>'h = ρ σ_S/σ_F = '+qs(p.r)+' × '+qs(x)+' = '+r});
+nl('31·econ6.left',{cite:'the hedge-ratio technique',mk:()=>pick([{r:Q(3,5),s:Q(4,5)},{r:Q(4,5),s:Q(3,5)}]),
+  say:(p,x,nm)=>'a price to be hedged has width '+nm+', and the best hedge has correlation '+qs(p.r)+' with it; give the width left once the best number of hedges is held',
+  f:(x,p)=>{ if(!(x.p>0)) return null; const r=qm(x,p.s); return OK_r31econ6(r)?r:null; },
+  w:(x,p)=>W_r31econ6(qm(x,p.s),[['one less the correlation is used',qm(x,qsub(Q(1),p.r))],['the root of one less the squared correlation is not taken',qm(x,qsub(Q(1),qm(p.r,p.r)))],['the correlation itself is used',qm(x,p.r)]]),
+  ln:(x,p,r)=>qs(x)+' · √(1 − ('+qs(p.r)+')²) = '+r});
+/* close-enough: the change in the hedge over the change in what it covers */
+nl('31·econ6.ratio',{cite:'the close-enough technique',mk:()=>({g:pick([90,110,120,80,100])}),
+  say:(p,x,nm)=>'a covered item’s value fell by '+nm+' while its hedge gained '+p.g+'; give the ratio of the two changes, ignoring sign, that the test sets between 0.8 and 1.25',
+  f:(x,p)=>{ const n=wh(x); if(!(n>0)||3*n<p.g||n>3*p.g) return null; const r=qd(Q(p.g),x); return OK_r31econ6(r)?r:null; },
+  w:(x,p)=>W_r31econ6(qd(Q(p.g),x),[['the ratio is turned upside down',qd(x,Q(p.g))],['the changes are subtracted',qsub(x,Q(p.g)).p>0?qsub(x,Q(p.g)):qsub(Q(p.g),x)],['the item’s change is counted twice, once as a gain',qd(Q(p.g),qm(x,Q(2)))]]),
+  ln:(x,p,r)=>p.g+' ÷ '+qs(x)+' = '+r});
+/* blending: the blended return moves from the market's guess toward the view by the share of doubt */
+nl('31·econ6.blend',{cite:'the blending technique',mk:()=>pick([{m:7,k:Q(1,2),d:'the same doubt as'},{m:5,k:Q(1,3),d:'twice the doubt of'},{m:6,k:Q(2,3),d:'half the doubt of'},{m:10,k:Q(1,2),d:'the same doubt as'}]),
+  say:(p,x,nm)=>'the market’s own weights imply a return of '+p.m+'% for a holding, and a view of '+nm+' percent comes with '+p.d+' that guess; give the blended return in percent, each guess weighted by one over its doubt',
+  f:(x,p)=>{ if(!(x.p>0)) return null; const r=qa(Q(p.m),qm(p.k,qsub(x,Q(p.m)))); return OK_r31econ6(r)?r:null; },
+  w:(x,p)=>W_r31econ6(qa(Q(p.m),qm(p.k,qsub(x,Q(p.m)))),[['the view is taken whole',x],['the market’s guess is kept unchanged',Q(p.m)],['the weights are swapped',qa(Q(p.m),qm(qsub(Q(1),p.k),qsub(x,Q(p.m))))],['the two are added, not averaged',qa(x,Q(p.m))]]),
+  ln:(x,p,r)=>p.m+' + '+qs(p.k)+' · ('+qs(x)+' − '+p.m+') = '+r});
+/* floor: how many widths the average stands above the floor */
+nl('31·econ6.floor',{cite:'the floor technique',mk:()=>pick([{f:0,w:10},{f:0,w:5},{f:2,w:4},{f:1,w:6}]),
+  say:(p,x,nm)=>'a fund’s returns are bell-shaped, with average '+nm+' percent and width '+p.w+'%, and its holder fears falling below '+p.f+'%; give how many widths the average stands above that floor',
+  f:(x,p)=>{ if(!(x.p>0)) return null; const r=qd(qsub(x,Q(p.f)),Q(p.w)); return OK_r31econ6(r)?r:null; },
+  w:(x,p)=>W_r31econ6(qd(qsub(x,Q(p.f)),Q(p.w)),[['the width is put over the gap',qd(Q(p.w),qsub(x,Q(p.f)))],['the floor is left out',qd(x,Q(p.w))],['the floor is added, not taken off',qd(qa(x,Q(p.f)),Q(p.w))],['the gap is taken over the squared width',qd(qsub(x,Q(p.f)),Q(p.w*p.w))]]),
+  ln:(x,p,r)=>'('+qs(x)+' − '+p.f+') ÷ '+p.w+' = '+r});
+sd('31·econ6.seed','31·econ6','returns, slopes, counts and widths',()=>pick([pick([4,6,8,9,10,12,15]),pick([Q(3,2),Q(6,5),Q(1,2),Q(2),Q(1)]),pick([27,36,54,90,100,120]),pick([3,5,10,20,50,100])]));
+/* -- r31elec.js -- */
+const W_r31elec=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||!(v.q>=1)||v.q>12||v.p>999||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+const OK_r31elec=v=>!!v&&v.p>0&&v.q>=1&&v.q<=12&&v.p<=999;
+/* trigger-average: for a ring of height s under noise of width σ, five widths need (5σ/s)² records */
+nl('31·elec.taps',{cite:'the trigger-average technique',mk:()=>({}),
+  say:(p,x,nm)=>'a sensor’s noise has a width '+nm+' times the height of the ring it records, and records lined up on a trigger are averaged place by place; give how many records make the ring stand five noise widths high',
+  f:x=>{ if(!(x.p>0)) return null; const r=qm(qm(x,x),Q(25)); return OK_r31elec(r)&&r.q===1?r:null; },
+  w:x=>W_r31elec(qm(qm(x,x),Q(25)),[['the noise is taken to fall as one over the number of records, not its root',qm(x,Q(5))],['the five widths are not squared',qm(qm(x,x),Q(5))],['the five widths are left out',qm(x,x)]]),
+  ln:(x,p,r)=>'N = (5 × '+qs(x)+')² = '+r});
+/* sliding-sum: a pattern 1, k, 1 slid on itself adds to 1 + k² + 1 where it lines up */
+nl('31·elec.peak',{cite:'the sliding-sum technique',mk:()=>({}),
+  say:(p,x,nm)=>'a hiss pattern 0, 1, '+nm+', 1, 0 sits in two records at different delays; give the sliding sum at the shift where the two copies line up',
+  f:x=>{ const k=wh(x); return k&&k>=2&&k<=30?Q(k*k+2):null; },
+  w:x=>{ const k=wh(x); return k?W_r31elec(Q(k*k+2),[['the sum one shift off the peak is taken',Q(2*k)],['the middle is not squared',Q(k+2)],['the ends are left out',Q(k*k)]]):[]; },
+  ln:(x,p,r)=>'1 · 1 + '+qs(x)+' · '+qs(x)+' + 1 · 1 = '+r});
+/* strength: weights equal to the strengths make the sum's signal-to-noise power the sum of the fingers' */
+nl('31·elec.fingers',{cite:'the strength technique',mk:()=>pick([{a:Q(1,2),b:Q(1,2)},{a:Q(2,3),b:Q(1,3)},{a:Q(1,2),b:Q(1,4)},{a:Q(1,3),b:Q(1,3)}]),
+  say:(p,x,nm)=>'a receiver reads one bit at three delays: the direct path alone gives a signal-to-noise power of '+nm+', and two echoes have '+qs(p.a)+' and '+qs(p.b)+' of its strength, each with noise of the same width; give the signal-to-noise power when each finger is weighted by its strength and added',
+  f:(x,p)=>{ if(!(x.p>0)) return null; const r=qm(x,qa(Q(1),qa(qm(p.a,p.a),qm(p.b,p.b)))); return OK_r31elec(r)?r:null; },
+  w:(x,p)=>{ const s=qa(Q(1),qa(p.a,p.b)); return W_r31elec(qm(x,qa(Q(1),qa(qm(p.a,p.a),qm(p.b,p.b)))),[['the fingers are added with equal weights',qd(qm(x,qm(s,s)),Q(3))],['the strengths are added, not squared',qm(x,s)],['the echoes are taken to add nothing',x],['the strengths are squared and the direct path left out',qm(x,qa(qm(p.a,p.a),qm(p.b,p.b)))]]); },
+  ln:(x,p,r)=>qs(x)+' · (1 + ('+qs(p.a)+')² + ('+qs(p.b)+')²) = '+r});
+/* record-fit: y = ay + bu with the heater fully on settles at b/(1 − a) */
+nl('31·elec.settle',{cite:'the record-fit technique',mk:()=>({a:pick([Q(4,5),Q(1,2),Q(3,4),Q(2,3),Q(9,10)])}),
+  say:(p,x,nm)=>'a model fitted to a kiln’s records keeps '+qs(p.a)+' of the heat above the room each minute and adds '+nm+' degrees for a minute with the heater fully on; give the temperature above the room at which it settles with the heater left on',
+  f:(x,p)=>{ if(!(x.p>0)) return null; const r=qd(x,qsub(Q(1),p.a)); return OK_r31elec(r)?r:null; },
+  w:(x,p)=>W_r31elec(qd(x,qsub(Q(1),p.a)),[['the gain is divided by the share kept, not the share lost',qd(x,p.a)],['the gain is multiplied by the share lost',qm(x,qsub(Q(1),p.a))],['one minute’s rise is taken as the resting rise',x]]),
+  ln:(x,p,r)=>'y = '+qs(x)+' ÷ (1 − '+qs(p.a)+') = '+r});
+sd('31·elec.seed','31·elec','ratios, gains and pattern heights',()=>pick([pick([2,3,4,5,6]),pick([2,3,4,6,8,9,10,12]),pick([Q(3,2),Q(5,2),Q(1,2)]),pick([18,36,72])]));
+/* -- r31logic.js -- */
+const W_r31logic=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||v.q!==1||v.p>999||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* sign: n quantities, each +, 0 or −, give 3ⁿ sign states */
+nl('31·logic.states',{cite:'the sign technique',mk:()=>({}),
+  say:(p,x,nm)=>'a model keeps only the sign of each quantity, +, 0 or −, and has '+nm+' quantities; give how many different lists of signs it can be in',
+  f:x=>{ const n=wh(x); return n&&n>=1&&n<=6?Q(Math.pow(3,n)):null; },
+  w:x=>{ const n=wh(x); return n?W_r31logic(Q(Math.pow(3,n)),[['the signs are added for each quantity, not multiplied',Q(3*n)],['0 is forgotten as a sign',Q(Math.pow(2,n))],['? is counted as a fourth sign a quantity can have',Q(Math.pow(4,n))]]):[]; },
+  ln:(x,p,r)=>'3^'+qs(x)+' = '+r});
+/* behaviour-tree: k landmarks on a line give k points and k + 1 stretches, 2k + 1 places */
+nl('31·logic.places',{cite:'the behaviour-tree technique',mk:()=>({}),
+  say:(p,x,nm)=>'a quantity has '+nm+' landmarks along its line; give how many places it can stand against them, at a landmark or in a stretch between or beyond them',
+  f:x=>{ const n=wh(x); return n&&n>=1&&n<=200?Q(2*n+1):null; },
+  w:x=>{ const n=wh(x); return n?W_r31logic(Q(2*n+1),[['only the landmarks are counted',Q(n)],['only the stretches are counted',Q(n+1)],['the stretch beyond the last landmark is forgotten',Q(2*n)]]):[]; },
+  ln:(x,p,r)=>qs(x)+' landmarks + ('+qs(x)+' + 1) stretches = '+r});
+/* behaviour-tree: each place goes with a trend of +, 0 or − */
+nl('31·logic.trend',{cite:'the behaviour-tree technique',mk:()=>({}),
+  say:(p,x,nm)=>'a quantity can stand in '+nm+' places against its landmarks, and its trend is +, 0 or −; give how many states, place with trend, it can be in',
+  f:x=>{ const n=wh(x); return n&&n>=2&&n<=300?Q(3*n):null; },
+  w:x=>{ const n=wh(x); return n?W_r31logic(Q(3*n),[['the trend’s 0 is forgotten',Q(2*n)],['the trend is added as three more states',Q(n+3)],['the places alone are counted',Q(n)]]):[]; },
+  ln:(x,p,r)=>qs(x)+' places × 3 trends = '+r});
+/* false-branch: each return branches three ways; for a spring with no rubbing only one path is real */
+nl('31·logic.false',{cite:'the false-branch technique',mk:()=>({}),
+  say:(p,x,nm)=>'a swing told in signs comes back to its start '+nm+' times, and each return branches three ways: swings that grow, stay or shrink; give how many paths of the tree a spring with no rubbing cannot follow, its kept energy leaving one',
+  f:x=>{ const n=wh(x); return n&&n>=1&&n<=6?Q(Math.pow(3,n)-1):null; },
+  w:x=>{ const n=wh(x); return n?W_r31logic(Q(Math.pow(3,n)-1),[['the real path is counted among the false',Q(Math.pow(3,n))],['two false branches are added at each return, not multiplied',Q(2*n)],['the branches are taken to multiply by two',Q(Math.pow(2,n)-1)]]):[]; },
+  ln:(x,p,r)=>'3^'+qs(x)+' − 1 = '+r});
+sd('31·logic.counts','31·logic','quantities, landmarks, places and returns',()=>pick([1,2,3,4,5,6]));
+sd('31·logic.few','31·logic','numbers of quantities',()=>pick([2,3,4]));
+
+/* -- r31math.js -- */
+const W_r31math=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||!(v.q>=1)||v.q>12||v.p>999||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+const C_r31math=(n,k)=>{ if(k<0||k>n) return 0; let r=1; for(let i=1;i<=k;i++) r=r*(n-k+i)/i; return Math.round(r); };
+const FA_r31math=n=>{ let r=1; for(let i=2;i<=n;i++) r*=i; return r; };
+/* three-families: the n-cube has n·2ⁿ⁻¹ edges */
+nl('31·math.cubeedges',{cite:'the three-families technique',mk:()=>({}),
+  say:(p,x,nm)=>'the cube of '+nm+'-space has its corners at the lists (±1, …, ±1), and an edge lets one entry run while the rest keep their signs; give how many edges it has',
+  f:x=>{ const n=wh(x); return n&&n>=2&&n<=7?Q(n*Math.pow(2,n-1)):null; },
+  w:x=>{ const n=wh(x); return n?W_r31math(Q(n*Math.pow(2,n-1)),[['the corners are counted',Q(Math.pow(2,n))],['each edge is counted from both its ends',Q(n*Math.pow(2,n))],['the squares are counted, two entries running',Q(C_r31math(n,2)*Math.pow(2,n-2))],['the running entry is also given a sign',Q(n*Math.pow(2,n-1)*2+1)]]):[]; },
+  ln:(x,p,r)=>'C('+qs(x)+', 1) · 2^('+qs(x)+' − 1) = '+r});
+/* three-families: the n-cross has C(n, 2)·4 edges, any two corners that are not ±eⱼ together */
+nl('31·math.crossedges',{cite:'the three-families technique',mk:()=>({}),
+  say:(p,x,nm)=>'the cross of '+nm+'-space has its corners at ±e₁, …, ±eₙ, and a set of its corners is a face exactly when it never holds both eⱼ and −eⱼ; give how many edges it has',
+  f:x=>{ const n=wh(x); return n&&n>=2&&n<=20?Q(2*n*(n-1)):null; },
+  w:x=>{ const n=wh(x); return n?W_r31math(Q(2*n*(n-1)),[['the signs are forgotten',Q(C_r31math(n,2))],['pairs holding both eⱼ and −eⱼ are counted too',Q(C_r31math(2*n,2))],['the signs are counted once, not for each corner',Q(2*C_r31math(n,2))]]):[]; },
+  ln:(x,p,r)=>'C('+qs(x)+', 2) · 2² = '+r});
+/* three-families: the n-corner-pyramid has C(n + 1, k + 1) faces of dimension k */
+nl('31·math.pyramid',{cite:'the three-families technique',mk:()=>pick([{k:1,w:'edges'},{k:2,w:'2-faces'}]),
+  say:(p,x,nm)=>'the corner-pyramid of '+nm+'-space has n + 1 corners, and every set of its corners is a face; give how many '+p.w+' it has',
+  f:(x,p)=>{ const n=wh(x); if(!(n>=p.k+1)||n>12) return null; const r=Q(C_r31math(n+1,p.k+1)); return r.p<=999?r:null; },
+  w:(x,p)=>{ const n=wh(x); return n?W_r31math(Q(C_r31math(n+1,p.k+1)),[['n corners are used, not n + 1',Q(C_r31math(n,p.k+1))],['the dimension is used for the number of corners in a face',Q(C_r31math(n+1,p.k))],['ordered choices are counted',Q(C_r31math(n+1,p.k+1)*FA_r31math(p.k+1))]]):[]; },
+  ln:(x,p,r)=>'C('+qs(x)+' + 1, '+(p.k+1)+') = '+r});
+/* mirror-group: mirrors at a 1/m of a straight angle make m turns and m flips */
+nl('31·math.coins',{cite:'the mirror-group technique',mk:()=>({}),
+  say:(p,x,nm)=>'two mirrors are hinged and opened to 1/'+nm+' of a straight angle with a coin between them; two flips make a turn by twice the angle between the mirrors: give how many coins are seen, the real one among them',
+  f:x=>{ const m=wh(x); return m&&m>=2&&m<=60?Q(2*m):null; },
+  w:x=>{ const m=wh(x); return m?W_r31math(Q(2*m),[['only the turns are counted',Q(m)],['the real coin is left out',Q(2*m-1)],['the turn is taken as the angle itself, not twice it',Q(4*m)]]):[]; },
+  ln:(x,p,r)=>qs(x)+' turns + '+qs(x)+' flips = '+r});
+/* mirror-group: the chain with 3 and m has cosine-grid determinant ¾ − cos²(π/m) */
+nl('31·math.det',{cite:'the mirror-group technique',mk:()=>({}),
+  say:(p,x,nm)=>'three mirrors form a chain whose first pair meets at π/3 and second at π/'+nm+', the ends at right angles; give the determinant of the chart’s cosine grid, ¾ − cos²(π/m)',
+  f:x=>{ const m=wh(x); return m===2?Q(3,4):m===3?Q(1,2):m===4?Q(1,4):null; },
+  w:x=>{ const m=wh(x), c=m===2?Q(0):m===3?Q(1,4):Q(1,2); return m?W_r31math(qsub(Q(3,4),c),[['the cosine is not squared',m===3?Q(1,4):null],['the squared cosine is added',qa(Q(3,4),c)],['the squared cosine itself is given',c],['1 is used in place of ¾',qsub(Q(1),c)]]):[]; },
+  ln:(x,p,r)=>'¾ − cos²(π/'+qs(x)+') = '+r});
+/* root-list: n(n + 1) arrows for A, 2n² for B, 2n(n − 1) for D */
+nl('31·math.arrows',{cite:'the root-list technique',mk:()=>pick([{t:'A'},{t:'B'},{t:'D'}]),
+  say:(p,x,nm)=>'a root list has the arrow chart '+p.t+' with '+nm+' dots, one for each base arrow; give how many arrows the list holds',
+  f:(x,p)=>{ const n=wh(x); if(!(n>=(p.t==='D'?4:2))||n>20) return null; const r=Q(p.t==='A'?n*(n+1):p.t==='B'?2*n*n:2*n*(n-1)); return r.p<=999?r:null; },
+  w:(x,p)=>{ const n=wh(x); if(!n) return []; const r=Q(p.t==='A'?n*(n+1):p.t==='B'?2*n*n:2*n*(n-1)); return W_r31math(r,[['only the positive arrows are counted',Q(r.p/2)],['the rule for A is used',Q(n*(n+1))],['the rule for B is used',Q(2*n*n)],['the rule for D is used',Q(2*n*(n-1))],['only the base arrows and their negatives are counted',Q(2*n)]]); },
+  ln:(x,p,r)=>(p.t==='A'?qs(x)+' · ('+qs(x)+' + 1)':p.t==='B'?'2 · '+qs(x)+'²':'2 · '+qs(x)+' · ('+qs(x)+' − 1)')+' = '+r});
+/* zigzag-and-piece: the zigzag count is the number of arrows over the dimension */
+nl('31·math.zigzag',{cite:'the zigzag-and-piece technique',mk:()=>({d:pick([2,3,4,5,6])}),
+  say:(p,x,nm)=>'a root list in '+p.d+' dimensions has '+nm+' arrows; give the zigzag count h of its regular solid, the edges of the rim zigzag',
+  f:(x,p)=>{ const n=wh(x); return n&&n%p.d===0&&n/p.d>=2?Q(n/p.d):null; },
+  w:(x,p)=>{ const n=wh(x); return n?W_r31math(Q(n/p.d),[['only the positive arrows are divided',Q(n,2*p.d)],['the arrows are taken as the count',Q(n)],['the dimension is taken off, not divided into',Q(n-p.d)]]):[]; },
+  ln:(x,p,r)=>'h = '+qs(x)+' ÷ '+p.d+' = '+r});
+/* zigzag-and-piece: the volume is the number of moves times one corner piece's */
+nl('31·math.piece',{cite:'the zigzag-and-piece technique',mk:()=>pick([{v:Q(1,6)},{v:Q(1,2)},{v:Q(1,24)}]),
+  say:(p,x,nm)=>'a solid’s mirrors cut it into one corner piece for each of its '+nm+' moves, and one piece has volume '+qs(p.v)+'; give the solid’s volume',
+  f:(x,p)=>{ const n=wh(x); if(!(n>0)) return null; const r=qm(x,p.v); return r.q<=12&&r.p<=999?r:null; },
+  w:(x,p)=>W_r31math(qm(x,p.v),[['the moves are taken as the volume',x],['the moves are divided by the piece',qd(x,p.v)],['the piece is taken as the volume',p.v]]),
+  ln:(x,p,r)=>qs(x)+' × '+qs(p.v)+' = '+r});
+/* rearrangement: a list of six places with z zeros, one 2 and 1s in the rest has 720/(z!(5 − z)!) rearrangements */
+nl('31·math.rearr',{cite:'the rearrangement technique',mk:()=>({}),
+  say:(p,x,nm)=>'a base list of six places holds '+nm+' zeros, one 2 and 1s in the rest; give how many corners the cut solid has, the different rearrangements of the list',
+  f:x=>{ const z=wh(x); return z&&z>=1&&z<=4?Q(720/(FA_r31math(z)*FA_r31math(5-z))):null; },
+  w:x=>{ const z=wh(x); return z?W_r31math(Q(720/(FA_r31math(z)*FA_r31math(5-z))),[['every shuffle is counted, repeats and all',Q(720)],['only the zeros’ repeats are divided out',Q(720/FA_r31math(z))],['only the ones’ repeats are divided out',Q(720/FA_r31math(5-z))]]):[]; },
+  ln:(x,p,r)=>{ const z=wh(x); return '720 ÷ ('+z+'! · '+(5-z)+'!) = '+r; }});
+/* four-space: the double prism of a p-gon and a q-gon has pq + p + q 2-faces */
+nl('31·math.dprism',{cite:'the four-space technique',mk:()=>({q:pick([3,4,5,6])}),
+  say:(p,x,nm)=>'a solid of 4-space is the double prism of a regular polygon with '+nm+' sides and a regular polygon with '+p.q+' sides, in square planes; give how many 2-faces it has',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=3&&n<=60?Q(n*p.q+n+p.q):null; },
+  w:(x,p)=>{ const n=wh(x); return n?W_r31math(Q(n*p.q+n+p.q),[['only the squares are counted',Q(n*p.q)],['the edges are counted',Q(2*n*p.q)],['the cells are counted',Q(n+p.q)]]):[]; },
+  ln:(x,p,r)=>qs(x)+' · '+p.q+' + '+qs(x)+' + '+p.q+' = '+r});
+/* four-space: a double pyramid raised over a solid with F faces has 2F cells */
+nl('31·math.raise',{cite:'the four-space technique',mk:()=>({}),
+  say:(p,x,nm)=>'a solid of 3-space with '+nm+' faces is raised into 4-space as a double pyramid, one new corner on each side; give how many cells it has',
+  f:x=>{ const n=wh(x); return n&&n>=4&&n<=400?Q(2*n):null; },
+  w:x=>{ const n=wh(x); return n?W_r31math(Q(2*n),[['a prism’s count is used',Q(n+2)],['a single pyramid’s count is used',Q(n+1)],['the faces are taken as the cells',Q(n)]]):[]; },
+  ln:(x,p,r)=>'2 · '+qs(x)+' = '+r});
+/* remove-a-dot: corners = the group's size over the size of the group of the chart with the ringed dot removed */
+nl('31·math.corners',{cite:'the remove-a-dot technique',mk:()=>({s:pick([6,12,24,48])}),
+  say:(p,x,nm)=>'a mirror group has '+nm+' moves, an end dot of its chart is ringed, and the chart with that dot removed has a group of '+p.s+' moves; give how many corners the solid has',
+  f:(x,p)=>{ const n=wh(x); return n&&n%p.s===0&&n/p.s>=2?Q(n/p.s):null; },
+  w:(x,p)=>{ const n=wh(x); return n?W_r31math(Q(n/p.s),[['the group’s size is taken as the corners',Q(n)],['only the removed dot’s flip, 2, is divided out',Q(n/2)],['the smaller group is taken off, not divided into',Q(n-p.s)]]):[]; },
+  ln:(x,p,r)=>qs(x)+' ÷ '+p.s+' = '+r});
+/* remove-a-dot: corners times neighbours, each edge counted from both ends, over 2 */
+nl('31·math.edges',{cite:'the remove-a-dot technique',mk:()=>({k:pick([3,4,5,6,16])}),
+  say:(p,x,nm)=>'a solid has '+nm+' corners, and every corner has '+p.k+' neighbours, the corners of the smaller chart’s solid; give how many edges it has',
+  f:(x,p)=>{ const n=wh(x); return n&&n>=4&&(n*p.k)%2===0&&n*p.k/2<=999?Q(n*p.k/2):null; },
+  w:(x,p)=>{ const n=wh(x); return n?W_r31math(Q(n*p.k/2),[['each edge is counted from both its ends',Q(n*p.k)],['the neighbours are added, not multiplied',Q(n+p.k)],['each corner’s neighbours are taken as the edges',Q(p.k)]]):[]; },
+  ln:(x,p,r)=>qs(x)+' × '+p.k+' ÷ 2 = '+r});
+sd('31·math.dims','31·math','dimensions, dots and zeros',()=>pick([2,3,4,5,6,7]));
+sd('31·math.sizes','31·math','group sizes, arrow counts and corner counts',()=>pick([pick([48,72,96,120,144,240,384,720]),pick([12,18,24,30,32,72]),pick([8,10,16,27,32])]));
+
+/* -- r31math2.js -- */
+const PQ_r31math2=v=>v.q===1&&v.p>=0?qs(v):'('+qs(v)+')';
+const W3_r31math2=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||!sm(v)||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+const RT_r31math2=v=>{ if(!v||!(v.p>0)) return null; const a=isq(v.p), b=isq(v.q); return a!==null&&b!==null?Q(a,b):null; };
+/* row-and-column: rows against the tests at most α, columns at most β, so the stretch size is at most √(αβ) */
+nl('31·math2.schur',{cite:'the row-and-column technique',mk:()=>({b:pick([Q(1),Q(2),Q(3),Q(4),Q(1,2),Q(1,3),Q(1,4),Q(9),Q(8),Q(6)])}),
+  say:(p,x,nm)=>'a grid with no negative entry is tested with every test number equal to 1: each row adds to at most '+nm+' and each column to at most '+qs(p.b)+'; give the bound on its stretch size',
+  f:(x,p)=>qpos(x)&&!qe(x,p.b)?RT_r31math2(qm(x,p.b)):null,
+  w:(x,p)=>{ const r=RT_r31math2(qm(x,p.b)); return W3_r31math2(r,[['the rows alone are used, as if the largest row sum bounded the energy',x],['the columns alone are used',p.b],['the root of the product is not taken',qm(x,p.b)],['the two bounds are averaged instead of multiplied under a root',qd(qa(x,p.b),Q(2))]]); },
+  ln:(x,p,r)=>'‖K‖ ≤ √(αβ) = √('+qs(x)+' × '+qs(p.b)+') = '+r});
+/* running-average: for p above 1 the p-size of the running averages is at most p/(p − 1) times that of the readings */
+nl('31·math2.hardy',{cite:'the running-average technique',mk:()=>({}),
+  say:(p,x,nm)=>'readings with no negative value are measured by the p-size with p = '+nm+'; give the least factor by which the p-size of their running averages can exceed theirs',
+  f:x=>qlt(Q(1),x)?qd(x,qsub(x,Q(1))):null,
+  w:x=>{ const r=qd(x,qsub(x,Q(1))); return W3_r31math2(r,[['the fraction is turned over',qd(qsub(x,Q(1)),x)],['the power itself is taken as the factor',x],['the power p is left off the top',qd(Q(1),qsub(x,Q(1)))],['1 is added below instead of taken away',qd(x,qa(x,Q(1)))]]); },
+  ln:(x,p,r)=>'factor = p/(p − 1) = '+qs(x)+'/('+qs(x)+' − 1) = '+r});
+/* stretch-size: two stretches in a right-angle ratio a : b; the 2 size is the root of the sum of their squares, x·c/a */
+nl('31·math2.schatten',{cite:'the stretch-size technique',mk:()=>pick([{a:3,b:4,c:5},{a:5,b:12,c:13},{a:8,b:15,c:17},{a:4,b:3,c:5}]),
+  say:(p,x,nm)=>'a grid has just two stretches, in the ratio '+p.a+' to '+p.b+', the first of them '+nm+'; give its 2 stretch size, the root of the sum of the squares of the stretches',
+  f:(x,p)=>qpos(x)?qm(x,Q(p.c,p.a)):null,
+  w:(x,p)=>W3_r31math2(qm(x,Q(p.c,p.a)),[['the stretch sum, the 1 size, is given',qm(x,Q(p.a+p.b,p.a))],['the top stretch, the size as p grows, is given',qm(x,Q(Math.max(p.a,p.b),p.a))],['the squares are added and the root is not taken',qm(qm(x,x),Q(p.c*p.c,p.a*p.a))]]),
+  ln:(x,p,r)=>'second stretch = '+qs(x)+' × '+p.b+'/'+p.a+' = '+qs(qm(x,Q(p.b,p.a)))+'; the 2 size = √('+PQ_r31math2(x)+'² + '+PQ_r31math2(qm(x,Q(p.b,p.a)))+'²) = '+r});
+/* two-ends: from the 1-size (θ = 0) to the highest size (θ = 1), 1/p = 1 − θ */
+nl('31·math2.ends',{cite:'the two-ends technique',mk:()=>({}),
+  say:(p,x,nm)=>'a map is bounded from the 1-size to itself and from the highest size to itself, and the two-ends technique is read at θ = '+nm+' of the way from the first end; give the p of the size it then bounds, from 1/p = (1 − θ)/1 + θ/∞',
+  f:x=>qpos(x)&&qlt(x,Q(1))?qd(Q(1),qsub(Q(1),x)):null,
+  w:x=>{ const r=qd(Q(1),qsub(Q(1),x)); return W3_r31math2(r,[['θ is measured from the wrong end',qd(Q(1),x)],['1/p is given, not p',qsub(Q(1),x)],['θ itself is taken as 1/p',x],['the highest size is taken as p = 2, not endless',qd(Q(1),qa(qsub(Q(1),x),qd(x,Q(2))))]]); },
+  ln:(x,p,r)=>'1/p = 1 − '+qs(x)+' = '+qs(qsub(Q(1),x))+', so p = '+r});
+/* shrink-rate: for a triangular step grid the limit of ‖Mⁿ‖ to the power 1/n is the larger diagonal entry */
+nl('31·math2.rate',{cite:'the shrink-rate technique',mk:()=>({d:pick([Q(1,2),Q(1,3),Q(2,3),Q(1,4),Q(3,4)]),o:pick([Q(1,2),Q(1),Q(2),Q(1,4)])}),
+  say:(p,x,nm)=>'a step grid has rows ('+nm+', 0) and ('+qs(p.o)+', '+qs(p.d)+'), so its stretches are its two diagonal entries; give r, the rate its powers shrink or grow at in the long run',
+  f:(x,p)=>qpos(x)&&!qe(x,p.d)?(qlt(x,p.d)?p.d:x):null,
+  w:(x,p)=>{ const r=qlt(x,p.d)?p.d:x; return W3_r31math2(r,[['the smaller diagonal entry is taken',qlt(x,p.d)?x:p.d],['the entry below the diagonal is taken as the rate',p.o],['the diagonal entries are added',qa(x,p.d)],['the diagonal entries are multiplied',qm(x,p.d)]]); },
+  ln:(x,p,r)=>'r(M) = the larger of '+qs(x)+' and '+qs(p.d)+' = '+r});
+/* function-picture: the echo 1 + cz has an undo of finite size exactly when |c| is below 1, of size Σ cᵏ = 1/(1 − c) */
+nl('31·math2.echo',{cite:'the function-picture technique',mk:()=>({}),
+  say:(p,x,nm)=>'an echo filter is 1 + cz with c = '+nm+', each sample coming back one step later at that strength; its undo is the power sum of 1/(1 + cz), sized by the sum of the sizes of its numbers: give that size',
+  f:x=>qpos(x)&&qlt(x,Q(1))?qd(Q(1),qsub(Q(1),x)):null,
+  w:x=>{ const r=qd(Q(1),qsub(Q(1),x)); return W3_r31math2(r,[['the signs are kept, so the sum alternates',qd(Q(1),qa(Q(1),x))],['the echo’s own size is given',qa(Q(1),x)],['the size of 1 − c is given',qsub(Q(1),x)]]); },
+  ln:(x,p,r)=>'Σ '+qs(x)+'ᵏ = 1/(1 − '+qs(x)+') = '+r});
+sd('31·math2.cases','31·math2','row sums, powers, stretches and echo strengths',()=>pick([pick([Q(1,2),Q(1,3),Q(2,3),Q(1,4),Q(3,4),Q(3,2),Q(4,3)]),pick([2,3,4,6,8,9]),pick([3,4,5,6,8,12,15,24]),pick([1,2,3,4,8,9,16])]));
+
+/* -- r31math3.js -- */
+const SU_r31math3=n=>String(n).split('').map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]).join('');
+const PQ_r31math3=v=>v.q===1&&v.p>=0?qs(v):'('+qs(v)+')';
+const W3_r31math3=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||!sm(v)||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* square-sum: the x² coefficient c is matched by Q's middle entry plus the two corners q, so the middle entry is c − 2q */
+nl('31·math3.middle',{cite:'the square-sum technique',mk:()=>({q:pick([Q(1,2),Q(1),Q(3,2),Q(2),Q(1,4)])}),
+  say:(p,x,nm)=>'a quartic in x is written as zᵀQz with z = (1, x, x²); its x² coefficient is '+nm+' and the free corner entry of Q, standing for both corners that pair 1 with x², is set at '+qs(p.q)+'; give the middle entry of Q',
+  f:(x,p)=>{ const r=qsub(x,qm(Q(2),p.q)); return qpos(x)&&qpos(r)?r:null; },
+  w:(x,p)=>W3_r31math3(qsub(x,qm(Q(2),p.q)),[['the corner is counted once, though it sits in two places',qsub(x,p.q)],['the corners are added instead of taken away',qa(x,qm(Q(2),p.q))],['the coefficient is taken as the middle entry, the corners left out',x]]),
+  ln:(x,p,r)=>'middle entry = '+qs(x)+' − 2 × '+qs(p.q)+' = '+r});
+/* square-sum / grid-demand: the second corner determinant of a symmetric grid with rows (a, b), (b, c) is ac − b² */
+nl('31·math3.corner',{cite:'the square-sum technique',mk:()=>({b:pick([Q(1),Q(1,2),Q(1,4),Q(2),Q(1,3)]),c:pick([Q(1),Q(2),Q(3),Q(1,2),Q(1,3)])}),
+  say:(p,x,nm)=>'a symmetric grid has rows ('+nm+', '+qs(p.b)+') and ('+qs(p.b)+', '+qs(p.c)+'); give its second corner determinant, which with a first corner above 0 says whether it is positive definite',
+  f:(x,p)=>{ const r=qsub(qm(x,p.c),qm(p.b,p.b)); return qpos(x)&&qpos(r)?r:null; },
+  w:(x,p)=>W3_r31math3(qsub(qm(x,p.c),qm(p.b,p.b)),[['the off-diagonal product is added, not taken away',qa(qm(x,p.c),qm(p.b,p.b))],['the off-diagonal entry is taken away unsquared',qsub(qm(x,p.c),p.b)],['the diagonal entries are added, not multiplied',qsub(qa(x,p.c),qm(p.b,p.b))],['only the first corner is read',x]]),
+  ln:(x,p,r)=>'det = '+qs(x)+' × '+qs(p.c)+' − '+PQ_r31math3(p.b)+'² = '+r});
+/* grid-demand: for A with rows (−r, s), (0, −t), AᵀP + PA = −I gives the corner a of P from −2ra = −1 */
+nl('31·math3.lyap',{cite:'the grid-demand technique',mk:()=>({s:pick([1,2,3]),t:pick([2,3,4])}),
+  say:(p,x,nm)=>'two gaps obey x′ = Ax with A of rows (−r, '+p.s+') and (0, −'+p.t+'), where r = '+nm+' is the rate the first gap fades at; the measure V = xᵀPx is asked to fall as −|x|², so AᵀP + PA = −I: give the corner a of P',
+  f:x=>qpos(x)?qd(Q(1),qm(Q(2),x)):null,
+  w:x=>W3_r31math3(qd(Q(1),qm(Q(2),x)),[['the 2 from the two sides AᵀP and PA is dropped',qd(Q(1),x)],['the equation is solved upside down',qm(Q(2),x)],['the rate is halved instead of one over twice it',qd(x,Q(2))]]),
+  ln:(x,p,r)=>'−2 × '+qs(x)+' × a = −1, so a = 1/(2 × '+qs(x)+') = '+r});
+/* ever-alternating: (−1)ⁿ times the n-th slope of 1/(1 + t) is n!/(1 + t)ⁿ⁺¹ */
+nl('31·math3.alt',{cite:'the ever-alternating technique',mk:()=>({t:pick([0,1,1,2])}),
+  say:(p,x,nm)=>'the fading glow is 1/(1 + t); take its slope of order n = '+nm+', times (−1)ⁿ, at t = '+p.t+', which must be at least 0 for an ever-alternating function: give it',
+  f:(x,p)=>{ const n=wh(x); if(!n||n<1||n>6) return null; let f=1; for(let k=2;k<=n;k++) f*=k; return Q(f,Math.pow(1+p.t,n+1)); },
+  w:(x,p)=>{ const n=wh(x); let f=1; for(let k=2;k<=n;k++) f*=k; return W3_r31math3(Q(f,Math.pow(1+p.t,n+1)),[['the power below is n, not n + 1',Q(f,Math.pow(1+p.t,n))],['the factorial is left off',Q(1,Math.pow(1+p.t,n+1))],['the factorial stops one short',Q(f/n,Math.pow(1+p.t,n+1))],['the power below is n + 2',Q(f,Math.pow(1+p.t,n+2))]]); },
+  ln:(x,p,r)=>{ const n=wh(x); let f=1; for(let k=2;k<=n;k++) f*=k; return n+'!/(1 + '+p.t+')'+SU_r31math3(n+1)+' = '+f+'/'+Math.pow(1+p.t,n+1)+' = '+r; }});
+/* bump-axes: the stretches of min(s, t) on [0, L] add to the total along the diagonal, ∫₀ᴸ s ds = L²/2 */
+nl('31·math3.trace',{cite:'the bump-axes technique',mk:()=>({}),
+  say:(p,x,nm)=>'the bump rule k(s, t) = min(s, t) on [0, L] with L = '+nm+' splits along the axes of the map it defines; give the sum of all its stretches',
+  f:x=>qpos(x)&&qlt(x,Q(40))?qd(qm(x,x),Q(2)):null,
+  w:x=>W3_r31math3(qd(qm(x,x),Q(2)),[['the length of the interval is given, not the total along the diagonal',x],['the half is left off',qm(x,x)],['the diagonal is taken as 1 all along, not s',qd(x,Q(2))]]),
+  ln:(x,p,r)=>'Σ λₙ = the total of s from 0 to '+qs(x)+' = '+PQ_r31math3(x)+'²/2 = '+r});
+sd('31·math3.cases','31·math3','coefficients, rates, slope orders and lengths',()=>pick([pick([1,2,3,4,5,6]),pick([Q(1,2),Q(3,2),Q(5,2),Q(1,3),Q(1,4)]),pick([3,4,5,6,7,8,10])]));
+
+/* -- r31math4.js -- */
+const W3_r31math4=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||!sm(v)||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* divided-difference: the second divided difference from two chords and the gap between the end inputs */
+nl('31·math4.divdiff',{cite:'the divided-difference technique',mk:()=>pick([{c:2,g:2,h:1},{c:4,g:3,h:2},{c:1,g:2,h:1},{c:3,g:4,h:2},{c:2,g:3,h:1}]),
+  say:(p,x,nm)=>'three readings at inputs spaced so that the end inputs are '+p.g+' apart have chord slopes '+p.c+' on the left piece and '+nm+' on the right; give the second divided difference',
+  f:(x,p)=>{ const r=qd(qsub(x,Q(p.c)),Q(p.g)); return qpos(x)&&qpos(r)?r:null; },
+  w:(x,p)=>W3_r31math4(qd(qsub(x,Q(p.c)),Q(p.g)),[['the difference of the chords is not divided by the gap',qsub(x,Q(p.c))],['the chords are added, not taken apart',qd(qa(x,Q(p.c)),Q(p.g))],['the gap of one piece is used, not the gap between the end inputs',qd(qsub(x,Q(p.c)),Q(p.h))]]),
+  ln:(x,p,r)=>'f[x₀, x₁, x₂] = ('+qs(x)+' − '+p.c+')/'+p.g+' = '+r});
+/* Neville-blend: the value at x from two shorter runs, at the share s = (x − xᵢ)/(xⱼ − xᵢ) from the left one */
+nl('31·math4.blend',{cite:'the Neville-blend technique',mk:()=>pick([{s:Q(3),b:1},{s:Q(1,2),b:4},{s:Q(1,4),b:8},{s:Q(3,2),b:6},{s:Q(2),b:3},{s:Q(3,4),b:2}]),
+  say:(p,x,nm)=>'the run without its first point gives '+nm+' at the asked input and the run without its last point gives '+p.b+'; the asked input lies at the share s = '+qs(p.s)+' from the left end input; give the value of the polynomial through the whole run there',
+  f:(x,p)=>{ const r=qa(qm(qsub(Q(1),p.s),Q(p.b)),qm(p.s,x)); return qpos(x)&&qpos(r)?r:null; },
+  w:(x,p)=>W3_r31math4(qa(qm(qsub(Q(1),p.s),Q(p.b)),qm(p.s,x)),[['the shares are swapped',qa(qm(p.s,Q(p.b)),qm(qsub(Q(1),p.s),x))],['the two values are averaged, whatever the share',qd(qa(x,Q(p.b)),Q(2))],['the left value is taken whole and the share added on',qa(Q(p.b),qm(p.s,x))]]),
+  ln:(x,p,r)=>'(1 − '+qs(p.s)+') × '+p.b+' + '+qs(p.s)+' × '+qs(x)+' = '+r});
+/* strip-chain: with both neighbouring bends 0, the chain row gives 4Mᵢ = (6/h²) × second difference */
+nl('31·math4.strip',{cite:'the strip-chain technique',mk:()=>({h:pick([1,1,2,3])}),
+  say:(p,x,nm)=>'in a bent strip through points '+p.h+' apart, an inner point has neighbours whose bends are both 0, and the second difference of the readings there, y₍ᵢ₋₁₎ − 2yᵢ + y₍ᵢ₊₁₎, is '+nm+'; give the bend Mᵢ',
+  f:(x,p)=>qpos(x)?qd(qm(Q(6),x),Q(4*p.h*p.h)):null,
+  w:(x,p)=>W3_r31math4(qd(qm(Q(6),x),Q(4*p.h*p.h)),[['the 4 on the bend is left off',qd(qm(Q(6),x),Q(p.h*p.h))],['the spacing is not squared',qd(qm(Q(6),x),Q(4*p.h))],['the 6 is left off',qd(x,Q(4*p.h*p.h))]]),
+  ln:(x,p,r)=>'4Mᵢ = 6/'+(p.h*p.h)+' × '+qs(x)+', so Mᵢ = '+r});
+/* bell-blend: where two pieces meet the curve sits at (P₁ + 4P₂ + P₃)/6, near the steering point, not on it */
+nl('31·math4.bell',{cite:'the bell-blend technique',mk:()=>pick([{a:2,b:4},{a:0,b:6},{a:3,b:3},{a:1,b:5},{a:6,b:12},{a:12,b:0}]),
+  say:(p,x,nm)=>'three neighbouring steering points of a bell-blended curve have heights '+p.a+', '+nm+' and '+p.b+'; give the height of the curve where the two pieces that share them meet',
+  f:(x,p)=>qpos(x)?qd(qa(qm(Q(4),x),Q(p.a+p.b)),Q(6)):null,
+  w:(x,p)=>W3_r31math4(qd(qa(qm(Q(4),x),Q(p.a+p.b)),Q(6)),[['the curve is taken to pass through its steering point',x],['the three heights are averaged evenly',qd(qa(x,Q(p.a+p.b)),Q(3))],['the weights are divided by 4, not 6, so they do not add to 1',qd(qa(qm(Q(4),x),Q(p.a+p.b)),Q(4))]]),
+  ln:(x,p,r)=>'('+p.a+' + 4 × '+qs(x)+' + '+p.b+')/6 = '+r});
+/* grid-blend: blend the bottom and top edges at the share u, then blend those at the share v */
+nl('31·math4.grid',{cite:'the grid-blend technique',mk:()=>pick([{b:14,c:12,d:20,u:Q(1,4),v:Q(1,2)},{b:8,c:6,d:10,u:Q(1,2),v:Q(1,4)},{b:4,c:6,d:12,u:Q(3,4),v:Q(1,2)},{b:9,c:3,d:6,u:Q(1,3),v:Q(2,3)}]),
+  say:(p,x,nm)=>'a grid square has corner heights '+nm+' at the bottom left, '+p.b+' at the bottom right, '+p.c+' at the top left and '+p.d+' at the top right; give the blended height at the share x = '+qs(p.u)+' across and y = '+qs(p.v)+' up',
+  f:(x,p)=>{ if(!qpos(x)) return null; const lo=qa(qm(qsub(Q(1),p.u),x),qm(p.u,Q(p.b))), hi=qa(qm(qsub(Q(1),p.u),Q(p.c)),qm(p.u,Q(p.d))); return qa(qm(qsub(Q(1),p.v),lo),qm(p.v,hi)); },
+  w:(x,p)=>{ const lo=qa(qm(qsub(Q(1),p.u),x),qm(p.u,Q(p.b))), hi=qa(qm(qsub(Q(1),p.u),Q(p.c)),qm(p.u,Q(p.d))), r=qa(qm(qsub(Q(1),p.v),lo),qm(p.v,hi));
+    const lo2=qa(qm(qsub(Q(1),p.v),x),qm(p.v,Q(p.b))), hi2=qa(qm(qsub(Q(1),p.v),Q(p.c)),qm(p.v,Q(p.d)));
+    return W3_r31math4(r,[['the four corners are averaged evenly',qd(qa(x,Q(p.b+p.c+p.d)),Q(4))],['the two shares are swapped',qa(qm(qsub(Q(1),p.u),lo2),qm(p.u,hi2))],['only the bottom edge is blended',lo],['only the top edge is blended',hi]]); },
+  ln:(x,p,r)=>{ const lo=qa(qm(qsub(Q(1),p.u),x),qm(p.u,Q(p.b))), hi=qa(qm(qsub(Q(1),p.u),Q(p.c)),qm(p.u,Q(p.d))); return 'below '+qs(lo)+', above '+qs(hi)+'; '+qs(qsub(Q(1),p.v))+' × '+qs(lo)+' + '+qs(p.v)+' × '+qs(hi)+' = '+r; }});
+/* edge-patch: corners 0, bottom an arch of height x at its middle, left an arch of height h: S(½, ½) = x/2 + h/2 */
+nl('31·math4.patch',{cite:'the edge-patch technique',mk:()=>({h:pick([1,2,3,4,6])}),
+  say:(p,x,nm)=>'a four-sided hole has all four corners at height 0, a bottom edge that arches to '+nm+' at its middle, a left edge that arches to '+p.h+' at its middle, and two flat edges; give the patch’s height at the centre',
+  f:(x,p)=>qpos(x)?qd(qa(x,Q(p.h)),Q(2)):null,
+  w:(x,p)=>W3_r31math4(qd(qa(x,Q(p.h)),Q(2)),[['the blend shares of ½ are left out',qa(x,Q(p.h))],['each edge is blended twice, so a quarter of each is kept',qd(qa(x,Q(p.h)),Q(4))],['only the bottom and top blend is taken',qd(x,Q(2))],['only the side blend is taken',Q(p.h,2)]]),
+  ln:(x,p,r)=>'½ × '+qs(x)+' + ½ × '+p.h+' − 0 = '+r});
+/* scattered-readings: two gauges 1 and 2 km away, weighted by one over the distance squared: (x + b/4)/(5/4) */
+nl('31·math4.idw',{cite:'the scattered-readings technique',mk:()=>({b:pick([4,6,8,10,12,14,16,20])}),
+  say:(p,x,nm)=>'two gauges, one 1 km away reading '+nm+' and one 2 km away reading '+p.b+', are averaged with each weighted by one over its distance squared; give the filled-in reading',
+  f:(x,p)=>qpos(x)?qd(qa(qm(Q(4),x),Q(p.b)),Q(5)):null,
+  w:(x,p)=>W3_r31math4(qd(qa(qm(Q(4),x),Q(p.b)),Q(5)),[['the two readings are averaged plainly',qd(qa(x,Q(p.b)),Q(2))],['each is weighted by one over its distance, not its square',qd(qa(qm(Q(2),x),Q(p.b)),Q(3))],['the weighted sum is not divided by the total weight',qa(x,Q(p.b,4))]]),
+  ln:(x,p,r)=>'('+qs(x)+' × 1 + '+p.b+' × ¼) ÷ (1 + ¼) = '+r});
+sd('31·math4.readings','31·math4','readings, heights and chord slopes',()=>pick([pick([2,3,4,5,6,7,8,9,10,11,12]),pick([10,12,14,15,20,25,30])]));
+
+/* -- r31math5.js -- */
+const W3_r31math5=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||!sm(v)||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* wobble-rate: splitting a gap into steps of δ gives ω(f, λδ) ≤ (1 + λ) ω(f, δ) */
+nl('31·math5.wobble',{cite:'the wobble-rate technique',mk:()=>({l:pick([Q(2),Q(3),Q(4),Q(1,2),Q(5),Q(3,2)])}),
+  say:(p,x,nm)=>'a continuous function wobbles by at most '+nm+' across a width δ; give the bound the steps give on its wobble across a width '+qs(p.l)+' times as wide',
+  f:(x,p)=>qpos(x)?qm(qa(Q(1),p.l),x):null,
+  w:(x,p)=>W3_r31math5(qm(qa(Q(1),p.l),x),[['the wobble is taken to grow just as the width, leaving off the 1',qm(p.l,x)],['the wobble is taken to stay the same',x],['the 1 is added after multiplying, not before',qa(qm(p.l,x),Q(1))]]),
+  ln:(x,p,r)=>'ω ≤ (1 + '+qs(p.l)+') × '+qs(x)+' = '+r});
+/* slope-power: with k slopes the bound goes as 1/nᵏ, so doubling the degree divides it by 2ᵏ */
+nl('31·math5.power',{cite:'the slope-power technique',mk:()=>({k:pick([1,2,3])}),
+  say:(p,x,nm)=>'a function with '+p.k+(p.k===1?' continuous slope':' continuous slopes')+' has a bound of '+nm+' on its miss Eₙ at degree n, from Cₖ‖f⁽ᵏ⁾‖/nᵏ; give that bound at twice the degree',
+  f:(x,p)=>qpos(x)?qd(x,Q(Math.pow(2,p.k))):null,
+  w:(x,p)=>W3_r31math5(qd(x,Q(Math.pow(2,p.k))),[['one power of n is used whatever the slopes',qd(x,Q(2))],['the bound is divided by k, not by 2 to the power k',qd(x,Q(2*p.k))],['the bound is multiplied, as if a higher degree missed by more',qm(x,Q(Math.pow(2,p.k)))],['one more power is used than there are slopes',qd(x,Q(Math.pow(2,p.k+1)))]]),
+  ln:(x,p,r)=>qs(x)+' ÷ 2'+['','','²','³'][p.k]+' = '+r});
+/* enough-powers: the grid of the powers on [0, 1] has entries ⟨xᵃ, xᵇ⟩ = 1/(a + b + 1) */
+nl('31·math5.gram',{cite:'the enough-powers technique',mk:()=>({b:pick([1,2,3,4,5])}),
+  say:(p,x,nm)=>'on [0, 1] with the product ⟨f, g⟩ = the total of fg, the powers xᵃ and xᵇ are paired, with a = '+nm+' and b = '+p.b+'; give their product',
+  f:(x,p)=>qpos(x)?qd(Q(1),qa(x,Q(p.b+1))):null,
+  w:(x,p)=>W3_r31math5(qd(Q(1),qa(x,Q(p.b+1))),[['the powers are added and the 1 from the total is forgotten',qd(Q(1),qa(x,Q(p.b)))],['the powers are multiplied, not added',qd(Q(1),qa(qm(x,Q(p.b)),Q(1)))],['the fraction is turned over',qa(x,Q(p.b+1))]]),
+  ln:(x,p,r)=>'1/('+qs(x)+' + '+p.b+' + 1) = '+r});
+/* family-sum: the best n points are exact for every polynomial of degree up to 2n − 1 */
+nl('31·math5.exact',{cite:'the family-sum technique',mk:()=>({}),
+  say:(p,x,nm)=>'a rule integrates with the best points, the roots of the n-th member of a weight’s family, where n = '+nm+'; give the highest degree of polynomial it integrates exactly',
+  f:x=>{ const n=wh(x); return n&&n>=1&&n<=200?Q(2*n-1):null; },
+  w:x=>{ const n=wh(x); return W3_r31math5(Q(2*n-1),[['a rule on n points is taken to be exact only up to degree n − 1, as for points chosen anyhow',Q(n-1)],['the degree is taken as twice the points',Q(2*n)],['the degree is taken as the number of points',Q(n)]]); },
+  ln:(x,p,r)=>'2 × '+qs(x)+' − 1 = '+r});
+/* family-sum: each weight is one over the family sum Kₙ at its root */
+nl('31·math5.weight',{cite:'the family-sum technique',mk:()=>({}),
+  say:(p,x,nm)=>'the family sum Σ pₖ(x)²/hₖ over k below n, at one root of pₙ, comes to '+nm+'; give the weight the best-point rule puts on that root',
+  f:x=>qpos(x)?qd(Q(1),x):null,
+  w:x=>W3_r31math5(qd(Q(1),x),[['the sum itself is taken as the weight',x],['the total weight 2 of the interval is put on top',qd(Q(2),x)],['the sum is halved',qd(x,Q(2))]]),
+  ln:(x,p,r)=>'λ = 1/'+qs(x)+' = '+r});
+/* zero-turns: with q = k², the solution 0 at 0 is sin kx, with zeros π/k apart; inner zeros on (0, Lπ) are kL − 1 */
+nl('31·math5.zeros',{cite:'the zero-turns technique',mk:()=>({L:pick([1,2,3,4])}),
+  say:(p,x,nm)=>'a string obeys y″ + k²y = 0 with k = '+nm+', held at 0 so that y is a sine, with zeros π/k apart; give how many still points it has strictly between 0 and '+(p.L===1?'π':p.L+'π'),
+  f:(x,p)=>{ const k=wh(x); return k&&k>=1&&k*p.L>=2&&k*p.L<=200?Q(k*p.L-1):null; },
+  w:(x,p)=>{ const k=wh(x); return W3_r31math5(Q(k*p.L-1),[['the zero at the far end is counted',Q(k*p.L)],['both end zeros are counted',Q(k*p.L+1)],['the length is left out, as if the string ran from 0 to π',Q(k-1)],['the zeros are taken π/(2k) apart, half a wave each',Q(2*k*p.L-1)]]); },
+  ln:(x,p,r)=>'zeros at π/'+qs(x)+' steps: '+qs(x)+' × '+p.L+' − 1 = '+r});
+sd('31·math5.cases','31·math5','degrees, powers, wobbles and counts',()=>pick([pick([1,2,3,4,5,6,8,10]),pick([Q(1,2),Q(3,2),Q(9,8),Q(5,4),Q(1,4)])]));
+
+/* -- r31math6.js -- */
+const W3_r31math6=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||!sm(v)||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* tent-basis: through level k the list holds the two end pieces and 1 + 2 + … + 2ᵏ⁻¹ tents, 2ᵏ + 1 in all */
+nl('31·math6.tents',{cite:'the tent-basis technique',mk:()=>({}),
+  say:(p,x,nm)=>'the tent list on [0, 1] starts with 1 − x and x, and at each level k adds a tent on each interval between neighbouring points j/2ᵏ⁻¹; give how many members the list has once the levels up to k = '+nm+' are in',
+  f:x=>{ const k=wh(x); return k&&k>=1&&k<=9?Q(Math.pow(2,k)+1):null; },
+  w:x=>{ const k=wh(x); return W3_r31math6(Q(Math.pow(2,k)+1),[['the two end pieces are left out',Q(Math.pow(2,k)-1)],['only the tents of the last level are counted',Q(Math.pow(2,k-1))],['each level is taken to add two tents',Q(2*k+2)],['the end pieces are counted once, as one',Q(Math.pow(2,k))]]); },
+  ln:(x,p,r)=>'2 + (1 + 2 + … + 2ᵏ⁻¹) = 2 + 2'+['','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'][wh(x)]+' − 1 = '+r});
+/* tent-basis: the number for a tent is f at its peak less the average of f at its two feet */
+nl('31·math6.tentnum',{cite:'the tent-basis technique',mk:()=>pick([{a:0,b:1},{a:1,b:2},{a:2,b:4},{a:0,b:3},{a:1,b:1}]),
+  say:(p,x,nm)=>'a continuous function is '+p.a+' and '+p.b+' at the two feet of a tent and '+nm+' at its peak; give the number that tent gets in the expansion',
+  f:(x,p)=>{ const r=qsub(x,Q(p.a+p.b,2)); return qpos(x)&&qpos(r)?r:null; },
+  w:(x,p)=>W3_r31math6(qsub(x,Q(p.a+p.b,2)),[['the value at the peak is taken as the number',x],['both feet are taken off whole, not averaged',qsub(x,Q(p.a+p.b))],['only the left foot is taken off',qsub(x,Q(p.a))],['the average of all three values is taken off',qsub(x,qd(qa(x,Q(p.a+p.b)),Q(3)))]]),
+  ln:(x,p,r)=>qs(x)+' − ½('+p.a+' + '+p.b+') = '+r});
+/* gauge: a boat at s km an hour in a current of c; the hours to a point d km straight downstream are d ÷ (s + c) */
+nl('31·math6.gauge',{cite:'the gauge technique',mk:()=>pick([{s:4,c:2},{s:3,c:1},{s:5,c:1},{s:6,c:2},{s:2,c:1}]),
+  say:(p,x,nm)=>'a boat moves at '+p.s+' km an hour through still water in a current of '+p.c+' km an hour, so the places it reaches in an hour fill a disc C whose centre has drifted downstream; a point lies '+nm+' km straight downstream: give its gauge, the least t with the point in tC, in hours',
+  f:(x,p)=>qpos(x)?qd(x,Q(p.s+p.c)):null,
+  w:(x,p)=>W3_r31math6(qd(x,Q(p.s+p.c)),[['the current is left out',qd(x,Q(p.s))],['the point is taken against the current, where p(−x) differs',qd(x,Q(p.s-p.c))],['the current alone is taken to carry the boat',qd(x,Q(p.c))]]),
+  ln:(x,p,r)=>'t = '+qs(x)+' ÷ ('+p.s+' + '+p.c+') = '+r});
+/* gauge: on a city of square blocks, the diamond walked in an hour gives the gauge (|x| + |y|) ÷ R */
+nl('31·math6.blocks',{cite:'the gauge technique',mk:()=>({b:pick([1,2,3,4,5]),R:pick([2,3,4,6])}),
+  say:(p,x,nm)=>'on a city of square blocks a walker covers '+p.R+' blocks an hour, so the corners reached in an hour fill a diamond; a corner lies '+nm+' blocks east and '+p.b+' north: give its gauge in hours',
+  f:(x,p)=>qpos(x)?qd(qa(x,Q(p.b)),Q(p.R)):null,
+  w:(x,p)=>W3_r31math6(qd(qa(x,Q(p.b)),Q(p.R)),[['the walk is taken as the blocks, not the hours',qa(x,Q(p.b))],['only the longer leg is counted, as if the shape were a square',qd(qlt(x,Q(p.b))?Q(p.b):x,Q(p.R))],['the legs are multiplied, not added',qd(qm(x,Q(p.b)),Q(p.R))]]),
+  ln:(x,p,r)=>'('+qs(x)+' + '+p.b+') ÷ '+p.R+' = '+r});
+/* small-set: leaving out [1 − δ, 1], every xⁿ is below (1 − δ)ⁿ */
+nl('31·math6.lamps',{cite:'the small-set technique',mk:()=>({n:pick([2,2,3])}),
+  say:(p,x,nm)=>'lamps along [0, 1] dim as xⁿ; leaving out the last stretch, of length '+nm+', give the bound on every other lamp after n = '+p.n+' minutes',
+  f:(x,p)=>qpos(x)&&qlt(x,Q(1))?qpow(qsub(Q(1),x),p.n):null,
+  w:(x,p)=>W3_r31math6(qpow(qsub(Q(1),x),p.n),[['the length left out is raised to the power, not what is left',qpow(x,p.n)],['the power is left off',qsub(Q(1),x)],['the power is taken first and then taken from 1',qsub(Q(1),qpow(x,p.n))]]),
+  ln:(x,p,r)=>'(1 − '+qs(x)+')'+['','','²','³'][p.n]+' = '+r});
+/* tilt: a nearly lowest point within ε, tilted by k, gives a strictly lowest point within ε/k */
+nl('31·math6.tilt',{cite:'the tilt technique',mk:()=>({k:pick([Q(1,2),Q(2),Q(3),Q(4),Q(1,4)])}),
+  say:(p,x,nm)=>'a height that is bounded below has a point within ε = '+nm+' of its floor, and it is tilted by k = '+qs(p.k)+' times the distance; give how far at most the strictly lowest point of the tilt lies from it',
+  f:(x,p)=>qpos(x)?qd(x,p.k):null,
+  w:(x,p)=>W3_r31math6(qd(x,p.k),[['ε is multiplied by the tilt',qm(x,p.k)],['the tilt is divided by ε',qd(p.k,x)],['the tilt is left out',x]]),
+  ln:(x,p,r)=>'‖x̄ − x₀‖ ≤ '+qs(x)+' ÷ '+qs(p.k)+' = '+r});
+sd('31·math6.cases','31·math6','levels, peaks, distances and lengths',()=>pick([pick([1,2,3,4,5,6]),pick([Q(1,2),Q(1,3),Q(2,3),Q(1,4),Q(3,4)]),pick([2,3,4,6,8,12])]));
+
+/* -- r31mech.js -- */
+const PQ_r31mech=v=>v.q===1&&v.p>=0?qs(v):'('+qs(v)+')';
+const W3_r31mech=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||!sm(v)||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* four-pad: pad motions read along a pattern of ±1s, divided by its length squared, 4 */
+const PAD_r31mech={bounce:[1,1,1,1],pitch:[1,1,-1,-1],roll:[1,-1,1,-1],twist:[1,-1,-1,1]};
+const PR_r31mech=(x,p,k)=>{ const s=PAD_r31mech[k]; return qd(qa(qm(x,Q(s[0])),Q(s[1]*p.b+s[2]*p.c+s[3]*p.d)),Q(4)); };
+nl('31·mech.pads',{cite:'the four-pad technique',mk:()=>({b:pick([0,1,2,3]),c:pick([0,1,2]),d:pick([0,1,2]),k:pick(['bounce','pitch','roll','twist'])}),
+  say:(p,x,nm)=>'the four pads of a test rig move by '+nm+' mm front left, '+p.b+' front right, '+p.c+' back left and '+p.d+' back right; give the reading along the '+p.k+' pattern, '+({bounce:'all up together',pitch:'front up, back down',roll:'left up, right down',twist:'one diagonal up, the other down'})[p.k]+', in mm',
+  f:(x,p)=>{ const r=PR_r31mech(x,p,p.k); return qpos(x)&&qpos(r)?r:null; },
+  w:(x,p)=>{ const r=PR_r31mech(x,p,p.k); return W3_r31mech(r,[['the dot product is not divided by the pattern’s length squared',qm(r,Q(4))],['the dot product is divided by the length, 2, not its square',qm(r,Q(2))],...Object.keys(PAD_r31mech).filter(k=>k!==p.k).map(k=>['the '+k+' pattern is read instead',PR_r31mech(x,p,k)])]); },
+  ln:(x,p,r)=>{ const s=PAD_r31mech[p.k], v=[qs(x),p.b,p.c,p.d]; return '('+v.map((a,i)=>(i?(s[i]>0?' + ':' − '):(s[i]>0?'':'−'))+a).join('')+') ÷ 4 = '+r; }});
+/* each-alone: one over the lowest pace squared is at most the sum of one over each pace squared alone */
+nl('31·mech.alone',{cite:'the each-alone technique',mk:()=>({a:pick([2,3,4,6,12])}),
+  say:(p,x,nm)=>'on a weightless shaft one disc alone would have pace squared '+nm+' and the other alone '+p.a+'; one over the lowest pace squared is at most the sum of one over each: give the pace squared this bounds from below',
+  f:(x,p)=>qpos(x)?qd(Q(1),qa(qd(Q(1),x),Q(1,p.a))):null,
+  w:(x,p)=>W3_r31mech(qd(Q(1),qa(qd(Q(1),x),Q(1,p.a))),[['the paces squared are added, not one over them',qa(x,Q(p.a))],['the two are averaged',qd(qa(x,Q(p.a)),Q(2))],['the lower of the two alone is taken',qlt(x,Q(p.a))?x:Q(p.a)],['the sum of one over each is given, not turned back over',qa(qd(Q(1),x),Q(1,p.a))]]),
+  ln:(x,p,r)=>'1/ω² ≤ 1/'+qs(x)+' + 1/'+p.a+', so ω² ≥ '+r});
+/* two-plane: two m r pulls at right angles in one plane; the plain sum closes with one mass of size √(a² + b²) */
+nl('31·mech.plane',{cite:'the two-plane technique',mk:()=>pick([{a:3,b:4,c:5},{a:4,b:3,c:5},{a:5,b:12,c:13},{a:12,b:5,c:13},{a:8,b:15,c:17}]),
+  say:(p,x,nm)=>'two masses in one plane of a shaft pull at right angles, with m r of '+nm+' kg mm and a second in the ratio '+p.b+' to '+p.a+' to it; one mass in that plane can close the plain sum: give its m r in kg mm',
+  f:(x,p)=>qpos(x)?qm(x,Q(p.c,p.a)):null,
+  w:(x,p)=>W3_r31mech(qm(x,Q(p.c,p.a)),[['the two pulls are added as if in line',qm(x,Q(p.a+p.b,p.a))],['the larger pull alone is matched',qm(x,Q(Math.max(p.a,p.b),p.a))],['the pulls are taken as opposite',qm(x,Q(Math.abs(p.b-p.a),p.a))]]),
+  ln:(x,p,r)=>'second = '+qs(x)+' × '+p.b+'/'+p.a+'; √('+PQ_r31mech(x)+'² + '+PQ_r31mech(qm(x,Q(p.b,p.a)))+'²) = '+r});
+sd('31·mech.cases','31·mech','pad motions, paces squared and m r',()=>pick([1,2,3,4,5,6,8,9,12,15,16,20]));
+/* -- r31nav2.js -- */
+const W3_r31nav2=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||!sm(v)||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* best-turn: in the plane, tan θ is the sum of the cross parts over the sum of the dot parts */
+nl('31·nav2.tan',{cite:'the best-turn technique',mk:()=>({d:pick([2,3,4,5,6,8,10,12])}),
+  say:(p,x,nm)=>'matched directions in the plane, catalogue against reading, have dot parts that add to '+p.d+' and upright cross parts that add to '+nm+', all weights equal; give tan θ of the best turn',
+  f:(x,p)=>qpos(x)&&qlt(x,Q(p.d))?qd(x,Q(p.d)):null,
+  w:(x,p)=>W3_r31nav2(qd(x,Q(p.d)),[['the sums are put the wrong way up',qd(Q(p.d),x)],['the two sums are multiplied',qm(x,Q(p.d))],['the cross sum is taken over the dot and cross sums together',qd(x,qa(x,Q(p.d)))],['the cross sum alone is taken as tan θ',x]]),
+  ln:(x,p,r)=>'tan θ = Σ(r × b) ÷ Σ(r · b) = '+qs(x)+' ÷ '+p.d+' = '+r});
+/* shape-key: the key's first number, middle side over longest, is kept by any slide, turn and stretch, so it gives a copy's middle side */
+nl('31·nav2.key',{cite:'the shape-key technique',mk:()=>({k:pick([Q(4,5),Q(3,5),Q(1,2),Q(3,4),Q(2,3),Q(5,6)])}),
+  say:(p,x,nm)=>'a catalogue star triangle has the key’s first number, middle side over longest, '+qs(p.k)+', and a slid, turned and scaled copy of it in a picture has its longest side '+nm+' cells; give the copy’s middle side in cells',
+  f:(x,p)=>qpos(x)?qm(x,p.k):null,
+  w:(x,p)=>W3_r31nav2(qm(x,p.k),[['the longest side is divided by the key’s number',qd(x,p.k)],['the share left over, 1 less the key’s number, is used',qm(x,qsub(Q(1),p.k))],['the scale is taken to change the key, so the catalogue’s middle side is kept as the longest',x],['the key’s number itself is given',p.k]]),
+  ln:(x,p,r)=>'middle = longest × key = '+qs(x)+' × '+qs(p.k)+' = '+r});
+/* shape-key: the scale, picture cells a minute of sky, from matched longest sides */
+nl('31·nav2.scale',{cite:'the shape-key technique',mk:()=>({c:pick([20,25,30,40,50,60])}),
+  say:(p,x,nm)=>'a picture triangle’s longest side is '+nm+' cells, and the catalogue triangle with the same key has its longest side '+p.c+' minutes of arc; give the picture’s scale in cells a minute',
+  f:(x,p)=>qpos(x)?qd(x,Q(p.c)):null,
+  w:(x,p)=>W3_r31nav2(qd(x,Q(p.c)),[['the minutes are put over the cells, which gives minutes a cell',qd(Q(p.c),x)],['the cells are multiplied by the minutes',qm(x,Q(p.c))],['the minutes are taken off the cells',qsub(x,Q(p.c))]]),
+  ln:(x,p,r)=>'scale = '+qs(x)+' cells ÷ '+p.c+' minutes = '+r});
+/* three-peg: the triangle rule for the squared distance between two pegs seen from the camera */
+nl('31·nav2.peg',{cite:'the three-peg technique',mk:()=>pick([{b:5,c:Q(3,5)},{b:10,c:Q(3,5)},{b:5,c:Q(4,5)},{b:6,c:Q(1,2)},{b:4,c:Q(1,2)},{b:10,c:Q(1,2)}]),
+  say:(p,x,nm)=>'a camera is '+nm+' metres from one surveyed peg and '+p.b+' metres from another, and the photo gives the cosine of the angle between them as '+qs(p.c)+'; give the squared distance between the pegs, in square metres',
+  f:(x,p)=>qpos(x)&&qlt(x,Q(31))?qsub(qa(qm(x,x),Q(p.b*p.b)),qm(Q(2*p.b),qm(x,p.c))):null,
+  w:(x,p)=>{ const r=qsub(qa(qm(x,x),Q(p.b*p.b)),qm(Q(2*p.b),qm(x,p.c))); return W3_r31nav2(r,[['the 2ab cos θ term is added instead of taken off',qa(qa(qm(x,x),Q(p.b*p.b)),qm(Q(2*p.b),qm(x,p.c)))],['the 2 is left off the cross term',qsub(qa(qm(x,x),Q(p.b*p.b)),qm(Q(p.b),qm(x,p.c)))],['the cross term is forgotten, as if the angle were square',qa(qm(x,x),Q(p.b*p.b))]]); },
+  ln:(x,p,r)=>'AB² = '+qs(x)+'² + '+p.b+'² − 2 · '+qs(x)+' · '+p.b+' · '+qs(p.c)+' = '+r});
+/* strip-fit: the best shift in chart steps to the distance along the chart where the strip began */
+nl('31·nav2.shift',{cite:'the strip-fit technique',mk:()=>({s:pick([25,50,100])}),
+  say:(p,x,nm)=>'a chart stores the floor’s depth every '+p.s+' m, counting shifts from 0 at the chart’s first depth, and a strip of measured depths fits best at shift '+nm+'; give how far along the chart the strip began, in metres',
+  f:(x,p)=>{ const n=wh(x); return n&&n>0&&n*p.s<=999?Q(n*p.s):null; },
+  w:(x,p)=>{ const n=wh(x); return W3_r31nav2(Q(n*p.s),[['the shifts are counted from 1, so one step too many is taken',Q((n+1)*p.s)],['the shifts are counted from 1, so one step too few is taken',Q((n-1)*p.s)],['the spacing is halved, as if each depth sat between two grid lines',Q(n*p.s/2)]]); },
+  ln:(x,p,r)=>'start = shift × spacing = '+qs(x)+' × '+p.s+' = '+r});
+/* strip-fit: the best unknown offset of the depth gauge is the average miss */
+nl('31·nav2.offset',{cite:'the strip-fit technique',mk:()=>({n:pick([3,4,5,6,8,10])}),
+  say:(p,x,nm)=>'at one shift, the '+p.n+' misses of a strip of depths from the chart add to '+nm+' metres, all the same sign; the depth gauge may be off by a fixed amount: give the best offset, in metres',
+  f:(x,p)=>qpos(x)?qd(x,Q(p.n)):null,
+  w:(x,p)=>W3_r31nav2(qd(x,Q(p.n)),[['the summed misses are taken as the offset',x],['the sum is divided by one less than the count, as for a spread',qd(x,Q(p.n-1))],['the sum is divided by the count squared',qd(x,Q(p.n*p.n))]]),
+  ln:(x,p,r)=>'offset = average miss = '+qs(x)+' ÷ '+p.n+' = '+r});
+/* frozen-field: the rate of piling between two tie points */
+nl('31·nav2.rate',{cite:'the frozen-field technique',mk:()=>({t:pick([Q(1,2),Q(1,4),Q(3,4),Q(1,5),Q(2,5),Q(3,10),Q(1,10),Q(2)])}),
+  say:(p,x,nm)=>'two matched flip boundaries in a cliff of mud are '+nm+' metres apart, and the dated list puts '+qs(p.t)+' million years between them; give the rate of piling there, in metres a million years',
+  f:(x,p)=>qpos(x)?qd(x,p.t):null,
+  w:(x,p)=>W3_r31nav2(qd(x,p.t),[['the years are put over the metres',qd(p.t,x)],['the metres are multiplied by the years',qm(x,p.t)],['the metres are taken as the rate, as if one stretch ran a million years',x]]),
+  ln:(x,p,r)=>'rate = '+qs(x)+' m ÷ '+qs(p.t)+' million years = '+r});
+/* frozen-field: a fossil between ties, read along the straight line from the upper tie */
+nl('31·nav2.between',{cite:'the frozen-field technique',mk:()=>pick([{d:9,t:Q(3,4)},{d:9,t:Q(3,10)},{d:6,t:Q(3,4)},{d:4,t:Q(1,2)},{d:10,t:Q(1,2)},{d:12,t:Q(3,5)},{d:8,t:Q(2,5)}]),
+  say:(p,x,nm)=>'a fossil lies '+nm+' metres below a tie point in a stretch of mud '+p.d+' metres thick between two ties that are '+qs(p.t)+' million years apart; give how many million years older than the upper tie it is, read along a straight line',
+  f:(x,p)=>qpos(x)&&qlt(x,Q(p.d))?qm(qd(x,Q(p.d)),p.t):null,
+  w:(x,p)=>{ const r=qm(qd(x,Q(p.d)),p.t); return W3_r31nav2(r,[['the share of the stretch is not taken, so the whole gap is added',p.t],['the share is turned over, stretch over depth',qm(qd(Q(p.d),x),p.t)],['the share left below the fossil is used',qm(qd(qsub(Q(p.d),x),Q(p.d)),p.t)]]); },
+  ln:(x,p,r)=>qs(x)+' ÷ '+p.d+' × '+qs(p.t)+' = '+r});
+sd('31·nav2.counts','31·nav2','shifts, sums, sides and metres of mud',()=>pick([pick([1,2,3,4,5,6]),pick([Q(1,2),Q(3,4),Q(3,2),2,3,5]),pick([100,120,150,200,240,250,300]),pick([2,3,4,5,6,8,9,12,15])]));
+/* -- r31nav3.js -- */
+const W3_r31nav3=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||!sm(v)||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* electron-count: the upper air's delay at the higher frequency from the difference of the two ranges, I₁ = (P₂ − P₁) ÷ (γ − 1) */
+nl('31·nav3.delay',{cite:'the electron-count technique',mk:()=>pick([{a:2,b:1},{a:3,b:2},{a:4,b:3},{a:5,b:4}]),
+  say:(p,x,nm)=>'a satellite sends on two frequencies in the ratio '+p.a+' to '+p.b+', and the range read on the lower is '+nm+' metres longer than on the higher, the upper air’s delay going as one over the frequency squared; give that delay on the higher frequency, in metres',
+  f:(x,p)=>qpos(x)?qd(x,Q(p.a*p.a-p.b*p.b,p.b*p.b)):null,
+  w:(x,p)=>{ const g=Q(p.a*p.a,p.b*p.b), r=qd(x,qsub(g,Q(1))); return W3_r31nav3(r,[['the difference itself is taken as the delay',x],['the ratio is not squared, so the difference is divided by the ratio less 1',qd(x,Q(p.a-p.b,p.b))],['the delay on the lower frequency is given, γ times the one asked',qm(r,g)],['the difference is divided by γ, not by γ − 1',qd(x,g)]]); },
+  ln:(x,p,r)=>'γ = ('+p.a+'/'+p.b+')² = '+qs(Q(p.a*p.a,p.b*p.b))+'; I₁ = '+qs(x)+' ÷ (γ − 1) = '+r});
+/* whole-count: the size of a candidate's misses in the spread grid's own measure, dᵀWd with W = (5 4; 4 5) */
+nl('31·nav3.size',{cite:'the whole-count technique',mk:()=>({m:pick([Q(1,2),Q(-1,2),Q(1,4),Q(-1,4)])}),
+  say:(p,x,nm)=>'a whole-number candidate misses two real wave counts by '+nm+' and '+qs(p.m)+' waves, and the spread grid undone is W = (5 4; 4 5); give the candidate’s size dᵀWd',
+  f:(x,p)=>qpos(x)&&qlt(x,Q(2))?qa(qa(qm(Q(5),qm(x,x)),qm(Q(8),qm(x,p.m))),qm(Q(5),qm(p.m,p.m))):null,
+  w:(x,p)=>{ const a=qm(Q(5),qm(x,x)), b=qm(Q(8),qm(x,p.m)), c=qm(Q(5),qm(p.m,p.m)), r=qa(qa(a,b),c); return W3_r31nav3(r,[['the leaning part 8·d₁·d₂ is left out, as if each count were rounded alone',qa(a,c)],['the leaning part is taken with the wrong sign',qsub(qa(a,c),b)],['the leaning part is counted once, 4·d₁·d₂, not twice',qa(qa(a,qm(Q(4),qm(x,p.m))),c)],['the plain squared size d₁² + d₂² is used',qa(qm(x,x),qm(p.m,p.m))]]); },
+  ln:(x,p,r)=>'5·'+qs(x)+'² + 8·'+qs(x)+'·('+qs(p.m)+') + 5·('+qs(p.m)+')² = '+r});
+/* whole-count: the ratio check, second nearest over nearest */
+nl('31·nav3.ratio',{cite:'the whole-count technique',mk:()=>({s:pick([Q(1,2),Q(3,4),Q(4,5),Q(1),Q(2),Q(3)])}),
+  say:(p,x,nm)=>'the nearest whole-number fix has size '+qs(p.s)+' in the spread’s measure and the second nearest has size '+nm+'; give the ratio check, second over nearest, that is asked to be several before the fix is kept',
+  f:(x,p)=>qpos(x)&&qlt(p.s,x)?qd(x,p.s):null,
+  w:(x,p)=>W3_r31nav3(qd(x,p.s),[['the nearest is put over the second',qd(p.s,x)],['the sizes are taken apart',qsub(x,p.s)],['the sizes are multiplied',qm(x,p.s)]]),
+  ln:(x,p,r)=>'ratio = '+qs(x)+' ÷ '+qs(p.s)+' = '+r});
+/* misfit-check: n satellites and four unknowns leave n − 4 free directions */
+nl('31·nav3.free',{cite:'the misfit-check technique',mk:()=>({}),
+  say:(p,x,nm)=>'a least-squares fix for place and clock, four unknowns, uses '+nm+' satellites; give how many free directions its misfits have, the count of squared standard bells their sum behaves as',
+  f:x=>{ const n=wh(x); return n&&n>=5&&n<=40?Q(n-4):null; },
+  w:x=>{ const n=wh(x); return W3_r31nav3(Q(n-4),[['the place alone is counted as unknown, three, not four',Q(n-3)],['every satellite is counted as a free direction',Q(n)],['the unknowns are counted twice over',n>8?Q(n-8):null],['one more is taken off, as for a spread',Q(n-5)]]); },
+  ln:(x,p,r)=>qs(x)+' − 4 = '+r});
+/* reflected-signal: the antenna's height in wavelengths from the ripples counted, h = ripples ÷ (2 × change in sin e) */
+nl('31·nav3.ripple',{cite:'the reflected-signal technique',mk:()=>({d:pick([Q(1,10),Q(1,5),Q(1,4),Q(3,10),Q(1,2)])}),
+  say:(p,x,nm)=>'an antenna counts '+nm+' ripples in a satellite’s strength while the sine of its height angle grows by '+qs(p.d)+'; the reflected path is 2h sin e longer; give the antenna’s height above the water, in wavelengths',
+  f:(x,p)=>{ const n=wh(x); return n&&n>0?qd(x,qm(Q(2),p.d)):null; },
+  w:(x,p)=>W3_r31nav3(qd(x,qm(Q(2),p.d)),[['the 2 for the down-and-up path is left out',qd(x,p.d)],['the ripples are multiplied by the change in sine',qm(x,qm(Q(2),p.d))],['the 2 is put on top',qd(qm(x,Q(2)),p.d)]]),
+  ln:(x,p,r)=>'h = '+qs(x)+' ÷ (2 × '+qs(p.d)+') = '+r});
+sd('31·nav3.counts','31·nav3','satellites, ripples, misses and metres',()=>pick([pick([5,6,7,8,9,10,12]),pick([10,12,15,20,21,24,30]),pick([Q(1,2),Q(1,4),Q(3,4),Q(1,3),Q(2,3)]),pick([2,3,Q(13,4),4,6])]));
+/* -- r31nav4.js -- */
+const W3_r31nav4=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||!sm(v)||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* delay-map: the shadow of three timings on two boxes, (2 1; 1 2)(u_A, u_B) = (s₁, s₂), first unknown (2s₁ − s₂) ÷ 3 */
+nl('31·nav4.box',{cite:'the delay-map technique',mk:()=>({b:pick([20,30,40,50,60,70,80,90])}),
+  say:(p,x,nm)=>'three paths cross two boxes, one through the first, one through the second and one through both, and their early arrivals give XᵀX = (2 1; 1 2) and Xᵀd = ('+nm+', '+p.b+') in thousandths of a second; give the first box’s change, the shadow’s first unknown',
+  f:(x,p)=>{ const r=qd(qsub(qm(Q(2),x),Q(p.b)),Q(3)); return qpos(x)&&qpos(r)?r:null; },
+  w:(x,p)=>W3_r31nav4(qd(qsub(qm(Q(2),x),Q(p.b)),Q(3)),[['the off-middle 1s are ignored, so the first sum is just halved',qd(x,Q(2))],['the second unknown is given',qd(qsub(qm(Q(2),Q(p.b)),x),Q(3))],['the second sum is added, not taken off',qd(qa(qm(Q(2),x),Q(p.b)),Q(3))],['the grid’s 3 is not divided out',qsub(qm(Q(2),x),Q(p.b))]]),
+  ln:(x,p,r)=>'u_A = (2 · '+qs(x)+' − '+p.b+') ÷ 3 = '+r});
+/* more-beacons: misses squared and added, the sum the fix makes least */
+nl('31·nav4.miss',{cite:'the more-beacons technique',mk:()=>({}),
+  say:(p,x,nm)=>'a fix from four beacons misses each of the three straight lines by '+nm+' metres; give the sum of squared misses the fix has made least',
+  f:x=>qpos(x)&&qlt(x,Q(19))?qm(Q(3),qm(x,x)):null,
+  w:x=>W3_r31nav4(qm(Q(3),qm(x,x)),[['the misses are added before squaring',qm(qm(Q(3),x),qm(Q(3),x))],['the misses are added, not squared',qm(Q(3),x)],['one miss squared is taken as the sum',qm(x,x)]]),
+  ln:(x,p,r)=>'3 × '+qs(x)+'² = '+r});
+sd('31·nav4.counts','31·nav4','early arrivals and misses',()=>pick([pick([40,50,60,70,80,90,100]),pick([Q(1,2),Q(1,3),1,2,3,4,5])]));
+/* -- r31phys2.js -- */
+const W3_r31phys2=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||!sm(v)||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* shake-pair: a half-turn plate turns a line of shaking by twice its angle from the slow line */
+nl('31·phys2.half',{cite:'the shake-pair technique',mk:()=>({}),
+  say:(p,x,nm)=>'light shaking along a line '+nm+' degrees from a half-turn plate’s slow line passes the plate and leaves at the same angle on the other side; give how many degrees the line has turned',
+  f:x=>qpos(x)&&qlt(x,Q(46))?qm(Q(2),x):null,
+  w:x=>W3_r31phys2(qm(Q(2),x),[['the line is taken to turn by its angle, not twice it',x],['the turn is taken from a right angle',qsub(Q(90),x)],['the angle is halved, as for a quarter-turn plate',qd(x,Q(2))]]),
+  ln:(x,p,r)=>'α to −α: 2 × '+qs(x)+' = '+r});
+/* split-prism: the sine of the critical slant is one over the bend number */
+nl('31·phys2.crit',{cite:'the split-prism technique',mk:()=>({}),
+  say:(p,x,nm)=>'light shaking along one line in a crystal meets a gap of air with bend number '+nm+'; give the sine of its critical slant, past which it is turned aside whole',
+  f:x=>qlt(Q(1),x)&&qlt(x,Q(3))?qd(Q(1),x):null,
+  w:x=>W3_r31phys2(qd(Q(1),x),[['the bend number itself is taken as the sine',x],['one is taken from the bend number',qsub(x,Q(1))],['the share left, 1 less one over n, is given',qsub(Q(1),qd(Q(1),x))]]),
+  ln:(x,p,r)=>'sin θ = 1 ÷ '+qs(x)+' = '+r});
+/* crossed-colour: the share passed, sin²2θ sin²(δ/2), at angles and delays that come out exact */
+nl('31·phys2.cross',{cite:'the crossed-colour technique',mk:()=>Object.assign({},pick([{t:45,a:Q(1)},{t:15,a:Q(1,4)},{t:30,a:Q(3,4)}]),pick([{d:'a half turn',b:Q(1)},{d:'a quarter turn',b:Q(1,2)},{d:'a third of a turn',b:Q(3,4)}])),
+  say:(p,x,nm)=>'a mineral grain whose slow line stands '+p.t+'° from the second of two crossed filters delays its slow line by '+p.d+'; '+nm+' units of one colour pass the first filter: give how many pass the second',
+  f:(x,p)=>qpos(x)?qm(x,qm(p.a,p.b)):null,
+  w:(x,p)=>W3_r31phys2(qm(x,qm(p.a,p.b)),[['the delay’s factor sin²(δ/2) is left out',qm(x,p.a)],['the angle’s factor sin²2θ is left out',qm(x,p.b)],['cos² is used for the angle’s factor',qm(x,qm(qsub(Q(1),p.a),p.b))],['cos² is used for the delay’s factor',qm(x,qm(p.a,qsub(Q(1),p.b)))]]),
+  ln:(x,p,r)=>qs(x)+' × sin²'+(2*p.t)+'° × sin²(δ/2) = '+qs(x)+' × '+qs(p.a)+' × '+qs(p.b)+' = '+r});
+/* stacked-plate: the thickest plate of k stages, each twice the one before */
+nl('31·phys2.stack',{cite:'the stacked-plate technique',mk:()=>({d:pick([1,2,3,5])}),
+  say:(p,x,nm)=>'a narrow colour filter stacks '+nm+' stages, each plate twice as thick as the one before, the thinnest '+p.d+' mm thick; give the thickest plate’s thickness in mm',
+  f:(x,p)=>{ const k=wh(x); return k&&k>=2&&k<=7?Q(p.d*Math.pow(2,k-1)):null; },
+  w:(x,p)=>{ const k=wh(x); return W3_r31phys2(Q(p.d*Math.pow(2,k-1)),[['the doubling is counted once too often',Q(p.d*Math.pow(2,k))],['the thicknesses are taken to grow by the thinnest each time',Q(p.d*k)],['the thicknesses of all the plates are added',Q(p.d*(Math.pow(2,k)-1))]]); },
+  ln:(x,p,r)=>p.d+' × 2^('+qs(x)+' − 1) = '+r});
+/* reflection-ratio: a bare surface met at 60°, n² = sin²θ (1 + tan²θ q), q the square of (1 − ρ) ÷ (1 + ρ) */
+nl('31·phys2.ellip',{cite:'the reflection-ratio technique',mk:()=>({}),
+  say:(p,x,nm)=>'light meets a bare polished surface at 60° from upright, where sin²θ = 3/4 and tan²θ = 3, and the reading gives ((1 − ρ) ÷ (1 + ρ))² = '+nm+'; give the square of the surface’s bend number',
+  f:x=>qpos(x)&&qlt(x,Q(4))?qm(Q(3,4),qa(Q(1),qm(Q(3),x))):null,
+  w:x=>W3_r31phys2(qm(Q(3,4),qa(Q(1),qm(Q(3),x))),[['the sin²θ in front is left off',qa(Q(1),qm(Q(3),x))],['the tan²θ is left off',qm(Q(3,4),qa(Q(1),x))],['the 1 inside the bracket is left out',qm(Q(9,4),x)]]),
+  ln:(x,p,r)=>'n² = 3/4 × (1 + 3 × '+qs(x)+') = '+r});
+/* four-reading: the share shaking one way, √(S₁² + S₂²) ÷ S₀ with S₃ = 0 */
+nl('31·phys2.share',{cite:'the four-reading technique',mk:()=>pick([{a:3,b:4,c:5},{a:6,b:8,c:10},{a:5,b:12,c:13},{a:4,b:3,c:5},{a:8,b:6,c:10}]),
+  say:(p,x,nm)=>'a beam’s four readings are S₀ = '+nm+', S₁ = '+p.a+', S₂ = '+p.b+' and S₃ = 0; give the share of it shaking one way',
+  f:(x,p)=>qpos(x)&&!qlt(x,Q(p.c))?qd(Q(p.c),x):null,
+  w:(x,p)=>W3_r31phys2(qd(Q(p.c),x),[['S₁ and S₂ are added, not squared',qd(Q(p.a+p.b),x)],['the squares are not rooted',qd(Q(p.a*p.a+p.b*p.b),qm(x,x))],['S₀ is taken in among the squares',qd(Q(p.c),qa(x,Q(p.c)))],['only S₁ is counted',qd(Q(p.a),x)]]),
+  ln:(x,p,r)=>'p = √('+p.a+'² + '+p.b+'²) ÷ '+qs(x)+' = '+p.c+' ÷ '+qs(x)+' = '+r});
+sd('31·phys2.counts','31·phys2','angles, stages, readings and bend numbers',()=>pick([pick([10,15,20,30,40,45]),pick([2,3,4,5,6]),pick([5,10,13,15,20,26]),pick([Q(3,2),Q(5,3),Q(5,4),Q(4,3),Q(2,3),Q(1,3)])]));
+/* -- r31phys3.js -- */
+const W3_r31phys3=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||!sm(v)||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* rescaling: a cell's response to the sample over its response to white under the same light */
+nl('31·phys3.rescale',{cite:'the rescaling technique',mk:()=>({w:pick([Q(11,10),Q(3,5),Q(6,5),Q(4,5),Q(1,2),Q(5,4)])}),
+  say:(p,x,nm)=>'under a lamp one kind of colour cell gives '+nm+' for a paint chip and '+qs(p.w)+' for a white sheet beside it; give the chip’s rescaled response for that cell',
+  f:(x,p)=>qpos(x)&&qlt(x,p.w)?qd(x,p.w):null,
+  w:(x,p)=>W3_r31phys3(qd(x,p.w),[['the response is multiplied by white’s',qm(x,p.w)],['white’s is put over the chip’s',qd(p.w,x)],['white’s is taken away, not divided out',qsub(p.w,x)]]),
+  ln:(x,p,r)=>qs(x)+' ÷ '+qs(p.w)+' = '+r});
+/* cell-response: the reflected-light number, Y over a perfect white's Y, times 100 */
+nl('31·phys3.number',{cite:'the cell-response technique',mk:()=>({w:pick([1,2,4,5,10,20])}),
+  say:(p,x,nm)=>'a surface’s middle sum Y is '+nm+', and a perfect white’s under the same light is '+p.w+'; give the surface’s reflected-light number',
+  f:(x,p)=>qpos(x)&&qlt(x,Q(p.w))?qm(qd(x,Q(p.w)),Q(100)):null,
+  w:(x,p)=>W3_r31phys3(qm(qd(x,Q(p.w)),Q(100)),[['the share is not multiplied by 100',qd(x,Q(p.w))],['white’s is put over the surface’s',qm(qd(Q(p.w),x),Q(100))],['white’s Y is not divided out',qm(x,Q(100))]]),
+  ln:(x,p,r)=>qs(x)+' ÷ '+p.w+' × 100 = '+r});
+/* even-step: lightness goes as the cube root of the light, so a grey that looks k times as light sends back k³ times the light */
+nl('31·phys3.cube',{cite:'the even-step technique',mk:()=>({}),
+  say:(p,x,nm)=>'one grey card looks '+nm+' times as light as another under the same lamp, and lightness goes as the cube root of the light sent back; give how many times the light it sends back',
+  f:x=>qpos(x)&&!qe(x,Q(1))&&qlt(x,Q(10))?qm(x,qm(x,x)):null,
+  w:x=>W3_r31phys3(qm(x,qm(x,x)),[['twice as light is taken to mean twice the light',x],['the look is multiplied by 3, not cubed',qm(Q(3),x)],['the look is squared, not cubed',qm(x,x)],['the cube root is taken instead of the cube',null]]),
+  ln:(x,p,r)=>qs(x)+'³ = '+r});
+/* even-step: lightness out of 100 from the cube root of the share, 116 c − 16 */
+nl('31·phys3.lstar',{cite:'the even-step technique',mk:()=>({}),
+  say:(p,x,nm)=>'the cube root of the share of a white’s light that a surface sends back is '+nm+'; give its lightness out of 100, 116 times the cube root less 16',
+  f:x=>qlt(Q(1,5),x)&&!qlt(Q(1),x)?qsub(qm(Q(116),x),Q(16)):null,
+  w:x=>W3_r31phys3(qsub(qm(Q(116),x),Q(16)),[['the 16 is not taken off',qm(Q(116),x)],['the cube root is read as the lightness share, times 100',qm(Q(100),x)],['100 is used for 116 and the 16 taken off',qsub(qm(Q(100),x),Q(16))],['the 16 is added',qa(qm(Q(116),x),Q(16))]]),
+  ln:(x,p,r)=>'116 × '+qs(x)+' − 16 = '+r});
+/* even-step: fullness, the length of (a, b), with b a set share of a */
+nl('31·phys3.full',{cite:'the even-step technique',mk:()=>pick([{k:Q(3,4),r:Q(5,4)},{k:Q(4,3),r:Q(5,3)},{k:Q(5,12),r:Q(13,12)},{k:Q(12,5),r:Q(13,5)}]),
+  say:(p,x,nm)=>'a colour’s red-to-green number a is '+nm+' and its yellow-to-blue number b is '+qs(p.k)+' of a; give its fullness, the length of (a, b)',
+  f:(x,p)=>qpos(x)?qm(x,p.r):null,
+  w:(x,p)=>W3_r31phys3(qm(x,p.r),[['a and b are added, not squared and rooted',qm(x,qa(Q(1),p.k))],['the squares are added but not rooted',qm(qm(x,x),qa(Q(1),qm(p.k,p.k)))],['the larger of the two is taken',qlt(Q(1),p.k)?qm(x,p.k):x],['one is taken from the other',qlt(Q(1),p.k)?qm(x,qsub(p.k,Q(1))):qm(x,qsub(Q(1),p.k))]]),
+  ln:(x,p,r)=>'√(a² + b²) = '+qs(x)+' × √(1 + ('+qs(p.k)+')²) = '+qs(x)+' × '+qs(p.r)+' = '+r});
+/* appearance-model: fullness seen goes as the fourth root of the level factor, so k times as full needs k⁴ times F_L */
+nl('31·phys3.fuller',{cite:'the appearance-model technique',mk:()=>({}),
+  say:(p,x,nm)=>'fullness seen goes as the chroma times the fourth root of the level factor F_L, and the same chroma looks '+nm+' times as full outdoors as in a dim hall; give how many times the hall’s F_L the outdoor F_L is',
+  f:x=>qpos(x)&&qlt(Q(1),x)&&qlt(x,Q(6))?qm(qm(x,x),qm(x,x)):null,
+  w:x=>W3_r31phys3(qm(qm(x,x),qm(x,x)),[['fullness is taken to grow as F_L itself',x],['the look is squared, not taken to the fourth power',qm(x,x)],['the look is multiplied by 4',qm(Q(4),x)],['the look is cubed, as for lightness',qm(x,qm(x,x))]]),
+  ln:(x,p,r)=>qs(x)+'⁴ = '+r});
+sd('31·phys3.counts','31·phys3','responses, Y values and cube roots',()=>pick([pick([Q(1,2),Q(3,4),Q(2,5),Q(3,10),Q(9,10),Q(1,3)]),pick([Q(1,2),Q(3,4),Q(4,5),Q(2,3),1])]));
+sd('31·phys3.levels','31·phys3','how many times as light or as full, and the numbers a',()=>pick([pick([2,3,4,Q(3,2),Q(4,3),Q(5,4)]),pick([4,8,12,20,Q(1,2),Q(3,4)])]));
+
+/* -- r31stat10.js -- */
+const W3_r31stat10=(r,c)=>{ const o=[]; for(const [why,v] of c){ if(!v||!(v.p>0)||!sm(v)||(r&&qe(v,r))||o.some(z=>qe(z[1],v))) continue; o.push([why,v]); } return o.slice(0,3); };
+/* left-less-right: the spread of the signed differences, mean zero, Σd² ÷ (n − 1) */
+nl('31·stat10.spread',{cite:'the left-less-right technique',mk:()=>({n:pick([4,5,6,7,9,11])}),
+  say:(p,x,nm)=>'the left-less-right differences of '+p.n+' animals average zero and their squares add to '+nm+'; give the spread of the differences',
+  f:(x,p)=>qpos(x)?qd(x,Q(p.n-1)):null,
+  w:(x,p)=>W3_r31stat10(qd(x,Q(p.n-1)),[['the sum is divided by the count, not one less',qd(x,Q(p.n))],['the sum of squares is taken as the spread',x],['the sum is divided by two less than the count',qd(x,Q(p.n-2))]]),
+  ln:(x,p,r)=>qs(x)+' ÷ ('+p.n+' − 1) = '+r});
+/* left-less-right: the true wobble, the spread of the differences less twice the measuring spread */
+nl('31·stat10.wobble',{cite:'the left-less-right technique',mk:()=>({m:pick([Q(1,2),Q(1),Q(3,2),Q(2),Q(1,4)])}),
+  say:(p,x,nm)=>'the left-less-right differences have spread '+nm+', and repeated readings of one side give a measuring spread of '+qs(p.m)+'; give the true wobble',
+  f:(x,p)=>{ const r=qsub(x,qm(Q(2),p.m)); return qpos(x)&&qpos(r)?r:null; },
+  w:(x,p)=>W3_r31stat10(qsub(x,qm(Q(2),p.m)),[['the measuring spread is taken off once, as if only one side were read',qsub(x,p.m)],['the ruler is not taken out at all',x],['twice the measuring spread is added',qa(x,qm(Q(2),p.m))]]),
+  ln:(x,p,r)=>qs(x)+' − 2 × '+qs(p.m)+' = '+r});
+/* line-average: a random part's spread from a line's average and the line just below it, over the readings sharing a level */
+nl('31·stat10.part',{cite:'the line-average technique',mk:()=>({b:pick([2,4,6,8,10,12]),r:pick([2,3,4,6])}),
+  say:(p,x,nm)=>'a squares split has a line averaging '+nm+' and, below it, the line holding everything it holds except one random part, averaging '+p.b+'; '+p.r+' readings share each level of that part: give the part’s spread',
+  f:(x,p)=>qlt(Q(p.b),x)?qd(qsub(x,Q(p.b)),Q(p.r)):null,
+  w:(x,p)=>W3_r31stat10(qd(qsub(x,Q(p.b)),Q(p.r)),[['the line’s average is divided without the line below taken off',qd(x,Q(p.r))],['the difference is not divided by the readings that share a level',qsub(x,Q(p.b))],['the line below is added',qd(qa(x,Q(p.b)),Q(p.r))]]),
+  ln:(x,p,r)=>'('+qs(x)+' − '+p.b+') ÷ '+p.r+' = '+r});
+/* line-average: the F for fixed machines with drawn batches, over the crossing line, not the repeats */
+nl('31·stat10.F',{cite:'the line-average technique',mk:()=>({c:pick([5,6,8,10,12,15]),e:pick([1,2,3])}),
+  say:(p,x,nm)=>'fixed machines are crossed with drawn batches; the machines line averages '+nm+', the crossing line '+p.c+' and the repeats line '+p.e+'; give the F for the machines',
+  f:(x,p)=>qlt(Q(p.c),x)?qd(x,Q(p.c)):null,
+  w:(x,p)=>W3_r31stat10(qd(x,Q(p.c)),[['the machines are tested over the repeats line',qd(x,Q(p.e))],['the crossing line is put over the machines',qd(Q(p.c),x)],['the crossing and repeats lines are added below',qd(x,Q(p.c+p.e))]]),
+  ln:(x,p,r)=>'F = '+qs(x)+' ÷ '+p.c+' = '+r});
+/* gauge-split: the gauge's whole spread, repeats plus inspectors plus their crossing with parts */
+nl('31·stat10.gauge',{cite:'the gauge-split technique',mk:()=>({c:pick([Q(1,5),Q(1,2),Q(1),Q(2,5)]),i:pick([Q(3,5),Q(1),Q(1,2),Q(2)])}),
+  say:(p,x,nm)=>'a gauge study solves the repeats’ spread as '+nm+', the part-by-inspector spread as '+qs(p.c)+' and the inspectors’ spread as '+qs(p.i)+'; give the gauge’s whole spread',
+  f:(x,p)=>qpos(x)?qa(qa(x,p.c),p.i):null,
+  w:(x,p)=>W3_r31stat10(qa(qa(x,p.c),p.i),[['only the repeats are counted, the gauge alone',x],['the inspectors are counted but not their crossing with the parts',qa(x,p.i)],['the three spreads are averaged',qd(qa(qa(x,p.c),p.i),Q(3))]]),
+  ln:(x,p,r)=>qs(x)+' + '+qs(p.c)+' + '+qs(p.i)+' = '+r});
+/* random-shift: the between share, σ²_u ÷ (σ²_u + σ²_e) */
+nl('31·stat10.share',{cite:'the random-shift technique',mk:()=>({e:pick([2,3,4,6,8,12])}),
+  say:(p,x,nm)=>'readings in clusters have a between-cluster spread of '+nm+' and a within spread of '+p.e+'; give the share of the whole spread that lies between clusters',
+  f:(x,p)=>qpos(x)?qd(x,qa(x,Q(p.e))):null,
+  w:(x,p)=>W3_r31stat10(qd(x,qa(x,Q(p.e))),[['the between spread is put over the within, not the whole',qd(x,Q(p.e))],['the within share is given',qd(Q(p.e),qa(x,Q(p.e)))],['the two are averaged',qd(qa(x,Q(p.e)),Q(2))]]),
+  ln:(x,p,r)=>qs(x)+' ÷ ('+qs(x)+' + '+p.e+') = '+r});
+/* random-shift: how much clusters of m inflate the spread of an average, 1 + (m − 1) × share */
+nl('31·stat10.inflate',{cite:'the random-shift technique',mk:()=>({m:pick([2,3,4,5,6,9,11])}),
+  say:(p,x,nm)=>'readings come in clusters of '+p.m+', and the share of the spread between clusters is '+nm+'; give how much the clusters inflate the spread of an average',
+  f:(x,p)=>qpos(x)&&qlt(x,Q(1))?qa(Q(1),qm(Q(p.m-1),x)):null,
+  w:(x,p)=>W3_r31stat10(qa(Q(1),qm(Q(p.m-1),x)),[['the cluster size is used, not one less',qa(Q(1),qm(Q(p.m),x))],['the 1 is left off',qm(Q(p.m-1),x)],['the share itself is added to 1',qa(Q(1),x)]]),
+  ln:(x,p,r)=>'1 + ('+p.m+' − 1) × '+qs(x)+' = '+r});
+/* equal-wobble: ε from the two stretches of the spread grid of differences, (λ₁ + λ₂)² ÷ (2(λ₁² + λ₂²)) */
+nl('31·stat10.eps',{cite:'the equal-wobble technique',mk:()=>({l:pick([1,2,3,4])}),
+  say:(p,x,nm)=>'the spread grid of two right-angled differences of conditions has stretches '+nm+' and '+p.l+'; give ε, their sum squared over twice the sum of their squares',
+  f:(x,p)=>qpos(x)&&!qe(x,Q(p.l))?qd(qm(qa(x,Q(p.l)),qa(x,Q(p.l))),qm(Q(2),qa(qm(x,x),Q(p.l*p.l)))):null,
+  w:(x,p)=>{ const s=qa(x,Q(p.l)), q2=qa(qm(x,x),Q(p.l*p.l)); return W3_r31stat10(qd(qm(s,s),qm(Q(2),q2)),[['the 2, the number of differences, is left out',qd(qm(s,s),q2)],['the sum is not squared',qd(s,qm(Q(2),q2))],['the stretches are squared one by one above as well as below, so the cross term is lost',Q(1,2)]]); },
+  ln:(x,p,r)=>'('+qs(x)+' + '+p.l+')² ÷ (2('+qs(x)+'² + '+p.l+'²)) = '+r});
+/* equal-wobble: the lower direction count of F shrunk by ε */
+nl('31·stat10.shrink',{cite:'the equal-wobble technique',mk:()=>({d:pick([6,8,10,12,15,20])}),
+  say:(p,x,nm)=>'repeated readings give an F whose lower direction count is '+p.d+', and the spread grid of differences gives ε = '+nm+'; give the lower direction count to read the table with',
+  f:(x,p)=>qpos(x)&&qlt(x,Q(1))?qm(x,Q(p.d)):null,
+  w:(x,p)=>W3_r31stat10(qm(x,Q(p.d)),[['the count is divided by ε, which grows it',qd(Q(p.d),x)],['the count is left as it was, as if every difference wobbled alike',Q(p.d)],['ε is taken off the count',qsub(Q(p.d),x)]]),
+  ln:(x,p,r)=>qs(x)+' × '+p.d+' = '+r});
+sd('31·stat10.counts','31·stat10','sums of squares, spreads, stretches and shares',()=>pick([pick([12,24,30,34,36,40,60]),pick([3,4,5,6,8,10]),pick([Q(1,4),Q(1,5),Q(1,3),Q(1,2),Q(2,3),Q(3,4),Q(4,5)]),pick([Q(6,5),Q(7,5),Q(3,5),Q(1,2),2,6,7])]));
 /* -- r33chem3.js -- */
 /* wear-ratio: the half-thickness in reaches √(D/k) to the wear ratio kL²/D, its square */
 nl('33·chem3.wear',{cite:'the wear-ratio technique',mk:()=>({}),
